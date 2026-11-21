@@ -8,7 +8,7 @@
     "schema_version": "1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-11-20",
-    "updated": "2026-11-20",
+    "updated": "2026-11-21",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable 5-Block Index Linking Field Reports, LLM Behavioral Shifts & Master Dissertation Chapters",
     "seams": {
@@ -34,11 +34,11 @@
       "report-templates"
     ],
     "summary_counts": {
-      "total_report_files": 14,
+      "total_report_files": 15,
       "governance_count": 2,
       "cognitive_and_behavioral_count": 4,
       "architecture_and_verification_count": 2,
-      "field_and_monographs_count": 2,
+      "field_and_monographs_count": 3,
       "template_count": 4
     }
   },
@@ -196,6 +196,22 @@
         "empirical_proof_anchor": "27 commits (d7a80d0..f37e7dc), 359 -race tests, 27 Block 4 gates, asciidoctor clean"
       },
       {
+        "path": "field_and_monographs/omnicode_v0_1_3_track7_tablet_and_modular_reflections.md",
+        "category": "field_and_monographs",
+        "report_type": "field_reflection_and_incident",
+        "format": "md",
+        "created": "2026-11-21",
+        "updated": "2026-11-21",
+        "llm_behavioral_dimensions": [
+          "verify_over_memory_discipline",
+          "weight_driven_5block_modularization",
+          "data_first_geometry_before_syntax_freeze",
+          "zero_hack_tooling_and_wayland_boundary_honesty"
+        ],
+        "dissertation_chapter_seams": ["Ch. 5", "Ch. 8"],
+        "empirical_proof_anchor": "3,583 Rust LOC, 45/45 tests, 540,104B LTO, 4 Track 0 .tablet/.toml pairs, 11/11 adoc, omnicode@0.3.0"
+      },
+      {
         "path": "report-templates/llm_behavioral_observation_report.template.md",
         "category": "template",
         "report_type": "template_llm_behavioral",
@@ -244,7 +260,7 @@
   "block_4_audit": {
     "verification_status": "REPORTS_5BLOCK_ALIGNED_V0_1_3",
     "five_block_schema_valid": true,
-    "expected_disk_file_count": 14,
+    "expected_disk_file_count": 15,
     "legacy_flat_reports_retired": [
       ".agents/reports/block_eval_process_and_scoping_report.md -> cognitive_and_behavioral/",
       ".agents/reports/cpi_si_os_model_synthesis_report.md -> cognitive_and_behavioral/",

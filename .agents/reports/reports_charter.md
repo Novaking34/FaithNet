@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-20
+@updated       2026-11-21
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + Master Dissertation
@@ -103,7 +103,7 @@ Taken together, our existing reports already form a longitudinal behavioral stud
 | [`reports_charter.md`](reports_charter.md) & [`reports_registry.json`](reports_registry.json) | Governance & 1:1 5-Block SSOT Index | Charter, LLM shift taxonomy, dissertation seams, verification gates `R1..R7` |
 | `cognitive_and_behavioral/` | **LLM Behavioral & Algorithmic Studies** | `block_eval_process_and_scoping_report.md`, `cpi_si_os_model_synthesis_report.md`, `fractal_ontologies_anti_bias_and_bedrock_audit.md`, `n_time_call_response_deliberation_algorithm_report.md` |
 | `architecture_and_verification/` | **Benchmarks, Memory Chasses & Test Matrices** | `mirroring_engine_tests_macro_micro_architecture.md`, `v0_1_2_random_check_in_report.md` |
-| `field_and_monographs/` | **Physical Hardware Field Logs & Exit Monographs** | `faithnet_day1_field_reflections_and_synthesis.md`, `faithnet_phase1_wave0_to_wave20_exit_monograph.adoc` |
+| `field_and_monographs/` | **Physical Hardware Field Logs & Exit Monographs** | `faithnet_day1_field_reflections_and_synthesis.md`, `faithnet_phase1_wave0_to_wave20_exit_monograph.adoc`, `omnicode_v0_1_3_track7_tablet_and_modular_reflections.md` |
 | `report-templates/` | **4 Reusable Rev-5 Research Templates** | `llm_behavioral_observation_report.template.md`, `architecture_and_verification_report.template.md`, `field_reflection_and_incident_report.template.md`, `milestone_exit_monograph.template.md` |
 
 ---
@@ -119,12 +119,12 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 | Gate | Rule Verified | Pass Condition |
 | :--- | :--- | :--- |
-| `R1` Temporal Depth | Explicit `@created` and `@updated` on every file; zero bare `@date` lines | Verified programmatically across all 14 files |
-| `R2` Rev-5 Closure | `BLOCK 1`..`BLOCK 5: CLOSING BLOCK` + `END OF BLOCK 5` (`>= 20` Block 5 lines on new/updated `.md`) | Verified across all 11 Markdown files |
+| `R1` Temporal Depth | Explicit `@created` and `@updated` on every file; zero bare `@date` lines | Verified programmatically across all 15 files |
+| `R2` Rev-5 Closure | `BLOCK 1`..`BLOCK 5: CLOSING BLOCK` + `END OF BLOCK 5` (`>= 20` Block 5 lines on new/updated `.md`) | Verified across all 12 Markdown files |
 | `R3` Comment Width | Every HTML comment (HTML comment banners) and AsciiDoc block comment (`////`) line strictly `<= 80` cols | `0` overflowing comment lines |
 | `R4` Pure ASCII Fences | Strictly `ord <= 127` inside every Mermaid, Python, Bash, or ASCII diagram block | `0` Unicode box-drawing chars in code fences |
 | `R5` Intra-Substrate Links | Every relative link stays strictly inside `.agents/` and resolves on disk | `0` broken or escaping links |
-| `R6` 5-Block Registry Parity | [`reports_registry.json`](reports_registry.json) matches disk files 1:1 (`count == 14`) | Exact set parity + valid 5-Block JSON |
+| `R6` 5-Block Registry Parity | [`reports_registry.json`](reports_registry.json) matches disk files 1:1 (`count == 15`) | Exact set parity + valid 5-Block JSON |
 | `R7` Monograph Compilation | `asciidoctor --failure-level=WARN -o /dev/null` on `.adoc` monographs exits clean | Exit code `0`, zero AsciiDoc warnings |
 
 ---
