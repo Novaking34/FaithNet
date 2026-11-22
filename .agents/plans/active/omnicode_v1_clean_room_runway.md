@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @coordinate    13% of Cycle 0 toward 1.0.0
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-20
+@updated       2026-11-21
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Clean-Room Staging (omnicode/) + FaithNet + T&L
@@ -69,6 +69,7 @@ BLOCK 3: BODY BLOCK
 | Root constitutional manifests & living syntax | `manifest.omni`, `manifest.tape`, `docs/SYNTAX.md`, `docs/KEYWORD.md` upgraded | [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`KEYWORD.md`](../../language/reference/KEYWORD.md) |
 | Mounted standalone sibling repos | `FaithNet/` (`FNP/1`) & `Tenebris-and-Lux/` (`Cornerstone`) mounted cleanly at `/` | [`faithnet-workflows`](../../skills/faithnet-workflows/SKILL.md), [`cornerstone-workflows`](../../skills/cornerstone-workflows/SKILL.md) |
 | Toolchain Modularization (`Phases 1 & 1.5`) | Modular `tools/src/` + 4-tier `tools/tests/` (`839` Rust tests + `66/66` CTest) | [`toolchain_rust_foundation_phases_1_to_1_5.md`](../completed/toolchain_rust_foundation_phases_1_to_1_5.md) |
+| Track 0 Leg 0 Pass 1 + Track 7 Seed (`omnicheck` / `omnitool`) | Track 0 `include/bedrock/` C99..23/C++20..23 dual-reader parity, `track0_playtest` & 4-tier `tests/`; Track 7 data-driven `validator/rules/`, unified `omnitool` POSIX CLI, `.frame`/`.slate` config trial & 4-tier `tests/` | [`omnicode_v0_1_3_track7_tablet_and_modular_reflections.md`](../../reports/field_and_monographs/omnicode_v0_1_3_track7_tablet_and_modular_reflections.md) |
 | Base `.agents/` BIOS Domains | `host/`, `identity/` + `operator/`, `language/`, `lineage/`, `plans/`, `cpi-si-session-bootstrap` | [`.agents/README.md`](../../README.md) |
 
 ---

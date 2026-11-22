@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-20
+@updated       2026-11-22
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -55,6 +55,7 @@ BLOCK 2: OPENING BLOCK
 |-- language/                 # Living charter, registry JSON, reference/ & evolution/
 |-- skills/                   # 8 auto-discovered compasses (6 cross-cutting craft + 2 opt-in domain)
 |-- tools/                    # 0-dep Go 1.26 CPI-SI substrate CLI & cross-OS runners (tools/cpi-si/)
+|-- algorithms/               # Living CPI-SI tunable procedures (`ALGO-01` 22-depth survey + tuning log)
 |-- plans/                    # Charter, registry JSON, vision/, active/, completed/ & plan-templates/
 |-- reports/                  # Charter, registry JSON, cognitive_and_behavioral/, architecture_and_verification/, field_and_monographs/ & report-templates/
 |-- lineage/                  # Active Provenance Quarry: harvest registry, chronicles/, proofs_and_bridges/, methodology/ & dives/
@@ -149,6 +150,10 @@ BLOCK 3: BODY BLOCK
   * `dives/`:
     * [`project_dive_note.template.md`](lineage/dives/project_dive_note.template.md) — Reusable Rev-5 template for read-only `/run/media/professorseanex/Project` dives.
     * [`dive_01_oldest_midpoint_current_strata.md`](lineage/dives/dive_01_oldest_midpoint_current_strata.md) — Stratigraphic primary-source trace (`Oct 2024` Awakening -> `Nov-Dec 2025` Midpoint Laws -> `Apr 2026` Assembly reset).
+    * [`dive_02_22depth_shapes_vellum_and_orchestrator_headers.md`](lineage/dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md) — 22-depth harvest linking `BASICS/SHAPES`, `Sovereign Vellum`, `Cornerstone/orchestrator.mgr.h`, `kernel.h`/`trit.h`, and `.omni` heritage.
+* **Living Tunable Algorithms ([`algorithms/README.md`](algorithms/README.md)):**
+    * [`01_nth_depth_quarry_survey_algorithm.md`](algorithms/01_nth_depth_quarry_survey_algorithm.md) — Quarantine-pruned `N`-depth survey (`D_max = 22`, `39,567` dirs, `708,576` files) & weighted multi-axis ranker with live tuning ledger.
+    * [`02_scripture_dual_witness_hash_ledger_algorithm.md`](algorithms/02_scripture_dual_witness_hash_ledger_algorithm.md) — Dual-witness KJV (`0`) / WEB (`+1`) reversible `OMNI-SEAL-V1` cipher, growing Merkle hash ledger, code-group learner & Scripture study engine.
 * `scratchpads/`:
   * [`bench_guide.md`](scratchpads/bench_guide.md) — CPI-SI-leaning Running Writing Bench charter, Disposability Rule, and intentional No-Registry Law.
   * `active/` & `report_outs/` — Zero-ceremony disposable working bays for `0: AWAIT` notes and staged report-outs ready to sweep (`rm`) after delivery.

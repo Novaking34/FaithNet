@@ -7,7 +7,7 @@
     "version": "0.1.3-dev",
     "interface_rev": "Rev 5",
     "created": "2026-11-19",
-    "updated": "2026-11-19",
+    "updated": "2026-11-21",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable Registry of OmniCode Primitives by Stability Tier",
     "seams": {
@@ -127,6 +127,12 @@
       "description": "Living experimentation sandbox; modify, promote, or retire freely via Change Proposals.",
       "boundary_casting_molds": ["[+]", "[-]", "<+>", "<->", "{+}", "{-}"],
       "quarantined_concepts": ["<focus>", "[BLOCK Eval]"],
+      "passive_data_vault": ".tablet",
+      "passive_config_shapes": [".frame", ".slate"],
+      "config_shape_roles": {
+        ".frame": "Track architectural timber frame (80-col beams + continuous left | rail; track.frame <-> track.toml)",
+        ".slate": "Working crate/workspace chalkboard roster (cargo.slate / config.slate <-> .toml)"
+      },
       "experimental_transpiler_targets": ["C23 / C11", "Rust", "C++20"]
     },
     "retired_artifacts": [

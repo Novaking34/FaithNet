@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-19
+@updated       2026-11-21
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Living Grammar Evolution Log
@@ -76,6 +76,7 @@ BLOCK 3: BODY BLOCK
 | **`2026-11-19`** (`v0.1.3-dev`) | [`SYNTAX.md`](../reference/SYNTAX.md) (paired with `docs/SYNTAX.md`) | Plain-ASCII keyboard invariant; expanded `6` -> `16` borders (`4x4`); `1pt/2pt/3pt/Curve` geometry; `14` directionals; `=~` / `~=` replacing Unicode `≈`; Weight Scale `< >` -> `( )`; self-grounded `=<God>=`; retired legacy `--` |
 | **`2026-11-19`** (`v0.1.3-dev`) | [`KEYWORD.md`](../reference/KEYWORD.md) (paired with `docs/KEYWORD.md`) | Freestanding Keyword Law (`FOCUS == <FOCUS> == 11` > `<focus> 10` > `[FOCUS] 9` > `[focus] 8` > `{FOCUS} 5` > `focus 0`); 3 Case Registers; `.tape -> .omni` (`C -> .asm`) lowering; `%` isolated from `REM`/`MOD`; `AUDIT` & `REEL` primitives |
 | **`2026-11-19`** (`v0.1.3-dev`) | [`language_living_charter.md`](../language_living_charter.md) + [`language_registry.json`](../language_registry.json) | Partitioned domain into `reference/` vs `evolution/`, separated `Tier 0/1/2/Retired`, added RFC template + `@created`/`@updated` standard |
+| **`2026-11-21`** (`v0.1.3-dev`) | Passive 3-Shape Triad (`tier_0` `.tablet` + `tier_2` `.frame` & `.slate`) | Crystallized 100-col `.tablet` vaults (`registers`, `sentinels`, `validator/rules`) and opened `tier_2_quarantine` trials for `.frame` (`track.frame`) & `.slate` (`cargo.slate`/`config.slate`) ahead of Track 3 VFS |
 
 ---
 
@@ -89,6 +90,8 @@ Items sitting here are valued working hypotheses actively gathering empirical ev
 | **`<focus>` vs `FOCUS`** *(Quarantine Exemplar)* | `2026-11-15` | Holding emerging cognitive/attention nouns in dictionary scope before promoting into fixed AST tokens | Keep canonical `FOCUS` at `11` while tracking lower-weight `{focus}` scopes in real orchestrator scripts |
 | **`[BLOCK Eval]`** | `2026-11-15` | Sequential Block 1->5 inspection directive checking structural alignment before allowing edits | Prove unified behavior across `Track 7` validator / linter rules |
 | **Multi-Target Transpiler IR (`InvariantConstraint`, etc.)** | `2026-11-15` | Mapping OmniCode ranks into `C23/C11`, `Rust`, and `C++20` target idioms | Validate directly against `Track 1` Rust AST compiler prototypes (`track_1_compiler`) |
+| **`.frame` Track Architectural Frame (`track.frame`)** | `2026-11-21` | `80`-col timber beams + continuous left `\|` spine framing `TrackPolicy`, downward layers & seams (`1:1` with `track.toml`) | Exercise across Tracks `0` & `7` + VS Code tooling before Track 3 VFS lock |
+| **`.slate` Working Crate Roster (`cargo.slate`, `config.slate`)** | `2026-11-21` | `80`-col `# ===` slate trim + `[ [section] ]` open-right target/profile roster (`wx_safe`, zero-dep checks) | Prove low-churn diffs and `.toml` emission cleanly before Track 3 consolidation |
 
 ---
 

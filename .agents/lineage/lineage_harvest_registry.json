@@ -9,13 +9,15 @@
     "schema_version": "1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-11-20",
-    "updated": "2026-11-20",
+    "updated": "2026-11-21",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable 5-Block Provenance Quarry, Harvest State & Truth-Proof SSOT",
     "seams": {
       "quarry_guide": "./lineage_quarry_guide.md",
       "dive_template": "./dives/project_dive_note.template.md",
       "dive_01": "./dives/dive_01_oldest_midpoint_current_strata.md",
+      "dive_02": "./dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md",
+      "algo_01": "../algorithms/01_nth_depth_quarry_survey_algorithm.md",
       "quarantine_ledger": "../language/evolution/quarantine_and_change_ledger.md",
       "bios_index": "../README.md",
       "session_boot_skill": "../skills/cpi-si-session-bootstrap/SKILL.md"
@@ -46,8 +48,8 @@
       "The Master Dissertation and Live Research/11 - Delete/"
     ],
     "summary_counts": {
-      "quarry_documents_count": 10,
-      "excavated_strata_count": 5,
+      "quarry_documents_count": 11,
+      "excavated_strata_count": 6,
       "invariant_truth_proofs_count": 8
     }
   },
@@ -112,6 +114,12 @@
         "role": "oldest_midpoint_current_pre_omnicode_archaeology_dive",
         "created": "2026-11-20",
         "updated": "2026-11-20"
+      },
+      {
+        "path": "dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md",
+        "role": "22depth_shapes_vellum_orchestrator_and_omni_lineage_dive",
+        "created": "2026-11-21",
+        "updated": "2026-11-21"
       }
     ],
     "excavated_strata": [
@@ -231,6 +239,31 @@
           "language/reference/SYNTAX.md",
           "reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md"
         ]
+      },
+      {
+        "stratum_id": "STRATUM-06-22DEPTH-SHAPES-VELLUM-ORCHESTRATORS",
+        "era": "2024-10 to 2026-04-08 (Full D_max=22 Census)",
+        "source_paths": [
+          "Everything/cpisiModel/THE_GAME/a-ladder/lexicon/BASICS/SHAPES/",
+          "Everything/cpisiModel/THE_GAME/a-ladder/lexicon/TEACHING/01_Sovereign_Vellum_Standard/",
+          "Everything/Cornerstone/engine/include/kernel/service/manager/orchestrator.mgr.h",
+          "Everything/Bereshit/millenniumos/kernel/include/kernel.h",
+          "Everything/Bereshit/word/omni/seed/interface.omni",
+          "Everything/Bereshit/omnicode-language/syntaxes/omnifold.tmLanguage.json",
+          "Everything/claude-global-archived/"
+        ],
+        "harvest_status": "UPGRADED_INTO_BEDROCK",
+        "hard_lessons_learned": [
+          "Full quarantine-pruned Project drive census measures D_max=22, 39,567 dirs, 708,576 files, including Bereshit/millenniumos/tools (41,204 vendored files at d >= 15)",
+          "kernel.h documented HebrewState collision caused by all-or-nothing trit.h inclusion, proving split-guard demand-driven bedrock.h orchestration",
+          "BASICS/SHAPES (Square/Triangle/Circle) + Sovereign Vellum (Z=+1/0/-1) provide concrete spatial mental-map geometry without inventing redundant header extensions"
+        ],
+        "upgraded_bedrock_targets": [
+          "algorithms/01_nth_depth_quarry_survey_algorithm.md",
+          "lineage/dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md",
+          "omnicode/<TRACK 0>/include/bedrock/bedrock.h",
+          "omnicode/<TRACK 0>/bedrock/"
+        ]
       }
     ],
     "invariant_truth_proofs": [
@@ -295,7 +328,7 @@
   "block_4_audit": {
     "verification_status": "REGISTRY_5BLOCK_ALIGNED_V0_1_3",
     "five_block_schema_valid": true,
-    "quarry_disk_parity_expected_count": 10,
+    "quarry_disk_parity_expected_count": 11,
     "drive_read_only_enforced": true,
     "privacy_exclusion_paths_count": 5,
     "drift_tripwires": {

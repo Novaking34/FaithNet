@@ -110,7 +110,7 @@ func TestAuditUnit_Sec3_WidthCapASCIIFencesAndHeaderDateGuards(t *testing.T) {
 // --- Section 4: Emergence (Tools Inclusion, Active Exempt & Readiness) ---
 
 func TestAuditUnit_Sec4_ToolsAuditedActiveExemptPreflightAndReadiness(t *testing.T) {
-	if !substrate.IsAuditedMarkdown("tools/cpi-si/README.md") || substrate.IsAuditedMarkdown("scratchpads/active/idea.md") {
+	if !substrate.IsAuditedMarkdown("tools/cpi-si/README.md") || !substrate.IsAuditedMarkdown("algorithms/README.md") || substrate.IsAuditedMarkdown("scratchpads/active/idea.md") {
 		t.Fatalf("[SEC 4] IsAuditedMarkdown routing rule failed")
 	}
 	agents := common.BuildMinimalCleanSubstrate(t)

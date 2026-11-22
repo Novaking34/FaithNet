@@ -8,7 +8,7 @@
     "schema_version": "1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-11-20",
-    "updated": "2026-11-20",
+    "updated": "2026-11-21",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable 5-Block Index of Vision, Active, Completed & Template Plans",
     "seams": {
@@ -73,8 +73,8 @@
         "category": "active_runway",
         "lifecycle_state": "ACTIVE_RUNWAY",
         "created": "2026-11-20",
-        "updated": "2026-11-20",
-        "lineage_note": "Extracted active v0.1.3 -> v1.0.0 Strangler-Fig waves cleanly away from settled v0.1.3 baseline."
+        "updated": "2026-11-21",
+        "lineage_note": "Extracted active v0.1.3 -> v1.0.0 Strangler-Fig waves cleanly away from settled v0.1.3 baseline and recorded Track 0/Track 7 seed milestones."
       },
       {
         "path": "active/toolchain_rust_port_phases_2_to_4.md",

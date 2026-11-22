@@ -301,7 +301,7 @@ func AuditSubstrate(agentsDir string) (*AuditReport, error) {
 // IsAuditedMarkdown determines whether a relative `.md` path falls under Rev 5.
 //
 // ### For Architects, Operators & Non-Programmers:
-// Keeps durable BIOS folders (`host/`, `identity/`, `language/`, `lineage/`,
+// Keeps durable BIOS folders (`algorithms/`, `host/`, `identity/`, `language/`, `lineage/`,
 // `plans/`, `reports/`, `skills/`, `tools/`, `scratchpads/studies/`) under
 // Rev-5
 // gates while keeping working notes in `scratchpads/active/` and `report_outs/`
@@ -316,7 +316,7 @@ func IsAuditedMarkdown(relSlash string) bool {
 	if strings.HasPrefix(relSlash, "scratchpads/active/") || strings.HasPrefix(relSlash, "scratchpads/report_outs/") {
 		return false
 	}
-	for _, prefix := range []string{"host/", "identity/", "language/", "lineage/", "plans/", "reports/", "scratchpads/", "skills/", "tools/"} {
+	for _, prefix := range []string{"algorithms/", "host/", "identity/", "language/", "lineage/", "plans/", "reports/", "scratchpads/", "skills/", "tools/"} {
 		if strings.HasPrefix(relSlash, prefix) {
 			return true
 		}
@@ -457,11 +457,14 @@ func auditMarkdownFile(absRoot, path, relSlash string, failures *[]string) {
 			}
 		}
 		req := 15
-		if strings.HasPrefix(relSlash, "reports/") ||
+		if strings.HasPrefix(relSlash, "algorithms/") ||
+			strings.HasPrefix(relSlash, "reports/") ||
 			strings.HasPrefix(relSlash, "scratchpads/") ||
 			strings.HasPrefix(relSlash, "skills/") ||
 			strings.HasPrefix(relSlash, "tools/") ||
-			strings.Contains(text, "@updated 2026-11-20") {
+			strings.Contains(text, "@updated 2026-11-20") ||
+			strings.Contains(text, "@updated 2026-11-21") ||
+			strings.Contains(text, "@updated 2026-11-22") {
 			req = 20
 		}
 		if nonEmpty < req {

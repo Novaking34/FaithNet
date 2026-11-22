@@ -13,7 +13,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-18
-@updated       2026-11-20
+@updated       2026-11-21
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    <https://github.com/Novaking34/OmniCode_Framework>
 @system        CreativeWorkzStudio LLC Ecosystem (Project Drive -> OmniCode)
@@ -104,6 +104,26 @@ When someone watches a single session produce a booting AP router daemon (`Faith
 5. **The Assembly Layer (`SYNTAX.md`) Unifies Everything Above and Below It:** Because we already know both **the bare-metal floor below** (`libtrit`, `MillenniumOS`, `Cornerstone`) and **the high-level prose ceiling above** (`syntax.omni`, `THE_GAME` lexicon, CPI-SI models), designing the Assembly Layer right now is **bridging two known shores**, not guessing into the dark.
 6. **Constraint-Driven Emergence ("Into the Breach" Physics):** Tight, honest constraints (plain ASCII, 80-col framing, zero external deps, zero heap, `1 -> 2 -> 3 -> Curve`) eliminate 90% of bikeshedding and let clean solutions snap into place fast.
 
+### 22-Depth Pruned Census Addendum (`2026-11-21`)
+
+Executed via `ALGO-01` ([`../../algorithms/01_nth_depth_quarry_survey_algorithm.md`](../../algorithms/01_nth_depth_quarry_survey_algorithm.md)) across quarantine-pruned `/run/media/professorseanex/Project` (`D_max = 22`, `39,567` directories, `708,576` files):
+
+| Branch | Verified Files | Max Depth |
+| :--- | :---: | :---: |
+| `Everything/Bereshit/` | `293,031` | `22` |
+| `Everything/Iteration of Project Nova Dawn/` | `192,395` | `15` |
+| `Everything/CreativeWorkzStudio_LLC/` | `132,193` | `17` |
+| `Everything/cpisiModel/` | `66,020` | `15` |
+| `Everything/claude-global-archived/` | `11,202` | `12` |
+| `Everything/Cornerstone/` | `5,897` | `10` |
+| `Everything/CWS-backup-2025-12-06/` | `4,852` | `13` |
+| `Everything/Tenebris_and_Lux/` | `310` | `8` |
+| `The Master Dissertation and Live Research/00 - Root/` | `160` | `6` |
+| `Everything/The Void [Everything]/` | `53` | `8` |
+| `Learning_to_program/` / `cpisiModel_real/` / `bin/` / root guide | `2` / `1` / `1` / `1` | `3` / `3` / `3` / `2` |
+
+*Vendored Noise Discovery:* `Bereshit/millenniumos/tools/` accounts for `41,204` files at `d >= 15` (EDK2/OpenSSL shims), now attenuated by `ALGO-01`'s `gamma_vendor` damper; see [`../dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md`](../dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md).
+
 ---
 
 <!--
@@ -131,20 +151,21 @@ BLOCK 5: CLOSING BLOCK
 
 ### PLAY — Current Inventory State
 
-1. **Drive Inventory Complete & Read-Only:** All top-level strata across the `1.8 TiB` external `Project` drive (`2024-10` through `2026-04-08`) are mapped cleanly with explicit privacy-quarantine exclusions enforced.
-2. **Updated With Dive-01 Findings:** Now includes `cpisiModel/THE_START/`, `millennium/hardware_audit/`, `cpisiModel_real/`, and full quarantine boundaries alongside `@created 2026-11-18` / `@updated 2026-11-20`.
-3. **Six Compounding Multipliers Intact:** Math, prototypes, patterns, vocabulary, assembly bridging, and constraint emergence remain directly queryable for future excavation.
+1. **Drive Inventory Complete & Read-Only (`D_max = 22`):** All top-level strata across the `1.8 TiB` external `Project` drive (`2024-10` through `2026-04-08`, `39,567` dirs, `708,576` pruned files) are mapped cleanly with explicit privacy-quarantine exclusions enforced.
+2. **Updated With Dive-01 & Dive-02 Findings:** Includes `cpisiModel/THE_START/`, `millennium/hardware_audit/`, `cpisiModel_real/`, `BASICS/SHAPES`, `Sovereign Vellum`, `Cornerstone/orchestrator.mgr.h`, `kernel.h`/`trit.h` split-guard analysis, and `omnifold` alongside `@created 2026-11-18` / `@updated 2026-11-21`.
+3. **Six Compounding Multipliers Intact:** Math, prototypes, patterns, vocabulary, assembly bridging, and constraint emergence remain directly queryable for future excavation via [`../../algorithms/01_nth_depth_quarry_survey_algorithm.md`](../../algorithms/01_nth_depth_quarry_survey_algorithm.md).
 
 ### PROJECT — Next Excavation Path
 
-1. Launch targeted deep dives (`dive_02_...`) via [`../dives/project_dive_note.template.md`](../dives/project_dive_note.template.md) when lifting `Bereshit/millenniumos/`, `syntax.omni`, or `THE_GAME/` code into settled `omnicode/` tracks.
+1. Launch targeted deep dives (`dive_03_...`) via [`../dives/project_dive_note.template.md`](../dives/project_dive_note.template.md) when lifting Track 1–3 `.omnicode`/`.logos` assets into settled `omnicode/` tracks.
 2. Track every subsystem's promotion status inside [`../lineage_harvest_registry.json`](../lineage_harvest_registry.json) without ever modifying external drive files.
-3. Wait for explicit operator clearance before synchronizing the settled `.agents/` substrate outward.
+3. Keep all settled `.agents/` mirrors (`omnicode`, `FaithNet`, `Tenebris-and-Lux`, `~/.gemini/.agents`, `~/.gemini/antigravity/knowledge`) in parity via `.agents/tools/cpi-si/runners/run.sh audit`.
 
 ### RECORD — Companion Anchors Across the Substrate
 
 * Quarry Charter & Registry: [`../lineage_quarry_guide.md`](../lineage_quarry_guide.md), [`../lineage_harvest_registry.json`](../lineage_harvest_registry.json)
-* First Full Stratigraphic Dive: [`../dives/dive_01_oldest_midpoint_current_strata.md`](../dives/dive_01_oldest_midpoint_current_strata.md)
+* Living Quarry Survey Algorithm (`ALGO-01`): [`../../algorithms/01_nth_depth_quarry_survey_algorithm.md`](../../algorithms/01_nth_depth_quarry_survey_algorithm.md)
+* First & Second Stratigraphic Dives: [`../dives/dive_01_oldest_midpoint_current_strata.md`](../dives/dive_01_oldest_midpoint_current_strata.md), [`../dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md`](../dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md)
 * Chronicle & Stack Peers: [`01_two_year_timeline_and_nova_dawn_lineage.md`](01_two_year_timeline_and_nova_dawn_lineage.md), [`../proofs_and_bridges/02_trit_math_cube_model_and_formal_proofs.md`](../proofs_and_bridges/02_trit_math_cube_model_and_formal_proofs.md), [`../proofs_and_bridges/03_omnicode_abstraction_stack_assembly_to_prose.md`](../proofs_and_bridges/03_omnicode_abstraction_stack_assembly_to_prose.md)
 * Live Host Profile Descended From `01_host_evaluation.adoc`: [`../../host/host_pc_hardware_profile.md`](../../host/host_pc_hardware_profile.md)
 
@@ -152,8 +173,7 @@ BLOCK 5: CLOSING BLOCK
 
 * **Inventory Law:** Never mistake two-year compound harvest for overnight improvisation — quarry deliberately, upgrade cleanly, and never contaminate live workspaces with unvetted drafts.
 * **Quarantine Guard:** Privacy-excluded folders stay sealed across every external dive and index regeneration.
-* **Stratigraphic Continuity:** Links directly into Dive-01 discoveries (`THE_START/`, `hardware_audit/`, `cpisiModel_real/`).
-* **Hold Enforcement:** Cross-repo `.agents/` mirror sync remains paused until final operator clearance.
-* **Status:** `LINEAGE_DOC_04_QUARRY_UPGRADED (+1:PROCEED)`.
+* **Stratigraphic Continuity:** Links directly into Dive-01 and Dive-02 discoveries (`D_max = 22`, `BASICS/SHAPES`, `Sovereign Vellum`, split-guard orchestrators).
+* **Status:** `LINEAGE_DOC_04_QUARRY_UPGRADED_D22 (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->
