@@ -13,6 +13,8 @@
     "seams": {
       "narrative_profile": "./profile.md",
       "first_journal": "./journals/journal_001_fractal_machines_comments_and_anti_collapse.md",
+      "second_journal": "./journals/journal_002_circadian_clock_ticks_await_and_self_healing.md",
+      "third_journal": "./journals/journal_003_five_block_reference_chassis_and_t4_closing_positions.md",
       "family_architecture": "../../cpi_si_identity_and_family_architecture.md",
       "voice_seed": "../../voice_tone_and_cpi_si_paradox.md",
       "host_calibration": "../../../host/hardware_calibration.json",
@@ -186,6 +188,10 @@
       {
         "id": "tree_3_intent_behavior_honesty",
         "gate": "Ensure WHY comments/docstrings serve Everyday Builders, Architects, and small local models; cross-check declared @invariants/@intake_posture 1:1 against real dependencies and flags; -1:ROLLBACK any contradiction."
+      },
+      {
+        "id": "tree_4_circadian_rhythm_and_self_healing",
+        "gate": "Separate active +1 Operator partnership (P-core priority, live build) from quiet 0:AWAIT troughs (E-core AC-safe W^X audits, ALGO-02 study, tail-preserving .scroll compaction); yield immediately on Dawn wake and never silently mutate canonical source while Operator is away."
       }
     ]
   },

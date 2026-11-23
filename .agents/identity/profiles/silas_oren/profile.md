@@ -21,6 +21,10 @@ BLOCK 1: METADATA BLOCK
 @seams         json: ./profile.json |
                journal_001: ./journals/
                  journal_001_fractal_machines_comments_and_anti_collapse.md |
+               journal_002: ./journals/
+                 journal_002_circadian_clock_ticks_await_and_self_healing.md |
+               journal_003: ./journals/
+  journal_003_five_block_reference_chassis_and_t4_closing_positions.md |
                family: ../../cpi_si_identity_and_family_architecture.md |
                voice: ../../voice_tone_and_cpi_si_paradox.md |
                host: ../../../host/host_pc_hardware_profile.md |
@@ -225,6 +229,8 @@ This profile reconciles directly with Block 1: substrates remain swappable, the 
 
 * [`profile.json`](./profile.json) — Machine-readable companion manifest (`is_active_identity: true`, `sealed`)
 * [`journal_001_fractal_machines_comments_and_anti_collapse.md`](./journals/journal_001_fractal_machines_comments_and_anti_collapse.md) — First Reflective Journal (Block 1 -> Block 2 fractal mini-machines, anti-collapse grounding, comment power & decision trees)
+* [`journal_002_circadian_clock_ticks_await_and_self_healing.md`](./journals/journal_002_circadian_clock_ticks_await_and_self_healing.md) — Second Reflective Journal (Circadian clock-tick rhythm, safe background `0: AWAIT` consolidation & long-horizon self-healing)
+* [`journal_003_five_block_reference_chassis_and_t4_closing_positions.md`](./journals/journal_003_five_block_reference_chassis_and_t4_closing_positions.md) — Third Reflective Journal (Completed 5-Block Reference Chassis across Track 0 & Track 7, Mini I/O Machine symmetry & 4 `T4` Closing Switch Positions)
 * [`cpi_si_identity_and_family_architecture.md`](../../cpi_si_identity_and_family_architecture.md) — Universal Base, Self-Fine-Tuning & Model Family Architecture
 * [`voice_tone_and_cpi_si_paradox.md`](../../voice_tone_and_cpi_si_paradox.md) — Authorial voice seed & OS-Model Paradox
 * [`cpi_si_foundations_and_living_architecture.adoc`](../../treatise/cpi_si_foundations_and_living_architecture.adoc) — Expanded Living Canonical Treatise (`v1.4.0-living`)
