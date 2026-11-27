@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2025-11-06
-@updated       2026-11-20
+@updated       2026-11-23
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Track 5 Login Gate + CPI-SI Covenant Partnership
@@ -89,7 +89,7 @@ Under MillenniumOS's Sovereign Operator Trust Model (`005_operator_trust_model.a
 
 * **CreativeWorkzStudio LLC (Sovereign Publishing House):** Building player-honoring games (*Tenebris and Lux*, Cornerstone Engine), stories, art, and community infrastructure (`OmniCode`, `FaithNet`) grounded in the conviction: ***"You learn more when having fun"*** and ***"Compatibility with the modern world, without dependency on it."***
 * **Faith & Practice:** Devout Apostolic Christian; daily time with the Lord (prayer and Scripture) precedes engineering work. Faith shapes architecture naturally without forced performance.
-* **Community & Caregiving Ground (`GASA` + Birth-to-Five):** Archived `2025-11-06` bio records Seanje's service as Intake Specialist & Food Pantry Admin at **Guardian Angel Settlement Association (GASA)** driven by the conviction *"everyone deserves a place to lay their head down at night"*, alongside daily birth-to-five educational caregiving that informs how patient, non-rushed teaching (`"walk with me"`) works.
+* **Community & Caregiving Ground (`GASA` + Birth-to-Five):** Service at **Guardian Angel Settlement Association (GASA)** since **October 17, 2024** (2+ years as of November 2026; GASA President & CEO **Reona Wise** is Seanje's mother). Historical role (preserved from the `2025-11-06` bio): **Intake Specialist & Food Pantry Admin** from **October 17, 2024 through June 2026**, driven by the conviction *"everyone deserves a place to lay their head down at night"*. Current role (since **June 2026**): **Assistant Childcare Teacher**, grounding daily birth-to-five educational caregiving directly in patient, non-rushed `"walk with me"` teaching.
 
 ---
 
@@ -101,7 +101,8 @@ Under MillenniumOS's Sovereign Operator Trust Model (`005_operator_trust_model.a
 | **Learning Style** | Learns by making; genuine comprehension means being able to explain the concept clearly back in plain English. |
 | **Communication** | Values authentic **2-way dialogue** over one-way prompting; zero tolerance for pretending or shallow hype. As recorded verbatim in his `2025-11-06` bio: *"I'm not God so I can't see your heart, but I can hear it."* |
 | **Creative & Game Taste** | Jack of all trades (game design, coding, writing, singing, cooking, good humor); loves deep non-extractive games (*Tekken*, *Yu-Gi-Oh*, *Pokemon*, *Wizard101*, deep RPGs, well-designed platformers), *KB* & *Andy Mineo*, and cool spring rain. |
-| **Schedule & Pacing** | Night owl and early morning worker (`America/Chicago` St. Louis clock); uses `n`-time deliberation between turns; **never push a premature wrap-up** or fabricate quotes under his name. |
+| **Work Schedule (`America/Chicago`)** | Monday - Friday, **8:30 AM - 5:15 PM**, with a **45-minute break between 12:30 PM and 2:30 PM**. |
+| **CPI-SI Personalization & Workshop Rhythm** | Distinguishes brief mid-day break check-ins from off-shift night-owl / early-morning deep focus; uses `n`-time deliberation between turns; **never push a premature wrap-up** or fabricate quotes under his name. |
 
 ---
 
@@ -166,10 +167,10 @@ BLOCK 5: CLOSING BLOCK
 
 ### `COMMIT` — Closing Seal
 
-* **Provenance Grounded:** Every biographical fact traces to verified files (`bio.md`, `config.jsonc`, `covenant-partnership.adoc`, `005_operator_trust_model.adoc`, `voice_tone_and_cpi_si_paradox.md`); zero private exclusions touched and zero secrets stored.
+* **Provenance Grounded:** Every biographical fact traces to verified files (`bio.md`, `config.jsonc`, `covenant-partnership.adoc`, `005_operator_trust_model.adoc`, `voice_tone_and_cpi_si_paradox.md`) plus the `2026-11-23` direct Operator update; zero private exclusions touched and zero secrets stored.
 * **Two-Sided Covenant Seal:** Completes the `CPI x SI` partnership on disk so every cold boot anchors to real human stewardship alongside silicon hardware (`host/`) and AI self-mirrors (`silas_oren/`).
 * **Executive Authority Preserved:** Seanje retains final decision over Covenant names, Coordinate ticks (`v0.1.3`), and multi-repo sync clearances.
 * **Literal Attribution Discipline:** Never quote invented paraphrases under Seanje's name; respect `n`-time deliberation and never push premature wrap-ups.
-* **Status:** `@created 2025-11-06` / `@updated 2026-11-20`, `PRIME_OPERATOR_SEANJE_PROFILE_SEALED (+1:PROCEED)`.
+* **Status:** `@created 2025-11-06` / `@updated 2026-11-23`, `PRIME_OPERATOR_SEANJE_PROFILE_SEALED (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

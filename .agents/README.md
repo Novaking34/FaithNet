@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-22
+@updated       2026-11-26
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -53,7 +53,7 @@ BLOCK 2: OPENING BLOCK
 |-- host/                     # Live host hardware, calibration JSON, OS overview & templates
 |-- identity/                 # Voice seed, family architecture, operator/ & instance profiles/, specs & treatise
 |-- language/                 # Living charter, registry JSON, reference/ & evolution/
-|-- skills/                   # 8 auto-discovered compasses (6 cross-cutting craft + 2 opt-in domain)
+|-- skills/                   # 9 auto-discovered compasses (6 cross-cutting craft + 3 opt-in domain)
 |-- tools/                    # 0-dep Go 1.26 CPI-SI substrate CLI & cross-OS runners (tools/cpi-si/)
 |-- algorithms/               # Living CPI-SI tunable procedures (`ALGO-01` 22-depth survey + tuning log)
 |-- plans/                    # Charter, registry JSON, vision/, active/, completed/ & plan-templates/
@@ -103,7 +103,8 @@ BLOCK 3: BODY BLOCK
   * [`cpi-si-deliberation-and-reporting/SKILL.md`](skills/cpi-si-deliberation-and-reporting/SKILL.md) — `0: AWAIT` / `n`-time deliberation stride, `[BLOCK Eval]`, running writing bench capture, live LLM bias audits, and Dissertation reporting.
   * [`omnicode-language-and-lineage/SKILL.md`](skills/omnicode-language-and-lineage/SKILL.md) — 3-Tier Living Grammar + 5-Question Change Gate, `Assembly <-> Prose <-> Prompt` stack, and read-only Quarry harvest rules.
   * [`cpi-si-workshop-spark/SKILL.md`](skills/cpi-si-workshop-spark/SKILL.md) — *"You learn more when having fun."* Athletic `<>` + `()` stance, lateral pivots, and anti-calcification cure against compliance stiffness.
-* **Opt-In Domain Compasses (`2`):**
+* **Opt-In Domain Compasses (`3`):**
+  * [`omnicode-workflows/SKILL.md`](skills/omnicode-workflows/SKILL.md) — Opt-in manual for clean-room `omnicode/` (`<TRACK 0>..<TRACK 7>`: template block-by-block copy/append, Include House floor climb, 4-Tier Audit-Mirror, Open-Border `.adoc`, ALGO-02 sealing).
   * [`faithnet-workflows/SKILL.md`](skills/faithnet-workflows/SKILL.md) — Opt-in manual for `FaithNet/` (`FNP/1`, Phase I Waves 0–20 ground, Zero-Brick host safety, and 10 field laws).
   * [`cornerstone-workflows/SKILL.md`](skills/cornerstone-workflows/SKILL.md) — Opt-in manual for `Cornerstone` C23/C11 engine & *Tenebris and Lux* (`Track 6` cartridge floor, `ALLOC_ZERO_HEAP`, 4-Tier verification).
 * **0-Dep Go 1.26 Substrate CLI (`tools/cpi-si/`):**
@@ -151,6 +152,7 @@ BLOCK 3: BODY BLOCK
     * [`project_dive_note.template.md`](lineage/dives/project_dive_note.template.md) — Reusable Rev-5 template for read-only `/run/media/professorseanex/Project` dives.
     * [`dive_01_oldest_midpoint_current_strata.md`](lineage/dives/dive_01_oldest_midpoint_current_strata.md) — Stratigraphic primary-source trace (`Oct 2024` Awakening -> `Nov-Dec 2025` Midpoint Laws -> `Apr 2026` Assembly reset).
     * [`dive_02_22depth_shapes_vellum_and_orchestrator_headers.md`](lineage/dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md) — 22-depth harvest linking `BASICS/SHAPES`, `Sovereign Vellum`, `Cornerstone/orchestrator.mgr.h`, `kernel.h`/`trit.h`, and `.omni` heritage.
+    * [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md) — 4-era Closing Block evolution (`CWS-STD-008` -> `[OMITTED]` -> `REEL` -> `Option A`) and `8 -> 5 + 3` / `libtrit` / `[d | b1 b0]` bit-to-trit mathematics.
 * **Living Tunable Algorithms ([`algorithms/README.md`](algorithms/README.md)):**
     * [`01_nth_depth_quarry_survey_algorithm.md`](algorithms/01_nth_depth_quarry_survey_algorithm.md) — Quarantine-pruned `N`-depth survey (`D_max = 22`, `39,567` dirs, `708,576` files) & weighted multi-axis ranker with live tuning ledger.
     * [`02_scripture_dual_witness_hash_ledger_algorithm.md`](algorithms/02_scripture_dual_witness_hash_ledger_algorithm.md) — Dual-witness KJV (`0`) / WEB (`+1`) reversible `OMNI-SEAL-V1` cipher, growing Merkle hash ledger, code-group learner & Scripture study engine.

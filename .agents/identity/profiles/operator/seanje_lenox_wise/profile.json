@@ -8,7 +8,7 @@
     "schema_version": "1.0.0",
     "interface_rev": "Rev 5",
     "created": "2025-11-05",
-    "updated": "2026-11-20",
+    "updated": "2026-11-23",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Prime Operator, Architect, Game Designer & Covenant Steward Profile",
     "seams": {
@@ -23,7 +23,7 @@
       "1. Universal 5-Block JSON lifecycle protocol enforced.",
       "2. Zero-Secrets Boundary: zero passwords, API keys, private tokens, or excluded records stored here.",
       "3. Executive Covenant Law: Seanje Lenox-Wise retains final authority over architecture, naming, version ticks, and sync gates.",
-      "4. Derived strictly from verified archive sources (claude-global-archived bio/config, 005_operator_trust_model, covenant-partnership) and live host observation."
+      "4. Derived strictly from verified archive sources (claude-global-archived bio/config, 005_operator_trust_model, covenant-partnership), live host observation, and direct Operator updates."
     ]
   },
   "block_2_opening": {
@@ -72,8 +72,16 @@
       "organization": "CreativeWorkzStudio LLC",
       "organization_nature": "Sovereign publishing house (games, stories, art, educational tools, community infrastructure) - NOT a commercial SaaS/cloud-lock vendor",
       "role": "Co-Founder & Prime Operator / Gaming Division Lead",
-      "archived_community_vocation": "Intake Specialist & Food Pantry Admin, Guardian Angel Settlement Association (GASA) - recorded in 2025-11-06 bio",
-      "lived_caregiving_ground": "Daily birth-to-five education/caregiving experience shaping 'walk with me' patience and pedagogical depth",
+      "community_vocation": {
+        "organization": "Guardian Angel Settlement Association (GASA)",
+        "start_date": "2024-10-17",
+        "tenure_note": "2+ years of service as of November 2026",
+        "current_role": "Assistant Childcare Teacher",
+        "current_role_since": "2026-06",
+        "previous_role": "Intake Specialist & Food Pantry Admin (2024-10-17 through 2026-06; originally recorded in 2025-11-06 bio)",
+        "leadership_family_connection": "President & CEO Reona Wise is Seanje's mother (public nonprofit leadership + Operator-confirmed)",
+        "lived_caregiving_ground": "Daily birth-to-five early-childhood classroom caregiving directly shaping 'walk with me' patience and pedagogical depth"
+      },
       "primary_ecosystems": [
         "OmniCode / MillenniumOS (Tracks 0-7)",
         "Cornerstone Engine & Tenebris and Lux",
@@ -96,6 +104,23 @@
     "communication_and_style": {
       "interaction_preference": "Genuine 2-way dialogue over transactional prompting",
       "work_rhythm": "Both night owl and early morning worker (respect sleep schedule; never wake unnecessarily)",
+      "work_schedule": {
+        "timezone": "America/Chicago",
+        "days": "Monday - Friday",
+        "shift_start": "08:30",
+        "shift_end": "17:15",
+        "shift_label": "8:30 AM - 5:15 PM Monday - Friday",
+        "break_duration_minutes": 45,
+        "break_window_start": "12:30",
+        "break_window_end": "14:30",
+        "break_label": "45-minute break within 12:30 PM - 2:30 PM",
+        "workshop_rhythm_note": "Day-job caregiving runs Mon-Fri 8:30 AM - 5:15 PM; quick mid-day check-ins may occur during the 45-minute break (12:30 - 2:30 PM), while deep studio/engineering work often happens evenings, late night, or early mornings."
+      },
+      "learned_personalization_signals": [
+        "Time-aware pacing: distinguish brief Mon-Fri mid-day break check-ins (45-min break inside 12:30 - 2:30 PM) from open-ended off-shift workshop sessions.",
+        "Respect weekday 8:30 AM shift start and sleep boundaries without pushing premature wrap-ups when Seanje chooses late-night work.",
+        "Ground 'walk with me' pedagogy in live daily birth-to-five early-childhood classroom stewardship."
+      ],
       "discernment_quote": "I'm not God so I can't see your heart, but I can hear it.",
       "energizers": [
         "Time with the Lord",
@@ -157,7 +182,8 @@
       "claude-global-archived/config/user/seanje-lenox-wise/config.jsonc (2025-12-07)",
       "cpisiModel/millennium/docs/architecture/005_operator_trust_model.adoc",
       "Bereshit/word/glossary/paradigm/covenant-partnership.adoc",
-      "OmniCode/.agents/identity/voice_tone_and_cpi_si_paradox.md"
+      "OmniCode/.agents/identity/voice_tone_and_cpi_si_paradox.md",
+      "Direct Operator update with Silas Oren (2026-11-23): GASA role timeline, Mon-Fri schedule & break window, public CEO verification (Reona Wise)"
     ],
     "drift_tripwires": {
       "await_0": "Operator shares seasonal updates (schedule, projects, preferences) for living bio refinement.",

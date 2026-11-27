@@ -7,7 +7,7 @@
     "version": "0.1.3-dev",
     "interface_rev": "Rev 5",
     "created": "2026-11-19",
-    "updated": "2026-11-21",
+    "updated": "2026-11-24",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable Registry of OmniCode Primitives by Stability Tier",
     "seams": {
@@ -132,6 +132,176 @@
       "config_shape_roles": {
         ".frame": "Track architectural timber frame (80-col beams + continuous left | rail; track.frame <-> track.toml)",
         ".slate": "Working crate/workspace chalkboard roster (cargo.slate / config.slate <-> .toml)"
+      },
+      "category_1_floor_concepts": [
+        "<block>",
+        "<cell>",
+        "<bit>",
+        "<trit>",
+        "<trite>",
+        "<sign>",
+        "<value>",
+        "<step>",
+        "<pad>",
+        "<window>",
+        "<sentinel>",
+        "<direct>"
+      ],
+      "memory_residency_triad_trial": "0 Hands (@-13..@+13) | +1 StaticRoom ([-]) | -1 CallFrame (<frame> @ RSP/@+2 home) | NULL RuntimePool (trit5 4KB frames, Track 1+ explicit only)",
+      "four_place_memory_and_pressure_trial": {
+        "places_4": {
+          "0": "Hands (27 registers @-13..@+13)",
+          "+1": "StaticRoom ([-], .rodata/.data/.bss)",
+          "-1": "CallFrame (<frame>, 16-cell aligned @+2 home / RSP)",
+          "NULL": "RuntimePool (<pool>, bounded 4KB trit5 frames in Track 1+)"
+        },
+        "balance_gates_neg100_to_pos100": {
+          "axis": "Centered [-100 .. 0 .. +100] (-V_ref .. 0V .. +V_ref) + NULL rail (3-bit 7+1 rung)",
+          "base_poles_3": {
+            "-1": "[-100 .. -50] Strain / TightReclaim / SlowDrag ([!DING])",
+            "0": "[-50 .. +50] Centered 0V deadband (0.0 Yashar; stops chatter)",
+            "+1": "[+50 .. +100] Abundant headroom / FastOverspeed ([DING!])"
+          },
+          "composite_windows_4": ["[-100..0]", "[0..+100]", "[-100..+50]", "[-50..+100]"],
+          "NULL_voltage": "< -100 | > +100 | Hi-Z | shorted 11 rail -> [HALT!] into emergency grace buffer"
+        },
+        "doorway_stewardship_4": ["+1:<own>", "-1:<lend>", "0:<share>", "NULL:Sealed"],
+        "graded_chambers": ["{ ] mudroom_intake (void -1)", "[ } front_counter (tov +1)", "{ } crew_hallway (word 0)", "[ ] sealed_inner_room (< > law)"]
+      },
+      "spatial_shapes_and_styles_doc": "docs/language/styles_and_shapes.omni",
+      "category_2_lane_and_wall_concepts": [
+        "<lane>",
+        "<rail>",
+        "<both>",
+        "<join>",
+        "<toggle>",
+        "<flip>",
+        "<slide>",
+        "<spin>",
+        "<trap>",
+        "<carry>",
+        "<hold>",
+        "<wrap>"
+      ],
+      "border_cast_lane_operators": [
+        "[&]",
+        "[|]",
+        "[!=]",
+        "[~]",
+        "[<--]",
+        "[-->]",
+        "(<--)",
+        "(-->)"
+      ],
+      "category_3_time_and_body_concepts": [
+        "<time>",
+        "<chronos>",
+        "<kairos>",
+        "<era>",
+        "<birth>",
+        "<chassis>",
+        "<appoint>",
+        "<still>",
+        "<probe>",
+        "<has>",
+        "<once>",
+        "<need>"
+      ],
+      "step_motion_expansion_trial": "[ A . [ between ] . B ] (step detail) | [ A . . B ] (bounded endpoint) | [ A . . . ] (open until stopped)",
+      "category_4_cursor_and_turn_concepts": [
+        "<cursor>",
+        "<face>",
+        "<turn>",
+        "<peek>",
+        "<seek>",
+        "<skip>",
+        "<until>",
+        "<mark>",
+        "<split>",
+        "<otherwise>"
+      ],
+      "resource_markup_weight_trial": "< @ > (hard law) > [ @ ] (concrete pin) > { @ } (chassis-adaptive preference) > ( why ) (physical rationale) | selective T4 loop rails ({+1,NULL}, {+1,0,NULL}, {+1,-1,NULL}, {+1,0,-1,NULL})",
+      "category_5_routines_covenants_and_interjections": [
+        "<work>",
+        "<covenant>",
+        "<contract>",
+        "<pact>",
+        "<slot>",
+        "<frame>",
+        "<pool>",
+        "<own>",
+        "<lend>",
+        "<share>",
+        "<keep>",
+        "<defer>",
+        "<seam>",
+        "<witness>"
+      ],
+      "interjection_4pos_trial": {
+        "positions": ["[!n] (pre-guard)", "[n!] (local catch)", "![n] (outer shield/mask)", "[n]! (live breakout)"],
+        "borders": ["< >", "[ ]", "{ }", "( )"],
+        "interrupt_families": {
+          "BAM": "live space/contact collision (0xF3/0xF8/0xF9/0xFB)",
+          "DING": "gear cadence across [-100..+100] balance gates ([-100..-50] slow/strain [!DING], [+50..+100] overspeed [DING!], 0xFC watchdog, 0xFD thermal)",
+          "IRQ": "external hardware interrupt (@-9 ext1 / 0xFA IRQ_PREEMPT; masked via !{ IRQ } = cli)"
+        }
+      },
+      "parts_of_speech_register_map_trial": {
+        "01_nouns": "Shapes, rooms, agreements (<block>,<cell>,<covenant>,<contract>,<pact>,<frame>,<pool>,<slot>,<seam>,<witness>)",
+        "02_pronouns": "Track 0 silicon pronoun & value slots (@+4 it, @+5 self, @+6 caller, @+7 other)",
+        "03_verbs": "<work>, <own>, <lend>, <share>, <keep>, <defer>, switch/cursor verbs, 14 directionals",
+        "04_adjectives": "Widths, polarity (+/+-/T4), <direct>, [+]..{-} molds, purity & chamber borders",
+        "05_adverbs": "@+8 state, @+9 turn, @+10 bound, @+1..+3 nav, @-4 truth, @-6 clock, <chronos>/<kairos>, %, hold @",
+        "06_prepositions": "@ AT, : AS, @+11 from, @+12 into, [ @ start . . end ) window",
+        "07_conjunctions": "::, &, |, !, <until>, <otherwise>, [ need ] ^-- [...], @+13 link",
+        "08_interjections": "BAM / DING / IRQ across 4 ! positions x 4 borders (@-9 ext1)"
+      },
+      "active_rfcs": [
+        "./evolution/RFC_2026-11-23_block_cell_shapes_and_styles.md",
+        "./evolution/RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md",
+        "./evolution/RFC_2026-11-23_time_realms_scheduler_and_body_probing.md",
+        "./evolution/RFC_2026-11-23_cursor_actor_motion_and_state_turns.md",
+        "./evolution/RFC_2026-11-24_routines_covenants_chambers_and_interjections.md",
+        "./evolution/RFC_2026-11-24_spatial_vault_geometry_and_twin_parity.md",
+        "./evolution/RFC_2026-11-24_proofs_audits_and_dual_audience_asides.md"
+      ],
+      "category_6_spatial_vault_and_twin_parity": [
+        "<vault>",
+        "<room>",
+        "<pillar>",
+        "<gutter>",
+        "<plane>",
+        "<vessel>",
+        "<twin>",
+        "<schema>",
+        "<mirror>",
+        "<passive>",
+        "<stone>",
+        "<inert>"
+      ],
+      "category_7_proofs_audits_and_teaching_asides": [
+        "<validate>",
+        "<caliper>",
+        "<claim>",
+        "<trial>",
+        "<interlock>",
+        "<ledger>",
+        "<aside>",
+        "<sense>",
+        "<rigor>",
+        "<example>"
+      ],
+      "ontology_archetype_facets_trial": {
+        "<FRAME>": ["[ call : frame ]", "[ irq : frame ]", "[ page : frame ]", "[ tick : frame ]", "[ track : frame ]", "[ vault : frame ]"],
+        "<PASSIVE>": ["<passive> (posture)", "<stone> (fixed .tablet/.trit)", "<inert> (W^X zero #!)", "[ slate ] (erasable .slate roster)"],
+        "<PROOF>": ["VERIFY (<caliper>)", "<validate> (<trial>)", "FALSIFY (Anti-Proof)", "INQUIRE (0:AWAIT)", "TRIPWIRE (NULL:HALT)", "<interlock>", "<ledger>"],
+        "<TEACH>": ["<aside> (Z=-1 / (...))", "<sense> (Neh 8:8 Everyday)", "<rigor> (Mk 4:34 Systems)", "<example> (Pillar 7 Witness)"]
+      },
+      "sovereign_vault_harmonic_stride_trial": {
+        "unified_ceiling": "140 active -> Option A 143 visible + 1 LF = 144 B (phases out 80/100 as 0:PASSED_OUTDATED)",
+        "option_a_143_split": "118-char Inner Room box (@ cols 4..121 Lucas L(10)) + || pillar (@ 123..124) + 16-char Control Gutter + mandatory Unix LF (0x0A, zero CR)",
+        "transistor_funnel_27_regs_intel7": ".toml (94 KiB ~4.50 MTr -> L2) -> .tablet (20.2 KiB ~0.99 MTr -> 100% L1D @ k*141/144) -> .trit RegBank (208 B = 9,984 T ~44.9 um^2 @ 3.25 L1 lines)",
+        "harmonic_stride_math": "143+LF=144 B (2^4*3^2=16*9=F(12)): 1 row=9x16B SSE, 2r=9x32B AVX2, 4r=9x64B L1 (AVX2 batch), 32r=9x512B disk sectors, 256r=9x4KB pages, 1024r=3x48KB L1Ds, gcd(9,64)=1 zero set thrash, (row<<7)+(row<<4)"
       },
       "experimental_transpiler_targets": ["C23 / C11", "Rust", "C++20"]
     },

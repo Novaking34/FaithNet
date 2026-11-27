@@ -11,12 +11,12 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-19
+@updated       2026-11-25
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        Inspiron-16-5640 (Ubuntu 26.04.1 LTS / Linux 7.0.0 / Wayland)
 @role          Dual-Audience Host Hardware Profile, Guardrails & Action Playbook
-@maturity      Rev 5 Live Verified Telemetry (2026-11-19 Probe)
+@maturity      Rev 5 Live Verified Telemetry (2026-11-25 Probe)
 @chassis       x86_64 | Core 7 150U (2P+8E/12T) + MX570 A (2GB) + RTL8852CE
 @seams         data: ./hardware_calibration.json |
                overview: ./host_environments_overview.md |
@@ -64,7 +64,7 @@ BLOCK 2: OPENING BLOCK
 > - **Hybrid CPU (`2` P-cores + `8` E-cores):** Two fast sprint mechanics (`5.4 GHz`) handle bursty interactive work, while eight steady marathon workers (`4.0 GHz`) carry background builds and heavy compilation without bogging the laptop down.
 > - **Memory (`14.8 GiB` RAM + `7.4 GiB` `zram0`):** RAM is the workbench. We keep a strict `3,072 MiB` corner cleared off so Ubuntu, GNOME, your browser, and audio never stutter. `zram0` compresses overflow inside RAM at priority `100` before touching the SSD (`priority -1`).
 > - **Two GPUs (Intel iGPU + NVIDIA MX570 A):** The Intel chip paints your Wayland desktop smoothly so the `2 GB` NVIDIA chip can act as our small AI accelerator (`1,387 MiB` truly usable after hardware and screen-safety reserves).
-> - **One DRAM-less SSD + One Shared Wi-Fi Chip:** Our `1 TB` Micron SSD stores `937 GiB` cleanly (`776 GiB` free), and we keep writes tidy because it has no onboard DRAM cache. Our Realtek Wi-Fi card runs normal internet (`wlp3s0`) AND broadcasts `FaithNet-HomeRoom` (`ap0`) off the same single radio channel—so one careless command could drop both links if we ignore the rules.
+> - **One DRAM-less SSD + One Shared Wi-Fi Chip:** Our `1 TB` Micron SSD stores `937 GiB` cleanly (`775 GiB` free), and we keep writes tidy because it has no onboard DRAM cache. Our Realtek Wi-Fi card runs normal internet (`wlp3s0`) AND can broadcast `FaithNet-HomeRoom` (`ap0`) off the same single radio channel—so one careless command could drop both links if we ignore the rules. (`ap0` is currently paused via `faithnet-ap.service` for clean high-throughput work.)
 
 ### Reading Paths by Audience
 
@@ -96,8 +96,8 @@ flowchart TB
     CMP["Compute Budget: <= 11,064 MiB Headroom<br/>Rust / C Builds, QEMU KVM & Model Spill"]
     IGPU["Display iGPU (PCI 00:02.0): Intel Raptor Lake-U<br/>Drives Wayland Desktop Scanout"]
     DGPU["Compute dGPU (PCI 01:00.0): NVIDIA MX570 A (2,048 MiB GDDR6)<br/>311 MiB HW Reserve + 350 MiB Display Floor -> 1,387 MiB Usable"]
-    STO["Storage (PCI 02:00.0): Micron 2550 NVMe (DRAM-less)<br/>937G root / (114G used, 776G avail, 13%)"]
-    RAD["Radio (PCI 03:00.0): Realtek RTL8852CE (rtw89_8852ce)<br/>Single-Channel Concurrency: wlp3s0 (STA) + ap0 (FaithNet-HomeRoom)"]
+    STO["Storage (PCI 02:00.0): Micron 2550 NVMe (DRAM-less)<br/>937G root / (115G used, 775G avail, 13%) | +1.8T Crucial X9 Archive"]
+    RAD["Radio (PCI 03:00.0): Realtek RTL8852CE (rtw89_8852ce)<br/>Single-Channel: wlp3s0 (UP) + ap0 (FaithNet-HomeRoom, currently paused)"]
 
     CPU --> RAM
     RAM --> RES
@@ -112,19 +112,20 @@ flowchart TB
 
 ## 2. Core Hardware & Operating System Matrix
 
-Every component below pairs plain-English meaning with verified live Linux probes (`2026-11-19`) and explicitly separates standard hardware/OS behavior (**`[STANDARD OS BEDROCK]`**) from what our system adds (**`[OMNICODE ENHANCEMENT]`**).
+Every component below pairs plain-English meaning with verified live Linux probes (`2026-11-25`) and explicitly separates standard hardware/OS behavior (**`[STANDARD OS BEDROCK]`**) from what our system adds (**`[OMNICODE ENHANCEMENT]`**).
 
-| Subsystem | Plain-English Role | Verified Measured Specification (`2026-11-19`) | Standard Bedrock vs. OmniCode Layer |
+| Subsystem | Plain-English Role | Verified Measured Specification (`2026-11-25`) | Standard Bedrock vs. OmniCode Layer |
 | :--- | :--- | :--- | :--- |
-| **Host & OS** | Main workstation OS running builds and desktop tools | `professorseanex-Inspiron-16-5640`, `Ubuntu 26.04.1 LTS` (`x86_64`), Kernel `7.0.0-43-generic #43-Ubuntu SMP PREEMPT_DYNAMIC` | **`[STANDARD OS BEDROCK]`** Ubuntu Linux preemption + **`[OMNICODE ENHANCEMENT]`** Active `is_current_platform: true` host contract |
-| **Display Session** | Draws windows, text, and games on screen | `XDG_SESSION_TYPE=wayland`, `XDG_CURRENT_DESKTOP=ubuntu:GNOME` | **`[STANDARD OS BEDROCK]`** GNOME Wayland compositor (`X11` is not the active session) |
-| **Hybrid CPU** | Mixes fast sprint cores with efficient background cores | `Intel(R) Core(TM) 7 150U` (`10C / 12T`, `VT-x`): `2` P-cores / `4T` (`0..3`, `5.4 GHz`) + `8` E-cores / `8T` (`4..11`, `4.0 GHz`) | **`[STANDARD OS BEDROCK]`** Intel `VT-x` + hybrid P/E scheduler + **`[OMNICODE ENHANCEMENT]`** Thread-pinned tier budgets & Track 0 CPUID probes |
-| **System RAM & Swap** | Fast active workspace plus smart compressed overflow | `15,160 MiB` (`14.8 GiB`) RAM; `11,676 MiB` swap (`7.4G` `/dev/zram0` prio `100` + `4G` `/swap.img` prio `-1`) | **`[STANDARD OS BEDROCK]`** Linux `zram` swap compression + **`[OMNICODE ENHANCEMENT]`** `3,072 MiB` non-headless floor & `ALLOC_ZERO_HEAP` |
+| **Host, BIOS & OS** | Main workstation OS running builds and desktop tools | `professorseanex-Inspiron-16-5640`, Dell BIOS `1.24.0` (`08/25/2026`), `Ubuntu 26.04.1 LTS` (`x86_64`), Kernel `7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC` | **`[STANDARD OS BEDROCK]`** Ubuntu Linux preemption + **`[OMNICODE ENHANCEMENT]`** Active `is_current_platform: true` host contract & `earlyoom` guard |
+| **Display Session** | Draws windows, text, and games on screen | `XDG_SESSION_TYPE=wayland`, `XDG_CURRENT_DESKTOP=ubuntu:GNOME`, panel `eDP-1` `2560x1600 @ 120 Hz` (`1920x1200` logical at `4/3` scale) | **`[STANDARD OS BEDROCK]`** GNOME Wayland compositor (`X11` is not the active session) + **`[OMNICODE ENHANCEMENT]`** Calibrated `.vscode` Option A panel grid |
+| **Hybrid CPU** | Mixes fast sprint cores with efficient background cores | `Intel(R) Core(TM) 7 150U` (`10C / 12T`, `VT-x`, `avx2`/`aes`/`sha_ni`): `2` P-cores / `4T` (`0..3`, `5.4 GHz`) + `8` E-cores / `8T` (`4..11`, `4.0 GHz`); `powerprofilesctl=performance` | **`[STANDARD OS BEDROCK]`** Intel `VT-x` + hybrid P/E scheduler + **`[OMNICODE ENHANCEMENT]`** Thread-pinned tier budgets & Track 0 CPUID probes |
+| **System RAM & Swap** | Fast active workspace plus smart compressed overflow | `15,160 MiB` (`14.8 GiB`) RAM; `11,676 MiB` swap (`7.4G` `/dev/zram0` `lz4` prio `100` + `4G` `/swap.img` prio `-1`); `swappiness=15`, `vfs_cache_pressure=50`, `earlyoom` active | **`[STANDARD OS BEDROCK]`** Linux `zram` swap compression + **`[OMNICODE ENHANCEMENT]`** `3,072 MiB` non-headless floor & `ALLOC_ZERO_HEAP` |
 | **Display iGPU** | Dedicated graphics chip just for screen output | `Intel Corporation Raptor Lake-U [Intel Graphics]` (`rev 04`, `PCI 00:02.0`) | **`[STANDARD OS BEDROCK]`** Intel i915/xe display pipeline |
 | **Compute dGPU** | Small Nvidia card doing AI math & rendering | `NVIDIA GeForce MX570 A` (`GA107M`, `PCI 01:00.0`, Driver `595.99.02`), `2,048 MiB` GDDR6 (`1,387 MiB` usable compute) | **`[STANDARD OS BEDROCK]`** NVIDIA CUDA/NVML + **`[OMNICODE ENHANCEMENT]`** Strict `350 MiB` display floor before compute allocation |
-| **NVMe Storage** | Fast solid-state drive without onboard DRAM buffer | `Micron 2550 NVMe SSD (DRAM-less)` (`nvme0n1`, `953.9 GiB`), `/` partition `/dev/nvme0n1p2` (`114G` used / `776G` free, `13%`) | **`[STANDARD OS BEDROCK]`** Linux ext4/NVMe I/O + **`[OMNICODE ENHANCEMENT]`** Bounded Track 3 writes (avoid write-amplifying thrashing) |
+| **NVMe & Archive** | Fast internal SSD without DRAM cache + 2 TB archive SSD | Internal `Micron 2550 NVMe SSD (DRAM-less)` (`nvme0n1`, `953.9 GiB`), `/` `/dev/nvme0n1p2` (`115G` used / `775G` free, `13%`, `journald` capped at `500M`); External `Crucial X9 SSD` (`sda`, `1.8T`, `/run/media/professorseanex/Project`) | **`[STANDARD OS BEDROCK]`** Linux ext4/NVMe I/O + `fstrim.timer` + **`[OMNICODE ENHANCEMENT]`** Bounded Track 3 writes & read-only `Project` quarry discipline |
+| **Battery & Thermal** | Portable power & active thermal pacing | Battery `DELL XDY9K46` (`43.04 Wh` full / `53.46 Wh` design, `80.5%` capacity), `thermald` active | **`[STANDARD OS BEDROCK]`** ACPI/thermald throttling protection |
 | **Audio Bus** | Sound mixer and voice/signal test channel | `Intel Corporation Raptor Lake-P/U/H cAVS` (`rev 01`, `PCI 00:1f.3`) | **`[STANDARD OS BEDROCK]`** ALSA/PipeWire + **`[OMNICODE ENHANCEMENT]`** FaithNet Rung 1 AFSK/Morse audio-carrier testing |
-| **Wi-Fi Radio** | Shared antenna for home internet and FaithNet AP | `Realtek RTL8852CE` (`rtw89_8852ce`, `PCI 03:00.0`); links `lo`, `wlp3s0` (`UP`), `ap0` (`UP` `FaithNet-HomeRoom`) | **`[STANDARD OS BEDROCK]`** `nl80211`/`mac80211` vif + **`[OMNICODE ENHANCEMENT]`** Zero-Brick STA+AP concurrency laws (`Track 4`) |
+| **Wi-Fi Radio** | Shared antenna for home internet and FaithNet AP | `Realtek RTL8852CE` (`rtw89_8852ce`, `PCI 03:00.0`); `wlp3s0` (`UP`), `ap0` (`FaithNet-HomeRoom`) paused via `faithnet-ap.service` (`inactive`) | **`[STANDARD OS BEDROCK]`** `nl80211`/`mac80211` vif + **`[OMNICODE ENHANCEMENT]`** Zero-Brick STA+AP concurrency laws (`Track 4`) |
 
 <details>
 <summary>Expand Engineering Spec Drawer: CPU Caches, PCI Bus Topology, Swap Priorities &amp; Installed Toolchains</summary>
@@ -156,19 +157,27 @@ Every component below pairs plain-English meaning with verified live Linux probe
 
 - **Swap Device Order:** `/dev/zram0` (`7.4G` compressed in RAM, priority `100`) catches pressure first before `/swap.img` (`4G` NVMe file, priority `-1`) touches the DRAM-less flash.
 
-- **Root Mount (`/`):** `/dev/nvme0n1p2` -> `937G` total, `114G` used, `776G` available (`13%` utilized).
+- **Root Mount (`/`):** `/dev/nvme0n1p2` -> `937G` total, `115G` used, `775G` available (`13%` utilized).
+- **External Archive (`sda`):** `CT2000X9SSD9` (`Crucial X9 SSD`, `1.8T` USB) -> read-only quarry at `/run/media/professorseanex/Project`.
+- **Journal & Guardrails:** `systemd-journald` capped (`SystemMaxUse=500M`, `MaxRetentionSec=1month`, `164.2M` current), `earlyoom` active, `fs.inotify.max_user_watches=524288`.
 
-#### D. Installed Build, VM & AI Toolchains (`2026-11-19`)
+#### D. Installed Build, Math, Ontology & AI Toolchains (`2026-11-25`)
 
 | Toolchain | Verified Live Version | Primary OmniCode Track Seam |
 | :--- | :--- | :--- |
-| **`rustc` / `cargo`** | `1.93.1` (`01f6ddf75 2026-02-11` / `083ac5135`) | Track 1 Rust exoskeleton, `tl_tools`, validators (`Track 7`) |
-| **`go`** | `go1.26.8 linux/amd64` | Track 4 `FaithNet` (`FNP/1`) 0-external-dependency daemon & CLI |
-| **`gcc` / `cmake`** | `gcc 15.2.0` (`Ubuntu 15.2.0-16ubuntu1`), `cmake 4.2.3` | Track 6 `Cornerstone` C23/C11 engine & CTest harness |
-| **`python3`** | `Python 3.14.4` | Temporary Track 1 calibration/orchestrator bridge (`tools/orchestrator/`) |
-| **`qemu-system-x86_64`** | `QEMU 10.2.1` (`Debian 1:10.2.1+ds-1ubuntu3.3`) | Track 0 boot/UEFI/Multiboot testing & MillenniumOS VM bring-up |
-| **`ollama`** | `0.40.8` | Local AI runtime serving `0.5b`..`7b` calibrated modelfiles |
-| **`zsh` (Default Shell)** | `zsh 5.9 (x86_64-ubuntu-linux-gnu)` (`/usr/bin/zsh`, `bash` retained) | Interactive login shell with shared toolchain `PATH` via `~/.zshrc` |
+| **`rustc` / `cargo`** | `1.100.0` (`2026-11-09` / `2026-11-05`) | Track 1 Rust exoskeleton, Track 7 `omnicheck` / `tl_tools` |
+| **`go`** | `go1.26.8 linux/amd64` | Track 4 `FaithNet` (`FNP/1`) 0-dep daemon & `.agents/tools/cpi-si` CLI |
+| **`gcc` / `clang` / `cmake` / `ninja`** | `gcc 15.2.0`, `clang 21.1.8`, `cmake 4.2.3`, `ninja 1.13.2` | Track 6 `Cornerstone` C23/C11 engine, CTest & `Tenebris-and-Lux` |
+| **`mold` / `sccache`** | `mold 2.40.4`, `sccache 0.13.0` | Fast linking and shared Rust/C compilation caching |
+| **`nasm` / `qemu-system-x86_64`** | `NASM 3.01`, `QEMU 10.2.1` | Track 0 bare-metal boot/UEFI/Multiboot testing & MillenniumOS VM |
+| **`lean` / `lake` / `z3` / `julia`** | `Lean 4.11.0`, `Lake 5.0.0`, `Z3 4.13.3`, `Julia 1.13.4` | Formal proofs (`Bereshit/`, `cpisiModel/`), SMT checks & `lean-beam-mcp` |
+| **`tree-sitter` / `cppcheck` / `sqlite3`** | `tree-sitter 0.25.9`, `Cppcheck 2.19.0`, `sqlite3` / `sqldiff` `3.46.1` | Grammar/AST parsing, C23 static analysis & Scripture/DB diffs |
+| **`dot` / `rdflib` / `networkx` / `rapper`** | `Graphviz 14.1.2`, `rdflib 7.4.0`, `networkx 3.2.1`, `rapper 2.0.16` | Ontology graphs, RDF/Turtle validation & Track dependency maps |
+| **`asciidoctor` / `typst` / `pandoc`** | `Asciidoctor 2.0.26`, `Typst 0.15.1`, `Pandoc 3.7.0.2` | Track 7 Track Books, documentation & dissertation publishing |
+| **`hyperfine` / `tokei` / `btop` / `delta` / `bat` / `fd` / `yq`** | `hyperfine 1.19.0`, `tokei 13.0.0`, `btop 1.4.6`, `delta 0.18.2`, `bat 0.25.0`, `fdfind 10.3.0`, `yq 3.4.3` | Benchmarking, code telemetry, resource monitoring & structured CLI inspection |
+| **`python3` / `docker`** | `Python 3.14.4`, `Docker 29.10.1` | Non-load-bearing math/ontology scratch & container sandboxes |
+| **`ollama` / `antigravity-ide` / `agy`** | `ollama 0.40.8`, `Antigravity IDE 2.8.0` (`1.107.0`), `agy 1.5.17` | Local `0.5b..7b` inference + auto-updated IDE (`antigravity-ide-updater.timer`) |
+| **`zsh` (Default Shell)** | `zsh 5.9 (x86_64-ubuntu-linux-gnu)` (`/usr/bin/zsh`, `bash` retained) | Interactive shells with shared `~/.cargo/bin`, `~/.elan/bin`, `~/.juliaup/bin`, `~/.local/bin` |
 
 </details>
 
@@ -302,40 +311,7 @@ Block 5 turns the measured facts in Blocks 1–4 into concrete day-to-day action
 
 ### 4. Reconciliation Back to Block 1 & Portable Anchors (`COMMIT`)
 
-All four Block 1 invariants stand reconciled against verified `2026-11-19` host telemetry (`Wayland` corrected, all 4 AI tiers documented without placeholders, `0` non-portable `../../` links escaping `.agents/`, and full Block 5 operational handoff active):
-
-- [`hardware_calibration.json`](./hardware_calibration.json) — Machine-readable multi-platform calibration SSOT (`linux: true`, `windows`/`macos`/`millenniumos: false`)
-- [`host_environments_overview.md`](./host_environments_overview.md) — Cross-platform OS architecture guide (**Linux**, **Windows**, **macOS**, **MillenniumOS**)
-- [`linux_host_profile.template.md`](./host-profile-spec/linux_host_profile.template.md) — Blank Linux specification template paired with [`hardware_calibration.template.json`](./host-profile-spec/hardware_calibration.template.json)
-- [`.agents/README.md`](../README.md) — Portable Cognitive BIOS root index
-- [`omnicode_architecture_and_vision.md`](../plans/vision/omnicode_architecture_and_vision.md) — Framework Track 0..7 vision & boot-to-app ladder
-- [`faithnet-workflows`](../skills/faithnet-workflows/SKILL.md) — Realtek `rtw89` single-channel laws & Zero-Brick host safety rules
-
-### 1. Operational Playbook (`PLAY`: How Agents & Builders Act Here)
-
-- **Choosing a Local AI Tier:** Use **`0.5b`** for sub-second syntax/inline hooks, default to **`1.5b`** (`8,192` ctx, `28` GPU layers, `0 MiB` RAM spill) for everyday local coding, step up to **`3b`** when richer cross-file synthesis justifies `857.8 MiB` RAM spill, and reserve **`7b`** for intentional deep offline reasoning when heavy builds or VMs are idle.
-
-- **Parallel Builds Without Desktop Freeze:** Cap `cargo`, `cmake --build --parallel`, and `gcc` jobs around **`-j8`** when GNOME, Wayland video, or an `ollama` session is active (keep `2` P-threads + `2` E-threads breathing room), reserving full `-j12` for clean terminal-only builds.
-- **QEMU & Kernel Development (`Track 0`):** Always launch `qemu-system-x86_64` with `-enable-kvm -cpu host` so `VT-x` hardware virtualization carries the load cleanly instead of hammering single-threaded TCG emulation.
-- **FaithNet Live Field Discipline (`Track 4`):** Never cycle `NetworkManager` blindly or assign mismatched channels across `wlp3s0` and `ap0`; keep `powersave` off and follow the Zero-Brick host rules before testing packet recovery.
-
-### 2. Outward System Seams (`PROJECT`: Where This Telemetry Feeds)
-
-- **`Track 0` (`hal/probes`):** Receives baseline `CPUID` topology, `VT-x` expectations, NVMe DRAM-less warning, and dual-GPU scanout vs compute split.
-
-- **`Track 1` (`cognitive/calibration` & `exoskeleton`):** Consumes `platforms.linux.calibrated_tiers` from [`hardware_calibration.json`](./hardware_calibration.json) so local models never over-allocate KV cache or trigger OOM kills.
-- **`Track 4` (`drivers` & `bridges/faithnet_seam`):** Enforces `RTL8852CE` (`rtw89_8852ce`) single-channel coexistence and `cAVS` audio-carrier readiness.
-- **`Track 5` (`contracts` & `desktop`):** Preserves the `3,072 MiB` Wayland desktop RAM floor and `350 MiB` display VRAM guard while Cornerstone or OmniStudio runs interactively.
-
-### 3. Maintenance & Migration Handoff (`RECORD`: Keeping SSOT Alive)
-
-- **When to Re-Probe:** Update both this profile and [`hardware_calibration.json`](./hardware_calibration.json) together whenever you upgrade the NVIDIA driver, upgrade the major kernel series, install new compiler toolchains, or change `Continue.dev`/Ollama model tiers.
-
-- **Moving to Another Computer:** Do **not** overwrite Linux telemetry onto a Windows or Mac box by guesswork. Copy the matching blank `.template.md` and [`hardware_calibration.template.json`](./host-profile-spec/hardware_calibration.template.json) from `host-profile-spec/`, switch `is_current_platform: true` strictly on the new OS, and leave inactive platforms `false`.
-
-### 4. Reconciliation Back to Block 1 & Portable Anchors (`COMMIT`)
-
-All four Block 1 invariants stand reconciled against verified `2026-11-19` host telemetry (`Wayland` corrected, all 4 AI tiers documented without placeholders, `0` non-portable `../../` links escaping `.agents/`, and full Block 5 operational handoff active):
+All four Block 1 invariants stand reconciled against verified `2026-11-25` host telemetry (`Wayland` corrected, all 4 AI tiers documented without placeholders, `0` non-portable `../../` links escaping `.agents/`, and full Block 5 operational handoff active):
 
 - [`hardware_calibration.json`](./hardware_calibration.json) — Machine-readable multi-platform calibration SSOT (`linux: true`, `windows`/`macos`/`millenniumos: false`)
 - [`host_environments_overview.md`](./host_environments_overview.md) — Cross-platform OS architecture guide (**Linux**, **Windows**, **macOS**, **MillenniumOS**)

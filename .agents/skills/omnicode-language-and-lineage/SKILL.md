@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-20
+@updated       2026-11-26
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Language Stack + Active Provenance Quarry (lineage/)
@@ -111,7 +111,7 @@ Demonstrated in [`manifest_omni_translation_scratchpad.md`](../../scratchpads/st
   Level 0: Ternary / Bare Silicon (libtrit, Tryte5, Cornerstone C23/MillenniumOS)
 ```
 
-Whenever auditing or proposing `.omni` changes, check both directions: readable Assembly must lift into natural speech without guessing, and human prompts must map downward cleanly into unambiguous structure.
+Whenever auditing or proposing `.omni` changes, check both directions: readable Assembly must lift into natural speech without guessing, and human prompts must map downward cleanly into unambiguous structure. Meanwhile, Track 7's disk templates (`<TRACK 7>/validator/templates/{c,rust,toml,cmake}/` for closed `143+1` walls and `adoc/document_wireframe.adoc` for open-border `143`-col ceilings/floors with `<= 1024`-col prose) anchor how structural blocks realize cleanly in code and documentation without losing the four-era lessons recorded in [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md).
 
 ---
 
@@ -169,11 +169,12 @@ BLOCK 5: CLOSING BLOCK
 
 * Living Grammar Governance: [`language_living_charter.md`](../../language/language_living_charter.md), [`language_registry.json`](../../language/language_registry.json), [`quarantine_and_change_ledger.md`](../../language/evolution/quarantine_and_change_ledger.md), [`language_change_proposal.template.md`](../../language/evolution/language_change_proposal.template.md)
 * Reference Floor & Rosettas: [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`KEYWORD.md`](../../language/reference/KEYWORD.md), [`manifest_omni_translation_scratchpad.md`](../../scratchpads/studies/manifest_omni_translation_scratchpad.md)
-* Active Provenance Quarry: [`lineage_quarry_guide.md`](../../lineage/lineage_quarry_guide.md), [`lineage_harvest_registry.json`](../../lineage/lineage_harvest_registry.json), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md), [`03_omnicode_abstraction_stack_assembly_to_prose.md`](../../lineage/proofs_and_bridges/03_omnicode_abstraction_stack_assembly_to_prose.md)
+* Active Provenance Quarry: [`lineage_quarry_guide.md`](../../lineage/lineage_quarry_guide.md), [`lineage_harvest_registry.json`](../../lineage/lineage_harvest_registry.json), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md), [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md), [`03_omnicode_abstraction_stack_assembly_to_prose.md`](../../lineage/proofs_and_bridges/03_omnicode_abstraction_stack_assembly_to_prose.md)
+* Domain Workflows Compass: [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Roots Deep, Leaves Agile:** Bedrock stays solid, new ideas trial cleanly in quarantine, and two years of hard-won heritage remain one click away.
-* **Status:** `@created 2026-11-20` / `@updated 2026-11-20`, `OMNICODE_LANGUAGE_AND_LINEAGE_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-11-26`, `OMNICODE_LANGUAGE_AND_LINEAGE_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

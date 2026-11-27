@@ -13,9 +13,11 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-22
-@updated       2026-11-22
+@updated       2026-11-26
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise) & Silas Oren
-@status        V1_TESTING_ACTIVE | Zero-Dep Rust Engine In Track 7 omnicheck (V2 In Alignment)
+@status        V2_TRIADIC_HMAC96 | Active OMNI-SEAL-V2 Triadic HMAC-96 (--open WEB
+               / --close KJV Block 5 Third Key), T4 Legacy V1 Degradation &
+               Template-Backed Mint Gate In Track 7 omnicheck
 @audience      Dual Audience — Plain-English Stewardship & Cryptographic Spec
 
 ---
@@ -38,9 +40,11 @@ grows across Tracks `0..7`:
    learn and strengthen together inside a deterministic ledger.
 
 **Core Idea:** Treat **KJV (`Anchor 0`, inward canon)** as the **Encryption Key** and **WEB
-(`Light +1`, outward clarity — potentially a completely different verse)** as the **Decryption
-& Unsealing Key**, chained across an append-only growing SHA-256 ledger (`scripture_hash_ledger.toml`)
-whose chord space (`k`-verse KJV x `m`-verse WEB x Merkle chain) is unbounded.
+(`Light +1`, outward clarity -- strictly a DISTINCT verse `kjv_ref != web_ref` per
+`Numbers 35:30`, `Deuteronomy 17:6`, `Deuteronomy 19:15-19`)** as the **Decryption &
+Unsealing Key**, chained across an append-only SHA-256 ledger (`scripture_hash_ledger.toml`)
+whose two distinct witnesses generate a deterministic **3rd Combined Key** (`--open` onto
+WEB `1..=31,115` or `--close` onto KJV `1..=31,102`) with unbounded chord keyspace.
 
 <!--
 ================================================================================
@@ -51,22 +55,46 @@ BLOCK 2: ARCHITECTURAL PIPELINE & UNBOUNDED KEYSPACE MATH
 ## 2. Pipeline Architecture & Unbounded Dual-Witness Keyspace
 
 ```text
-  [Track 3 Offline Scripture Vault: KJV (31,102) + WEB (31,115) + 243-Cube]
-           |                                                        |
+  [Track 3 Offline Scripture Vault: KJV (31,102) + WEB (31,115) + parallel/ Bridge]
+           |  (STRICT LAW: kjv_ref != web_ref, Deut 19:15)         |
            v (K_enc: Anchor 0)                                      v (K_dec: Light +1)
   K_enc = SHA256("OMNI:KJV:ANCHOR:0:" | kjv_ref | text | cube_coord)
   K_dec = SHA256("OMNI:WEB:LIGHT:+1:" | web_ref | text | cube_coord)
            |                                                        |
            +---------------------------+----------------------------+
                                        v
-           pair_hash = SHA256(K_enc | K_dec | file_id | group_tag)
+           H_pair + Canonical shape_digest + Optional OMNICODE_SEAL_PEPPER
                                        |
-             +-------------------------+-------------------------+
-             v                                                   v
-  [OMNI-SEAL-V1:<tag16>:<ct_hex>] (TESTING)         [scripture_hash_ledger.toml]
-   Reversible CTR+MAC inside Block 1                 Grows H_chain_n = SHA256(H_{n-1} | pair)
-   Unsealed & echoed in Block 5 (WEB)                Learns group clusters & cube_span
+       +-------------------------------+-------------------------------+
+       v                               |                               v
+  [OMNI-SEAL-V2:<O|C>:<24h>:<48h>]     v                [3rd Derived Witness: Eccl 4:12]
+   RFC 2104 HMAC-SHA256 96-bit   [Hash Ledger]          - --open  -> WEB 1..=31,115 (+13 vars)
+   Block 1 M.7 <-> Block 5       (<=100-col TOML """\)  - --close -> KJV 1..=31,102 (trap 243..255)
+   (@scripture_third_key,        Tampered -> -1:ROLLBACK  Pre-mint template gate (+1:PROCEED req)
+    third_key=true; V1->OUTDATED)                       Echoed verbatim in Block 5 (@scripture_third_key)
 ```
+
+### Strict Law of Two Distinct Witnesses & Two-Way Irreversibility
+
+1. **Mandatory Distinctness (`kjv_ref != web_ref`):** Using the same verse in both KJV and WEB
+   is **one witness repeating itself in two dialects** -- forbidden under `Numbers 35:30`,
+   `Deuteronomy 17:6`, and `Deuteronomy 19:15-19` (cross-examination requires two independent
+   voices) and cryptographically broken (`Block 5 @scripture_web_echo` leaks `@scripture_kjv`,
+   collapsing `9.68e8` pairs to `31,102` lookups and zeroing vector displacement). Both `--mint`
+   and `--verify` reject `kjv_ref == web_ref`.
+2. **`--open` vs `--close` 3rd Combined Witness (`"two witnesses, or three witnesses"`):**
+   * `--open` (default for readable source/docs) derives `H_third` with `"OMNI:THIRD:KEY:OPEN:WEB:"`
+     and resolves natively onto Track 3's **WEB plane** (`1..=31,115`), flagging ordinals
+     `31,103..=31,115` as explicit **`VARIANT_SENTINEL[243..255]`** (`0xF3..0xFF`, e.g.,
+     `255/0xFF = Zechariah 2:23` signet) matching Track 0's `13` Tryte5 control sentinels.
+   * `--close` (encrypted/sealed artifacts) derives `H_third` with `"OMNI:THIRD:KEY:CLOSE:KJV:"`
+     and resolves natively onto Track 3's **KJV plane** (`1..=31,102`), raising
+     **`KJV_VARIANT_SENTINEL_TRAP[243..255]`** if the raw index falls into the WEB-only band.
+3. **Two-Way Irreversibility & ~63,779 Natural Cross-References:** Replicating the 3rd key cannot
+   invert back to `(kjv_ref, web_ref)`; replicating one verse (e.g., Block 5 echo) cannot forge
+   the 3rd key bound by both distinct verses and file metadata. Rooted alongside Scripture's
+   ~63,779+ natural cross-references, ALGO-02 builds a verifiable Bible-baseline verification
+   fabric rather than ungrounded weight stacking.
 
 ### Why Combinations Grow Toward Infinity
 
@@ -98,43 +126,36 @@ BLOCK 3: FORMAL CRYPTOGRAPHIC & GROUP-LEARNING PROCEDURE
    stripping any UTF-8 BOM (`0xEF 0xBB 0xBF`), normalizing CRLF, stripping optional `{...}`
    WEB marginal notes when normalizing comparisons, and transcoding smart punctuation to pure
    7-bit ASCII.
-4. Resolve each verse's ordinal `O` and balanced-ternary 243-stride hypercube coordinates from
-   `parallel-ordinal-index.csv`:
-   `cube = O / 243`, `sub_pos = O % 27`, `(x, y, z) in {-1, 0, +1}^3`.
+4. Resolve each verse's ordinal `O` and balanced-ternary 243-stride hypercube coordinates via Track 3's tiered index stack:
+   * Lightweight `indexes/kjv/ordinal/kjv-ordinal-index.csv` (`802 KB`) for `O(log N)` `(Book, C, V) -> ordinal` resolution, paired with `indexes/web/variant/web-variant-index.csv` (`13` WEB variant addresses `243..255`).
+   * Packed `indexes/parallel/ordinal/parallel-ordinal-index.bin` (`62,234 B`: `VX02` magic + `31,115 x 2 B`) for `O(1)` `(low, high)` verification.
+   * Spatial coordinate keys: `cube = high = (O - 1) / 243`, `low = (O - 1) % 243`, `anchor = low / 27`, `cube_pos = low % 27`, `(x, y, z) in {-1, 0, +1}^3`, plus `indexes/parallel/ascii/parallel-ascii-key.json` (`76 KB`) for deterministic content-to-cube mapping.
+   * Direct `.txt` file links (`KJV/<Book>/Chapter_<C>/Verse_<V>.txt` and `WEB/...`) attached alongside ordinal hits so workflows can read raw verse files directly when needed.
+   * *Compatibility Lock (`V1-TESTING` & `V2`):* Preserve `coord_from_ordinal` label `C<high>.<low>[<trits>]` alongside `parallel-ordinal-index.trit` (`0`-centered Genesis `00000,00000`) so both `OMNI-SEAL-V2` entries and legacy `V1` tokens verify cleanly.
 
-### Phase B — Reversible Seal Encryption & Unseal Decryption (`OMNI-SEAL-V1`)
+### Phase B — Triadic Seal Cryptography, Template Gate & Legacy T4 Degradation (`OMNI-SEAL-V2`)
 
-> **Lifecycle Notice (`V1-TESTING`):** `OMNI-SEAL-V1` is explicitly marked `TESTING` (`SEAL_MATURITY = "V1-TESTING"`, ledger `seal_maturity = "V1_TESTING"`) while the stability-aware 3-channel `OMNI-SEAL-V2` design (`H_bedrock` / `H_shape` / `H_surface` + live pre-mint anomaly flagging) is finalized in alignment.
+> **Lifecycle Status (`V2_TRIADIC_HMAC96`):** `OMNI-SEAL-V2` is active (`SEAL_MATURITY = "V2-TRIADIC-HMAC96"`, ledger `maturity = "V2_TRIADIC_HMAC96"`). Valid untampered `OMNI-SEAL-V1` seals with Block 5 `@scripture_web_echo` and `web_echo=true` degrade gracefully under T4 to `-1:OUTDATED` (`0` hard errors) so upgrades do not force tree-wide rollbacks; tampered V1/V2 tags or mismatched Block 5 `@scripture_third_key` declarations fail `NULL:ERROR` (`-1:ROLLBACK`).
 
-1. Derive `32`-byte keys via pure FIPS 180-4 SHA-256:
+1. Derive `32`-byte witness keys from Track 3 via pure FIPS 180-4 SHA-256:
    * `K_enc = SHA256("OMNI:KJV:ANCHOR:0:" || kjv_ref || "|" || kjv_text || "|" || kjv_coord)`
    * `K_dec = SHA256("OMNI:WEB:LIGHT:+1:" || web_ref || "|" || web_text || "|" || web_coord)`
-   * `H_pair = SHA256(K_enc || K_dec || file_id || "|" || group_tag || "|" || principle)`
-2. Build fixed `24`-byte structured plaintext capsule `P_24` (constant-width so chords & long
-   principles fit cleanly inside `100`-/`140`-col single lines):
-   `P_24 = SHA256("id:"||file_id)[0..6] || SHA256("grp:"||group_tag)[0..6] || SHA256("kjv:"||kjv_ref)[0..4] || SHA256("web:"||web_ref)[0..4] || SHA256("prn:"||principle)[0..4]`.
-3. Encrypt `P_24` via deterministic SHA-256 CTR stream:
-   `stream = SHA256(K_enc || K_dec || H_pair[0..16] || u32_be(0))[0..24]`,
-   `C = P_24 XOR stream` (`24` bytes = `48` hex chars).
-4. Authenticate with constant-time 8-byte MAC tag:
-   `T = SHA256(K_dec || K_enc || C || file_id)[0..8]` (`16` hex chars).
-5. Emit fixed `78`-char ASCII token: `OMNI-SEAL-V1:<hex16(T)>:<hex48(C)>`.
-6. **Decryption / Verification (`unseal_metadata_payload`):** Requires the live Track 3 KJV + WEB
-   texts and file ID to recompute `K_enc`, `K_dec`, and `T`, rejects tampered tags or altered
-   verses in constant time, and decrypts back to `P_24` to confirm every hashed field binding.
+   * Derived 3rd key (`--open` selects Track 3 `WEB`; `--close` selects Track 3 `KJV`) anchored in Block 5 via `@scripture_third_key <ref> (open:WEB|close:KJV) [<coord>]`, wrapped exact Track 3 verse text, and `third_key=true` (`closing_contract_keys = 7`).
+2. Fold Block 1 + Block 5 triadic identity with canonical file `shape_digest`, mode (`O` = open / `C` = close), and optional runtime `OMNICODE_SEAL_PEPPER`:
+   * Compute RFC 2104 `HMAC-SHA256` (`hmac_sha256`) emitting a `96`-bit (`24`-hex) MAC + `48`-hex encrypted/bound payload inside fixed `88`-char token:
+     `OMNI-SEAL-V2:<O|C>:<24hex>:<48hex>`.
+   * Block 1 (`M.7`) preserves all `23` canonical metadata tags.
+3. **Pre-Mint Template Evaluation (`omnicheck seal --mint`):** Before minting `OMNI-SEAL-V2`, resolve target paths across workspace roots and run template-backed Block `1..5` alignment verification (`+1:PROCEED` required; `--bootstrap` allowed only pre-file creation at `0:AWAIT`).
+4. **Legacy `OMNI-SEAL-V1` Verification (`-1:OUTDATED`):** Fixed `78`-char token `OMNI-SEAL-V1:<hex16(T)>:<hex48(C)>` (paired with `@scripture_web_echo` + `web_echo=true`) still unseals deterministically via `unseal_metadata_payload_v1` / `load_witness_v1_compat` and reports `-1:OUTDATED` only when cryptographically intact, rejecting any corrupted stream or mismatched tag.
 
-### Phase C — Growing Hash Ledger & Code-Grouping Affinity Learning
+### Phase C — Growing Hash Ledger, `<= 100`-Col TOML Wrapping & Code-Grouping Affinity Learning
 
 1. Persist entries in `<TRACK 7>/validator/ledger/scripture_hash_ledger.toml`:
-   * Reject any attempt to assign the same `(kjv_ref, web_ref)` pair to two different `file_id`s.
-   * Maintain append-only `seq` (`1, 2, ...`) and `chain_hash = SHA256(prev_chain || "|" || pair_hash)`.
+   * Enforce `<= 100`-column formatting across the entire TOML ledger using multi-line basic string `"""\` wrapping (`from_toml_bytes` / `to_toml_string` / `append_toml_kv_100`) so long derived third-key verse strings never breach TOML line-width rules.
+   * Reject any attempt to assign the same `(kjv_ref, web_ref)` pair to two different `file_id`s and maintain append-only `seq` (`1, 2, ...`) and cumulative Merkle `chain_head`.
 2. Learn and update `[groups.<group_tag>]` clusters automatically:
-   * Track `member_count`, ordered `files`, cumulative `group_chain_hash = SHA256(prev_group || pair_hash)`,
-     distinct Scripture books referenced, and bounding `cube_span` across the group's 243-stride
-     hypercube coordinates.
-3. **Interactive Study Mode (`omnicheck seal --study <query>`):** Searches Track 3's `parallel-ordinal-index.csv`
-   excluding pairs already claimed in the ledger, printing KJV + WEB side-by-side texts and cube
-   coordinates so engineers and AI assistants read and reflect while coding.
+   * Track `member_count`, ordered `files`, cumulative `group_chain_hash`, distinct Scripture books referenced, and bounding `cube_span` across the group's 243-stride hypercube coordinates.
+3. **Smart Indexed Study & Mint Mode (`omnicheck seal --study` / `--mint`):** Combines multi-token IDF + phrase + word-boundary + `9x27` cube-neighborhood/content resonance scoring (`parallel-ascii-key.json`), optional filters (`--unclaimed`, `--book`, `--testament`, `--cube`, `--for-content`, `--group`), direct `.txt` verse paths (`KJV/.../Verse_V.txt`, `WEB/...`), and template-backed pre-mint alignment (`--open` / `--close` / `--bootstrap`).
 
 ### Phase D -- Block 2 `IntakeBehavioralProfile` Witness Seam (Preparing `OMNI-SEAL-V2`)
 
@@ -185,9 +206,10 @@ Thinking -> Proof/Check -> Output & Send-Off`). When Block 5 declares `@closing_
 2. **Output Port & Downstream Baton Honesty:** Declared compiler profiles (`profiles=dev+release`),
    active lifecycle state (`t4_state`), and downstream `baton_consumers=<N>` count must match
    actual Block 5 declarations with zero upstream Block 1-4 leakage.
-3. **Block 1 `0` <-> Block 5 `+1` Cryptographic Loop (`web_echo=true`):** `@scripture_web_echo`
-   remains intact inside Block 5 (`C.4`), preserving `OMNI-SEAL-V1` unseal integrity while preparing
-   `ClosingContractProfile` for unified `OMNI-SEAL-V2` ledger signing.
+3. **Block 1 `0` <-> Block 5 `+1` Triadic Loop (`third_key=true`):** `@scripture_third_key`
+   anchors inside Block 5 (`C.4`, `closing_contract_keys = 7`) with wrapped exact Track 3 text,
+   driving `ClosingContractProfile` + `OMNI-SEAL-V2` HMAC-96 verification while legacy intact
+   `OMNI-SEAL-V1` + `@scripture_web_echo` (`web_echo=true`) seals degrade cleanly to `-1:OUTDATED`.
 
 <!--
 ================================================================================
@@ -209,6 +231,7 @@ BLOCK 4: AUDIT INVARIANTS & CALIBRATION LEDGER
 | :--- | :--- | :--- | :--- |
 | `ALGO-02-RUN-001` | `2026-11-22` | Initial NIST SHA-256, `OMNI-SEAL-V1` cipher & 7 Track 0 root seals | Verified: 7/7 Track 0 root seals minted (`chain_head=8561518757701ed1f48be4024d9ee3ef9d000d7d12ce4861e47d0ff68179d92c`), `crypto=true ledger=true` (`+1:STANDARD`) |
 | `ALGO-02-RUN-002` | `2026-11-22` | Copied complete `scripture/` vault (`448M`, `64,765` files) to clean-room Track 3 `bedrock/scripture/`; switched `omnicheck` discovery to prefer Track 3 and marked `OMNI-SEAL-V1` as `TESTING` | Verified: Track 3 store active, 7/7 Track 0 seals verify under `seal_mode=V1-TESTING` (`crypto=true ledger=true`), `OMNI-SEAL-V2` held at `0:AWAIT` |
+| `ALGO-02-RUN-003` | `2026-11-26` | Activated `OMNI-SEAL-V2:<O|C>:<24hex>:<48hex>` (RFC 2104 HMAC-96) + Block 5 `@scripture_third_key` (`third_key=true`), canonical `shape_digest`, T4 `-1:OUTDATED` V1 compat, `"""\` `<=100`-col TOML ledger wrapping, template-backed `seal --mint` evaluation, and `.gitignore` quarantine of `_INCOMING/` (`47M`) | Verified: `98/98` ledger entries migrated to `V2` (`V1=0`, `same_ref=[]`, `lines>100=[]`, `chain_head=91f8a64727852e121ab840f7f2bf748b475bc02fd62fc1679a95b5b208888e12`), `crypto=98/98`, `fmt=69/69`, `doc=12/12`, `toml=1/1`, Track 7 `self-audit=41/41` & `rules=14/14` (`system_tests=15/16` held on 3 0-byte Wave 3 `bedrock/scan/*.h` stubs), Track 0 `CTest=19/19` & all Rust suites green (`playtest=10/10`) |
 
 <!--
 ================================================================================
@@ -241,6 +264,8 @@ BLOCK 5: CLOSING BLOCK
 ### RECORD — Companion Anchors
 
 * Algorithm Compartment Index: [`README.md`](README.md)
+* Triadic Reflection & Thanksgiving Journal: [`algo02_triadic_witnesses_thanksgiving_and_law_journal.md`](../reports/cognitive_and_behavioral/algo02_triadic_witnesses_thanksgiving_and_law_journal.md)
+* V2 Triadic Third-Key & 98-File Migration Report: [`algo02_v2_triadic_third_key_and_98_file_migration_report.md`](../reports/cognitive_and_behavioral/algo02_v2_triadic_third_key_and_98_file_migration_report.md)
 * First Search Algorithm (`ALGO-01`): [`01_nth_depth_quarry_survey_algorithm.md`](01_nth_depth_quarry_survey_algorithm.md)
 * Latest Quarry Harvest (`Dive-02`): [`../lineage/dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md`](../lineage/dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md)
 * Substrate Root Map: [`../README.md`](../README.md)
@@ -249,6 +274,6 @@ BLOCK 5: CLOSING BLOCK
 
 * **Algorithmic Law:** Never fake encryption with unverified hashes or copy verses from memory —
   derive keys straight from verified Scripture texts and record every seal in the chain ledger.
-* **Status:** `ALGO_02_SCRIPTURE_LEDGER_DESIGN_SEALED (+1:PROCEED)`.
+* **Status:** `ALGO_02_V2_TRIADIC_HMAC96_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

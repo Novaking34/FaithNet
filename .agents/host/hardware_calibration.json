@@ -7,7 +7,7 @@
     "version": "0.1.3-dev",
     "interface_rev": "Rev 5",
     "created": "2026-11-19",
-    "updated": "2026-11-19",
+    "updated": "2026-11-25",
     "author": "CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)",
     "role": "Portable Multi-Platform Host Hardware & Local AI Threshing-Floor SSOT",
     "seams": {
@@ -26,7 +26,7 @@
     ]
   },
   "block_2_opening": {
-    "timestamp": "2026-11-19",
+    "timestamp": "2026-11-25",
     "active_platform": "linux",
     "supported_platforms": [
       "linux",
@@ -43,10 +43,10 @@
     },
     "active_host_summary": {
       "hostname": "professorseanex-Inspiron-16-5640",
-      "chassis": "Dell Inspiron 16 5640",
+      "chassis": "Dell Inspiron 16 5640 (BIOS 1.24.0)",
       "os": "Ubuntu 26.04.1 LTS (x86_64)",
-      "kernel": "7.0.0-43-generic #43-Ubuntu SMP PREEMPT_DYNAMIC",
-      "desktop_session": "wayland (ubuntu:GNOME)",
+      "kernel": "7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC",
+      "desktop_session": "wayland (ubuntu:GNOME, eDP-1 2560x1600@120Hz -> 1920x1200 logical)",
       "cpu": "Intel(R) Core(TM) 7 150U (10 physical cores / 12 logical threads)",
       "gpu_display": "Intel Corporation Raptor Lake-U [Intel Graphics]",
       "gpu_compute": "NVIDIA GeForce MX570 A (2048 MiB GDDR6 total, 1387 MiB usable)",
@@ -64,10 +64,29 @@
           "hostname": "professorseanex-Inspiron-16-5640",
           "os_distro": "Ubuntu 26.04.1 LTS",
           "arch": "x86_64",
-          "kernel": "7.0.0-43-generic #43-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:25:25 UTC 2026",
+          "kernel": "7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov 6 02:38:04 UTC 2026",
+          "bios": {
+            "vendor": "Dell Inc.",
+            "model": "Inspiron 16 5640",
+            "version": "1.24.0",
+            "date": "08/25/2026"
+          },
           "desktop_session": {
             "xdg_session_type": "wayland",
             "xdg_current_desktop": "ubuntu:GNOME"
+          },
+          "display": {
+            "connector": "eDP-1",
+            "physical_resolution": "2560x1600",
+            "refresh_hz": 120,
+            "logical_resolution": "1920x1200",
+            "gnome_scale": "4/3"
+          },
+          "battery": {
+            "model": "DELL XDY9K46",
+            "energy_full_wh": 43.04,
+            "energy_design_wh": 53.46,
+            "health_pct": 80.5
           },
           "default_shell": "/usr/bin/zsh (bash retained)",
           "cpu": {
@@ -147,9 +166,16 @@
             "root_partition": "/dev/nvme0n1p2",
             "mount": "/",
             "fs_total": "937G",
-            "fs_used": "114G",
-            "fs_avail": "776G",
-            "fs_use_pct": 13
+            "fs_used": "115G",
+            "fs_avail": "775G",
+            "fs_use_pct": 13,
+            "external_archive": {
+              "block_device": "sda",
+              "model": "CT2000X9SSD9",
+              "capacity": "1.8T",
+              "mount": "/run/media/professorseanex/Project",
+              "policy": "READ_ONLY_STRICT"
+            }
           },
           "audio": {
             "model": "Intel Corporation Raptor Lake-P/U/H cAVS",
@@ -163,10 +189,10 @@
             "pci_slot": "03:00.0",
             "interfaces": [
               "lo",
-              "wlp3s0",
-              "ap0"
+              "wlp3s0"
             ],
             "faithnet_ap_ssid": "FaithNet-HomeRoom",
+            "faithnet_ap_service_state": "inactive_paused",
             "radio_constraints": {
               "single_channel_sta_ap": true,
               "powersave_disabled": true,
@@ -174,16 +200,56 @@
               "beacon_int_weak_uplink": 200
             }
           },
+          "system_guards": {
+            "earlyoom_active": true,
+            "thermald_active": true,
+            "fstrim_timer_active": true,
+            "journald_max_use": "500M",
+            "power_profile": "performance",
+            "vm_swappiness": 15,
+            "vm_vfs_cache_pressure": 50,
+            "fs_inotify_max_user_watches": 524288,
+            "antigravity_ide_auto_updater_timer": "active"
+          },
           "toolchains": {
             "zsh": "5.9 (x86_64-ubuntu-linux-gnu)",
-            "rustc": "1.93.1",
-            "cargo": "1.93.1",
+            "rustc": "1.100.0",
+            "cargo": "1.100.0",
             "go": "go1.26.8 linux/amd64",
             "gcc": "15.2.0",
+            "clang": "21.1.8",
             "cmake": "4.2.3",
+            "ninja": "1.13.2",
+            "mold": "2.40.4",
+            "sccache": "0.13.0",
+            "nasm": "3.01",
             "python3": "3.14.4",
             "qemu_system_x86_64": "10.2.1",
-            "ollama": "0.40.8"
+            "docker": "29.10.1",
+            "ollama": "0.40.8",
+            "lean": "4.11.0",
+            "lake": "5.0.0",
+            "julia": "1.13.4",
+            "z3": "4.13.3",
+            "tree_sitter": "0.25.9",
+            "cppcheck": "2.19.0",
+            "sqlite3": "3.46.1",
+            "graphviz_dot": "14.1.2",
+            "python_networkx": "3.2.1",
+            "python_rdflib": "7.4.0",
+            "rapper": "2.0.16",
+            "asciidoctor": "2.0.26",
+            "typst": "0.15.1",
+            "pandoc": "3.7.0.2",
+            "hyperfine": "1.19.0",
+            "tokei": "13.0.0",
+            "btop": "1.4.6",
+            "delta": "0.18.2",
+            "bat": "0.25.0",
+            "fd": "10.3.0",
+            "yq": "3.4.3",
+            "antigravity_ide": "2.8.0 (1.107.0)",
+            "agy": "1.5.17"
           }
         },
         "calibrated_tiers": {

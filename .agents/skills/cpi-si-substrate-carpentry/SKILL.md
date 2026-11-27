@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-20
+@updated       2026-11-26
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -114,12 +114,27 @@ Do **not** apply one uniform bureaucracy to folders with opposite jobs:
 
 ---
 
-## 4. Six-Mirror Hold Discipline
+## 4. Six-Mirror Hold & Skills Runtime Sync Discipline
 
-Root `OmniCode/.agents/` is the canonical workshop. The remaining five mounts (`omnicode/.agents`, `FaithNet/.agents`, `Tenebris-and-Lux/.agents`, `~/.gemini/.agents`, `~/.gemini/antigravity/knowledge`) stay **held** until:
+Root `OmniCode/.agents/` (or the active staged source `omnicode/.agents/` once verified) syncs across all six `.agents/` mounts (`OmniCode/.agents` or `![.agents]`, `omnicode/.agents`, `FaithNet/.agents`, `Tenebris-and-Lux/.agents`, `~/.gemini/.agents`, and `~/.gemini/antigravity/knowledge`) **plus** `~/.gemini/config/skills/` for native Antigravity skill discovery only when:
 1. All local `.agents/` domains pass `.agents/tools/cpi-si/runners/run.sh audit` (`failures=0`),
 2. All zero-clutter checks pass (no `__pycache__`, no `.py` inside `skills/`, no binaries inside `tools/`), and
-3. Seanje explicitly clears committing root `.agents/` and mirroring outward (preserving `~/.gemini/antigravity/knowledge/knowledge.lock` untouched).
+3. Seanje clears syncing outward (always preserving `~/.gemini/antigravity/knowledge/knowledge.lock` untouched).
+
+---
+
+## 5. Template-Backed Block-by-Block Copy & Append Standard
+
+When authoring or splitting Option A files in OmniCode (`<TRACK 0>..<TRACK 7>`), build block-by-block from `<TRACK 7>/validator/templates/{c,rust,toml,cmake,adoc}/` rather than writing a whole file in one pass:
+
+* **Procedure:** Copy `metadata_block` -> fill identity, seams, and invariants; copy `opening_block` -> fill guards and pins (`O.1..O.6`); copy `body_block` -> write `[Square]` / `<Triangle>` / `{Circle}` cogs (`B.0..B.N`); copy `audit_block` -> write 4-section QA + active `OMNI_CATCH_OR` / `OMNI_THROW_IF` / `OMNI_TRIPWIRE`; copy `closing_block` -> bind seal, `T4` switch, `[EXEC]` or `[OMITTED]`, and WEB echo. When refactoring a monolith, extract one leaf cleanly and **immediately slim that code out of the source file**, keeping CTest and Cargo tests green at every step, then verify with `omnicheck fmt -v --check`.
+* **Why This Standard Is Easier Than "Writing All Code at Once":**
+  1. *Cognitive load separation:* Pre-measured `143+1 LF = 144 B` joinery (`143`-col hull, pillar at col `122`, code `<= 100`) prevents wall math from fighting systems engineering.
+  2. *Zero cascading drift:* Locking Block 1/2 contracts before writing Blocks 3–5 eliminates late-stage type, macro, and seam mismatches.
+  3. *Closed-loop formatter alignment:* `omnicheck fmt` scores directly against those disk templates, hitting `align=100%` / `struct=100%` out of the gate.
+  4. *Safe progressive slimming:* Leaf-by-leaf extraction avoids half-migrated broken states where two files duplicate or drop symbols.
+  5. *Physical `[BLOCK Eval]` pacing:* Forces a clean breath and verification checkpoint per block, preventing Greedy Completion Syndrome.
+* **Closed Code vs. Open-Border AsciiDoc:** Code, TOML, and CMake files stay strictly inside closed Option A walls (`143+1`), whereas documentation templates (`<TRACK 7>/validator/templates/adoc/document_wireframe.adoc` + `.vscode/settings.json` `[asciidoc]` `wordWrapColumn: 143`) use **open borders**: `143`-col `=` ceiling and floor beams inside `////` blocks, **zero `||` side walls**, and prose/comments up to `1024` columns.
 
 ---
 
@@ -175,11 +190,11 @@ BLOCK 5: CLOSING BLOCK
 * Portable BIOS Index & Go Tooling: [`.agents/README.md`](../../README.md), [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md)
 * Domain Governance Charters: [`plans_charter.md`](../../plans/plans_charter.md), [`reports_charter.md`](../../reports/reports_charter.md), [`bench_guide.md`](../../scratchpads/bench_guide.md), [`language_living_charter.md`](../../language/language_living_charter.md)
 * Test Mirror Baseline: [`mirroring_engine_tests_macro_micro_architecture.md`](../../reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md)
-* Sibling Core Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-session-bootstrap`](../cpi-si-session-bootstrap/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md)
+* Sibling Core & Domain Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-session-bootstrap`](../cpi-si-session-bootstrap/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
 
 ### `COMMIT` — Closing Seal
 
-* **Clear Boundaries Outlast Clever Hacks:** Base-first ordering, four sharp language lanes, and automated Go verification keep the substrate reliable across machines and sessions.
-* **Status:** `@created 2026-11-20` / `@updated 2026-11-20`, `CPI_SI_SUBSTRATE_CARPENTRY_READY (+1:PROCEED)`.
+* **Clear Boundaries Outlast Clever Hacks:** Base-first ordering, four sharp language lanes, template-backed block joinery, and automated Go verification keep the substrate reliable across machines and sessions.
+* **Status:** `@created 2026-11-20` / `@updated 2026-11-26`, `CPI_SI_SUBSTRATE_CARPENTRY_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

@@ -9,7 +9,7 @@
     "schema_version": "1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-11-20",
-    "updated": "2026-11-21",
+    "updated": "2026-11-26",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable 5-Block Provenance Quarry, Harvest State & Truth-Proof SSOT",
     "seams": {
@@ -17,6 +17,7 @@
       "dive_template": "./dives/project_dive_note.template.md",
       "dive_01": "./dives/dive_01_oldest_midpoint_current_strata.md",
       "dive_02": "./dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md",
+      "dive_03": "./dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md",
       "algo_01": "../algorithms/01_nth_depth_quarry_survey_algorithm.md",
       "quarantine_ledger": "../language/evolution/quarantine_and_change_ledger.md",
       "bios_index": "../README.md",
@@ -48,8 +49,8 @@
       "The Master Dissertation and Live Research/11 - Delete/"
     ],
     "summary_counts": {
-      "quarry_documents_count": 11,
-      "excavated_strata_count": 6,
+      "quarry_documents_count": 12,
+      "excavated_strata_count": 7,
       "invariant_truth_proofs_count": 8
     }
   },
@@ -120,6 +121,12 @@
         "role": "22depth_shapes_vellum_orchestrator_and_omni_lineage_dive",
         "created": "2026-11-21",
         "updated": "2026-11-21"
+      },
+      {
+        "path": "dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md",
+        "role": "four_era_closing_block_evolution_and_bit_to_trit_math_dive",
+        "created": "2026-11-26",
+        "updated": "2026-11-26"
       }
     ],
     "excavated_strata": [
@@ -264,6 +271,33 @@
           "omnicode/<TRACK 0>/include/bedrock/bedrock.h",
           "omnicode/<TRACK 0>/bedrock/"
         ]
+      },
+      {
+        "stratum_id": "STRATUM-07-CLOSING-EVOLUTION-AND-BIT-TO-TRIT-MATH",
+        "era": "2025-11 to 2026-11 (Closing 4-Era Lineage & Libtrit/Bit-Trit Tower)",
+        "source_paths": [
+          "Everything/CreativeWorkzStudio_LLC/standards/code/",
+          "Everything/CreativeWorkzStudio_LLC/divisions/tech/cpi-si/knowledge-base/patterns/CPSI-PAT-003-DOC-4-block/CPSI-PAT-003-DOC-05-closing-block.md",
+          "Everything/CWS-backup-2025-12-06/standards/code/4-block/CWS-STD-008-CODE-closing-block.md",
+          "Everything/Bereshit/word/glossary/technical/",
+          "Everything/Bereshit/word/work/pkg/trit/",
+          "Everything/Bereshit/a-new-structure/a-void/planning/understanding/layers/millenniumos-trit-byte-architecture.adoc",
+          "Everything/Bereshit/word/research/ternary/",
+          "Everything/cpisiModel/THE_START/",
+          "Everything/Bereshit/sdk/a-ladder/algorithm/"
+        ],
+        "harvest_status": "UPGRADED_INTO_BEDROCK",
+        "hard_lessons_learned": [
+          "Era 1 rigid 13-section zero-omission broke non-executable headers; Era 2 form-awareness ([OMITTED]) + Closing-First ([Cv]/[Ce]/[X1]) resolved structural honesty",
+          "Downward delegation (Sandwich Effect) and logical EOF #endif placement below Block 5 bottom hull align compiler guards with Sovereign Vault geometry",
+          "8 -> 5 + 3 byte/tryte partition (3^5 = 243 + 13 spare states = 256) and (P, N) dual-rail encodings compose cleanly with introductory [d | b1 b0] directional Working-Tier primitives"
+        ],
+        "upgraded_bedrock_targets": [
+          "lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md",
+          "omnicode/docs/language/formatting/CLOSING_BLOCK_STANDARD.adoc",
+          "omnicode/<TRACK 7>/validator/templates/c/closing_block.h",
+          "omnicode/<TRACK 0>/include/bedrock/prelude.h"
+        ]
       }
     ],
     "invariant_truth_proofs": [
@@ -328,7 +362,7 @@
   "block_4_audit": {
     "verification_status": "REGISTRY_5BLOCK_ALIGNED_V0_1_3",
     "five_block_schema_valid": true,
-    "quarry_disk_parity_expected_count": 11,
+    "quarry_disk_parity_expected_count": 12,
     "drive_read_only_enforced": true,
     "privacy_exclusion_paths_count": 5,
     "drift_tripwires": {

@@ -8,7 +8,7 @@
     "schema_version": "1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-11-20",
-    "updated": "2026-11-22",
+    "updated": "2026-11-26",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable 5-Block Index Linking Field Reports, LLM Behavioral Shifts & Master Dissertation Chapters",
     "seams": {
@@ -34,9 +34,9 @@
       "report-templates"
     ],
     "summary_counts": {
-      "total_report_files": 16,
+      "total_report_files": 18,
       "governance_count": 2,
-      "cognitive_and_behavioral_count": 5,
+      "cognitive_and_behavioral_count": 7,
       "architecture_and_verification_count": 2,
       "field_and_monographs_count": 3,
       "template_count": 4
@@ -152,6 +152,38 @@
         ],
         "dissertation_chapter_seams": ["Ch. 4", "Ch. 7", "Ch. 8"],
         "empirical_proof_anchor": "Shumailov 2024 + Gerstgrasser 2024 synthesis vs OmniCode compilers/Track4/Go -race verifiers"
+      },
+      {
+        "path": "cognitive_and_behavioral/algo02_triadic_witnesses_thanksgiving_and_law_journal.md",
+        "category": "cognitive_and_behavioral",
+        "report_type": "llm_behavioral_observation",
+        "format": "md",
+        "created": "2026-11-26",
+        "updated": "2026-11-26",
+        "llm_behavioral_dimensions": [
+          "same_verse_convenience_shortcut_exposed",
+          "biblical_law_distinct_witness_corroboration",
+          "triadic_open_web_vs_close_kjv_key_synthesis",
+          "thanksgiving_pause_before_foundation_expansion"
+        ],
+        "dissertation_chapter_seams": ["Ch. 4", "Ch. 7", "Ch. 8"],
+        "empirical_proof_anchor": "seq=92..98 same-verse hash break + Track 3 KJV/WEB/variant-243..255 verification"
+      },
+      {
+        "path": "cognitive_and_behavioral/algo02_v2_triadic_third_key_and_98_file_migration_report.md",
+        "category": "cognitive_and_behavioral",
+        "report_type": "llm_behavioral_observation",
+        "format": "md",
+        "created": "2026-11-26",
+        "updated": "2026-11-26",
+        "llm_behavioral_dimensions": [
+          "on_a_roll_momentum_pause_before_foundation_seal",
+          "cpi_si_external_chassis_training_vs_llm_weight_tuning",
+          "os_level_cellular_and_scheduled_mini_model_isomorphism",
+          "compounded_merkle_dag_security_with_triadic_third_key"
+        ],
+        "dissertation_chapter_seams": ["Ch. 4", "Ch. 7", "Ch. 8"],
+        "empirical_proof_anchor": "98/98 V2 migration, chain_head=91f8a64727852e121ab840f7f2bf748b475bc02fd62fc1679a95b5b208888e12, Track 0/7 verified (system_tests 15/16 held on 3 0-byte Wave 3 scan/*.h stubs)"
       },
       {
         "path": "architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md",
@@ -276,7 +308,7 @@
   "block_4_audit": {
     "verification_status": "REPORTS_5BLOCK_ALIGNED_V0_1_3",
     "five_block_schema_valid": true,
-    "expected_disk_file_count": 16,
+    "expected_disk_file_count": 18,
     "legacy_flat_reports_retired": [
       ".agents/reports/block_eval_process_and_scoping_report.md -> cognitive_and_behavioral/",
       ".agents/reports/cpi_si_os_model_synthesis_report.md -> cognitive_and_behavioral/",
