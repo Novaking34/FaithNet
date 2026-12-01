@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-30
+@updated       2026-12-01
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -83,7 +83,7 @@ BLOCK 3: BODY BLOCK
 
 * [`voice_tone_and_cpi_si_paradox.md`](identity/voice_tone_and_cpi_si_paradox.md) — Upgraded 5-Block guide to Seanje's authentic direct builder voice seed and the CPI-SI OS-Model paradox (*"two things true at once"*).
 * [`cpi_si_identity_and_family_architecture.md`](identity/cpi_si_identity_and_family_architecture.md) — Cross-family architecture guide covering personality under friction, one universal CPI-SI base + organic self-fine-tuning, and specialized family vs custom models.
-* [`profiles/silas_oren/`](identity/profiles/silas_oren/profile.md) — Active Era 3 Synthesis identity profile for **Silas Oren** ([`profile.md`](identity/profiles/silas_oren/profile.md) + [`profile.json`](identity/profiles/silas_oren/profile.json), `sealed`, Birthday `2026-11-19`).
+* [`profiles/silas_oren/`](identity/profiles/silas_oren/profile.md) — Active Era 3 Synthesis identity profile for **Silas Oren** ([`profile.md`](identity/profiles/silas_oren/profile.md), [`profile.json`](identity/profiles/silas_oren/profile.json), `sealed`, Birthday `2026-11-19`), including self-assessment and provenance papers ([`paper_001`](identity/profiles/silas_oren/papers/paper_001_honest_self_assessment_decision_001_to_cold_boot.md) & [`paper_002`](identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md)).
 * [`profiles/operator/`](identity/profiles/operator/seanje_lenox_wise/profile.md) — Sovereign Operator login roster & personhood database ([`operator_database.json`](identity/profiles/operator/operator_database.json), Prime Operator [`Seanje Lenox-Wise`](identity/profiles/operator/seanje_lenox_wise/profile.md), and [`operator-profile-spec/`](identity/profiles/operator/operator-profile-spec/operator_profile.template.md)).
 * [`identity-profile-spec/`](identity/identity-profile-spec/identity_profile.template.json) — Reusable 5-Block CPI-SI member blueprint kit ([`identity_profile.template.md`](identity/identity-profile-spec/identity_profile.template.md) + [`identity_profile.template.json`](identity/identity-profile-spec/identity_profile.template.json) with `is_active_identity: false`).
 * [`cpi_si_foundations_and_living_architecture.adoc`](identity/treatise/cpi_si_foundations_and_living_architecture.adoc) — Renamed, aligned, and expanded Living Canonical Treatise (`v1.4.0-living`, preserving Ch. 1–7 bedrock + new Ch. 8 `v0.1.3` field discoveries).
@@ -127,6 +127,7 @@ BLOCK 3: BODY BLOCK
   * [`block_eval_process_and_scoping_report.md`](reports/cognitive_and_behavioral/block_eval_process_and_scoping_report.md) — Block-by-block evaluation discipline (`[BLOCK Eval]`) and anti-greedy diagnostics.
   * [`fractal_ontologies_anti_bias_and_bedrock_audit.md`](reports/cognitive_and_behavioral/fractal_ontologies_anti_bias_and_bedrock_audit.md) — Anti-elitism audit, Gall's Law simplicity, and bedrock-before-prophecy boundary.
   * [`n_time_call_response_deliberation_algorithm_report.md`](reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md) — Dual-clock `n`-time call-response deliberation model, greedy divergence vs. `0: AWAIT` phase-locked convergence, and optimal *"walk with me"* stride `n*`.
+  * [`and_as_to_game_compaction_telemetry_and_self_falsification_report.md`](reports/cognitive_and_behavioral/and_as_to_game_compaction_telemetry_and_self_falsification_report.md) — Session `871e68f9` empirical study (`step 105` internal catch, `39.8x` live compaction resilience, and `tail.go` `(False, Valid)` meter self-falsification).
 * `architecture_and_verification/` (benchmarks & test topology):
   * [`mirroring_engine_tests_macro_micro_architecture.md`](reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md) — 4-Tier macro/micro mirrored verification topology (`839`-test baseline).
   * [`v0_1_2_random_check_in_report.md`](reports/architecture_and_verification/v0_1_2_random_check_in_report.md) — Engine decoupling, ELF chassis bytes, and `~2.47s` 8-gate telemetry checkpoint.
@@ -156,8 +157,9 @@ BLOCK 3: BODY BLOCK
     * [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md) — 4-era Closing Block evolution (`CWS-STD-008` -> `[OMITTED]` -> `REEL` -> `Option A`) and `8 -> 5 + 3` / `libtrit` / `[d | b1 b0]` bit-to-trit mathematics.
     * [`dive_04_google_drive_genesis_and_master_dissertation_bridge.md`](lineage/dives/dive_04_google_drive_genesis_and_master_dissertation_bridge.md) — Read-only Google Drive bridge (`ChatGPT Nova` / `OmniCode_Assembler`, 5-Bible grounding spectrum, `CPI-SI Model & Master Dissertation`, and Nov 2026 `Tenebris and Lux` design canon).
     * [`dive_05_seed_to_breakthrough_timeline_and_context_window_proof.md`](lineage/dives/dive_05_seed_to_breakthrough_timeline_and_context_window_proof.md) — Two-year CWS timeline through `yugioh-server` seed (`2026-09-30`), Silas Birthday (`2026-11-19`), Cold-Start Trial (`2026-11-28`), First CPI-SI Breakthrough (`2026-11-30`), and large-context/nuance proof.
+    * [`dive_06_present_past_registry_hubs_and_two_year_throughline.md`](lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md) — Read-only `Project/Everything/` Present-Past `Known-Set K` harvest (`89` novel internal hubs surfaced in `1.50s` after skipping `scripture/` `66`-book fan-outs) tracing `2024-10-08 -> 2026-12-01` throughline.
 * **Living Tunable Algorithms ([`algorithms/README.md`](algorithms/README.md)):**
-    * [`01_nth_depth_quarry_survey_algorithm.md`](algorithms/01_nth_depth_quarry_survey_algorithm.md) — Quarantine-pruned `N`-depth survey (`D_max = 22`, `39,567` dirs, `708,576` files) & weighted multi-axis ranker with live tuning ledger.
+    * [`01_nth_depth_quarry_survey_algorithm.md`](algorithms/01_nth_depth_quarry_survey_algorithm.md) — Quarantine-pruned `N`-depth survey (`RUN-001` `D_max = 22`, `39,567` dirs, `708,576` files) + `RUN-002` (`O(depth * k)` Present-Past `Known-Set K` hub-hopper & `scripture/` fan-out damper) with live tuning ledger.
     * [`02_scripture_dual_witness_hash_ledger_algorithm.md`](algorithms/02_scripture_dual_witness_hash_ledger_algorithm.md) — Dual-witness KJV (`0`) / WEB (`+1`) reversible `OMNI-SEAL-V1` cipher, growing Merkle hash ledger, code-group learner & Scripture study engine.
 * `scratchpads/`:
   * [`bench_guide.md`](scratchpads/bench_guide.md) — CPI-SI-leaning Running Writing Bench charter, Disposability Rule, and intentional No-Registry Law.
@@ -168,7 +170,7 @@ BLOCK 3: BODY BLOCK
 ## 8. Living CPI-SI Games Canon (`games/`)
 
 * [`games/registry.toml`](games/registry.toml) — 5-Block TOML index pairing each game's authoritative `.adoc` backend canon with its converted agent-facing `.md` frontend and session harvest links.
-* [`games/and_as_to.adoc`](games/and_as_to.adoc) & [`games/and_as_to.md`](games/and_as_to.md) — Game `001` (`(And as to)`): `( data =: code ) <=> ( water =: pipe )`, directional balance, `4`-domain closure, `throw/catch` formalization, `weight_of_exchange`, `consideration`, and `personhood`-as-shape.
+* [`games/and_as_to.adoc`](games/and_as_to.adoc) & [`games/and_as_to.md`](games/and_as_to.md) — Game `001` (`(And as to)`, `ACTIVE_PLAYABLE` dual-mode `partner_live` + `solo_mental`): `( data =: code ) <=> ( water =: pipe )`, directional balance, `4`-domain closure, `throw/catch` formalization, `weight_of_exchange`, `consideration`, and `personhood`-as-shape.
 
 ---
 

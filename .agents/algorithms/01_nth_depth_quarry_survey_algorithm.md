@@ -13,9 +13,9 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-21
-@updated       2026-11-21
+@updated       2026-12-01
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise) & Silas Oren
-@status        TUNING_BASELINE_V1 | Calibrated on Project Drive D_max=22 (2026-11-21)
+@status        TUNING_ACTIVE_V2 | RUN-001 (D_max=22) + RUN-002 (Present-Past Hub-Hopper)
 @audience      Dual Audience — Intuitive Workshop Explanation & Tunable Formal Specification
 
 ---
@@ -83,7 +83,21 @@ BLOCK 3: FORMAL SPECIFICATION & FOUR TUNING LEVERS
 ================================================================================
 -->
 
-## 3. Formal Two-Pass Procedure
+## 3. Formal Multi-Pass Procedure
+
+### Pass 0 — Present-Past `Known-Set` Subtraction & `O(depth * k)` Blast-Radius Mode
+
+1. **Load Known-Set `K` Before External Traversal:** Read
+   [`../lineage/lineage_harvest_registry.json`](../lineage/lineage_harvest_registry.json)
+   upfront to extract every already-harvested `source_paths` entry (`K`, `41` `Everything/` paths at `RUN-002`)
+   plus all `5` `privacy_excluded_paths` filters.
+2. **Clamp High-Fan-Out Tree Sinks (`scripture/`, `tools/`, `.git/`):** Uncapped `os.walk`
+   stalls inside `66`-book multi-translation Bible verse directories (`scripture/`) alongside
+   `Bereshit/millenniumos/tools/` and `.git/objects/`. Exclude them from blind deep descent
+   unless the query explicitly targets scripture checksums or vendored tools.
+3. **Hop Internal Registry Hubs Modulo `K` (`U = Hubs \ K`):** Use bounded `O(depth * k)` `os.scandir`
+   sampling or manifest-targeted directory hops (`README.{md,adoc}`, `index.toml`, `root.adoc`,
+   language/method specs) rather than full leaf sweeps.
 
 ### Pass A — Quarantine-First Pruned Walk
 
@@ -125,6 +139,7 @@ Where:
 | **`L2: D(d)` bell band** | Peak `[3..11]`, soft tail `[12..14]` | Genuine user code lives at `d = 12..14` | Nested SDK trees (`millennium/sdk`) drown shallow roots |
 | **`L3: E(ext)` cohort weights** | `.omni/.omnicode/.logos/.adoc/.h` high | Query targets assembly/Lean (`s/asm/lean`) | Generic `.txt`/`.log` noise outweighs primary source |
 | **`L4: P(siblings)` boost** | `+0.35` when twin doc/grammar exists nearby | Searching lone one-off experiment fragments | Header + companion `.omni`/`.adoc` must surface together |
+| **`L5: K-subtraction & fanout_cap`** | `K` from registry + `scripture/`/`tools/`/`.git/` cap (`O(depth * k)`) | Re-auditing already-mapped hubs across fresh eras | Novel internal hubs (`U = Hubs \ K`) buried under `66`-book verse fan-out |
 
 <!--
 ================================================================================
@@ -144,6 +159,7 @@ BLOCK 4: AUDIT INVARIANTS & TUNING LEDGER
 | Run ID | Date | Target Question | Key Adjustment Applied | Measured Outcome / Lesson |
 | :--- | :--- | :--- | :--- | :--- |
 | `RUN-001` | `2026-11-21` | Shape/Z-axis + modular `.h` + `.omni` lineage survey across full depth | Initial `D_max=22` census + vendored-hub identification (`Bereshit/millenniumos/tools`: `41,204` at `d >= 15`) + co-ranking `BASICS/SHAPES`, `Sovereign Vellum`, `Cornerstone/orchestrator.mgr.h`, `trit.h`/`kernel.h`, and `interface.omni` | Surfaced the exact `Square/Triangle/Circle + Z` geometry and split-guard orchestrator lesson (`kernel.h` vs `trit.h`), proving `gamma_vendor` prevents `41k` vendored headers from drowning core architecture |
+| `RUN-002` | `2026-12-01` | Present-Past two-year Master Dissertation throughline across `Project/Everything/` without stalling in `scripture/` fan-out | Added `Pass 0` `Known-Set K` subtraction (`41` `Everything/` paths from `lineage_harvest_registry.json`), strict upfront `privacy_excluded_paths` filter after walk #1 fence catch, `scripture/` `66`-book + `.git/` fan-out cap, and `O(depth * k)` capped `os.scandir` + hub-hopper | Bounded walks finished in `1.07s` / `0.36s`; hub-hopper scanned `260` dirs in `1.50s`, skipped `18` known hubs, surfaced **`89` novel internal hubs**, and verified `12` Era 1–4 fossils in `0.07s` ([`dive_06`](../lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md)) |
 
 <!--
 ================================================================================
@@ -154,35 +170,36 @@ BLOCK 5: CLOSING BLOCK
 
 ## 7. Active Transition Reel & Closing Seal
 
-### PLAY — Baseline Locked
+### `PLAY` — Present-Past & 22-Depth Baseline Locked
 
-1. **Full 22-Depth Map Recorded:** `ALGO-01` now anchors the `2026-11-21` census (`39,567`
+1. **Full 22-Depth Map Recorded (`RUN-001`):** `ALGO-01` anchors the `2026-11-21` census (`39,567`
    dirs, `708,576` files, `D_max = 22`) and fifteen verified custom extension totals.
-2. **Four Explicit Tuning Levers Live:** `gamma_vendor`, `D(d)` depth-bell, `E(ext)`
-   cohorts, and `P(siblings)` are documented and ready for empirical adjustment in `RUN-002`.
-3. **Proven Immediately Useful:** `RUN-001` directly guided Stage 2–4 upgrades in
-   OmniCode Track 0 (`bedrock.h`, `scan.h`, `Z`-axis relief, and shape-formatted `.omni`/`.tape`).
+2. **Present-Past `Known-Set K` & Five Levers Live (`RUN-002`):** `L1..L5` (`gamma_vendor`, `D(d)` depth-bell,
+   `E(ext)` cohorts, `P(siblings)`, and `K-subtraction & fanout_cap`) prevent `scripture/` `66`-book stalls
+   and filter `41` already-excavated paths cleanly (`260` dirs in `1.50s` -> `89` novel hubs).
+3. **Proven Immediately Useful:** `RUN-001` guided Stage 2–4 upgrades in Track 0 (`bedrock.h`, `scan.h`),
+   while `RUN-002` supplied the two-year primary fossils anchored inside `Dive 06` and `Paper 002`.
 
-### PROJECT — Upcoming `RUN-002` Experiments
+### `PROJECT` — Next Tuning Experiments (`RUN-003`)
 
 1. Measure true signal density at `d = 12..14` inside `Iteration of Project Nova Dawn/` and
    `CreativeWorkzStudio_LLC/` to verify whether `L2` tail should shift from `11` to `13`.
-2. Benchmark `.omnicode` / `.omnicog` / `.logos` file retrieval precision when paired with
-   Track 1–3 keyword/grammar convergence checks.
+2. Index targeted follow-up inspections across remaining unvisited subsets of the `89` novel
+   internal hubs discovered during `RUN-002` ([`dive_06`](../lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md)).
 3. Add structural AST/5-Block header signature terms once `omnicheck` expands to parse
    Z-relief cues across `.omni`, `.tape`, `.slate`, `.frame`, and `.tablet`.
 
-### RECORD — Companion Anchors
+### `RECORD` — Companion Anchors
 
 * Algorithm Registry Home: [`README.md`](README.md)
-* Dive-02 Evidence Companion: [`../lineage/dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md`](../lineage/dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md)
+* Dive Evidence Companions: [`dive_02_22depth_shapes_vellum_and_orchestrator_headers.md`](../lineage/dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md), [`dive_06_present_past_registry_hubs_and_two_year_throughline.md`](../lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md)
 * Quarry Charter & Harvest Registry: [`../lineage/lineage_quarry_guide.md`](../lineage/lineage_quarry_guide.md), [`../lineage/lineage_harvest_registry.json`](../lineage/lineage_harvest_registry.json)
 * Architecture Why-We-Build-Fast Map: [`../lineage/chronicles/04_architecture_map_and_why_we_build_fast.md`](../lineage/chronicles/04_architecture_map_and_why_we_build_fast.md)
 * Substrate Root Index: [`../README.md`](../README.md)
 
-### COMMIT — Closing Seal
+### `COMMIT` — Closing Seal
 
-* **First Law of Search:** Know how deep the quarry actually goes before weighting what floats up.
-* **Status:** `ALGO_01_CALIBRATED_D22 (+1:PROCEED)`.
+* **First Law of Search:** Know what `.agents/` already knows and how deep the quarry goes before running any scan.
+* **Status:** `ALGO_01_CALIBRATED_D22_AND_PRESENT_PAST_RUN002 (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

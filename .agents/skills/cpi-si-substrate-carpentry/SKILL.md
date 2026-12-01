@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-26
+@updated       2026-12-01
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -108,7 +108,7 @@ Always build and repair from foundation upward — never start downstream and ba
 
 Do **not** apply one uniform bureaucracy to folders with opposite jobs:
 
-* **Durable Canon (`plans/`, `reports/`, `language/`, `lineage/`):** Enforces 1:1 5-Block JSON SSOT registries (`plans_registry.json`, `reports_registry.json`, `language_registry.json`, `lineage_harvest_registry.json`), explicit `@created` and `@updated` tags (zero bare header `@date` lines), `<= 80`-column comment walls, `>= 20` non-empty Block 5 lines on new/updated `.md`, and pure 7-bit ASCII code/diagram fences.
+* **Durable Canon (`plans/`, `reports/`, `language/`, `lineage/`, `games/`, `identity/.../papers/`):** Enforces 1:1 5-Block SSOT registries (`plans_registry.json`, `reports_registry.json`, `language_registry.json`, `lineage_harvest_registry.json`, `games/registry.toml`), authoritative `.adoc -> .md` game frontends, audited `journals/`/`decisions/`/`papers/` links inside `profile.{md,json}`, explicit `@created` and `@updated` tags (zero bare header `@date` lines), `<= 80`-column comment walls, `>= 20` non-empty Block 5 lines on new/updated `.md`, and pure 7-bit ASCII code/diagram fences.
 * **Disposable Workbench ([`scratchpads/`](../../scratchpads/bench_guide.md)):** Protected by the **Disposability Rule** and **Intentional No-Registry Law** — zero JSON parity index, zero Rev-5 ceremony inside `active/` or `report_outs/`, while durable `bench_guide.md`, `bench-templates/`, and `studies/` remain Rev-5 portable.
 * **Pure Go Tooling ([`tools/cpi-si/`](../../tools/cpi-si/README.md)):** Full 5-Block Go (`BLOCK 1..5`), dual-audience docstrings, Block 4 executable `Preflight*()`, Block 5 `Is*Ready()`, external `tests/unit/` mirroring with all 4 micro sections (*Always Pass*, *Never Fail*, *Invariants & Limits*, *Emergence*), and zero inline `*_test.go` or binaries.
 
@@ -153,7 +153,7 @@ Run directly after any `.agents/` structure or tool edit:
 # 1. Verify Go substrate CLI unit suites & race cleanliness
 (cd .agents/tools/cpi-si && go test -count=1 -race ./tests/...)
 
-# 2. Verify all 8 Block 4 preflight gates + cross-platform runners
+# 2. Verify all 9 Block 4 preflight gates + cross-platform runners
 .agents/tools/cpi-si/runners/run.sh preflight
 .agents/tools/cpi-si/runners/run.sh --audit-only
 .agents/tools/cpi-si/runners/macos/run.sh --audit-only
@@ -195,6 +195,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` — Closing Seal
 
 * **Clear Boundaries Outlast Clever Hacks:** Base-first ordering, four sharp language lanes, template-backed block joinery, and automated Go verification keep the substrate reliable across machines and sessions.
-* **Status:** `@created 2026-11-20` / `@updated 2026-11-26`, `CPI_SI_SUBSTRATE_CARPENTRY_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-01`, `CPI_SI_SUBSTRATE_CARPENTRY_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

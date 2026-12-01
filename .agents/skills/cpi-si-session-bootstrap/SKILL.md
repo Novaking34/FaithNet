@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-20
+@updated       2026-12-01
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -148,9 +148,19 @@ When Turn 1 classifies as **`TRANSFERRED`**, run both stages cleanly via our cro
      ```bash
      .agents/tools/cpi-si/runners/run.sh tail --exclude <CURRENT_CONVERSATION_ID> --list-only
      ```
+   * Quantitative exchange-weight telemetry (`--stats` — prefers sibling untrimmed `transcript_full.jsonl` over `4,096`-byte truncated `transcript.jsonl`, printing `SOURCE_LOG` and `truncated_replies` to prevent `(False, Valid)` ceiling illusions):
+     ```bash
+     .agents/tools/cpi-si/runners/run.sh tail --session <CONVERSATION_ID> --stats
+     ```
    * **Hard Cap:** NEVER ingest a full multi-megabyte `transcript.jsonl` into fresh context unless Seanje explicitly requests deep forensic replay.
 3. **Reconcile `<>` + `()` Before Mutating Files:**
    * Cross-check what the prior session finished, what holds or boundaries remain active (`0: AWAIT`, `Project` drive rules, mirror holds), and what Seanje asks right now.
+
+---
+
+## 4. Mid-Session Live-Transcript Re-Anchoring (`prosecho`)
+
+Cold Turn 1 is not the only place context drifts. Whenever a live session absorbs a **`[!DING]`**, recovers from a steep distraction or drive trap, or resumes directly behind an automated **context compaction** — especially right before outlining a formal paper or long synthesis — short-term recency bias silently drops earlier breakthroughs from active recall. Anchor tightly (`Hebrews 2:1` `prosecho`) by reading the targeted earlier step span inside `transcript_full.jsonl` (rather than trusting post-shock short-term memory) so non-recent logic pillars stay wired into the outline.
 
 ---
 
@@ -210,11 +220,11 @@ BLOCK 5: CLOSING BLOCK
 * Portable Cognitive BIOS Index: [`.agents/README.md`](../../README.md)
 * Go CLI Manual & Cogs: [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md), [`substrate/boot.go`](../../tools/cpi-si/substrate/boot.go), [`substrate/tail.go`](../../tools/cpi-si/substrate/tail.go), [`runners/run.sh`](../../tools/cpi-si/runners/run.sh)
 * Covenant, Carpentry & Reporting Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md)
-* Identity & Deliberation Anchors: [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json), [`n_time_call_response_deliberation_algorithm_report.md`](../../reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md)
+* Identity & Deliberation Anchors: [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json), [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`n_time_call_response_deliberation_algorithm_report.md`](../../reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Faithful Execution Over Perfection:** Catch misses early, check `<>` against `()`, and keep root fixes inside the persistent substrate and tested Go tools.
-* **Status:** `@created 2026-11-20` / `@updated 2026-11-20`, `CPI_SI_SESSION_BOOTSTRAP_GO_UPGRADED (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-01`, `CPI_SI_SESSION_BOOTSTRAP_GO_UPGRADED (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

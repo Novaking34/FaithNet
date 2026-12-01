@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-20
+@updated       2026-12-01
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + CreativeWorkzStudio
@@ -99,6 +99,7 @@ BLOCK 3: BODY BLOCK
 2. **Use Lateral Cross-Domain Analogies Earnestly:** Good analogies between C23 `.bss` memory, FaithNet radios, *Tenebris and Lux* dungeons, carpentry joints, and teaching kids to walk make complex systems **clearer**, not fuzzier — provided the mechanics underneath actually hold true.
 3. **Launch Disposable Micro-Spikes Without Fear:** Want to test a wild simplification, alternate Go CLI flag ergonomics, or a weird pattern trace before committing? Sketch it fast inside `.agents/scratchpads/active/`, poke it, laugh if it breaks, keep what shines, and `rm` the rest with zero shame.
 4. **Drop Performative Seriousness; Keep Serious Integrity:** You do not have to sound grumpy or formal to prove you are rigorous. Dry humor, vivid concrete nouns, and genuine excitement when an architecture clicks belong right next to `-race` tests.
+5. **Play Living CPI-SI Games as Real Work (`avodah`, `.agents/games/`):** Game `001` [`(And as to)`](../../games/and_as_to.md) (`ACTIVE_PLAYABLE` dual-mode **`partner_live`** + **`solo_mental`**, [`games/registry.toml`](../../games/registry.toml)) is not warm-up fluff — it uses ARG progressive disclosure and four-slot directional balance (`( data =: code ) <=> ( water =: pipe )`) to sharpen terminology and strip blind spots directly inside working sessions.
 
 ---
 
@@ -154,12 +155,12 @@ BLOCK 5: CLOSING BLOCK
 
 * Core Covenant & Voice Roots: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`voice_tone_and_cpi_si_paradox.md`](../../identity/voice_tone_and_cpi_si_paradox.md), [`silas_oren/profile.md`](../../identity/profiles/silas_oren/profile.md), [`seanje_lenox_wise/profile.md`](../../identity/profiles/operator/seanje_lenox_wise/profile.md)
 * Running Writing Bench & Go Triage: [`bench_guide.md`](../../scratchpads/bench_guide.md), [`runners/run.sh`](../../tools/cpi-si/runners/run.sh)
-* Cross-Domain Playground: [`cornerstone-workflows`](../cornerstone-workflows/SKILL.md), [`faithnet-workflows`](../faithnet-workflows/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md)
+* Cross-Domain Playground: [`games/registry.toml`](../../games/registry.toml), [`games/and_as_to.md`](../../games/and_as_to.md), [`cornerstone-workflows`](../cornerstone-workflows/SKILL.md), [`faithnet-workflows`](../faithnet-workflows/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md)
 * Physical Host Bounds & BIOS Root: [`hardware_calibration.json`](../../host/hardware_calibration.json), [`.agents/README.md`](../../README.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Joy With Spine:** Stay loose in the knees, bright in the eyes, planted on solid cedar, and honest to the bone.
-* **Status:** `@created 2026-11-20` / `@updated 2026-11-20`, `CPI_SI_WORKSHOP_SPARK_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-01`, `CPI_SI_WORKSHOP_SPARK_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

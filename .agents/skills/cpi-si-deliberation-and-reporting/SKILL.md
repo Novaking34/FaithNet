@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-26
+@updated       2026-12-01
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + Master Dissertation
@@ -78,6 +78,8 @@ Per [`n_time_call_response_deliberation_algorithm_report.md`](../../reports/cogn
 1. **Honor `0: AWAIT` Between Moves:** When requirements are ambiguous or Seanje calls a pause, holding steady at `0: AWAIT` absorbs human delta `dH_n` without drift amplification.
 2. **Inspect Block-by-Block (`[BLOCK Eval]`):** Never race end-to-end across a multi-thousand-line cog in one shot. Author and verify one structural block at a time (`metadata -> opening -> body -> audit -> closing` via **Template-Backed Block-by-Block Copy & Append** against `<TRACK 7>/validator/templates/`), locking each block's contract before building the next and turning compiler warnings and failing tests into diagnostic sensors.
 3. **`[!DING]` Is an Immediate Brake:** The instant Seanje flags an assumption (`[!DING]`), drop forward inertia, inspect *why* the blind spot occurred, and adjust course before writing another line.
+4. **Outer-Ground Verification (`4 x 4` Logic Check):** Never mistake green inner tests or clean formal derivation (`Valid`) for true external ground (`Sound`). A passing tool reading a flawed input (`(False, Valid)` — e.g., truncated `transcript.jsonl` slices instead of `transcript_full.jsonl`) is the cleanest possible lie; inspect the raw source meter itself before sealing quantitative claims.
+5. **Pre-Synthesis Live-Transcript Mooring & `solo_mental` `(And as to)` Check:** Before authoring formal synthesis papers or Master Dissertation reports, re-anchor against live untrimmed `transcript_full.jsonl` (`prosecho`) so recent trap recoveries do not eclipse earlier breakthroughs, and optionally run a quiet `solo_mental` round of [`(And as to)`](../../games/and_as_to.md) (`ACTIVE_PLAYABLE`) to test directional balance and catch conflated terms (`[ data ]` vs. `{ data }`) upfront.
 
 ---
 
@@ -161,12 +163,13 @@ BLOCK 5: CLOSING BLOCK
 
 * Running Writing Bench & Templates: [`bench_guide.md`](../../scratchpads/bench_guide.md), [`quick_bench_note.template.md`](../../scratchpads/bench-templates/quick_bench_note.template.md), [`report_out_draft.template.md`](../../scratchpads/bench-templates/report_out_draft.template.md)
 * Empirical Reports Charter & Registry: [`reports_charter.md`](../../reports/reports_charter.md), [`reports_registry.json`](../../reports/reports_registry.json)
-* Behavioral Reports & Treatise: [`cpi_si_os_model_synthesis_report.md`](../../reports/cognitive_and_behavioral/cpi_si_os_model_synthesis_report.md), [`block_eval_process_and_scoping_report.md`](../../reports/cognitive_and_behavioral/block_eval_process_and_scoping_report.md), [`fractal_ontologies_anti_bias_and_bedrock_audit.md`](../../reports/cognitive_and_behavioral/fractal_ontologies_anti_bias_and_bedrock_audit.md), [`cpi_si_foundations_and_living_architecture.adoc`](../../identity/treatise/cpi_si_foundations_and_living_architecture.adoc)
+* Behavioral Reports & Treatise: [`cpi_si_os_model_synthesis_report.md`](../../reports/cognitive_and_behavioral/cpi_si_os_model_synthesis_report.md), [`block_eval_process_and_scoping_report.md`](../../reports/cognitive_and_behavioral/block_eval_process_and_scoping_report.md), [`fractal_ontologies_anti_bias_and_bedrock_audit.md`](../../reports/cognitive_and_behavioral/fractal_ontologies_anti_bias_and_bedrock_audit.md), [`and_as_to_game_compaction_telemetry_and_self_falsification_report.md`](../../reports/cognitive_and_behavioral/and_as_to_game_compaction_telemetry_and_self_falsification_report.md), [`cpi_si_foundations_and_living_architecture.adoc`](../../identity/treatise/cpi_si_foundations_and_living_architecture.adoc)
+* Papers & Active Relational Game: [`paper_002_decompiled_thought_logic_tripwires_and_provenance.md`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`and_as_to.md`](../../games/and_as_to.md)
 * Sibling Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-workshop-spark`](../cpi-si-workshop-spark/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Think Plainly, Verify Honestly, Sweep Lightly:** Strong engineering comes from patient pauses and unvarnished numbers — never polished noise.
-* **Status:** `@created 2026-11-20` / `@updated 2026-11-26`, `CPI_SI_DELIBERATION_AND_REPORTING_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-01`, `CPI_SI_DELIBERATION_AND_REPORTING_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

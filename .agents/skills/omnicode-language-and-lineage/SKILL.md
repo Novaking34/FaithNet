@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-26
+@updated       2026-12-01
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Language Stack + Active Provenance Quarry (lineage/)
@@ -122,6 +122,7 @@ Per [`lineage_quarry_guide.md`](../../lineage/lineage_quarry_guide.md) and [`lin
 1. **Check Hold Boundaries FIRST:** Never read or access `/run/media/professorseanex/Project` when Seanje places a working-hours hold or external-drive restriction. Verify `.agents/lineage/` locally first before touching external archives.
 2. **4-State Harvest Workflow (When Cleared):** Classify archive strata (`Raw` -> `Quarrying` -> `Harvested` -> `Retained_With_Provenance`), logging dives via [`project_dive_note.template.md`](../../lineage/dives/project_dive_note.template.md) and citing primary files with exact line ranges (`L...`) as in [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md).
 3. **Strict Read-Only & Privacy Quarantine:** Never write onto external drives during quarry dives, and strictly redact or isolate private personal names, family references, and credentials listed inside `lineage_harvest_registry.json` privacy exclusions.
+4. **Present-Past `Known-Set` Subtraction & `O(depth * k)` Blast-Radius Discipline (`ALGO-01 RUN-002`):** Always read [`lineage_harvest_registry.json`](../../lineage/lineage_harvest_registry.json) *before* probing external archives to load already-excavated paths (`Known-Set K`) and all `privacy_excluded_paths` filters upfront. Never fire uncapped `os.walk` across deep trees where high-fan-out sinks (`scripture/` `66`-book multi-translation verse trees, `millenniumos/tools/`, `.git/`) stall traversal; hop novel internal registry/doc hubs (`U = Hubs \ K`) using bounded `O(depth * k)` scans ([`01_nth_depth_quarry_survey_algorithm.md`](../../algorithms/01_nth_depth_quarry_survey_algorithm.md)).
 
 ---
 
@@ -169,12 +170,12 @@ BLOCK 5: CLOSING BLOCK
 
 * Living Grammar Governance: [`language_living_charter.md`](../../language/language_living_charter.md), [`language_registry.json`](../../language/language_registry.json), [`quarantine_and_change_ledger.md`](../../language/evolution/quarantine_and_change_ledger.md), [`language_change_proposal.template.md`](../../language/evolution/language_change_proposal.template.md)
 * Reference Floor & Rosettas: [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`KEYWORD.md`](../../language/reference/KEYWORD.md), [`manifest_omni_translation_scratchpad.md`](../../scratchpads/studies/manifest_omni_translation_scratchpad.md)
-* Active Provenance Quarry: [`lineage_quarry_guide.md`](../../lineage/lineage_quarry_guide.md), [`lineage_harvest_registry.json`](../../lineage/lineage_harvest_registry.json), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md), [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md), [`03_omnicode_abstraction_stack_assembly_to_prose.md`](../../lineage/proofs_and_bridges/03_omnicode_abstraction_stack_assembly_to_prose.md)
+* Active Provenance Quarry: [`lineage_quarry_guide.md`](../../lineage/lineage_quarry_guide.md), [`lineage_harvest_registry.json`](../../lineage/lineage_harvest_registry.json), [`01_nth_depth_quarry_survey_algorithm.md`](../../algorithms/01_nth_depth_quarry_survey_algorithm.md), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md), [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md), [`dive_06_present_past_registry_hubs_and_two_year_throughline.md`](../../lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md), [`03_omnicode_abstraction_stack_assembly_to_prose.md`](../../lineage/proofs_and_bridges/03_omnicode_abstraction_stack_assembly_to_prose.md)
 * Domain Workflows Compass: [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Roots Deep, Leaves Agile:** Bedrock stays solid, new ideas trial cleanly in quarantine, and two years of hard-won heritage remain one click away.
-* **Status:** `@created 2026-11-20` / `@updated 2026-11-26`, `OMNICODE_LANGUAGE_AND_LINEAGE_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-01`, `OMNICODE_LANGUAGE_AND_LINEAGE_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->
