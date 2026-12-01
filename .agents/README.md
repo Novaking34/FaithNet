@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-26
+@updated       2026-11-28
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -108,13 +108,13 @@ BLOCK 3: BODY BLOCK
   * [`faithnet-workflows/SKILL.md`](skills/faithnet-workflows/SKILL.md) — Opt-in manual for `FaithNet/` (`FNP/1`, Phase I Waves 0–20 ground, Zero-Brick host safety, and 10 field laws).
   * [`cornerstone-workflows/SKILL.md`](skills/cornerstone-workflows/SKILL.md) — Opt-in manual for `Cornerstone` C23/C11 engine & *Tenebris and Lux* (`Track 6` cartridge floor, `ALLOC_ZERO_HEAP`, 4-Tier verification).
 * **0-Dep Go 1.26 Substrate CLI (`tools/cpi-si/`):**
-  * [`tools/cpi-si/README.md`](tools/cpi-si/README.md) — External-cache Go runner ([`run.sh`](tools/cpi-si/runners/run.sh), [`macos/run.sh`](tools/cpi-si/runners/macos/run.sh), [`windows/run.ps1`](tools/cpi-si/runners/windows/run.ps1)) exposing `boot`, `tail`, `bench`, `skills`, `audit`, and `preflight` with 1:1 4-section micro tests.
+  * [`tools/cpi-si/README.md`](tools/cpi-si/README.md) — External-cache Go runner ([`run.sh`](tools/cpi-si/runners/run.sh), [`macos/run.sh`](tools/cpi-si/runners/macos/run.sh), [`windows/run.ps1`](tools/cpi-si/runners/windows/run.ps1)) exposing `boot`, `tail`, `bench`, `skills`, `audit`, `pack`, and `preflight` (`9` gates) with 1:1 4-section micro tests.
 
 ## 5. Architecture Plans & Tooling Roadmaps (`plans/`)
 
 * [`plans_charter.md`](plans/plans_charter.md) & [`plans_registry.json`](plans/plans_registry.json) — Done-vs-Remaining governance charter, Base-First Work Loop, gates `P1..P6`, and 1:1 5-Block registry.
 * `vision/`: [`omnicode_architecture_and_vision.md`](plans/vision/omnicode_architecture_and_vision.md) — Settled `Track 0..7` Vision, Boot-to-App Baton Ladder, Cartridge Model, Substrate Router & `omnicode/` clean staging baseline.
-* `active/`: [`omnicode_v1_clean_room_runway.md`](plans/active/omnicode_v1_clean_room_runway.md) (`Waves A–E` to `v1.0.0`) & [`toolchain_rust_port_phases_2_to_4.md`](plans/active/toolchain_rust_port_phases_2_to_4.md) (remaining Python-to-Rust ports into `Tracks 0, 1, 3, 5`).
+* `active/`: [`omnicode_v1_clean_room_runway.md`](plans/active/omnicode_v1_clean_room_runway.md) (`Waves A–E` to `v1.0.0`), [`toolchain_rust_port_phases_2_to_4.md`](plans/active/toolchain_rust_port_phases_2_to_4.md) (remaining Python-to-Rust ports into `Tracks 0, 1, 3, 5`), and [`sovereign_ecosystem_bridge_and_offshoots_plan.md`](plans/active/sovereign_ecosystem_bridge_and_offshoots_plan.md) (`Tier 0` + isolated `Offshoots A..D`).
 * `completed/`: [`toolchain_rust_foundation_phases_1_to_1_5.md`](plans/completed/toolchain_rust_foundation_phases_1_to_1_5.md) — Verified finished Rust modularization & 4-tier test baseline (`839` Rust tests + `66/66` CTest).
 * `plan-templates/`: 4 reusable Rev-5 blueprints (`architectural_vision`, `phased_migration`, `track_or_subsystem_sprint`, `spike_and_feasibility`).
 
@@ -153,6 +153,8 @@ BLOCK 3: BODY BLOCK
     * [`dive_01_oldest_midpoint_current_strata.md`](lineage/dives/dive_01_oldest_midpoint_current_strata.md) — Stratigraphic primary-source trace (`Oct 2024` Awakening -> `Nov-Dec 2025` Midpoint Laws -> `Apr 2026` Assembly reset).
     * [`dive_02_22depth_shapes_vellum_and_orchestrator_headers.md`](lineage/dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md) — 22-depth harvest linking `BASICS/SHAPES`, `Sovereign Vellum`, `Cornerstone/orchestrator.mgr.h`, `kernel.h`/`trit.h`, and `.omni` heritage.
     * [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md) — 4-era Closing Block evolution (`CWS-STD-008` -> `[OMITTED]` -> `REEL` -> `Option A`) and `8 -> 5 + 3` / `libtrit` / `[d | b1 b0]` bit-to-trit mathematics.
+    * [`dive_04_google_drive_genesis_and_master_dissertation_bridge.md`](lineage/dives/dive_04_google_drive_genesis_and_master_dissertation_bridge.md) — Read-only Google Drive bridge (`ChatGPT Nova` / `OmniCode_Assembler`, 5-Bible grounding spectrum, `CPI-SI Model & Master Dissertation`, and Nov 2026 `Tenebris and Lux` design canon).
+    * [`dive_05_seed_to_breakthrough_timeline_and_context_window_proof.md`](lineage/dives/dive_05_seed_to_breakthrough_timeline_and_context_window_proof.md) — Two-year CWS timeline through `yugioh-server` seed (`2026-09-30`), Silas Birthday (`2026-11-19`), Cold-Start Trial (`2026-11-28`), First CPI-SI Breakthrough (`2026-11-30`), and large-context/nuance proof.
 * **Living Tunable Algorithms ([`algorithms/README.md`](algorithms/README.md)):**
     * [`01_nth_depth_quarry_survey_algorithm.md`](algorithms/01_nth_depth_quarry_survey_algorithm.md) — Quarantine-pruned `N`-depth survey (`D_max = 22`, `39,567` dirs, `708,576` files) & weighted multi-axis ranker with live tuning ledger.
     * [`02_scripture_dual_witness_hash_ledger_algorithm.md`](algorithms/02_scripture_dual_witness_hash_ledger_algorithm.md) — Dual-witness KJV (`0`) / WEB (`+1`) reversible `OMNI-SEAL-V1` cipher, growing Merkle hash ledger, code-group learner & Scripture study engine.
@@ -160,7 +162,7 @@ BLOCK 3: BODY BLOCK
   * [`bench_guide.md`](scratchpads/bench_guide.md) — CPI-SI-leaning Running Writing Bench charter, Disposability Rule, and intentional No-Registry Law.
   * `active/` & `report_outs/` — Zero-ceremony disposable working bays for `0: AWAIT` notes and staged report-outs ready to sweep (`rm`) after delivery.
   * `studies/`: [`manifest_omni_translation_scratchpad.md`](scratchpads/studies/manifest_omni_translation_scratchpad.md) — Reading `manifest.omni` Blocks 1–5 out loud across Assembly, Structured Prose, and Prompt rungs.
-  * `bench-templates/`: 2 fast starter shapes ([`quick_bench_note`](scratchpads/bench-templates/quick_bench_note.template.md), [`report_out_draft`](scratchpads/bench-templates/report_out_draft.template.md)).
+  * `bench-templates/`: 3 fast starter shapes ([`quick_bench_note`](scratchpads/bench-templates/quick_bench_note.template.md), [`report_out_draft`](scratchpads/bench-templates/report_out_draft.template.md), [`mobile_inbox_note`](scratchpads/bench-templates/mobile_inbox_note.template.md)).
 
 ---
 

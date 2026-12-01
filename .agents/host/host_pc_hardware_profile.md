@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-25
+@updated       2026-11-28
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        Inspiron-16-5640 (Ubuntu 26.04.1 LTS / Linux 7.0.0 / Wayland)
@@ -161,7 +161,7 @@ Every component below pairs plain-English meaning with verified live Linux probe
 - **External Archive (`sda`):** `CT2000X9SSD9` (`Crucial X9 SSD`, `1.8T` USB) -> read-only quarry at `/run/media/professorseanex/Project`.
 - **Journal & Guardrails:** `systemd-journald` capped (`SystemMaxUse=500M`, `MaxRetentionSec=1month`, `164.2M` current), `earlyoom` active, `fs.inotify.max_user_watches=524288`.
 
-#### D. Installed Build, Math, Ontology & AI Toolchains (`2026-11-25`)
+#### D. Installed Build, Math, Ontology & AI Toolchains (`2026-11-28`)
 
 | Toolchain | Verified Live Version | Primary OmniCode Track Seam |
 | :--- | :--- | :--- |
@@ -175,8 +175,10 @@ Every component below pairs plain-English meaning with verified live Linux probe
 | **`dot` / `rdflib` / `networkx` / `rapper`** | `Graphviz 14.1.2`, `rdflib 7.4.0`, `networkx 3.2.1`, `rapper 2.0.16` | Ontology graphs, RDF/Turtle validation & Track dependency maps |
 | **`asciidoctor` / `typst` / `pandoc`** | `Asciidoctor 2.0.26`, `Typst 0.15.1`, `Pandoc 3.7.0.2` | Track 7 Track Books, documentation & dissertation publishing |
 | **`hyperfine` / `tokei` / `btop` / `delta` / `bat` / `fd` / `yq`** | `hyperfine 1.19.0`, `tokei 13.0.0`, `btop 1.4.6`, `delta 0.18.2`, `bat 0.25.0`, `fdfind 10.3.0`, `yq 3.4.3` | Benchmarking, code telemetry, resource monitoring & structured CLI inspection |
+| **`cloudflared` / `node` / `npm` / `gh`** | `cloudflared 2026.9.3`, `node v22.23.3`, `npm 12.2.1`, `gh 2.46.0` | Zero-Trust offshoot companion tunneling, PWA tooling & GitHub workflows |
+| **`android` CLI & lean SDK** | `android 1.1.16919734` (`~/.local/bin/android`), `adb 37.0.3`, `~/Android/Sdk` (`338M`: `platform-tools`, `build-tools/37.0.0`, `platforms/android-37.0`, `/dev/kvm` RW) | Offshoot B Android Compose builds & local emulator debugging |
 | **`python3` / `docker`** | `Python 3.14.4`, `Docker 29.10.1` | Non-load-bearing math/ontology scratch & container sandboxes |
-| **`ollama` / `antigravity-ide` / `agy`** | `ollama 0.40.8`, `Antigravity IDE 2.8.0` (`1.107.0`), `agy 1.5.17` | Local `0.5b..7b` inference + auto-updated IDE (`antigravity-ide-updater.timer`) |
+| **`ollama` / `antigravity-ide` / `agy`** | `ollama 0.40.8`, `Antigravity IDE 2.8.0` (`1.107.0`), `agy 1.5.17` | Local `0.5b..7b` inference (`8` pulled models: `qwen2.5-coder:{0.5b,1.5b,3b,7b}`, `omnicode-fast-1.5b`, `omnicode-polymath`, `omnicode-architect-7b`, `cornerstone-coder`) + plugins (`gemini-api`, `android-cli-plugin`, all `6` Google Workspace CLIs connected; `gcloud` awaiting install) |
 | **`zsh` (Default Shell)** | `zsh 5.9 (x86_64-ubuntu-linux-gnu)` (`/usr/bin/zsh`, `bash` retained) | Interactive shells with shared `~/.cargo/bin`, `~/.elan/bin`, `~/.juliaup/bin`, `~/.local/bin` |
 
 </details>

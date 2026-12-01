@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-11-28
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -62,8 +62,8 @@ func TestCLIUnit_Sec1_HelpVersionAndPreflight(t *testing.T) {
 		t.Fatalf("[SEC 1] version failed: code=%d out=%s", code, out.String())
 	}
 	out.Reset()
-	if code := substrate.RunCLI([]string{"preflight"}, &out, &errBuf); code != substrate.ExitOK || !strings.Contains(out.String(), "8/8 Block 4 gates passed") {
-		t.Fatalf("[SEC 1] preflight expected 8/8 PASS, got code=%d out=\n%s", code, out.String())
+	if code := substrate.RunCLI([]string{"preflight"}, &out, &errBuf); code != substrate.ExitOK || !strings.Contains(out.String(), "9/9 Block 4 gates passed") {
+		t.Fatalf("[SEC 1] preflight expected 9/9 PASS, got code=%d out=\n%s", code, out.String())
 	}
 }
 
@@ -102,6 +102,10 @@ func TestCLIUnit_Sec4_CleanSandboxCommandsPreflightAndReadiness(t *testing.T) {
 			t.Fatalf("[SEC 4] verb %q failed code=%d stdout=%s stderr=%s", verb, code, out.String(), errBuf.String())
 		}
 	}
+	var packOut, packErr bytes.Buffer
+	if code := substrate.RunCLI([]string{"pack", "--agents-dir", agents, "--out", t.TempDir()}, &packOut, &packErr); code != substrate.ExitOK || !strings.Contains(packOut.String(), "CPI_SI_KNOWLEDGE_PACK_OK") {
+		t.Fatalf("[SEC 4] verb \"pack\" failed code=%d stdout=%s stderr=%s", code, packOut.String(), packErr.String())
+	}
 	common.AssertCheckPass(t, substrate.PreflightCLI(), "PreflightCLI")
 	if !substrate.IsCLIReady() {
 		t.Fatalf("[SEC 4] IsCLIReady returned false")
@@ -113,7 +117,7 @@ func TestCLIUnit_Sec4_CleanSandboxCommandsPreflightAndReadiness(t *testing.T) {
 // =============================================================================
 
 func TestCLIUnit_Block4_SuiteSummaryAudit(t *testing.T) {
-	t.Logf("%s: 8/8 preflight runner, exit codes (0/1/2) & sandbox verbs verified.", cliUnitSuiteName)
+	t.Logf("%s: 9/9 preflight runner, exit codes (0/1/2) & sandbox verbs incl. pack verified.", cliUnitSuiteName)
 }
 
 // =============================================================================

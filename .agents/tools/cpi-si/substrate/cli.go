@@ -10,14 +10,14 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-11-28
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
-// @role          Dispatch boot|tail|bench|skills|audit|preflight|version|help
+// @role          Dispatch boot|tail|bench|skills|audit|pack|preflight|version
 // @maturity      Rev 5 Operational Baseline | Wave A Tools Alignment
 // @chassis       zero-external-deps | Pure stdlib flag.ContinueOnError router
-// @scale         O(1) subcommand dispatch + 8-gate preflight orchestration
+// @scale         O(1) subcommand dispatch + 9-gate preflight orchestration
 // @seams         in: all substrate cogs | used_by: cmd/cpi-si/main.go
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 //                2. Deterministic exit codes: 0 ok, 1 runtime/audit fail, 2
@@ -32,8 +32,8 @@
 //
 //   ### For Architects, Operators & Non-Programmers:
 //   Provides the single unified command interface (`boot`, `tail`, `bench`,
-//   `skills`, `audit`, `preflight`, `version`, `help`) that works identically
-//   from Linux, macOS, and Windows runners.
+//   `skills`, `audit`, `pack`, `preflight`, `version`, `help`) that works
+//   identically from Linux, macOS, and Windows runners.
 //
 //   ### For Systems Programmers & Engine Architects:
 //   Uses isolated `flag.FlagSet` instances with `flag.ContinueOnError` and
@@ -58,6 +58,8 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"os"
+	"path/filepath"
 	"strings"
 )
 
@@ -101,8 +103,8 @@ const (
 // RunCLI parses subcommands and writes output strictly to stdout / stderr.
 //
 // ### For Architects, Operators & Non-Programmers:
-// Handles `boot`, `tail`, `bench`, `skills`, `audit`, `preflight`, `version`,
-// and `help` without hiding errors or mutating repository files.
+// Handles `boot`, `tail`, `bench`, `skills`, `audit`, `pack`, `preflight`,
+// `version`, and `help` without hiding errors or mutating repository files.
 //
 // ### For Systems Programmers & Engine Architects:
 // Purely reentrant dispatcher safe under `go test -race` across concurrent
@@ -133,6 +135,8 @@ func RunCLI(args []string, stdout, stderr io.Writer) int {
 		return runSimpleSubstrateCmd(rest, stdout, stderr, RunSkills)
 	case "audit":
 		return runAuditCmd(rest, stdout, stderr)
+	case "pack":
+		return runPackCmd(rest, stdout, stderr)
 	case "preflight":
 		return RunPreflightCmd(rest, stdout, stderr)
 	default:
@@ -157,6 +161,7 @@ func PrintUsage(w io.Writer) {
 	_, _ = fmt.Fprintln(w, "  cpi-si bench     [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si skills    [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si audit     [--agents-dir PATH]")
+	_, _ = fmt.Fprintln(w, "  cpi-si pack      [--agents-dir PATH] [--repo-root PATH] [--out DIR] [--max-kb 512]")
 	_, _ = fmt.Fprintln(w, "  cpi-si preflight")
 	_, _ = fmt.Fprintln(w, "  cpi-si version | help")
 }
@@ -254,13 +259,40 @@ func runAuditCmd(args []string, stdout, stderr io.Writer) int {
 	return ExitOK
 }
 
-// RunPreflightCmd executes all 8 substrate Block 4 self-audit cogs cleanly.
+func runPackCmd(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("pack", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	agentsDirFlag := fs.String("agents-dir", "", "Explicit path to .agents/ root")
+	repoRootFlag := fs.String("repo-root", "", "Optional repository root for Track docs & grammar specs")
+	defaultOut := filepath.Join(os.TempDir(), "cpisi-knowledge-pack")
+	outDir := fs.String("out", defaultOut, "Output directory outside .agents/ for knowledge packets")
+	maxKB := fs.Int("max-kb", DefaultMaxPacketBytes/1024, "Maximum size per Markdown packet in KiB")
+	if err := fs.Parse(args); err != nil {
+		return ExitUsageError
+	}
+	agentsDir, err := ResolveAgentsDir(*agentsDirFlag)
+	if err != nil {
+		_, _ = fmt.Fprintf(stderr, "pack error: %v\n", err)
+		return ExitRuntimeFail
+	}
+	if _, err := RunPack(PackOptions{
+		AgentsDir:      agentsDir,
+		RepoRoot:       *repoRootFlag,
+		OutDir:         *outDir,
+		MaxPacketBytes: *maxKB * 1024,
+	}, stdout); err != nil {
+		_, _ = fmt.Fprintf(stderr, "%v\n", err)
+		return ExitRuntimeFail
+	}
+	return ExitOK
+}
+
+// RunPreflightCmd executes all 9 substrate Block 4 self-audit cogs cleanly.
 //
 // ### For Architects, Operators & Non-Programmers:
 // Runs every module's built-in 4-section self-audit (`types`, `paths`, `tail`,
-// `bench`, `skills`, `boot`, `audit`, `cli`) in under a second and prints a
-// clear
-// 8/8 readiness summary.
+// `bench`, `skills`, `boot`, `audit`, `pack`, `cli`) in under a second and
+// prints a clear 9/9 readiness summary.
 //
 // ### For Systems Programmers & Engine Architects:
 // Rejects extraneous flags via FlagSet cleanly, invokes every Block 4 gate
@@ -281,6 +313,7 @@ func RunPreflightCmd(args []string, stdout, stderr io.Writer) int {
 		PreflightSkills,
 		PreflightBoot,
 		PreflightAudit,
+		PreflightPack,
 		PreflightCLI,
 	}
 
@@ -354,7 +387,7 @@ func PreflightCLI() CheckResult {
 	out.Reset()
 	PrintUsage(&out)
 	usage := out.String()
-	for _, verb := range []string{"boot", "tail", "bench", "skills", "audit", "preflight", "version"} {
+	for _, verb := range []string{"boot", "tail", "bench", "skills", "audit", "pack", "preflight", "version"} {
 		if !strings.Contains(usage, verb) {
 			return CheckFail(SeverityCritical, ModuleIDCLI, check, fmt.Sprintf("Sec 4 PrintUsage missing verb %q", verb))
 		}

@@ -7,7 +7,7 @@
     "version": "0.1.3-dev",
     "interface_rev": "Rev 5",
     "created": "2026-11-19",
-    "updated": "2026-11-24",
+    "updated": "2026-11-27",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable Registry of OmniCode Primitives by Stability Tier",
     "seams": {
@@ -84,7 +84,11 @@
         ":": "IN_RELATION_TO / AS",
         "::": "AND_INDEPENDENT (sequential junction)",
         "&": "AND_DEPENDENT / WITH (bound pair)",
+        "&!": "WITHOUT (ANDN / BIC exclusion: A without B)",
+        "!&": "NOT_BOTH (NAND: !(A & B))",
         "|": "OR (disjunctive branch)",
+        "|!": "EITHER (XOR: either A or B, not both)",
+        "!|": "NEITHER (NOR: !(A | B))",
         "!": "BUT (adversative ratchet)",
         "[!X]": "PREFIX_GUARD (Level 1 advisory warning)",
         "[X!]": "POSTFIX_ALARM (Level 2 hard escalation)",
@@ -120,7 +124,7 @@
         "compiler_exec": ["REQUIRE", "FORBID", "REST", "TRANSDUCE", "BALANCE", "EVALUATE", "RECONSTRUCT", "GUARD", "THINK", "REPEAT"],
         "audit_breakers": ["PROVE", "VERIFY", "CATCH", "INQUIRE", "THROW", "FALSIFY", "TRIPWIRE", "LOCK", "HALT", "ARMED", "LOCKED"],
         "reel_manifest": ["PROJECT", "RECORD", "COMMIT", "SEAL", "RECONCILE"],
-        "math_and_ternary": ["ADD", "SUB", "MUL", "DIV", "REM", "MOD", "POW", "ROOT", "NEG", "ABS", "SUM", "RATIO", "FLOOR", "CEIL", "ROUND", "NEG_ONE", "ZERO", "ONE", "MIN", "MAX"]
+        "math_and_ternary": ["ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "REM", "MOD", "POW", "ROOT", "NEGATE", "ABS", "SUM", "RATIO", "FLOOR", "CEIL", "ROUND", "NEG_ONE", "ZERO", "ONE", "MIN", "MAX"]
       }
     },
     "tier_2_quarantine": {
@@ -185,7 +189,11 @@
       ],
       "border_cast_lane_operators": [
         "[&]",
+        "[&!]",
+        "[!&]",
         "[|]",
+        "[|!]",
+        "[!|]",
         "[!=]",
         "[~]",
         "[<--]",

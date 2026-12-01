@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-20
+@updated       2026-11-28
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -77,7 +77,8 @@ tools/cpi-si/
 |   |-- skills.go                   <- Layer 2 Line-1 YAML parser & scope sorter
 |   |-- boot.go                     <- Layer 3 compact < 2 KB BIOS boot card
 |   |-- audit.go                    <- Layer 3 whole-.agents/ Rev-5 auditor
-|   +-- cli.go                      <- Layer 3 verb router & 8-gate preflight
+|   |-- pack.go                     <- Layer 3 SHA-256 Markdown knowledge packetizer
+|   +-- cli.go                      <- Layer 3 verb router & 9-gate preflight
 |-- runners/                        <- Cross-platform zero-clutter launchers
 |   |-- run.sh                      <- Linux / universal POSIX bash 3.2+
 |   |-- macos/run.sh                <- macOS ~/Library/Caches bash 3.2+
@@ -98,7 +99,8 @@ tools/cpi-si/
 | `bench` | [`substrate/bench.go`](substrate/bench.go) | Spatial triage across `.agents/scratchpads/` bays (`active/`, `report_outs/`, `studies/`, `bench-templates/`) |
 | `skills` | [`substrate/skills.go`](substrate/skills.go) | Validates Line-1 YAML frontmatter and groups skills into *Cross-Cutting* vs. *Opt-In Domain* |
 | `audit` | [`substrate/audit.go`](substrate/audit.go) | Verifies JSON 5-Block parity, Rev-5 Markdown/AsciiDoc rules, `<= 80`-col walls, ASCII fences, and links |
-| `preflight` | [`substrate/cli.go`](substrate/cli.go) | Executes all 8 built-in Block 4 module self-audits in-memory / isolated temp sandboxes |
+| `pack` | [`substrate/pack.go`](substrate/pack.go) | Exports curated BIOS + Track docs into chunked SHA-256 Markdown packets + `KNOWLEDGE_PACK_MANIFEST.json` outside `.agents/` |
+| `preflight` | [`substrate/cli.go`](substrate/cli.go) | Executes all 9 built-in Block 4 module self-audits in-memory / isolated temp sandboxes |
 | `version` | [`substrate/types.go`](substrate/types.go) | Prints active `cpi-si-cli` coordinate and zero-dependency stdlib stamp |
 
 ---
@@ -153,7 +155,7 @@ BLOCK 5: CLOSING BLOCK
 ### `PROJECT` — Outward Ecosystem Seams
 
 1. **Matches FaithNet & Cornerstone Stratum Law:** Shares FaithNet's zero-external-dep Go 1.26 discipline and mirrors Cornerstone's 4-section micro verification topology ([`mirroring_engine_tests_macro_micro_architecture.md`](../../reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md)).
-2. **Feeds Portable Cognitive BIOS Grounding:** Supplies deterministic `boot`, `tail`, `bench`, `skills`, and `audit` subcommands consumed across all six Big House `.agents/` mounts.
+2. **Feeds Portable Cognitive BIOS Grounding:** Supplies deterministic `boot`, `tail`, `bench`, `skills`, `audit`, `pack`, and `preflight` subcommands consumed across all six Big House `.agents/` mounts.
 
 ### `RECORD` — Linked Substrate Anchors
 
@@ -166,6 +168,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` — Closing Seal
 
 * **Zero External Deps, Zero Binary Residue:** Pure Go stdlib compiled out-of-tree across Linux, macOS, and Windows with strict 1:1 micro test mirroring.
-* **Status:** `@created 2026-11-20` / `@updated 2026-11-20`, `CPI_SI_TOOLS_EYE_TEST_ARCHITECTURE_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-11-28`, `CPI_SI_TOOLS_EYE_TEST_ARCHITECTURE_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

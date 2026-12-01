@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-19
+@updated       2026-11-27
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (Keyword Layer)
@@ -252,7 +252,11 @@ Remember the **`=` Anchor Law** from [`SYNTAX.md` Step 2](SYNTAX.md#step-2-being
 | **`:`** | **`AS`** *(or **`AS_TO`** / **`OF`**)* | Links entity to role, type, or ratio context | `[ Res = +1 AS { <PROCEED> } >` |
 | **`::`** | **`AND`** | **Independent AND** (both hold, each stands alone) | `A AND B` |
 | **`&`** | **`WITH`** *(or **`BOUND`**)* | **Dependent AND** (mutually bound / inseparable pair) | `<law_one> WITH <law_two>` |
+| **`&!`** | **`WITHOUT`** | **Exclusion (`ANDN` / `BIC`)** (`!` on right carves `B` out of `A`) | `A WITHOUT B` (`A & !B`) |
+| **`!&`** | **`NOT_BOTH`** | **Sheffer NAND** (`!` on left negates bound `&`) | `NOT_BOTH` (`A !& B`) |
 | **`\|`** | **`OR`** | Disjunctive branching alternative | `A OR B` |
+| **`\|!`** | **`EITHER`** | **XOR** (*or-but*: either `A` or `B`, **not both**; `[ \|! ]` on lanes) | `A EITHER B` (`A \|! B`) |
+| **`!\|`** | **`NEITHER`** | **NOR** (`!` on left negates whole `\|`) | `A NEITHER B` (`A !\| B`) |
 | **`!`** *(standalone)* | **`BUT`** | Adversative caveat guard (`A` holds **BUT** `B` must hold) | `A BUT B` |
 | **`[!X]`** *(prefix)* | **`WARN`** *(or **`GUARD`**)* | Level 1 advisory pause before crossing seam | `WARN` (`[!ALARM]` / `[!DING]`) |
 | **`[X!]`** *(postfix)* | **`ALARM`** *(or **`LOCK`**)* | Level 2 hard stop / post-condition failure | `ALARM` (`[ALARM!]` / `[DING!]`) |
@@ -340,12 +344,12 @@ Math keywords bridge human equations, `manifest.tape` proofs, and the Core Libra
 | Category | Keyword(s) | Symbol / Micro | Meaning & Balanced Ternary Role |
 | :--- | :--- | :---: | :--- |
 | **Basic Arithmetic** | `ADD` (`PLUS`) | `+` | Addition (`A ADD B` / `10 plus 5 = 15`) |
-| **Basic Arithmetic** | `SUB` (`MINUS`) | `-` | Subtraction (`A SUB B`) |
-| **Basic Arithmetic** | `MUL` (`TIMES`) | `*` | Multiplication (`A MUL B`) |
-| **Basic Arithmetic** | `DIV` | `/` | Division (`A DIV B`) |
+| **Basic Arithmetic** | `SUBTRACT` (`MINUS`) | `-` | Subtraction (`A SUBTRACT B`; shorthand deferred) |
+| **Basic Arithmetic** | `MULTIPLY` (`TIMES`) | `*` | Multiplication (`A MULTIPLY B`; shorthand deferred) |
+| **Basic Arithmetic** | `DIVIDE` | `/` | Division (`A DIVIDE B`; shorthand deferred) |
 | **Remainder / Modulo** | `REM` / `MOD` | *(no `%`)* | Integer remainder (`%` stays reserved strictly for `ABOUT` / `RATIO`) |
 | **Powers & Magnitude** | `POW`, `ROOT` | `^` | Exponentiation (`POW`) and root extraction (`ROOT`) |
-| **Polarity & Sign** | `NEG`, `ABS` | `-x`, `\|x\|` | Unary negation (`NEG` flips `+1 <-> -1`) and absolute value (`ABS`) |
+| **Polarity & Sign** | `NEGATE`, `ABS` | `-x`, `\|x\|` | Unary negation (`NEGATE` flips `+1 <-> -1`; shorthand deferred) and absolute value (`ABS`) |
 | **Aggregation & Ratio** | `SUM`, `RATIO` | `SUM`, `%` | Sum over range/list (`SUM`) and ratio relation (`RATIO` = `%`) |
 | **Quantization** | `FLOOR`, `CEIL`, `ROUND` | *(fn)* | Round down (`FLOOR`), up (`CEIL`), or nearest (`ROUND`) |
 | **Ternary Poles** | `NEG_ONE`, `ZERO`, `ONE` | `-1`, `0`, `+1` | Explicit balanced trit constants (`(-1) ADD (+1) = 0`) |
@@ -387,7 +391,7 @@ NATURAL SPEECH:
 
 With [`SYNTAX.md`](SYNTAX.md) (Symbolic Assembly) and [`KEYWORD.md`](KEYWORD.md) (Keyword Layer) sitting side by side:
 
-1. **No Keyword Bloat in `manifest.tape`:** By separating **Structural & Compiler Keywords** (`METADATA`, `HEAD`, `BODY`, `TAPE`, `ROLL`, `AUDIT`, `CATCH`, `THROW`, `TRIPWIRE`, `REEL`, `PLAY`, `TRACK`, `SCENE`), **Relational Keywords** (`IS`, `WITH`, `AND`, `BUT`, `CARVE`, `SEAL`), and **Math Keywords** (`ADD`, `SUB`, `MUL`, `DIV`, `REM`/`MOD`, `MIN`, `MAX`, `ZERO`/`ONE`/`NEG_ONE`) from **Domain Verbs** (`acknowledge`, `revere`, `honor`, `defend`, `protect`), `manifest.tape` reads cleanly like `C` without leaking domain prose into the compiler dictionary.
+1. **No Keyword Bloat in `manifest.tape`:** By separating **Structural & Compiler Keywords** (`METADATA`, `HEAD`, `BODY`, `TAPE`, `ROLL`, `AUDIT`, `CATCH`, `THROW`, `TRIPWIRE`, `REEL`, `PLAY`, `TRACK`, `SCENE`), **Relational Keywords** (`IS`, `WITH`, `AND`, `BUT`, `CARVE`, `SEAL`), and **Math Keywords** (`ADD`, `SUBTRACT`, `MULTIPLY`, `DIVIDE`, `NEGATE`, `REM`/`MOD`, `MIN`, `MAX`, `ZERO`/`ONE`/`NEG_ONE`) from **Domain Verbs** (`acknowledge`, `revere`, `honor`, `defend`, `protect`), `manifest.tape` reads cleanly like `C` without leaking domain prose into the compiler dictionary.
 2. **Freestanding Keyword Law + Guarding Discipline:** Any unguarded `ALL CAPS` token in `manifest.tape` resolves immediately as `<KEYWORD>` (`11`), while borders (`[KEYWORD]` `9`, `{KEYWORD}` `5`, `(KEYWORD)` `3`) lower its weight cleanly whenever context scoping or concrete locking is intended — powering the full 5-Block `.tape` pipeline (`METADATA -> HEAD -> BODY -> AUDIT -> REEL`) in parity with `manifest.omni`.
 
 ---
@@ -407,11 +411,12 @@ SYSTEMS/CORE:    ORIGIN ESTABLISH DEFINE ALLOCATE PARTITION INSCRIBE BIND IMPORT
 COMPILER/EXEC:   REQUIRE FORBID REST TRANSDUCE BALANCE EVALUATE RECONSTRUCT GUARD THINK REPEAT
 AUDIT/BREAKERS:  PROVE VERIFY CATCH INQUIRE THROW FALSIFY TRIPWIRE GUARD LOCK HALT ARMED LOCKED
 REEL/MANIFEST:   REEL PLAY EXECUTE TRACK SCENE PROJECT RECORD COMMIT SEAL REPEAT RECONCILE
-MATH/ARITHMETIC: ADD (+) SUB (-) MUL (*) DIV (/) REM/MOD (no %) POW ROOT NEG ABS SUM RATIO (%)
+MATH/ARITHMETIC: ADD (+) SUBTRACT (-) MULTIPLY (*) DIVIDE (/) REM/MOD (no %) POW ROOT NEGATE ABS SUM RATIO (%)
 QUANTIZE/TRITS:  FLOOR CEIL ROUND | NEG_ONE (-1) ZERO (0) ONE (+1) | MIN (AND) MAX (OR)
 BEING PAIRS:     = IS   =! IS_NOT   != NOT_IS   =~ IS_LIKE   ~= LIKE_IS   =: IS_AS   := BECOME   <=> BALANCE
 ORIGIN FORM:     =<...>= ORIGIN (I_AM ... I_AM)
-CONNECTIVES:     : AS   :: AND   & WITH   | OR   ! BUT   [!X] WARN   [X!] ALARM   !word NOT   @ AT
+CONNECTIVES:     : AS   :: AND   & WITH   &! WITHOUT   !& NOT_BOTH   | OR   |! EITHER   !| NEITHER
+                 ! BUT   [!X] WARN   [X!] ALARM   !word NOT   @ AT
 RATIO & DOTS:    % ABOUT/RATIO   . POINT   . . SPAN   . . . THINK
 6 CARDINALS:     --> ACT   <-- FROM   --^ RISE   --v DROP   ^-- RAISE_FROM   v-- CARVE
 8 DIAGONALS:     _/^ CLIMB  _/v SLOPE_DOWN  _\^ SCALE_UP  _\v IMPORT
@@ -434,7 +439,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 ## Keyword Reference Audit Checks
 
-* **Complete `SYNTAX.md` + Math & Breaker/Reel Coverage:** Every symbol defined in [`SYNTAX.md`](SYNTAX.md) (`4` $\mathbb{T}_4$ states, `9` being/comparison forms + `=<...>=`, `9` connective/bang/site forms, `%` + `3` dot forms, `14` directionals, and all `16` borders) maps to a distinct keyword preserving operand order and direction, alongside **Core Systems/Compiler**, **Math & Balanced Ternary** (`REM`/`MOD` kept strictly separate from `%` = `ABOUT`/`RATIO`), **Audit Breakers** (`CATCH`, `THROW`, `TRIPWIRE`), and **Closing Reel** (`REEL`, `PLAY`, `TRACK`, `SCENE`) primitives.
+* **Complete `SYNTAX.md` + Math & Breaker/Reel Coverage:** Every symbol defined in [`SYNTAX.md`](SYNTAX.md) (`4` $\mathbb{T}_4$ states, `9` being/comparison forms + `=<...>=`, `13` connective/bang/site forms, `%` + `3` dot forms, `14` directionals, and all `16` borders) maps to a distinct keyword preserving operand order and direction, alongside **Core Systems/Compiler**, **Math & Balanced Ternary** (`REM`/`MOD` kept strictly separate from `%` = `ABOUT`/`RATIO`), **Audit Breakers** (`CATCH`, `THROW`, `TRIPWIRE`), and **Closing Reel** (`REEL`, `PLAY`, `TRACK`, `SCENE`) primitives.
 * **Freestanding Keyword Law & Three-Case Registers Verified:** Unguarded `FOCUS` resolves as `<FOCUS>` (`11`), yielding `FOCUS (= <FOCUS>, 11) > <focus> (10) > [FOCUS] (9) > [focus] (8) > {FOCUS} (5) > {focus} (4) > (FOCUS) (3) > (focus) (2) > focus (0)`, with `[ Proper Case ]` cast nouns isolated from `ALL CAPS` dictionary keywords and `lowercase` concepts.
 * **Complete 5-Block `manifest.tape` Alignment:** `manifest.tape` now implements the full `METADATA -> HEAD -> BODY (TAPE / ROLL) -> AUDIT (CATCH / THROW / TRIPWIRE) -> REEL (PLAY -> TRACK / SCENE)` lifecycle and `docs/KEYWORD.md` mirrors cleanly across `.agents/language/` and `~/.gemini/`.
 

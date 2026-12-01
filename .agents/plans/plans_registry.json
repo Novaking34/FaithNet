@@ -8,7 +8,7 @@
     "schema_version": "1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-11-20",
-    "updated": "2026-11-21",
+    "updated": "2026-11-29",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable 5-Block Index of Vision, Active, Completed & Template Plans",
     "seams": {
@@ -34,10 +34,10 @@
       "BLANK_TEMPLATE"
     ],
     "summary_counts": {
-      "total_plan_files": 10,
+      "total_plan_files": 12,
       "governance_count": 2,
       "vision_count": 1,
-      "active_count": 2,
+      "active_count": 4,
       "completed_count": 1,
       "template_count": 4
     }
@@ -85,6 +85,22 @@
         "lineage_note": "Remaining half of legacy master_tools_phase_roadmap.md; maps Phases 2-4 Python orchestrator to OmniCode Tracks 0, 1, 3, 5."
       },
       {
+        "path": "active/sovereign_ecosystem_bridge_and_offshoots_plan.md",
+        "category": "active_runway",
+        "lifecycle_state": "ACTIVE_RUNWAY",
+        "created": "2026-11-28",
+        "updated": "2026-11-28",
+        "lineage_note": "Separates immediate 0-dep Tier 0 core bridge primitives (Journal 009, cpi-si pack, mobile_inbox template) from isolated Offshoots A..D (Go GenAI Gateway+PWA, Native Mobile, Compiler-Graded Colab Distillation, Incremental Drive/Notebook Sync)."
+      },
+      {
+        "path": "completed/track7_adoc_and_md_validator_alignment_plan.md",
+        "category": "completed_ledger",
+        "lifecycle_state": "COMPLETED_LEDGER",
+        "created": "2026-11-29",
+        "updated": "2026-11-29",
+        "lineage_note": "Completed Decision 004 bounded 6-stride Track 7 alignment plan: validator/templates/md/document_wireframe.md, [adoc_policy]/[md_policy] .toml/.tablet/rules.rs twins, core.rs open-border/tag/page spans, adoc.rs/scripture.rs/5-block alignment (with dot sub-category archetypes e.g. documentation.theorem), and zero-dep auditors/md.rs (`284/284` cargo tests, `rules -v`, `self-audit -v`, `doc -v`, `seal --verify`, `md -v` all `+1:PROCEED`), holding pdf_pipeline/guide_builder/asset_synth/standards/git_hooks untouched."
+      },
+      {
         "path": "completed/toolchain_rust_foundation_phases_1_to_1_5.md",
         "category": "completed_ledger",
         "lifecycle_state": "COMPLETED_LEDGER",
@@ -129,7 +145,7 @@
   "block_4_audit": {
     "verification_status": "PLANS_5BLOCK_ALIGNED_V0_1_3",
     "five_block_schema_valid": true,
-    "expected_disk_file_count": 10,
+    "expected_disk_file_count": 12,
     "legacy_flat_plans_retired": [
       ".agents/plans/omnicode_architecture_and_vision.md (moved to vision/ + split active/omnicode_v1_clean_room_runway.md)",
       ".agents/plans/master_tools_phase_roadmap.md (split into completed/toolchain_rust_foundation_phases_1_to_1_5.md + active/toolchain_rust_port_phases_2_to_4.md)"

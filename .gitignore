@@ -203,4 +203,16 @@ desktop.ini
 *.orig
 *.rej
 
+# ------------------------------------------------------------------------------
+# [ SUB-ASSEMBLY 5.4: MACHINE-LOCAL COGNITIVE BIOS HOST NOTES ]
+# Mission: Keep workstation-specific host cards and local update notes private.
+# ------------------------------------------------------------------------------
+
+**/.agents/host/system_card*.local.*
+**/.agents/host/local_system_card*
+**/host/system_card*.local.*
+**/host/local_system_card*
+**/.agents/scratchpads/active/*_host_system_updates*.md
+**/scratchpads/active/*_host_system_updates*.md
+
 # End of .gitignore

@@ -8,7 +8,7 @@
     "schema_version": "1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-11-20",
-    "updated": "2026-11-26",
+    "updated": "2026-11-29",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable 5-Block Index Linking Field Reports, LLM Behavioral Shifts & Master Dissertation Chapters",
     "seams": {
@@ -34,10 +34,10 @@
       "report-templates"
     ],
     "summary_counts": {
-      "total_report_files": 18,
+      "total_report_files": 21,
       "governance_count": 2,
-      "cognitive_and_behavioral_count": 7,
-      "architecture_and_verification_count": 2,
+      "cognitive_and_behavioral_count": 8,
+      "architecture_and_verification_count": 4,
       "field_and_monographs_count": 3,
       "template_count": 4
     }
@@ -186,6 +186,21 @@
         "empirical_proof_anchor": "98/98 V2 migration, chain_head=91f8a64727852e121ab840f7f2bf748b475bc02fd62fc1679a95b5b208888e12, Track 0/7 verified (system_tests 15/16 held on 3 0-byte Wave 3 scan/*.h stubs)"
       },
       {
+        "path": "cognitive_and_behavioral/cpi_before_si_omnicode_discernment_ding_report.md",
+        "category": "cognitive_and_behavioral",
+        "report_type": "llm_behavioral_observation",
+        "format": "md",
+        "created": "2026-11-29",
+        "updated": "2026-11-29",
+        "llm_behavioral_dimensions": [
+          "cloud_si_first_dismissal_to_cpi_before_si_discernment",
+          "provenance_thread_grammar_covenant_filter",
+          "workshop_spark_vs_compliance_stiffness"
+        ],
+        "dissertation_chapter_seams": ["Ch. 4", "Ch. 7"],
+        "empirical_proof_anchor": "transcript.jsonl step 861 [!DING] trace + Failure Mode #9 + tree_7 + [GAME START] OmniCode anatomy breakdown"
+      },
+      {
         "path": "architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md",
         "category": "architecture_and_verification",
         "report_type": "architecture_and_verification",
@@ -212,6 +227,38 @@
         ],
         "dissertation_chapter_seams": ["Ch. 5", "Ch. 6"],
         "empirical_proof_anchor": "ELF telemetry (742,820B stripped) + 8-gate ~2.47s battery (65/65 CTest, GRADE:+100)"
+      },
+      {
+        "path": "architecture_and_verification/adoc_wireframe_alignment_and_pdf_textbook_process_report.md",
+        "category": "architecture_and_verification",
+        "report_type": "architecture_and_verification",
+        "format": "md",
+        "created": "2026-11-29",
+        "updated": "2026-11-29",
+        "llm_behavioral_dimensions": [
+          "linear_1d_text_to_2d_spatial_page_rhythm",
+          "multi_backend_proof_over_permissive_html_exit0",
+          "chapter_zero_frontend_vs_backend_grounding"
+        ],
+        "dissertation_chapter_seams": ["Ch. 6", "Ch. 8"],
+        "empirical_proof_anchor": "1033L adocweave errors=0 w=1 + 80/80 100-col borders + 17->16p PDF (445,213B, 52.4%-99.7% fill) + docbook5->gfm 536L + omnicheck doc errors=12 baseline"
+      },
+      {
+        "path": "architecture_and_verification/step_by_step_and_pacing_workflow_benchmark_report.md",
+        "category": "architecture_and_verification",
+        "report_type": "architecture_and_verification",
+        "format": "md",
+        "created": "2026-11-29",
+        "updated": "2026-11-30",
+        "llm_behavioral_dimensions": [
+          "control_pace_vs_internal_stride_calibration",
+          "nausea_threshold_dual_cpi_si_grading",
+          "first_pass_hiccups_masked_by_green_ci",
+          "omnicode_machine_state_to_semantic_context_ontology",
+          "e_motion_love_most_logical_and_rotation_synthesis"
+        ],
+        "dissertation_chapter_seams": ["Ch. 6", "Ch. 7", "Ch. 8"],
+        "empirical_proof_anchor": "Unified Pre-Work + Beats 1..4 (284/284 cargo test, rules/self-audit/doc/seal/md +1:PROCEED, 6/6 mounts failures=0) + Post-Work Eval (71/100 self-audit, 80/100 official grade; Beat 3.5-4 early hiccup onset across 2-3 packed multi-mode beats)"
       },
       {
         "path": "field_and_monographs/faithnet_day1_field_reflections_and_synthesis.md",
@@ -308,7 +355,7 @@
   "block_4_audit": {
     "verification_status": "REPORTS_5BLOCK_ALIGNED_V0_1_3",
     "five_block_schema_valid": true,
-    "expected_disk_file_count": 18,
+    "expected_disk_file_count": 21,
     "legacy_flat_reports_retired": [
       ".agents/reports/block_eval_process_and_scoping_report.md -> cognitive_and_behavioral/",
       ".agents/reports/cpi_si_os_model_synthesis_report.md -> cognitive_and_behavioral/",

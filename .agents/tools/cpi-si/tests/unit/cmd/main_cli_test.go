@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-11-28
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -101,7 +101,7 @@ func TestCmdCLIUnit_Sec1_CompiledBinaryNominalVerbs(t *testing.T) {
 	}
 
 	preOut, err := exec.Command(bin, "preflight").CombinedOutput()
-	if err != nil || !strings.Contains(string(preOut), "8/8 Block 4 gates passed") {
+	if err != nil || !strings.Contains(string(preOut), "9/9 Block 4 gates passed") {
 		t.Fatalf("[SEC 1] binary preflight failed: err=%v out=%s", err, string(preOut))
 	}
 }
@@ -146,6 +146,7 @@ func TestCmdCLIUnit_Sec4_CleanSandboxEndToEndFromBinary(t *testing.T) {
 		{"bench", "--agents-dir", agents},
 		{"skills", "--agents-dir", agents},
 		{"audit", "--agents-dir", agents},
+		{"pack", "--agents-dir", agents, "--out", t.TempDir()},
 	} {
 		out, err := exec.Command(bin, args...).CombinedOutput()
 		if err != nil {
@@ -159,7 +160,7 @@ func TestCmdCLIUnit_Sec4_CleanSandboxEndToEndFromBinary(t *testing.T) {
 // =============================================================================
 
 func TestCmdCLIUnit_Block4_SuiteSummaryAudit(t *testing.T) {
-	t.Logf("%s: real compiled binary exit codes (0/1/2), clean tree & 8/8 preflight verified.", cmdCLIUnitSuiteName)
+	t.Logf("%s: real compiled binary exit codes (0/1/2), clean tree & 9/9 preflight verified.", cmdCLIUnitSuiteName)
 }
 
 // =============================================================================

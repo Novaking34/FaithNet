@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-20
+@updated       2026-11-28
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -77,10 +77,10 @@ BLOCK 3: BODY BLOCK
 | Bay / Artifact | Intended Use & Lifespan | Cleanup / Disposal Rule |
 | :--- | :--- | :--- |
 | [`bench_guide.md`](bench_guide.md) | Durable bench charter (this file); rules, bay boundaries, and graduation paths | Keep stable across sessions |
-| `active/` (`active/.gitkeep`) | **Raw Running Writing Bench:** live thinking when not yet ready to edit/commit, `0: AWAIT` notes, offline investigation trails | Edit freely; delete (`rm`) once staged into `report_outs/` or promoted |
+| `active/` (`active/.gitkeep`) | **Raw Running Writing Bench:** live thinking when not yet ready to edit/commit, `0: AWAIT` notes, offline investigation trails & bounded `mobile_inbox_*.md` captures | Edit freely; delete (`rm`) once staged into `report_outs/` or promoted |
 | `report_outs/` (`report_outs/.gitkeep`) | **Staged Report-Out Counter:** findings gathered across files/commands ready to summarize cleanly to Seanje next turn or after reset | Delete (`rm`) right after delivery, or promote lasting parts upward |
 | `studies/` | **Longer Temporary Bridges:** multi-session translation or alignment work too useful to drop mid-arc, yet still disposable once its compiler/spec matures | Retain while active bridge is needed; delete/retire once superseded |
-| `bench-templates/` | **2 Fast Starter Shapes:** minimal 6-line starters wrapped inside portable Rev-5 docs ([`quick_bench_note`](bench-templates/quick_bench_note.template.md), [`report_out_draft`](bench-templates/report_out_draft.template.md)) | Keep stable; copy inner snippet cleanly |
+| `bench-templates/` | **3 Fast Starter Shapes:** minimal 6-field starters wrapped inside portable Rev-5 docs ([`quick_bench_note`](bench-templates/quick_bench_note.template.md), [`report_out_draft`](bench-templates/report_out_draft.template.md), [`mobile_inbox_note`](bench-templates/mobile_inbox_note.template.md)) | Keep stable; copy inner snippet cleanly |
 
 ```mermaid
 flowchart LR
@@ -110,7 +110,7 @@ Keeping the bench both portable across 6 `.agents/` mirrors *and* fast during li
 1. **Tier A — Durable Bench Furniture & Shared `studies/`:**
    `bench_guide.md`, `bench-templates/*.template.md`, and durable bridges inside `studies/` (such as [`manifest_omni_translation_scratchpad.md`](studies/manifest_omni_translation_scratchpad.md)) carry full Rev-5 5-Block framing, `@created` / `@updated` chronology, `<= 80`-column comment walls, pure 7-bit ASCII code/diagram fences, Block 5 `>= 20` non-empty lines, and links strictly inside `.agents/`.
 2. **Tier B — Ephemeral Notes in `active/` and `report_outs/`:**
-   Notes dropped into `active/` or `report_outs/` require **zero 5-Block ceremony**. Use the compact 6-field header from [`quick_bench_note.template.md`](bench-templates/quick_bench_note.template.md) or [`report_out_draft.template.md`](bench-templates/report_out_draft.template.md), keep lines plain and scannable, avoid broken external relative links across mirror roots, and sweep freely when done. (If a `Transfer_Session` happens mid-thought, an active note makes a crisp `< 4 KB` companion pointer without cluttering git history.)
+   Notes dropped into `active/` or `report_outs/` require **zero 5-Block ceremony**. Use the compact starter header from [`quick_bench_note.template.md`](bench-templates/quick_bench_note.template.md), [`report_out_draft.template.md`](bench-templates/report_out_draft.template.md), or [`mobile_inbox_note.template.md`](bench-templates/mobile_inbox_note.template.md) (for bounded mobile/cloud captures awaiting desktop review under the Intentional No-Registry Law), keep lines plain and scannable, avoid broken external relative links across mirror roots, and sweep freely when done. (If a `Transfer_Session` happens mid-thought, an active note makes a crisp `< 4 KB` companion pointer without cluttering git history.)
 
 ---
 
@@ -168,13 +168,13 @@ BLOCK 5: CLOSING BLOCK
 ### `RECORD` — Linked Substrate Anchors
 
 * Active Study in `studies/`: [`manifest_omni_translation_scratchpad.md`](studies/manifest_omni_translation_scratchpad.md)
-* Fast Templates (`bench-templates/`): [`quick_bench_note.template.md`](bench-templates/quick_bench_note.template.md), [`report_out_draft.template.md`](bench-templates/report_out_draft.template.md)
+* Fast Templates (`bench-templates/`): [`quick_bench_note.template.md`](bench-templates/quick_bench_note.template.md), [`report_out_draft.template.md`](bench-templates/report_out_draft.template.md), [`mobile_inbox_note.template.md`](bench-templates/mobile_inbox_note.template.md)
 * Empty Working Bays: [`active/.gitkeep`](active/.gitkeep), [`report_outs/.gitkeep`](report_outs/.gitkeep)
 * BIOS & Covenant Companions: [`.agents/README.md`](../README.md), [`cpi-si-covenant/SKILL.md`](../skills/cpi-si-covenant/SKILL.md), [`plans_charter.md`](../plans/plans_charter.md), [`reports_charter.md`](../reports/reports_charter.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Disposability Over Bureaucracy:** Zero JSON parity lock, zero 5-Block tax on temporary drafts, full portability where durability belongs.
-* **Status:** `@created 2026-11-20` / `@updated 2026-11-20`, `SCRATCHPADS_BENCH_GUIDE_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-11-28`, `SCRATCHPADS_BENCH_GUIDE_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

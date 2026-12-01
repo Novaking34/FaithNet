@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-24
+@updated       2026-11-27
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Living Grammar Evolution Log
@@ -85,6 +85,7 @@ BLOCK 3: BODY BLOCK
 | **`2026-11-24`** (`v0.1.3-dev`) | [`RFC_2026-11-24_routines_covenants_chambers_and_interjections.md`](./RFC_2026-11-24_routines_covenants_chambers_and_interjections.md) + `omnicode/docs/language/styles_and_shapes.omni` | Grounded Category 5 (`Describe -> Render` & load-bearing constraints; `<COVENANT>`->`[contract]`->`{pact}`; `<work>` purity + `<slot>` + zero-`.eh_frame` `<defer>` + `<seam>`/`<keep>` over Track 0's `27` named registers; `4`-place `T4` memory & centered `[-100..+100]` `7`-gate balance + `NULL` voltage + doorway rules; graded chambers; Jethro/Watchman `<witness>`; Part #8 `BAM`/`DING`/`IRQ` across `4` `!` positions x `4` borders) & mapped all `8` Parts of Speech (`01_nouns`..`08_interjections`) across Categories `1..5` |
 | **`2026-11-24`** (`v0.1.3-dev`) | [`RFC_2026-11-24_spatial_vault_geometry_and_twin_parity.md`](./RFC_2026-11-24_spatial_vault_geometry_and_twin_parity.md) + `omnicode/docs/language/styles_and_shapes.omni` | Grounded Category 6 (`<FRAME>` & `<PASSIVE>` vertical ontology -> `<stone>`/`<inert>`/`[ slate ]`; `140`-col unified Sovereign Vellum phasing out `80`/`100` `0:PASSED_OUTDATED`; Intel 7 transistor funnel `.toml` -> `.tablet` L1D -> `.trit`; `143+1 LF = 144 B = 2^4*3^2` & `127+1 LF = 128 B = 2^7` harmonic stride math; `T4` `Z`-relief; *Jer 32:10-14* `3`-Rule Quotient Twin Parity inside `<vessel>` + `OMNI-SEAL-V1`) & opened `12` lowercase trial roots (`72` total) |
 | **`2026-11-24`** (`v0.1.3-dev`) | [`RFC_2026-11-24_proofs_audits_and_dual_audience_asides.md`](./RFC_2026-11-24_proofs_audits_and_dual_audience_asides.md) + `omnicode/docs/language/styles_and_shapes.omni` | Pinned **Option A (`143+LF=144 B`: `118` box `@ 4..121`, `||` `@ 123..124`, `16` gutter, `256` rows = `9` `4KB` pages)** in RFC 6 and grounded Category 7 (`<PROOF>` & `<TEACH>` ontology; Mini I/O `AUDIT --> CLOSING` `<interlock>`; Fourfold `T4` completeness; IEEE 1012 `A.1` `<caliper>` / Kani / Lean 4 vs `A.2` `<validate>` `4 x 4` `<trial>`; `ALGO-02` `<ledger>`; Dual-Audience `<sense>` + `<rigor>` + `<example>` solving Knuth's 1984 `WEB`/`CWEB` failures), completing all `7` Categories (`82` concepts, `22` families) |
+| **`2026-11-27`** (`v0.1.3-dev`) | [`SYNTAX.md`](../reference/SYNTAX.md) + [`KEYWORD.md`](../reference/KEYWORD.md) + [`language_registry.json`](../language_registry.json) | Added `!`-connective order pairs completing natural-speech XOR (`\|!` `EITHER` / `XOR`, `!\|` `NEITHER` / `NOR`, `&!` `WITHOUT` / `ANDN`, `!&` `NOT_BOTH` / `NAND` + square lane casts `[&!]`, `[!&]`, `[\|!]`, `[!\|]`) without colliding with `^` or `\|\|`; standardized full-word bedrock math keywords (`ADD`, `SUBTRACT`, `MULTIPLY`, `DIVIDE`, `NEGATE`, deferring shorthand) ahead of Track 0 `asm_codes` |
 
 ---
 

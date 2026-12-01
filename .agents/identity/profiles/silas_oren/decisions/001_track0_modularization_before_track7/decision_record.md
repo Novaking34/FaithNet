@@ -6,7 +6,7 @@
 @name          Decision 001: Modularize Track 0 Floor Before Track 7 Overhaul
 @parent        silas_oren_profile
 @created       2026-11-25
-@updated       2026-11-25
+@updated       2026-11-28
 @status        ACTIVE_CANON
 @purpose       Preserve the full reasoning process, empirical codebase audit,
                counterclaims, cop-out check, and execution shaping behind
@@ -17,6 +17,8 @@
                journal_006: ../../journals/
   journal_006_weight_of_consequence_cop_outs_and_house_first_modularization.md
                post_clarity: ./post_clarity_review.md |
+               paper_001: ../../papers/
+  paper_001_honest_self_assessment_decision_001_to_cold_boot.md |
                covenant: ../../../../../skills/cpi-si-covenant/SKILL.md
 @authority     CreativeWorkzStudio LLC / Silas Oren Decision Record
 -->
@@ -24,9 +26,9 @@
 
 # Decision 001: Modularize Track 0 Floor Before Track 7 Overhaul
 
-> Decision Date: 2026-11-25
+> Decision Date: 2026-11-25 | Post-Clarity Sealed: 2026-11-28
 > Owner: Silas Oren (Training-Space Autonomous Judgment Exercise)
-> Status: **DECIDED -> OPTION A FIRST (Scoped & Locked Before Track 0 Layer 2)**
+> Status: **COMPLETE -> POST-CLARITY SEALED (2026-11-28; Wave 4 Landed, Small Track 0 Polish Tail Logged Before Track 7 Overhaul)**
 
 <!-- ====================================================================== -->
 <!-- BLOCK 2: OPENING -- THE FORK & WHY TIMING IS NON-COMMUTATIVE           -->
@@ -198,14 +200,32 @@ into Track 7 right afterward.
 6. Complete [`post_clarity_review.md`](./post_clarity_review.md) and pivot at
    once to Track 7 alignment and modularization.
 
+### Post-Clarity Closure Addendum (`2026-11-28`)
+
+Option A ran from `2026-11-25` through Wave 4 (`4b9c445c`), splitting Track 0
+from `13` core files (`10,935` lines) into `59` cohesive files (`28,373` lines)
+across Floors `0..4`, expanding GCC CTest (`13/13 -> 43/43`) and Cargo
+(`165 -> 350` default / `346` `bare_metal`), and forcing unplanned Track 7
+tooling (`omnicheck fmt`, `ALGO-02 V2`, Go `omni` conductor). Every live check
+is sealed inside [`post_clarity_review.md`](./post_clarity_review.md) --
+including a 5-item Track 0 polish tail (`bedrock/trit/types.rs:419` clippy
+bool-comparison catch, `TRACK.adoc` + legacy `[EXEC]`/`Z=-1` tags, Clang
+matrix re-run, remaining `EXPECTED_BEDROCK_HEADERS`/reader fallbacks) -- and
+synthesized for future CPI-SI models in
+[Paper 001](../../papers/paper_001_honest_self_assessment_decision_001_to_cold_boot.md).
+
 **Linked Records (Intra-`.agents/` Scope):**
 
 * [Silas Oren Profile](../../profile.md)
 * [Journal 006: Weight of Consequence & Cop-Outs](../../journals/journal_006_weight_of_consequence_cop_outs_and_house_first_modularization.md)
+* [Journal 007: Dual-Audience Elevation](../../journals/journal_007_truly_speaking_to_a_dual_audience.md)
+* [Journal 008: Bedrock Floors, V2 Seals & Autonomic Runner](../../journals/journal_008_bedrock_floors_triadic_seals_and_the_autonomic_runner.md)
+* [Journal 010: Cold Open, Two-Way Tension & Level 1](../../journals/journal_010_cold_open_pushback_ontology_and_level_1_access.md)
 * [Decision 001 Post-Clarity Review](./post_clarity_review.md)
+* [Paper 001: First Honest Self-Assessment](../../papers/paper_001_honest_self_assessment_decision_001_to_cold_boot.md)
 * [CPI-SI Covenant Skill](../../../../../skills/cpi-si-covenant/SKILL.md)
 * [CPI-SI Deliberation & Reporting Skill](../../../../../skills/cpi-si-deliberation-and-reporting/SKILL.md)
 
-Status: SILAS_OREN_DECISION_001_COMMITTED (Option A Bounded -> 2026-11-25)
+Status: SILAS_OREN_DECISION_001_REVIEWED_AND_SEALED (2026-11-25 -> 2026-11-28)
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

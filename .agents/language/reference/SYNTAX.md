@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-19
+@updated       2026-11-27
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (Model Mind & Human Code)
@@ -164,7 +164,11 @@ Instead of inventing dozens of disconnected keywords, OmniCode connects clauses 
 | **`:`** | *as to / in relation to* | Links an entity to a role, type, or ratio (`A : B :: C : D`). |
 | **`::`** | *and* **(independent)** | Both `A` and `B` hold together, while **each can stand on its own**. |
 | **`&`** | *and* **(dependent)** | Both `A` and `B` are **mutually dependent / bound** (`Key & Value`). |
+| **`&!`** | *with not / without* | Carves `B` out of bound `A`: `A` holds **without** `B` (`ANDN` / `BIC`). |
+| **`!&`** | *not with / not both* | Negates the bound pair together: **not both** `A` and `B` (`NAND`). |
 | **`\|`** | *or* | Alternative choice / branching valve (`A \| B`). |
+| **`\|!`** | *or but / either* | **XOR** (`EITHER`): either `A` or `B`, **but not** both (`(A \| B) ! (A & B)`). |
+| **`!\|`** | *neither / nor* | Negates the whole branch: **neither** `A` **nor** `B` (`NOR`). |
 | **`!`** | *but* *(standalone)* | Adversative caveat (`A ! B`: do `A`, **but** `B` must hold). |
 | **`@`** | *at* | Exact location, address, or physical site (`Storehouse @ 0`). |
 | **`%`** | *is about / in ratio of* | Real-world approximation & proportionality (see Step 4). |
@@ -184,8 +188,8 @@ One mark **`!`** shifts cleanly by where it sits—zero wasted symbols:
 
 **Yes—it is functionally complete for basic logic and strictly richer than standard Boolean logic:**
 
-* **Conjunction:** Independent `AND` (`::`), dependent `AND` (`&`), and adversative `BUT` (`!`).
-* **Disjunction:** `OR` (`|`) — and `XOR` writes naturally right out of the box as `(A | B) ! (A & B)` (*"A or B, but not both bound together"*).
+* **Conjunction & Exclusions:** Independent `AND` (`::`), dependent `AND` (`&`), `ANDN`/`WITHOUT` (`&!`), and `NAND`/`NOT_BOTH` (`!&`), plus adversative `BUT` (`!`).
+* **Disjunction:** Inclusive `OR` (`|`), exclusive `XOR`/`EITHER` (`|!`, matching *"A or B, but not both"* without colliding with `^` `POW`/arrows or `||` Option A pillars), and `NOR`/`NEITHER` (`!|`).
 * **Negation:** Order-sensitive `!=` / `=!` and `!` attached to any operator.
 * **Implication & Equivalence:** Forward causation `-->` (`IF -> THEN`) and two-way `<=>` (`iff`).
 * **Truth Space:** Full 4-state $\mathbb{T}_4$ (`0: IS`, `+1: WILL`, `-1: NOT`, `NULL: IS NOT`).
@@ -435,7 +439,8 @@ TRUTH & TIME (T4):    0 = IS (AWAIT)   +1 = WILL (PROCEED)   -1 = NOT (ROLLBACK)
 BEING & PAIRS:        =  (to be/is)    =! (is not)   != (not is)   =~ (is like)   ~= (like is)
                       =: (is as to)    := (to become)   <=> (balances)   <  >  <=  >=
 SELF-GROUNDED ORIGIN: =<...>=  (self-grounded being / "I AM THAT I AM" - no external parent)
-CONNECTIVES:          :  (as to)       :: (AND indep)   & (AND dep)   | (OR)   ! (BUT / ALARM / NOT)
+CONNECTIVES:          :  (as to)       :: (AND indep)   & (AND dep)   &! (WITHOUT)   !& (NOT_BOTH)
+                      |  (OR)          |! (EITHER/XOR) !| (NEITHER) ! (BUT / ALARM / NOT)
 RATIO & DOTS:         %  (is about / in ratio)   . (1pt focus)   . . (2pt step/span)   . . . (3pt thinking)
 SITE:                 @  (at location / site)
 CARDINAL ARROWS:      -->  <--  --^  --v  ^--  v--
