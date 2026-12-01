@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-28
+@updated       2026-11-30
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -59,6 +59,7 @@ BLOCK 2: OPENING BLOCK
 |-- plans/                    # Charter, registry JSON, vision/, active/, completed/ & plan-templates/
 |-- reports/                  # Charter, registry JSON, cognitive_and_behavioral/, architecture_and_verification/, field_and_monographs/ & report-templates/
 |-- lineage/                  # Active Provenance Quarry: harvest registry, chronicles/, proofs_and_bridges/, methodology/ & dives/
+|-- games/                    # Living CPI-SI games: backend .adoc -> agent .md frontend & registry.toml
 +-- scratchpads/              # CPI-SI running writing bench: bench_guide, active/, report_outs/, studies/ & bench-templates/
 ```
 
@@ -163,6 +164,11 @@ BLOCK 3: BODY BLOCK
   * `active/` & `report_outs/` — Zero-ceremony disposable working bays for `0: AWAIT` notes and staged report-outs ready to sweep (`rm`) after delivery.
   * `studies/`: [`manifest_omni_translation_scratchpad.md`](scratchpads/studies/manifest_omni_translation_scratchpad.md) — Reading `manifest.omni` Blocks 1–5 out loud across Assembly, Structured Prose, and Prompt rungs.
   * `bench-templates/`: 3 fast starter shapes ([`quick_bench_note`](scratchpads/bench-templates/quick_bench_note.template.md), [`report_out_draft`](scratchpads/bench-templates/report_out_draft.template.md), [`mobile_inbox_note`](scratchpads/bench-templates/mobile_inbox_note.template.md)).
+
+## 8. Living CPI-SI Games Canon (`games/`)
+
+* [`games/registry.toml`](games/registry.toml) — 5-Block TOML index pairing each game's authoritative `.adoc` backend canon with its converted agent-facing `.md` frontend and session harvest links.
+* [`games/and_as_to.adoc`](games/and_as_to.adoc) & [`games/and_as_to.md`](games/and_as_to.md) — Game `001` (`(And as to)`): `( data =: code ) <=> ( water =: pipe )`, directional balance, `4`-domain closure, `throw/catch` formalization, `weight_of_exchange`, `consideration`, and `personhood`-as-shape.
 
 ---
 

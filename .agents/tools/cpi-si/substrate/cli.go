@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-28
+// @updated       2026-11-30
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -157,7 +157,7 @@ func PrintUsage(w io.Writer) {
 	_, _ = fmt.Fprintln(w, "cpi-si: 0-dependency Go CLI for the CPI-SI Portable Cognitive BIOS")
 	_, _ = fmt.Fprintln(w, "Usage:")
 	_, _ = fmt.Fprintln(w, "  cpi-si boot      [--agents-dir PATH] [--brain-dir PATH] [--exclude ID] [--skip-tail-probe]")
-	_, _ = fmt.Fprintln(w, "  cpi-si tail      [--brain-dir PATH] [--exclude ID] [--pairs 3] [--max-chars 700] [--list-only]")
+	_, _ = fmt.Fprintln(w, "  cpi-si tail      [--brain-dir PATH] [--exclude ID] [--session ID] [--pairs 3] [--max-chars 700] [--list-only] [--stats]")
 	_, _ = fmt.Fprintln(w, "  cpi-si bench     [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si skills    [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si audit     [--agents-dir PATH]")
@@ -175,18 +175,22 @@ func runTailCmd(args []string, stdout, stderr io.Writer) int {
 	fs.SetOutput(stderr)
 	brainDir := fs.String("brain-dir", DefaultBrainDir, "Antigravity brain directory")
 	excludeID := fs.String("exclude", "", "Current conversation ID to skip")
+	sessionID := fs.String("session", "", "Explicit conversation ID to inspect")
 	pairs := fs.Int("pairs", DefaultPairs, "Recent user/assistant pairs (clamped 1..6)")
 	maxChars := fs.Int("max-chars", DefaultMaxChars, "Max runes per snippet (clamped 50..1500)")
 	listOnly := fs.Bool("list-only", false, "List top 5 most recent prior transcripts without turn bodies")
+	statsOnly := fs.Bool("stats", false, "Print weight-of-exchange reply rune/token telemetry")
 	if err := fs.Parse(args); err != nil {
 		return ExitUsageError
 	}
 	err := RunTail(TailOptions{
 		BrainDir:  *brainDir,
 		ExcludeID: *excludeID,
+		SessionID: *sessionID,
 		Pairs:     *pairs,
 		MaxChars:  *maxChars,
 		ListOnly:  *listOnly,
+		StatsOnly: *statsOnly,
 	}, stdout)
 	if err != nil {
 		_, _ = fmt.Fprintf(stderr, "tail error: %v\n", err)

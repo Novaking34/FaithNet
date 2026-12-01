@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-12-01
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -33,6 +33,7 @@ package substrate_unit_test
 import (
 	"bytes"
 	"encoding/json"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -145,6 +146,109 @@ func TestTailUnit_Sec4_AgeFormattingPreflightAndReadiness(t *testing.T) {
 	common.AssertCheckPass(t, substrate.PreflightTail(), "PreflightTail")
 	if !substrate.IsTailReady() {
 		t.Fatalf("[SEC 4] IsTailReady returned false")
+	}
+}
+
+func TestTailUnit_Sec4_ExchangeStatsTelemetryAndMissingSession(t *testing.T) {
+	brain := t.TempDir()
+	now := time.Now()
+
+	u1, _ := json.Marshal(map[string]any{"step_index": 0, "type": "USER_INPUT", "content": "ping"})
+	p1, _ := json.Marshal(map[string]any{"step_index": 1, "type": "PLANNER_RESPONSE", "content": strings.Repeat("a", 200), "output_tokens": 60})
+	emptyP, _ := json.Marshal(map[string]any{"step_index": 2, "type": "PLANNER_RESPONSE", "content": "", "output_tokens": 999})
+	u2, _ := json.Marshal(map[string]any{"step_index": 3, "type": "USER_INPUT", "content": "stride"})
+	p2, _ := json.Marshal(map[string]any{"step_index": 4, "type": "PLANNER_RESPONSE", "content": strings.Repeat("b", 4100), "output_tokens": 900})
+	u3, _ := json.Marshal(map[string]any{"step_index": 5, "type": "USER_INPUT", "content": "deep"})
+	p3, _ := json.Marshal(map[string]any{"step_index": 6, "type": "PLANNER_RESPONSE", "content": strings.Repeat("c", 5000), "output_tokens": 1400})
+
+	common.WriteFakeTranscript(t, brain, "sess-stats", []string{
+		string(u1), string(p1), string(emptyP), string(u2), string(p2), string(u3), string(p3),
+	}, now)
+
+	var statsBuf bytes.Buffer
+	if err := substrate.RunTail(substrate.TailOptions{
+		BrainDir:  brain,
+		SessionID: "sess-stats",
+		StatsOnly: true,
+	}, &statsBuf); err != nil {
+		t.Fatalf("[SEC 4] RunTail --stats failed: %v", err)
+	}
+	out := statsBuf.String()
+	for _, want := range []string{
+		"SESSION_ID: sess-stats",
+		"SOURCE_LOG: transcript.jsonl (truncated_replies=0)",
+		"TOTAL_STEPS: 7 | USER_TURNS: 3 | REPLY_TURNS: 3",
+		"REPLY_RUNES: min=200 max=5000 avg=3100 | TOTAL_OUT_TOKENS: 2360",
+		"TIERS: ping(.)=1 stride(. .)=1 synthesis(. . .)=1",
+	} {
+		if !strings.Contains(out, want) {
+			t.Fatalf("[SEC 4] expected %q in stats output:\n%s", want, out)
+		}
+	}
+
+	// Sibling transcript_full.jsonl takes priority over truncated transcript.jsonl.
+	tCompactU, _ := json.Marshal(map[string]any{"step_index": 0, "type": "USER_INPUT", "content": "synth"})
+	tCompactP, _ := json.Marshal(map[string]any{
+		"step_index":       1,
+		"type":             "PLANNER_RESPONSE",
+		"content":          strings.Repeat("x", 4096),
+		"truncated_fields": []string{"content"},
+		"output_tokens":    4200,
+	})
+	tFullP, _ := json.Marshal(map[string]any{
+		"step_index":    1,
+		"type":          "PLANNER_RESPONSE",
+		"content":       strings.Repeat("y", 6500),
+		"output_tokens": 4200,
+	})
+	compactPath := common.WriteFakeTranscript(t, brain, "sess-full", []string{string(tCompactU), string(tCompactP)}, now)
+	fullPath := filepath.Join(filepath.Dir(compactPath), "transcript_full.jsonl")
+	if err := os.WriteFile(fullPath, []byte(string(tCompactU)+"\n"+string(tFullP)+"\n"), 0o644); err != nil {
+		t.Fatalf("[SEC 4] write transcript_full.jsonl failed: %v", err)
+	}
+	var fullBuf bytes.Buffer
+	if err := substrate.RunTail(substrate.TailOptions{
+		BrainDir:  brain,
+		SessionID: "sess-full",
+		StatsOnly: true,
+	}, &fullBuf); err != nil {
+		t.Fatalf("[SEC 4] RunTail --stats sess-full failed: %v", err)
+	}
+	for _, want := range []string{
+		"SESSION_ID: sess-full",
+		"SOURCE_LOG: transcript_full.jsonl (truncated_replies=0)",
+		"REPLY_RUNES: min=6500 max=6500 avg=6500 | TOTAL_OUT_TOKENS: 4200",
+		"TIERS: ping(.)=0 stride(. .)=0 synthesis(. . .)=1",
+	} {
+		if !strings.Contains(fullBuf.String(), want) {
+			t.Fatalf("[SEC 4] expected %q in full stats output:\n%s", want, fullBuf.String())
+		}
+	}
+
+	// Fallback to truncated transcript.jsonl explicitly reports truncated_replies > 0.
+	common.WriteFakeTranscript(t, brain, "sess-trunc", []string{string(tCompactU), string(tCompactP)}, now)
+	var truncBuf bytes.Buffer
+	if err := substrate.RunTail(substrate.TailOptions{
+		BrainDir:  brain,
+		SessionID: "sess-trunc",
+		StatsOnly: true,
+	}, &truncBuf); err != nil {
+		t.Fatalf("[SEC 4] RunTail --stats sess-trunc failed: %v", err)
+	}
+	if !strings.Contains(truncBuf.String(), "SOURCE_LOG: transcript.jsonl (truncated_replies=1)") {
+		t.Fatalf("[SEC 4] expected truncated_replies=1 on fallback:\n%s", truncBuf.String())
+	}
+
+	var missBuf bytes.Buffer
+	if err := substrate.RunTail(substrate.TailOptions{
+		BrainDir:  brain,
+		SessionID: "sess-missing",
+		StatsOnly: true,
+	}, &missBuf); err != nil {
+		t.Fatalf("[SEC 4] missing explicit session errored: %v", err)
+	}
+	if strings.TrimSpace(missBuf.String()) != "NO_PRIOR_TRANSCRIPT_FOUND" {
+		t.Fatalf("[SEC 4] expected NO_PRIOR_TRANSCRIPT_FOUND, got %q", missBuf.String())
 	}
 }
 

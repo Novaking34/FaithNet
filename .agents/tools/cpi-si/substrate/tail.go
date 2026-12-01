@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-12-01
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -66,6 +66,7 @@ import (
 	"sort"
 	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 // --- Tier 2: External Library Dependencies (None - 100% Go Stdlib) ---
@@ -121,9 +122,11 @@ const (
 type TailOptions struct {
 	BrainDir  string
 	ExcludeID string
+	SessionID string
 	Pairs     int
 	MaxChars  int
 	ListOnly  bool
+	StatsOnly bool
 }
 
 // TranscriptInfo summarizes one discovered conversation log on disk.
@@ -154,11 +157,53 @@ type TurnRecord struct {
 	Snippet   string
 }
 
+// ExchangeTurnStat summarizes one non-empty planner reply's length and tier.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Records how big a single assistant reply was (in characters and output tokens)
+// and which weight-of-exchange tier it landed in.
+//
+// ### For Systems Programmers & Engine Architects:
+// Appended in transcript order by `ComputeExchangeStats`.
+type ExchangeTurnStat struct {
+	StepIndex    int
+	ContentRunes int
+	OutputTokens int
+	Tier         string
+}
+
+// ExchangeStats aggregates weight-of-exchange telemetry for one session log.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Summarizes user turns, assistant replies, min/max/average reply length,
+// output tokens, and tier counts so flat-box compression is immediately visible.
+//
+// ### For Systems Programmers & Engine Architects:
+// Computed in a single constant-memory `bufio.Reader` pass over JSONL.
+type ExchangeStats struct {
+	SessionID         string
+	SourceFile        string
+	TruncatedReplies  int
+	TotalSteps        int
+	UserTurns         int
+	ReplyTurns        int
+	MinRunes          int
+	MaxRunes          int
+	AvgRunes          int
+	TotalOutputTokens int
+	PingCount         int
+	StrideCount       int
+	SynthesisCount    int
+	Replies           []ExchangeTurnStat
+}
+
 type rawLogEntry struct {
-	StepIndex *int   `json:"step_index"`
-	Type      string `json:"type"`
-	CreatedAt string `json:"created_at"`
-	Content   string `json:"content"`
+	StepIndex       *int     `json:"step_index"`
+	Type            string   `json:"type"`
+	CreatedAt       string   `json:"created_at"`
+	Content         string   `json:"content"`
+	TruncatedFields []string `json:"truncated_fields"`
+	OutputTokens    int      `json:"output_tokens"`
 }
 
 // =============================================================================
@@ -244,6 +289,24 @@ func TruncateRunes(s string, maxChars int) string {
 	return string(runes[:maxChars]) + "... [TRUNCATED]"
 }
 
+// ClassifyExchangeTier maps a reply rune count onto weight-of-exchange tiers.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Buckets each assistant reply as a light Ping (`.`), working Stride (`. .`),
+// or deep Synthesis (`. . .`).
+//
+// ### For Systems Programmers & Engine Architects:
+// Thresholds: `< 1200` runes -> `.`, `<= 4500` -> `. .`, `> 4500` -> `. . .`.
+func ClassifyExchangeTier(runes int) string {
+	if runes < 1200 {
+		return "."
+	}
+	if runes <= 4500 {
+		return ". ."
+	}
+	return ". . ."
+}
+
 // -----------------------------------------------------------------------------
 // Sub-Assembly 3.2: Discovery & Streaming Extraction
 // -----------------------------------------------------------------------------
@@ -298,6 +361,33 @@ func DiscoverPriorTranscripts(brainDir, excludeID string) ([]TranscriptInfo, err
 	return found, nil
 }
 
+// ResolveSessionTranscript resolves an explicit session's `transcript.jsonl`.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Locates the exact log file for `--session <ID>` so `tail --stats` can inspect
+// any specific conversation (including the live one).
+//
+// ### For Systems Programmers & Engine Architects:
+// Returns `(info, true)` when the transcript exists as a regular file, or
+// `(zero, false)` otherwise without mutating disk state.
+func ResolveSessionTranscript(brainDir, sessionID string) (TranscriptInfo, bool) {
+	if strings.TrimSpace(brainDir) == "" {
+		brainDir = DefaultBrainDir
+	}
+	root := ExpandHome(brainDir)
+	candidate := filepath.Join(root, sessionID, ".system_generated", "logs", "transcript.jsonl")
+	st, err := os.Stat(candidate)
+	if err != nil || st.IsDir() {
+		return TranscriptInfo{}, false
+	}
+	return TranscriptInfo{
+		ModTime:   st.ModTime(),
+		SessionID: sessionID,
+		Path:      candidate,
+		SizeBytes: st.Size(),
+	}, true
+}
+
 // CountLines counts newline-delimited JSONL records using constant memory.
 //
 // ### For Architects, Operators & Non-Programmers:
@@ -330,30 +420,15 @@ func CountLines(path string) (int, error) {
 	return total, nil
 }
 
-// ExtractTailTurns streams JSONL once and returns the last `2*pairs` turns.
-//
-// ### For Architects, Operators & Non-Programmers:
-// Pulls only actual user prompts and non-empty assistant replies from the end
-// of the prior session, ignoring blank internal tool chatter.
-//
-// ### For Systems Programmers & Engine Architects:
-// Tolerates corrupt JSONL lines defensively, handles >64 KB lines via
-// `bufio.Reader`,
-// and retains at most `2 * pairs` clamped turns.
-func ExtractTailTurns(path string, pairs, maxChars int) (int, []TurnRecord, error) {
-	pairs, maxChars = ClampTailBounds(pairs, maxChars)
-	limit := pairs * 2
-
+func streamTranscriptEntries(path string, fn func(stepIdx int, entry rawLogEntry, content string)) (int, error) {
 	f, err := os.Open(path)
 	if err != nil {
-		return 0, nil, err
+		return 0, err
 	}
 	defer func() { _ = f.Close() }()
 
 	reader := bufio.NewReaderSize(f, 64*1024)
-	turns := make([]TurnRecord, 0, limit+1)
 	totalSteps := 0
-
 	for {
 		rawBytes, readErr := reader.ReadBytes('\n')
 		if len(rawBytes) > 0 {
@@ -362,22 +437,11 @@ func ExtractTailTurns(path string, pairs, maxChars int) (int, []TurnRecord, erro
 			if trimmed != "" {
 				var entry rawLogEntry
 				if json.Unmarshal([]byte(trimmed), &entry) == nil {
-					content := strings.TrimSpace(entry.Content)
-					if entry.Type == "USER_INPUT" || (entry.Type == "PLANNER_RESPONSE" && content != "") {
-						stepIdx := totalSteps - 1
-						if entry.StepIndex != nil {
-							stepIdx = *entry.StepIndex
-						}
-						turns = append(turns, TurnRecord{
-							StepIndex: stepIdx,
-							EventType: entry.Type,
-							CreatedAt: entry.CreatedAt,
-							Snippet:   TruncateRunes(content, maxChars),
-						})
-						if len(turns) > limit {
-							turns = turns[1:]
-						}
+					stepIdx := totalSteps - 1
+					if entry.StepIndex != nil {
+						stepIdx = *entry.StepIndex
 					}
+					fn(stepIdx, entry, strings.TrimSpace(entry.Content))
 				}
 			}
 		}
@@ -385,10 +449,107 @@ func ExtractTailTurns(path string, pairs, maxChars int) (int, []TurnRecord, erro
 			if errors.Is(readErr, io.EOF) {
 				break
 			}
-			return totalSteps, turns, readErr
+			return totalSteps, readErr
 		}
 	}
-	return totalSteps, turns, nil
+	return totalSteps, nil
+}
+
+// ExtractTailTurns streams JSONL once and returns the last `2*pairs` turns.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Pulls only actual user prompts and non-empty assistant replies from the end
+// of the prior session, ignoring blank internal tool chatter.
+//
+// ### For Systems Programmers & Engine Architects:
+// Tolerates corrupt JSONL lines defensively, handles >64 KB lines via
+// `bufio.Reader`, and retains at most `2 * pairs` clamped turns.
+func ExtractTailTurns(path string, pairs, maxChars int) (int, []TurnRecord, error) {
+	pairs, maxChars = ClampTailBounds(pairs, maxChars)
+	limit := pairs * 2
+
+	turns := make([]TurnRecord, 0, limit+1)
+	totalSteps, err := streamTranscriptEntries(path, func(stepIdx int, entry rawLogEntry, content string) {
+		if entry.Type == "USER_INPUT" || (entry.Type == "PLANNER_RESPONSE" && content != "") {
+			turns = append(turns, TurnRecord{
+				StepIndex: stepIdx,
+				EventType: entry.Type,
+				CreatedAt: entry.CreatedAt,
+				Snippet:   TruncateRunes(content, maxChars),
+			})
+			if len(turns) > limit {
+				turns = turns[1:]
+			}
+		}
+	})
+	return totalSteps, turns, err
+}
+
+// ComputeExchangeStats streams JSONL once and computes weight-of-exchange metrics.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Measures user turn count, non-empty assistant reply lengths (min/max/avg
+// runes), total output tokens, and Ping/Stride/Synthesis tier counts.
+//
+// ### For Systems Programmers & Engine Architects:
+// Constant-memory streaming pass via `streamTranscriptEntries` (`bufio.Reader`).
+func ComputeExchangeStats(sessionID, path string) (ExchangeStats, error) {
+	actualPath := path
+	if filepath.Base(path) == "transcript.jsonl" {
+		fullPath := filepath.Join(filepath.Dir(path), "transcript_full.jsonl")
+		if st, statErr := os.Stat(fullPath); statErr == nil && !st.IsDir() {
+			actualPath = fullPath
+		}
+	}
+	stats := ExchangeStats{
+		SessionID:  sessionID,
+		SourceFile: filepath.Base(actualPath),
+	}
+	sumRunes := 0
+	totalSteps, err := streamTranscriptEntries(actualPath, func(stepIdx int, entry rawLogEntry, content string) {
+		if entry.Type == "USER_INPUT" {
+			stats.UserTurns++
+			return
+		}
+		if entry.Type == "PLANNER_RESPONSE" && content != "" {
+			for _, field := range entry.TruncatedFields {
+				if field == "content" {
+					stats.TruncatedReplies++
+					break
+				}
+			}
+			r := utf8.RuneCountInString(content)
+			tier := ClassifyExchangeTier(r)
+			if stats.ReplyTurns == 0 || r < stats.MinRunes {
+				stats.MinRunes = r
+			}
+			if r > stats.MaxRunes {
+				stats.MaxRunes = r
+			}
+			sumRunes += r
+			stats.ReplyTurns++
+			stats.TotalOutputTokens += entry.OutputTokens
+			switch tier {
+			case ".":
+				stats.PingCount++
+			case ". .":
+				stats.StrideCount++
+			default:
+				stats.SynthesisCount++
+			}
+			stats.Replies = append(stats.Replies, ExchangeTurnStat{
+				StepIndex:    stepIdx,
+				ContentRunes: r,
+				OutputTokens: entry.OutputTokens,
+				Tier:         tier,
+			})
+		}
+	})
+	stats.TotalSteps = totalSteps
+	if stats.ReplyTurns > 0 {
+		stats.AvgRunes = sumRunes / stats.ReplyTurns
+	}
+	return stats, err
 }
 
 // -----------------------------------------------------------------------------
@@ -405,38 +566,93 @@ func ExtractTailTurns(path string, pairs, maxChars int) (int, []TurnRecord, erro
 // Read-only stream renderer honoring strict clamp invariants before I/O.
 func RunTail(opts TailOptions, w io.Writer) error {
 	pairs, maxChars := ClampTailBounds(opts.Pairs, opts.MaxChars)
-	prior, err := DiscoverPriorTranscripts(opts.BrainDir, opts.ExcludeID)
-	if err != nil {
-		return err
-	}
-	if len(prior) == 0 {
-		_, err = fmt.Fprintln(w, "NO_PRIOR_TRANSCRIPT_FOUND")
-		return err
-	}
-
 	now := time.Now()
-	if opts.ListOnly {
-		if _, err := fmt.Fprintln(w, "=== RECENT PRIOR TRANSCRIPTS (TOP 5) ==="); err != nil {
+
+	var latest TranscriptInfo
+	if sid := strings.TrimSpace(opts.SessionID); sid != "" {
+		resolved, ok := ResolveSessionTranscript(opts.BrainDir, sid)
+		if !ok {
+			_, err := fmt.Fprintln(w, "NO_PRIOR_TRANSCRIPT_FOUND")
 			return err
 		}
-		limit := len(prior)
-		if limit > 5 {
-			limit = 5
+		latest = resolved
+	} else {
+		prior, err := DiscoverPriorTranscripts(opts.BrainDir, opts.ExcludeID)
+		if err != nil {
+			return err
 		}
-		for _, item := range prior[:limit] {
-			steps, err := CountLines(item.Path)
-			if err != nil {
+		if len(prior) == 0 {
+			_, err = fmt.Fprintln(w, "NO_PRIOR_TRANSCRIPT_FOUND")
+			return err
+		}
+
+		if opts.ListOnly {
+			if _, err := fmt.Fprintln(w, "=== RECENT PRIOR TRANSCRIPTS (TOP 5) ==="); err != nil {
 				return err
 			}
-			dtStr := item.ModTime.Format("2006-01-02 15:04")
+			limit := len(prior)
+			if limit > 5 {
+				limit = 5
+			}
+			for _, item := range prior[:limit] {
+				steps, err := CountLines(item.Path)
+				if err != nil {
+					return err
+				}
+				dtStr := item.ModTime.Format("2006-01-02 15:04")
+				if _, err := fmt.Fprintf(
+					w,
+					"%s (%s) | %9dB | %5d steps | %s\n",
+					dtStr,
+					FormatAge(item.ModTime, now),
+					item.SizeBytes,
+					steps,
+					item.SessionID,
+				); err != nil {
+					return err
+				}
+			}
+			return nil
+		}
+		latest = prior[0]
+	}
+
+	if opts.StatsOnly {
+		stats, err := ComputeExchangeStats(latest.SessionID, latest.Path)
+		if err != nil {
+			return err
+		}
+		if _, err := fmt.Fprintf(
+			w,
+			"=== EXCHANGE WEIGHT STATS ===\nSESSION_ID: %s\nSOURCE_LOG: %s (truncated_replies=%d)\nTOTAL_STEPS: %d | USER_TURNS: %d | REPLY_TURNS: %d\nREPLY_RUNES: min=%d max=%d avg=%d | TOTAL_OUT_TOKENS: %d\nTIERS: ping(.)=%d stride(. .)=%d synthesis(. . .)=%d\n",
+			stats.SessionID,
+			stats.SourceFile,
+			stats.TruncatedReplies,
+			stats.TotalSteps,
+			stats.UserTurns,
+			stats.ReplyTurns,
+			stats.MinRunes,
+			stats.MaxRunes,
+			stats.AvgRunes,
+			stats.TotalOutputTokens,
+			stats.PingCount,
+			stats.StrideCount,
+			stats.SynthesisCount,
+		); err != nil {
+			return err
+		}
+		start := 0
+		if len(stats.Replies) > 20 {
+			start = len(stats.Replies) - 20
+		}
+		for _, rep := range stats.Replies[start:] {
 			if _, err := fmt.Fprintf(
 				w,
-				"%s (%s) | %9dB | %5d steps | %s\n",
-				dtStr,
-				FormatAge(item.ModTime, now),
-				item.SizeBytes,
-				steps,
-				item.SessionID,
+				"  step %4d | %6d runes | %6d out_tok | %s\n",
+				rep.StepIndex,
+				rep.ContentRunes,
+				rep.OutputTokens,
+				rep.Tier,
 			); err != nil {
 				return err
 			}
@@ -444,7 +660,6 @@ func RunTail(opts TailOptions, w io.Writer) error {
 		return nil
 	}
 
-	latest := prior[0]
 	totalSteps, turns, err := ExtractTailTurns(latest.Path, pairs, maxChars)
 	if err != nil {
 		return err
@@ -498,10 +713,13 @@ func RunTail(opts TailOptions, w io.Writer) error {
 func PreflightTail() CheckResult {
 	const check = "tail_preflight_4section"
 
-	// Micro Check 1 (Always Pass): Nominal clamp & UTF-8 truncation work cleanly.
+	// Micro Check 1 (Always Pass): Nominal clamp & tier classification work cleanly.
 	p, c := ClampTailBounds(0, 0)
 	if p != DefaultPairs || c != DefaultMaxChars {
 		return CheckFail(SeverityCritical, ModuleIDTail, check, fmt.Sprintf("Sec 1 default clamp failed: (%d,%d)", p, c))
+	}
+	if ClassifyExchangeTier(200) != "." || ClassifyExchangeTier(4100) != ". ." || ClassifyExchangeTier(6000) != ". . ." {
+		return CheckFail(SeverityCritical, ModuleIDTail, check, "Sec 1 exchange tier classification failed")
 	}
 
 	// Micro Check 2 (Never Fail): Missing brain dir produces graceful non-error

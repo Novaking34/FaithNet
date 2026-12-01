@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-28
+@updated       2026-12-01
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -95,7 +95,7 @@ tools/cpi-si/
 | Verb | Primary Layer / File | Purpose |
 | :--- | :--- | :--- |
 | `boot` | [`substrate/boot.go`](substrate/boot.go) | Prints compact `< 2 KB` BIOS orientation (`host/`, `operator/`, `silas_oren/`, skills, bench, tail tip) |
-| `tail` | [`substrate/tail.go`](substrate/tail.go) | Streaming read-only `Transfer_Session` tail peek (`bufio.Reader`, `1<=pairs<=6`, `50<=max-chars<=1500`) |
+| `tail` | [`substrate/tail.go`](substrate/tail.go) | Streaming read-only `Transfer_Session` tail peek & `--stats` exchange telemetry (`bufio.Reader`, `1<=pairs<=6`, `50<=max-chars<=1500`; prefers sibling `transcript_full.jsonl` & surfaces `SOURCE_LOG`/`truncated_replies`) |
 | `bench` | [`substrate/bench.go`](substrate/bench.go) | Spatial triage across `.agents/scratchpads/` bays (`active/`, `report_outs/`, `studies/`, `bench-templates/`) |
 | `skills` | [`substrate/skills.go`](substrate/skills.go) | Validates Line-1 YAML frontmatter and groups skills into *Cross-Cutting* vs. *Opt-In Domain* |
 | `audit` | [`substrate/audit.go`](substrate/audit.go) | Verifies JSON 5-Block parity, Rev-5 Markdown/AsciiDoc rules, `<= 80`-col walls, ASCII fences, and links |
@@ -168,6 +168,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` — Closing Seal
 
 * **Zero External Deps, Zero Binary Residue:** Pure Go stdlib compiled out-of-tree across Linux, macOS, and Windows with strict 1:1 micro test mirroring.
-* **Status:** `@created 2026-11-20` / `@updated 2026-11-28`, `CPI_SI_TOOLS_EYE_TEST_ARCHITECTURE_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-01`, `CPI_SI_TOOLS_EYE_TEST_ARCHITECTURE_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

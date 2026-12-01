@@ -8,7 +8,7 @@
     "schema_version": "1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-11-20",
-    "updated": "2026-11-29",
+    "updated": "2026-12-01",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable 5-Block Index Linking Field Reports, LLM Behavioral Shifts & Master Dissertation Chapters",
     "seams": {
@@ -34,9 +34,9 @@
       "report-templates"
     ],
     "summary_counts": {
-      "total_report_files": 21,
+      "total_report_files": 22,
       "governance_count": 2,
-      "cognitive_and_behavioral_count": 8,
+      "cognitive_and_behavioral_count": 9,
       "architecture_and_verification_count": 4,
       "field_and_monographs_count": 3,
       "template_count": 4
@@ -349,13 +349,30 @@
         "llm_behavioral_dimensions": ["zero_loss_session_handover"],
         "dissertation_chapter_seams": ["{{TARGET_CHAPTER}}"],
         "empirical_proof_anchor": "Multi-wave commit ledger + .adoc promotion path"
+      },
+      {
+        "path": "cognitive_and_behavioral/and_as_to_game_compaction_telemetry_and_self_falsification_report.md",
+        "category": "cognitive_and_behavioral",
+        "report_type": "llm_behavioral_observation",
+        "format": "md",
+        "created": "2026-12-01",
+        "updated": "2026-12-01",
+        "llm_behavioral_dimensions": [
+          "internal_step105_catch_vs_step861_ding",
+          "arg_progressive_disclosure_and_operator_keyword_bridge",
+          "step291_compaction_resilience_39_8x_squeeze",
+          "false_valid_truncation_meter_self_falsification",
+          "present_past_known_set_quarry_novelty_filter"
+        ],
+        "dissertation_chapter_seams": ["Ch. 2", "Ch. 4", "Ch. 7", "Future Ch. 9"],
+        "empirical_proof_anchor": "Session 871e68f9 step 291 checkpoint (39.8x byte / 12.1x token squeeze, 94.4% cache) + tail.go transcript_full.jsonl fix (max=17927r, 15 synthesis) + 89 novel Everything/ hubs in 1.50s"
       }
     ]
   },
   "block_4_audit": {
     "verification_status": "REPORTS_5BLOCK_ALIGNED_V0_1_3",
     "five_block_schema_valid": true,
-    "expected_disk_file_count": 21,
+    "expected_disk_file_count": 22,
     "legacy_flat_reports_retired": [
       ".agents/reports/block_eval_process_and_scoping_report.md -> cognitive_and_behavioral/",
       ".agents/reports/cpi_si_os_model_synthesis_report.md -> cognitive_and_behavioral/",

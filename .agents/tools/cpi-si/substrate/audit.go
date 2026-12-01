@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-11-30
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -301,11 +301,10 @@ func AuditSubstrate(agentsDir string) (*AuditReport, error) {
 // IsAuditedMarkdown determines whether a relative `.md` path falls under Rev 5.
 //
 // ### For Architects, Operators & Non-Programmers:
-// Keeps durable BIOS folders (`algorithms/`, `host/`, `identity/`, `language/`, `lineage/`,
-// `plans/`, `reports/`, `skills/`, `tools/`, `scratchpads/studies/`) under
-// Rev-5
-// gates while keeping working notes in `scratchpads/active/` and `report_outs/`
-// completely free of bureaucracy.
+// Keeps durable BIOS folders (`algorithms/`, `games/`, `host/`, `identity/`,
+// `language/`, `lineage/`, `plans/`, `reports/`, `skills/`, `tools/`,
+// `scratchpads/studies/`) under Rev-5 gates while keeping working notes in
+// `scratchpads/active/` and `report_outs/` completely free of bureaucracy.
 //
 // ### For Systems Programmers & Engine Architects:
 // Expects forward-slash paths relative to `.agents/` root.
@@ -316,7 +315,7 @@ func IsAuditedMarkdown(relSlash string) bool {
 	if strings.HasPrefix(relSlash, "scratchpads/active/") || strings.HasPrefix(relSlash, "scratchpads/report_outs/") {
 		return false
 	}
-	for _, prefix := range []string{"algorithms/", "host/", "identity/", "language/", "lineage/", "plans/", "reports/", "scratchpads/", "skills/", "tools/"} {
+	for _, prefix := range []string{"algorithms/", "games/", "host/", "identity/", "language/", "lineage/", "plans/", "reports/", "scratchpads/", "skills/", "tools/"} {
 		if strings.HasPrefix(relSlash, prefix) {
 			return true
 		}

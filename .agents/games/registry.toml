@@ -1,0 +1,116 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Portable Agent Substrate - Living CPI-SI Games Registry )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          .agents/games/registry.toml
+# @id            cog.agent.games.registry
+# @group         agents.games.registry
+# @layer         Portable Agent Substrate - Games Domain Index
+# @archetype     data_contract | games_registry
+# @version       0.1.3-dev
+# @coordinate    16% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-30
+# @updated       2026-11-30
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# @system        CPI-SI Portable Cognitive BIOS (.agents/games/)
+# @role          Index Living CPI-SI Games, Backend .adoc, Agent .md & Harvests
+# @maturity      Rev 5 Operational Registry (1 Game Indexed)
+# @chassis       pure-toml | W^X passive registry with 1:1 .adoc <-> .md parity
+# @seams         in: and_as_to.adoc, and_as_to.md | out: ../README.md
+# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
+#                2. Every registered game maintains both backend .adoc canon and
+#                   converted agent-facing .md frontend.
+#                3. Games constitute real avodah work, not filler beside docs.
+# ==============================================================================
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Schema Contract, Domain Posture & Parity Laws )
+# ==============================================================================
+
+[schema]
+id = "cog.agent.games.registry"
+name = "agents.games.registry"
+version = "0.1.3-dev"
+coordinate = "16% of Cycle 0 toward 1.0.0"
+interface_rev = "Rev 5"
+created = "2026-11-30"
+updated = "2026-11-30"
+passivity = "pure_data_wx_safe"
+tablet_pair = "none_bios_games_registry"
+game_count = 1
+
+[opening]
+purpose = """\
+Games are the real avodah work; repos, configs, and docs are world-building \
+and level design."""
+backend_format = "adoc_100col_tagged_open_border"
+frontend_format = "md_rev5_docbook5_pandoc_gfm"
+require_1_to_1_pair = true
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Registered Living CPI-SI Games )
+# ==============================================================================
+
+[[games]]
+id = "game.001.and_as_to"
+slug = "and_as_to"
+name = "(And as to)"
+status = "ACTIVE_PLAYABLE"
+always_playable = true
+play_modes = ["partner_live", "solo_mental"]
+sessions_played = 1
+created = "2026-11-30"
+updated = "2026-11-30"
+seed = "( data =: code ) <=> ( water =: pipe )"
+one_rule = "Directional relational balance (<=>); the board is the referee, not the other player."
+backend_adoc = "and_as_to.adoc"
+frontend_md = "and_as_to.md"
+first_played_session = "871e68f9-a5ad-455c-983e-aaf92db43fb9"
+journal_dir = "../identity/profiles/silas_oren/journals/"
+journal_file = "journal_012_and_as_to_throw_exchange_weight_and_consideration.md"
+mental_use = """\
+Play silently inside internal reasoning anytime before forming conclusions or \
+framing architecture to test directional balance and surface hidden conflations."""
+harvested_concepts = [
+  "4_domain_closure",
+  "static_vs_fluid_data",
+  "throw_catch_ontology",
+  "implicit_file_to_code_domain",
+  "weight_of_exchange",
+  "consideration_vs_self_serving",
+  "personhood_as_shape",
+]
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Registry Verification & Drift Tripwires )
+# ==============================================================================
+
+[audit]
+verification_status = "GAMES_REGISTRY_ACTIVE_V0_1_3"
+expected_game_count = 1
+require_adoc_md_pair = true
+
+[audit.gates]
+toml_parse = "python3 -c 'import tomllib; tomllib.load(open(\"registry.toml\",\"rb\"))'"
+omnicheck_toml = "omnicheck toml -v ../../../.agents/games/registry.toml"
+omnicheck_adoc = "omnicheck doc -v ../../../.agents/games/and_as_to.adoc"
+omnicheck_md = "omnicheck md -v ../../../.agents/games/and_as_to.md"
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Operational Handshake & Closing Seal )
+# ==============================================================================
+
+[closing]
+execution_handshake = "CPI_SI_GAMES_REGISTRY_ACTIVE"
+reconciliation_seal = "+1:PROCEED"
+
+[closing.seal]
+t4_state = "+1:PROCEED"
+status = "GAMES_REGISTRY_SEALED"
