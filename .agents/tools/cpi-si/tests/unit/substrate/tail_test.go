@@ -252,6 +252,65 @@ func TestTailUnit_Sec4_ExchangeStatsTelemetryAndMissingSession(t *testing.T) {
 	}
 }
 
+func TestTailUnit_Sec4_DualBrainIDEAndCLIDiscoveryAndResolve(t *testing.T) {
+	ideBrain := t.TempDir()
+	cliBrain := t.TempDir()
+	now := time.Now()
+
+	ideU, _ := json.Marshal(map[string]any{"step_index": 0, "type": "USER_INPUT", "created_at": "2026-12-01T10:00:00Z", "content": "ide prompt"})
+	ideA, _ := json.Marshal(map[string]any{"step_index": 1, "type": "PLANNER_RESPONSE", "created_at": "2026-12-01T10:00:05Z", "content": "ide reply", "output_tokens": 120})
+	cliU, _ := json.Marshal(map[string]any{"step_index": 0, "type": "USER_INPUT", "created_at": "2026-12-01T14:00:00Z", "content": "cli prompt"})
+	cliA, _ := json.Marshal(map[string]any{"step_index": 1, "type": "PLANNER_RESPONSE", "created_at": "2026-12-01T14:00:05Z", "content": "cli reply", "output_tokens": 240})
+
+	common.WriteFakeTranscript(t, ideBrain, "ide-sess", []string{string(ideU), string(ideA)}, now.Add(-2*time.Hour))
+	common.WriteFakeTranscript(t, cliBrain, "cli-sess", []string{string(cliU), string(cliA)}, now.Add(-10*time.Minute))
+	common.WriteFakeTranscript(t, ideBrain, "cur-ide", []string{string(ideU)}, now)
+
+	var listBuf bytes.Buffer
+	if err := substrate.RunTail(substrate.TailOptions{
+		BrainDir:    ideBrain,
+		CLIBrainDir: cliBrain,
+		ExcludeID:   "cur-ide",
+		ListOnly:    true,
+	}, &listBuf); err != nil {
+		t.Fatalf("[SEC 4] dual-brain --list-only failed: %v", err)
+	}
+	listOut := listBuf.String()
+	idxCLI := strings.Index(listOut, "[CLI]")
+	idxIDE := strings.Index(listOut, "[IDE]")
+	if idxCLI == -1 || idxIDE == -1 || idxCLI > idxIDE || strings.Contains(listOut, "cur-ide") {
+		t.Fatalf("[SEC 4] unexpected dual-brain ordering/tags:\n%s", listOut)
+	}
+
+	var tailBuf bytes.Buffer
+	if err := substrate.RunTail(substrate.TailOptions{
+		BrainDir:    ideBrain,
+		CLIBrainDir: cliBrain,
+		ExcludeID:   "cur-ide",
+		Pairs:       1,
+	}, &tailBuf); err != nil {
+		t.Fatalf("[SEC 4] dual-brain tail failed: %v", err)
+	}
+	if !strings.Contains(tailBuf.String(), "SESSION_ID: cli-sess") || !strings.Contains(tailBuf.String(), "SURFACE: CLI") {
+		t.Fatalf("[SEC 4] expected CLI session tail excerpt:\n%s", tailBuf.String())
+	}
+
+	for sid, wantSurface := range map[string]string{"cli-sess": "SURFACE: CLI", "ide-sess": "SURFACE: IDE"} {
+		var statsBuf bytes.Buffer
+		if err := substrate.RunTail(substrate.TailOptions{
+			BrainDir:    ideBrain,
+			CLIBrainDir: cliBrain,
+			SessionID:   sid,
+			StatsOnly:   true,
+		}, &statsBuf); err != nil {
+			t.Fatalf("[SEC 4] dual-brain stats %s failed: %v", sid, err)
+		}
+		if !strings.Contains(statsBuf.String(), wantSurface) {
+			t.Fatalf("[SEC 4] expected %q for %s:\n%s", wantSurface, sid, statsBuf.String())
+		}
+	}
+}
+
 // =============================================================================
 // BLOCK 4: AUDIT PROCEDURES BLOCK
 // =============================================================================

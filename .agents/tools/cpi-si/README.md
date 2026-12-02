@@ -94,8 +94,8 @@ tools/cpi-si/
 
 | Verb | Primary Layer / File | Purpose |
 | :--- | :--- | :--- |
-| `boot` | [`substrate/boot.go`](substrate/boot.go) | Prints compact `< 2 KB` BIOS orientation (`host/`, `operator/`, `silas_oren/`, skills, bench, tail tip) |
-| `tail` | [`substrate/tail.go`](substrate/tail.go) | Streaming read-only `Transfer_Session` tail peek & `--stats` exchange telemetry (`bufio.Reader`, `1<=pairs<=6`, `50<=max-chars<=1500`; prefers sibling `transcript_full.jsonl` & surfaces `SOURCE_LOG`/`truncated_replies`) |
+| `boot` | [`substrate/boot.go`](substrate/boot.go) | Prints compact `< 2 KB` BIOS orientation (`host/`, `operator/`, `silas_oren/`, skills, bench, dual-brain `[IDE]`/`[CLI]` readiness & tail tip via `--brain-dir` / `--cli-brain-dir`, preserving SQLite app-data isolation) |
+| `tail` | [`substrate/tail.go`](substrate/tail.go) | Streaming read-only `Transfer_Session` tail peek across `[IDE]` (`~/.gemini/antigravity/brain`) + `[CLI]` (`~/.gemini/antigravity-cli/brain`) & `--stats` telemetry (`1<=pairs<=6`, `50<=max-chars<=1500`; prefers `transcript_full.jsonl` & prints `SURFACE`/`SOURCE_LOG`/`truncated_replies`) |
 | `bench` | [`substrate/bench.go`](substrate/bench.go) | Spatial triage across `.agents/scratchpads/` bays (`active/`, `report_outs/`, `studies/`, `bench-templates/`) |
 | `skills` | [`substrate/skills.go`](substrate/skills.go) | Validates Line-1 YAML frontmatter and groups skills into *Cross-Cutting* vs. *Opt-In Domain* |
 | `audit` | [`substrate/audit.go`](substrate/audit.go) | Verifies JSON 5-Block parity, Rev-5 Markdown/AsciiDoc rules, `<= 80`-col walls, ASCII fences, and links |

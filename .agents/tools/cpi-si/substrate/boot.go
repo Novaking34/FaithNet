@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-12-01
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -93,6 +93,7 @@ const (
 // Passed directly into `RunBoot` after `ResolveAgentsDir`.
 type BootOptions struct {
 	BrainDir      string
+	CLIBrainDir   string
 	ExcludeID     string
 	SkipTailProbe bool
 }
@@ -224,17 +225,42 @@ func RunBoot(agentsDir string, opts BootOptions, w io.Writer) error {
 	}
 
 	if !opts.SkipTailProbe {
-		prior, err := DiscoverPriorTranscripts(opts.BrainDir, opts.ExcludeID)
-		if err == nil && len(prior) > 0 {
-			latest := prior[0]
+		if strings.TrimSpace(opts.BrainDir) == "" && strings.TrimSpace(opts.CLIBrainDir) == "" {
+			ideOK := DirExists(ExpandHome(DefaultBrainDir))
+			cliOK := DirExists(ExpandHome(DefaultCLIBrainDir))
 			if _, err := fmt.Fprintf(
 				w,
-				"PRIOR_XFER:  %s (%s, %d bytes) -> run 'cpi-si tail --exclude %s'\n",
-				latest.SessionID,
-				FormatAge(latest.ModTime, time.Now()),
-				latest.SizeBytes,
-				opts.ExcludeID,
+				"BRAINS:      ide=%v cli=%v (dual-brain read-only; app-data DBs isolated)\n",
+				ideOK,
+				cliOK,
 			); err != nil {
+				return err
+			}
+		}
+		prior, err := DiscoverMultiBrainTranscripts(opts.BrainDir, opts.CLIBrainDir, opts.ExcludeID)
+		if err == nil && len(prior) > 0 {
+			latest := prior[0]
+			if latest.Surface != "" {
+				_, err = fmt.Fprintf(
+					w,
+					"PRIOR_XFER:  [%s] %s (%s, %d bytes) -> run 'cpi-si tail --exclude %s'\n",
+					latest.Surface,
+					latest.SessionID,
+					FormatAge(latest.ModTime, time.Now()),
+					latest.SizeBytes,
+					opts.ExcludeID,
+				)
+			} else {
+				_, err = fmt.Fprintf(
+					w,
+					"PRIOR_XFER:  %s (%s, %d bytes) -> run 'cpi-si tail --exclude %s'\n",
+					latest.SessionID,
+					FormatAge(latest.ModTime, time.Now()),
+					latest.SizeBytes,
+					opts.ExcludeID,
+				)
+			}
+			if err != nil {
 				return err
 			}
 		} else {

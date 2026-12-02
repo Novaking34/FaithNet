@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-28
+// @updated       2026-12-01
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -34,6 +34,7 @@ import (
 	"bytes"
 	"strings"
 	"testing"
+	"time"
 )
 
 // --- Tier 2: External Library Dependencies (None - 100% Go Stdlib) ---
@@ -109,6 +110,19 @@ func TestCLIUnit_Sec4_CleanSandboxCommandsPreflightAndReadiness(t *testing.T) {
 	common.AssertCheckPass(t, substrate.PreflightCLI(), "PreflightCLI")
 	if !substrate.IsCLIReady() {
 		t.Fatalf("[SEC 4] IsCLIReady returned false")
+	}
+
+	ideDir := t.TempDir()
+	cliDir := t.TempDir()
+	now := time.Now()
+	common.WriteFakeTranscript(t, ideDir, "ide-1", []string{`{"step_index":0,"type":"USER_INPUT","content":"hi"}`}, now.Add(-time.Hour))
+	common.WriteFakeTranscript(t, cliDir, "cli-1", []string{`{"step_index":0,"type":"USER_INPUT","content":"yo"}`}, now)
+	var dualOut, dualErr bytes.Buffer
+	if code := substrate.RunCLI([]string{"tail", "--brain-dir", ideDir, "--cli-brain-dir", cliDir, "--list-only"}, &dualOut, &dualErr); code != substrate.ExitOK {
+		t.Fatalf("[SEC 4] dual-brain tail CLI failed: code=%d err=%s", code, dualErr.String())
+	}
+	if !strings.Contains(dualOut.String(), "[CLI]") || !strings.Contains(dualOut.String(), "[IDE]") {
+		t.Fatalf("[SEC 4] expected both [CLI] and [IDE] tags:\n%s", dualOut.String())
 	}
 }
 

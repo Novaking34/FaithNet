@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-30
+// @updated       2026-12-01
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -156,8 +156,8 @@ func RunCLI(args []string, stdout, stderr io.Writer) int {
 func PrintUsage(w io.Writer) {
 	_, _ = fmt.Fprintln(w, "cpi-si: 0-dependency Go CLI for the CPI-SI Portable Cognitive BIOS")
 	_, _ = fmt.Fprintln(w, "Usage:")
-	_, _ = fmt.Fprintln(w, "  cpi-si boot      [--agents-dir PATH] [--brain-dir PATH] [--exclude ID] [--skip-tail-probe]")
-	_, _ = fmt.Fprintln(w, "  cpi-si tail      [--brain-dir PATH] [--exclude ID] [--session ID] [--pairs 3] [--max-chars 700] [--list-only] [--stats]")
+	_, _ = fmt.Fprintln(w, "  cpi-si boot      [--agents-dir PATH] [--brain-dir PATH] [--cli-brain-dir PATH] [--exclude ID] [--skip-tail-probe]")
+	_, _ = fmt.Fprintln(w, "  cpi-si tail      [--brain-dir PATH] [--cli-brain-dir PATH] [--exclude ID] [--session ID] [--pairs 3] [--max-chars 700] [--list-only] [--stats]")
 	_, _ = fmt.Fprintln(w, "  cpi-si bench     [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si skills    [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si audit     [--agents-dir PATH]")
@@ -173,7 +173,8 @@ func PrintUsage(w io.Writer) {
 func runTailCmd(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("tail", flag.ContinueOnError)
 	fs.SetOutput(stderr)
-	brainDir := fs.String("brain-dir", DefaultBrainDir, "Antigravity brain directory")
+	brainDir := fs.String("brain-dir", "", "Explicit Antigravity IDE/custom brain dir (default: auto dual-brain IDE+CLI)")
+	cliBrainDir := fs.String("cli-brain-dir", "", "Optional explicit Antigravity CLI brain dir (default: auto ~/.gemini/antigravity-cli/brain)")
 	excludeID := fs.String("exclude", "", "Current conversation ID to skip")
 	sessionID := fs.String("session", "", "Explicit conversation ID to inspect")
 	pairs := fs.Int("pairs", DefaultPairs, "Recent user/assistant pairs (clamped 1..6)")
@@ -184,13 +185,14 @@ func runTailCmd(args []string, stdout, stderr io.Writer) int {
 		return ExitUsageError
 	}
 	err := RunTail(TailOptions{
-		BrainDir:  *brainDir,
-		ExcludeID: *excludeID,
-		SessionID: *sessionID,
-		Pairs:     *pairs,
-		MaxChars:  *maxChars,
-		ListOnly:  *listOnly,
-		StatsOnly: *statsOnly,
+		BrainDir:    *brainDir,
+		CLIBrainDir: *cliBrainDir,
+		ExcludeID:   *excludeID,
+		SessionID:   *sessionID,
+		Pairs:       *pairs,
+		MaxChars:    *maxChars,
+		ListOnly:    *listOnly,
+		StatsOnly:   *statsOnly,
 	}, stdout)
 	if err != nil {
 		_, _ = fmt.Fprintf(stderr, "tail error: %v\n", err)
@@ -203,7 +205,8 @@ func runBootCmd(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("boot", flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	agentsDirFlag := fs.String("agents-dir", "", "Explicit path to .agents/ root")
-	brainDir := fs.String("brain-dir", DefaultBrainDir, "Antigravity brain directory")
+	brainDir := fs.String("brain-dir", "", "Explicit Antigravity IDE/custom brain dir (default: auto dual-brain IDE+CLI)")
+	cliBrainDir := fs.String("cli-brain-dir", "", "Optional explicit Antigravity CLI brain dir (default: auto ~/.gemini/antigravity-cli/brain)")
 	excludeID := fs.String("exclude", "", "Current conversation ID to skip during tail check")
 	skipTail := fs.Bool("skip-tail-probe", false, "Skip prior transcript metadata check")
 	if err := fs.Parse(args); err != nil {
@@ -216,6 +219,7 @@ func runBootCmd(args []string, stdout, stderr io.Writer) int {
 	}
 	err = RunBoot(agentsDir, BootOptions{
 		BrainDir:      *brainDir,
+		CLIBrainDir:   *cliBrainDir,
 		ExcludeID:     *excludeID,
 		SkipTailProbe: *skipTail,
 	}, stdout)

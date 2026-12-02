@@ -78,8 +78,11 @@ import (
 // -----------------------------------------------------------------------------
 
 const (
-	// DefaultBrainDir points to standard Antigravity session transcripts.
+	// DefaultBrainDir points to standard Antigravity IDE/App session transcripts.
 	DefaultBrainDir = "~/.gemini/antigravity/brain"
+
+	// DefaultCLIBrainDir points to Antigravity CLI (agy) session transcripts.
+	DefaultCLIBrainDir = "~/.gemini/antigravity-cli/brain"
 
 	// DefaultPairs reads the final 3 user/assistant pairs unless overridden.
 	DefaultPairs = 3
@@ -120,24 +123,27 @@ const (
 // Passed verbatim into `RunTail` after clamp normalization by
 // `ClampTailBounds`.
 type TailOptions struct {
-	BrainDir  string
-	ExcludeID string
-	SessionID string
-	Pairs     int
-	MaxChars  int
-	ListOnly  bool
-	StatsOnly bool
+	BrainDir    string
+	CLIBrainDir string
+	ExcludeID   string
+	SessionID   string
+	Pairs       int
+	MaxChars    int
+	ListOnly    bool
+	StatsOnly   bool
 }
 
 // TranscriptInfo summarizes one discovered conversation log on disk.
 //
 // ### For Architects, Operators & Non-Programmers:
-// Gives timestamp, session ID, file size, and path without opening the log.
+// Gives timestamp, originating surface ([IDE]/[CLI]), session ID, file size,
+// and path without opening the log.
 //
 // ### For Systems Programmers & Engine Architects:
 // Sorted descending by `ModTime` with deterministic `SessionID` tie-break.
 type TranscriptInfo struct {
 	ModTime   time.Time
+	Surface   string
 	SessionID string
 	Path      string
 	SizeBytes int64
@@ -182,6 +188,7 @@ type ExchangeTurnStat struct {
 // Computed in a single constant-memory `bufio.Reader` pass over JSONL.
 type ExchangeStats struct {
 	SessionID         string
+	Surface           string
 	SourceFile        string
 	TruncatedReplies  int
 	TotalSteps        int
@@ -311,19 +318,45 @@ func ClassifyExchangeTier(runes int) string {
 // Sub-Assembly 3.2: Discovery & Streaming Extraction
 // -----------------------------------------------------------------------------
 
-// DiscoverPriorTranscripts lists `transcript.jsonl` files sorted newest-first.
-//
-// ### For Architects, Operators & Non-Programmers:
-// Finds previous conversation transcripts while automatically skipping the
-// active session ID you pass via `--exclude`.
-//
-// ### For Systems Programmers & Engine Architects:
-// Missing brain directory returns `(nil, nil)` cleanly so cold Linux/Windows/
-// macOS environments degrade to `NO_PRIOR_TRANSCRIPT_FOUND` without crashing.
-func DiscoverPriorTranscripts(brainDir, excludeID string) ([]TranscriptInfo, error) {
-	if strings.TrimSpace(brainDir) == "" {
-		brainDir = DefaultBrainDir
+type brainTarget struct {
+	dir     string
+	surface string
+}
+
+func inferBrainSurface(dir string) string {
+	trimmed := strings.TrimSpace(dir)
+	switch {
+	case trimmed == DefaultBrainDir || ExpandHome(trimmed) == ExpandHome(DefaultBrainDir):
+		return "IDE"
+	case trimmed == DefaultCLIBrainDir || ExpandHome(trimmed) == ExpandHome(DefaultCLIBrainDir):
+		return "CLI"
+	default:
+		return ""
 	}
+}
+
+func resolveBrainTargets(ideBrainDir, cliBrainDir string) []brainTarget {
+	ideTrim := strings.TrimSpace(ideBrainDir)
+	cliTrim := strings.TrimSpace(cliBrainDir)
+	switch {
+	case ideTrim == "" && cliTrim == "":
+		return []brainTarget{
+			{dir: DefaultBrainDir, surface: "IDE"},
+			{dir: DefaultCLIBrainDir, surface: "CLI"},
+		}
+	case ideTrim != "" && cliTrim != "":
+		return []brainTarget{
+			{dir: ideTrim, surface: "IDE"},
+			{dir: cliTrim, surface: "CLI"},
+		}
+	case ideTrim != "":
+		return []brainTarget{{dir: ideTrim, surface: inferBrainSurface(ideTrim)}}
+	default:
+		return []brainTarget{{dir: cliTrim, surface: "CLI"}}
+	}
+}
+
+func scanBrainDir(brainDir, surface, excludeID string) ([]TranscriptInfo, error) {
 	root := ExpandHome(brainDir)
 	entries, err := os.ReadDir(root)
 	if err != nil {
@@ -346,19 +379,92 @@ func DiscoverPriorTranscripts(brainDir, excludeID string) ([]TranscriptInfo, err
 		}
 		found = append(found, TranscriptInfo{
 			ModTime:   st.ModTime(),
+			Surface:   surface,
 			SessionID: name,
 			Path:      candidate,
 			SizeBytes: st.Size(),
 		})
 	}
-
-	sort.Slice(found, func(i, j int) bool {
-		if !found[i].ModTime.Equal(found[j].ModTime) {
-			return found[i].ModTime.After(found[j].ModTime)
-		}
-		return found[i].SessionID > found[j].SessionID
-	})
 	return found, nil
+}
+
+func sortTranscripts(items []TranscriptInfo) {
+	sort.Slice(items, func(i, j int) bool {
+		if !items[i].ModTime.Equal(items[j].ModTime) {
+			return items[i].ModTime.After(items[j].ModTime)
+		}
+		return items[i].SessionID > items[j].SessionID
+	})
+}
+
+func resolveInBrainDir(brainDir, surface, sessionID string) (TranscriptInfo, bool) {
+	root := ExpandHome(brainDir)
+	candidate := filepath.Join(root, sessionID, ".system_generated", "logs", "transcript.jsonl")
+	st, err := os.Stat(candidate)
+	if err != nil || st.IsDir() {
+		return TranscriptInfo{}, false
+	}
+	return TranscriptInfo{
+		ModTime:   st.ModTime(),
+		Surface:   surface,
+		SessionID: sessionID,
+		Path:      candidate,
+		SizeBytes: st.Size(),
+	}, true
+}
+
+// DiscoverPriorTranscripts lists `transcript.jsonl` files sorted newest-first.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Finds previous conversation transcripts while automatically skipping the
+// active session ID you pass via `--exclude`.
+//
+// ### For Systems Programmers & Engine Architects:
+// Missing brain directory returns `(nil, nil)` cleanly so cold Linux/Windows/
+// macOS environments degrade to `NO_PRIOR_TRANSCRIPT_FOUND` without crashing.
+func DiscoverPriorTranscripts(brainDir, excludeID string) ([]TranscriptInfo, error) {
+	if strings.TrimSpace(brainDir) == "" {
+		brainDir = DefaultBrainDir
+	}
+	found, err := scanBrainDir(brainDir, "", excludeID)
+	if err != nil {
+		return nil, err
+	}
+	sortTranscripts(found)
+	return found, nil
+}
+
+// DiscoverMultiBrainTranscripts merges transcripts across IDE and CLI brains.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Bridges Antigravity IDE (`~/.gemini/antigravity/brain`) and CLI
+// (`~/.gemini/antigravity-cli/brain`) read-only so `boot` and `tail` see
+// sessions from either surface without merging their SQLite app-data dirs.
+//
+// ### For Systems Programmers & Engine Architects:
+// Supports 3 modes: default dual-brain (both empty), explicit dual-brain (both
+// non-empty), or isolated single-dir scan (preserves sandbox test scoping).
+func DiscoverMultiBrainTranscripts(ideBrainDir, cliBrainDir, excludeID string) ([]TranscriptInfo, error) {
+	targets := resolveBrainTargets(ideBrainDir, cliBrainDir)
+	byID := make(map[string]TranscriptInfo)
+	for _, tgt := range targets {
+		items, err := scanBrainDir(tgt.dir, tgt.surface, excludeID)
+		if err != nil {
+			return nil, err
+		}
+		for _, item := range items {
+			prev, exists := byID[item.SessionID]
+			if !exists || item.ModTime.After(prev.ModTime) {
+				byID[item.SessionID] = item
+			}
+		}
+	}
+	merged := make([]TranscriptInfo, 0, len(byID))
+	for _, item := range byID {
+		merged = append(merged, item)
+	}
+	sortTranscripts(merged)
+	return merged, nil
 }
 
 // ResolveSessionTranscript resolves an explicit session's `transcript.jsonl`.
@@ -374,18 +480,28 @@ func ResolveSessionTranscript(brainDir, sessionID string) (TranscriptInfo, bool)
 	if strings.TrimSpace(brainDir) == "" {
 		brainDir = DefaultBrainDir
 	}
-	root := ExpandHome(brainDir)
-	candidate := filepath.Join(root, sessionID, ".system_generated", "logs", "transcript.jsonl")
-	st, err := os.Stat(candidate)
-	if err != nil || st.IsDir() {
-		return TranscriptInfo{}, false
+	return resolveInBrainDir(brainDir, "", sessionID)
+}
+
+// ResolveMultiBrainTranscript locates `--session` across IDE and CLI brains.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Finds an explicit session ID whether it ran inside Antigravity IDE or CLI.
+//
+// ### For Systems Programmers & Engine Architects:
+// Applies the exact `resolveBrainTargets` scoping used by
+// `DiscoverMultiBrainTranscripts` and selects newest `ModTime` on collisions.
+func ResolveMultiBrainTranscript(ideBrainDir, cliBrainDir, sessionID string) (TranscriptInfo, bool) {
+	var best TranscriptInfo
+	found := false
+	for _, tgt := range resolveBrainTargets(ideBrainDir, cliBrainDir) {
+		info, ok := resolveInBrainDir(tgt.dir, tgt.surface, sessionID)
+		if ok && (!found || info.ModTime.After(best.ModTime)) {
+			best = info
+			found = true
+		}
 	}
-	return TranscriptInfo{
-		ModTime:   st.ModTime(),
-		SessionID: sessionID,
-		Path:      candidate,
-		SizeBytes: st.Size(),
-	}, true
+	return best, found
 }
 
 // CountLines counts newline-delimited JSONL records using constant memory.
@@ -570,14 +686,14 @@ func RunTail(opts TailOptions, w io.Writer) error {
 
 	var latest TranscriptInfo
 	if sid := strings.TrimSpace(opts.SessionID); sid != "" {
-		resolved, ok := ResolveSessionTranscript(opts.BrainDir, sid)
+		resolved, ok := ResolveMultiBrainTranscript(opts.BrainDir, opts.CLIBrainDir, sid)
 		if !ok {
 			_, err := fmt.Fprintln(w, "NO_PRIOR_TRANSCRIPT_FOUND")
 			return err
 		}
 		latest = resolved
 	} else {
-		prior, err := DiscoverPriorTranscripts(opts.BrainDir, opts.ExcludeID)
+		prior, err := DiscoverMultiBrainTranscripts(opts.BrainDir, opts.CLIBrainDir, opts.ExcludeID)
 		if err != nil {
 			return err
 		}
@@ -600,15 +716,29 @@ func RunTail(opts TailOptions, w io.Writer) error {
 					return err
 				}
 				dtStr := item.ModTime.Format("2006-01-02 15:04")
-				if _, err := fmt.Fprintf(
-					w,
-					"%s (%s) | %9dB | %5d steps | %s\n",
-					dtStr,
-					FormatAge(item.ModTime, now),
-					item.SizeBytes,
-					steps,
-					item.SessionID,
-				); err != nil {
+				if item.Surface != "" {
+					_, err = fmt.Fprintf(
+						w,
+						"%s (%s) | [%-3s] | %9dB | %5d steps | %s\n",
+						dtStr,
+						FormatAge(item.ModTime, now),
+						item.Surface,
+						item.SizeBytes,
+						steps,
+						item.SessionID,
+					)
+				} else {
+					_, err = fmt.Fprintf(
+						w,
+						"%s (%s) | %9dB | %5d steps | %s\n",
+						dtStr,
+						FormatAge(item.ModTime, now),
+						item.SizeBytes,
+						steps,
+						item.SessionID,
+					)
+				}
+				if err != nil {
 					return err
 				}
 			}
@@ -622,10 +752,18 @@ func RunTail(opts TailOptions, w io.Writer) error {
 		if err != nil {
 			return err
 		}
+		stats.Surface = latest.Surface
+		if _, err := fmt.Fprintf(w, "=== EXCHANGE WEIGHT STATS ===\nSESSION_ID: %s\n", stats.SessionID); err != nil {
+			return err
+		}
+		if stats.Surface != "" {
+			if _, err := fmt.Fprintf(w, "SURFACE: %s\n", stats.Surface); err != nil {
+				return err
+			}
+		}
 		if _, err := fmt.Fprintf(
 			w,
-			"=== EXCHANGE WEIGHT STATS ===\nSESSION_ID: %s\nSOURCE_LOG: %s (truncated_replies=%d)\nTOTAL_STEPS: %d | USER_TURNS: %d | REPLY_TURNS: %d\nREPLY_RUNES: min=%d max=%d avg=%d | TOTAL_OUT_TOKENS: %d\nTIERS: ping(.)=%d stride(. .)=%d synthesis(. . .)=%d\n",
-			stats.SessionID,
+			"SOURCE_LOG: %s (truncated_replies=%d)\nTOTAL_STEPS: %d | USER_TURNS: %d | REPLY_TURNS: %d\nREPLY_RUNES: min=%d max=%d avg=%d | TOTAL_OUT_TOKENS: %d\nTIERS: ping(.)=%d stride(. .)=%d synthesis(. . .)=%d\n",
 			stats.SourceFile,
 			stats.TruncatedReplies,
 			stats.TotalSteps,
@@ -666,10 +804,17 @@ func RunTail(opts TailOptions, w io.Writer) error {
 	}
 
 	dtStr := latest.ModTime.Format("2006-01-02 15:04")
+	if _, err := fmt.Fprintf(w, "SESSION_ID: %s\n", latest.SessionID); err != nil {
+		return err
+	}
+	if latest.Surface != "" {
+		if _, err := fmt.Fprintf(w, "SURFACE: %s\n", latest.Surface); err != nil {
+			return err
+		}
+	}
 	if _, err := fmt.Fprintf(
 		w,
-		"SESSION_ID: %s\nLAST_MODIFIED: %s (%s)\nSIZE_BYTES: %d\nTOTAL_STEPS: %d\nTAIL_EXTRACTED: %d turns (pairs_cap=%d, max_chars=%d)\n",
-		latest.SessionID,
+		"LAST_MODIFIED: %s (%s)\nSIZE_BYTES: %d\nTOTAL_STEPS: %d\nTAIL_EXTRACTED: %d turns (pairs_cap=%d, max_chars=%d)\n",
 		dtStr,
 		FormatAge(latest.ModTime, now),
 		latest.SizeBytes,
@@ -760,6 +905,18 @@ func PreflightTail() CheckResult {
 	}
 	if !strings.Contains(outBuf.String(), "... [TRUNCATED]") {
 		return CheckFail(SeverityCritical, ModuleIDTail, check, "Sec 4 RunTail failed to truncate huge record")
+	}
+	cliTmp := filepath.Join(tmp, "cli-brain")
+	cliLogDir := filepath.Join(cliTmp, "cli-sess", ".system_generated", "logs")
+	if err := os.MkdirAll(cliLogDir, 0o755); err != nil {
+		return CheckFail(SeverityFatal, ModuleIDTail, check, err.Error())
+	}
+	if err := os.WriteFile(filepath.Join(cliLogDir, "transcript.jsonl"), []byte(huge), 0o644); err != nil {
+		return CheckFail(SeverityFatal, ModuleIDTail, check, err.Error())
+	}
+	merged, err := DiscoverMultiBrainTranscripts(tmp, cliTmp, "")
+	if err != nil || len(merged) != 2 {
+		return CheckFail(SeverityCritical, ModuleIDTail, check, fmt.Sprintf("Sec 4 dual-brain merge failed: len=%d err=%v", len(merged), err))
 	}
 
 	return CheckPass(ModuleIDTail, check, "Transfer_Session tail reader passed all 4 micro gates (>64KB streaming & caps).")

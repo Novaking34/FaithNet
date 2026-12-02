@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-12-01
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -129,6 +129,33 @@ func TestBootUnit_Sec4_TransferVsStartedHintPreflightAndReadiness(t *testing.T) 
 	common.AssertCheckPass(t, substrate.PreflightBoot(), "PreflightBoot")
 	if !substrate.IsBootReady() {
 		t.Fatalf("[SEC 4] IsBootReady returned false")
+	}
+}
+
+func TestBootUnit_Sec4_DualBrainPriorXferAndUnder2KB(t *testing.T) {
+	agents := common.BuildMinimalCleanSubstrate(t)
+	ideBrain := t.TempDir()
+	cliBrain := t.TempDir()
+	now := time.Now()
+
+	row, _ := json.Marshal(map[string]any{"step_index": 0, "type": "USER_INPUT", "created_at": "2026-12-01T12:00:00Z", "content": "hi"})
+	common.WriteFakeTranscript(t, ideBrain, "ide-sess", []string{string(row)}, now.Add(-1*time.Hour))
+	common.WriteFakeTranscript(t, cliBrain, "cli-sess", []string{string(row)}, now.Add(-5*time.Minute))
+
+	var buf bytes.Buffer
+	if err := substrate.RunBoot(agents, substrate.BootOptions{
+		BrainDir:    ideBrain,
+		CLIBrainDir: cliBrain,
+		ExcludeID:   "cur-sess",
+	}, &buf); err != nil {
+		t.Fatal(err)
+	}
+	out := buf.String()
+	if buf.Len() >= substrate.MaxBootCardBytes {
+		t.Fatalf("[SEC 4] dual-brain boot card exceeded %dB (%dB)", substrate.MaxBootCardBytes, buf.Len())
+	}
+	if !strings.Contains(out, "PRIOR_XFER:  [CLI] cli-sess") {
+		t.Fatalf("[SEC 4] expected [CLI] cli-sess PRIOR_XFER:\n%s", out)
 	}
 }
 

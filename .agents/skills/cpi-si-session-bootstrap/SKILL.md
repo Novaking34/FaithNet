@@ -164,6 +164,15 @@ Cold Turn 1 is not the only place context drifts. Whenever a live session absorb
 
 ---
 
+## 5. Surface Rung-Awareness & Baton Boundaries (`CLI <--> IDE`)
+
+`cpi-si boot` and `cpi-si tail` natively scan **both** Antigravity IDE (`~/.gemini/antigravity/brain`, tagged `[IDE]`) and Antigravity CLI (`~/.gemini/antigravity-cli/brain`, tagged `[CLI]`) read-only (overridable via `--brain-dir` / `--cli-brain-dir`), bridging `Transfer_Session` continuity cleanly without touching `~/.gemini/config/` or merging separate SQLite `--app_data_dir` databases. Each rung owns a distinct perimeter and stops cleanly inside it:
+
+* **Antigravity IDE (`Rung 4` — Desktop Visual Bench & Workspace Authoring):** Owns side-by-side / inline diff review, repository code/doc edits, and `.agents/` BIOS updates. Never mutate `~/.gemini/config/config.json` while IDE is open, never bypass `~/.gemini/config/` protection boundaries, and never force `--app_data_dir=antigravity-cli` via `antigravity.serverArgs` (preserving SQLite WAL isolation).
+* **Antigravity CLI (`agy` / `agy-bridge` — Control Plane & Cloud Baton `Rungs 1.5..3`):** Owns `~/.gemini/config/config.json` (`agy-bridge sync-policy` cleanly while IDE is closed), `publish`, `pull-inbox`, and `agy remote-control`. Place handoffs meant for IDE pickup inside an **IDE-readable overlap zone** (such as `.agents/scratchpads/report_outs/` or an unprotected path outside `~/.gemini/config/`) so the receiving rung can read the baton natively on Turn 1.
+
+---
+
 <!--
 ================================================================================
 BLOCK 4: AUDIT PROCEDURES BLOCK
