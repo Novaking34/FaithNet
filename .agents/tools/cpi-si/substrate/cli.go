@@ -14,10 +14,10 @@
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
-// @role          Dispatch boot|tail|bench|skills|audit|pack|preflight|version
+// @role          Dispatch boot|tail|bench|skills|games|audit|pack|preflight|version
 // @maturity      Rev 5 Operational Baseline | Wave A Tools Alignment
 // @chassis       zero-external-deps | Pure stdlib flag.ContinueOnError router
-// @scale         O(1) subcommand dispatch + 9-gate preflight orchestration
+// @scale         O(1) subcommand dispatch + 10-gate preflight orchestration
 // @seams         in: all substrate cogs | used_by: cmd/cpi-si/main.go
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 //                2. Deterministic exit codes: 0 ok, 1 runtime/audit fail, 2
@@ -133,6 +133,8 @@ func RunCLI(args []string, stdout, stderr io.Writer) int {
 		return runSimpleSubstrateCmd(rest, stdout, stderr, RunBench)
 	case "skills":
 		return runSimpleSubstrateCmd(rest, stdout, stderr, RunSkills)
+	case "games":
+		return runGamesCmd(rest, stdout, stderr)
 	case "audit":
 		return runAuditCmd(rest, stdout, stderr)
 	case "pack":
@@ -160,6 +162,7 @@ func PrintUsage(w io.Writer) {
 	_, _ = fmt.Fprintln(w, "  cpi-si tail      [--brain-dir PATH] [--cli-brain-dir PATH] [--exclude ID] [--session ID] [--pairs 3] [--max-chars 700] [--list-only] [--stats]")
 	_, _ = fmt.Fprintln(w, "  cpi-si bench     [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si skills    [--agents-dir PATH]")
+	_, _ = fmt.Fprintln(w, "  cpi-si games     [--agents-dir PATH] [--list] [--card SLUG] [--proof-sheet SLUG] [--scale DIR] [--check]")
 	_, _ = fmt.Fprintln(w, "  cpi-si audit     [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si pack      [--agents-dir PATH] [--repo-root PATH] [--out DIR] [--max-kb 512]")
 	_, _ = fmt.Fprintln(w, "  cpi-si preflight")
@@ -295,12 +298,75 @@ func runPackCmd(args []string, stdout, stderr io.Writer) int {
 	return ExitOK
 }
 
-// RunPreflightCmd executes all 9 substrate Block 4 self-audit cogs cleanly.
+func runGamesCmd(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("games", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	agentsDirFlag := fs.String("agents-dir", "", "Explicit path to .agents/ root")
+	listFlag := fs.Bool("list", false, "List active registered CPI-SI games")
+	cardSlug := fs.String("card", "", "Print pocket Play Card for game slug")
+	proofSlug := fs.String("proof-sheet", "", "Print 5-Block Proof Sheet skeleton for game slug")
+	scaleDir := fs.String("scale", "", "Measure active rooms vs. static bedrock on the Just Scale")
+	checkFlag := fs.Bool("check", false, "Verify games/registry.toml 1:1 parity & zero Python gates")
+	if err := fs.Parse(args); err != nil {
+		return ExitUsageError
+	}
+
+	if strings.TrimSpace(*scaleDir) != "" {
+		if err := RunGameScale(*scaleDir, stdout); err != nil {
+			_, _ = fmt.Fprintf(stderr, "games scale error: %v\n", err)
+			return ExitRuntimeFail
+		}
+		return ExitOK
+	}
+
+	agentsDir, err := ResolveAgentsDir(*agentsDirFlag)
+	if err != nil {
+		_, _ = fmt.Fprintf(stderr, "games error: %v\n", err)
+		return ExitRuntimeFail
+	}
+
+	if *checkFlag {
+		cnt, fails := AuditGamesRegistry(agentsDir)
+		if len(fails) > 0 {
+			for _, f := range fails {
+				_, _ = fmt.Fprintf(stderr, "  - %s\n", f)
+			}
+			return ExitRuntimeFail
+		}
+		_, _ = fmt.Fprintf(stdout, "CPI_SI_GAMES_CHECK_OK: games=%d failures=0\n", cnt)
+		return ExitOK
+	}
+
+	if strings.TrimSpace(*cardSlug) != "" {
+		if err := RunGameCard(agentsDir, *cardSlug, stdout); err != nil {
+			_, _ = fmt.Fprintf(stderr, "games card error: %v\n", err)
+			return ExitRuntimeFail
+		}
+		return ExitOK
+	}
+
+	if strings.TrimSpace(*proofSlug) != "" {
+		if err := RunGameProofSheet(agentsDir, *proofSlug, stdout); err != nil {
+			_, _ = fmt.Fprintf(stderr, "games proof-sheet error: %v\n", err)
+			return ExitRuntimeFail
+		}
+		return ExitOK
+	}
+
+	_ = *listFlag
+	if err := RunGamesList(agentsDir, stdout); err != nil {
+		_, _ = fmt.Fprintf(stderr, "games list error: %v\n", err)
+		return ExitRuntimeFail
+	}
+	return ExitOK
+}
+
+// RunPreflightCmd executes all 10 substrate Block 4 self-audit cogs cleanly.
 //
 // ### For Architects, Operators & Non-Programmers:
 // Runs every module's built-in 4-section self-audit (`types`, `paths`, `tail`,
-// `bench`, `skills`, `boot`, `audit`, `pack`, `cli`) in under a second and
-// prints a clear 9/9 readiness summary.
+// `bench`, `skills`, `games`, `boot`, `audit`, `pack`, `cli`) in under a
+// second and prints a clear 10/10 readiness summary.
 //
 // ### For Systems Programmers & Engine Architects:
 // Rejects extraneous flags via FlagSet cleanly, invokes every Block 4 gate
@@ -319,6 +385,7 @@ func RunPreflightCmd(args []string, stdout, stderr io.Writer) int {
 		PreflightTail,
 		PreflightBench,
 		PreflightSkills,
+		PreflightGames,
 		PreflightBoot,
 		PreflightAudit,
 		PreflightPack,
@@ -395,7 +462,7 @@ func PreflightCLI() CheckResult {
 	out.Reset()
 	PrintUsage(&out)
 	usage := out.String()
-	for _, verb := range []string{"boot", "tail", "bench", "skills", "audit", "pack", "preflight", "version"} {
+	for _, verb := range []string{"boot", "tail", "bench", "skills", "games", "audit", "pack", "preflight", "version"} {
 		if !strings.Contains(usage, verb) {
 			return CheckFail(SeverityCritical, ModuleIDCLI, check, fmt.Sprintf("Sec 4 PrintUsage missing verb %q", verb))
 		}

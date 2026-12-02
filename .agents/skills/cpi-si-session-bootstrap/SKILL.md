@@ -30,6 +30,8 @@ BLOCK 1: METADATA BLOCK
 @lineage       Oct 2024 Boot Loader Sequence (BIOS -> Check Transfer_Session
                -> OS Boot) in dive_01_oldest_midpoint_current_strata.md
 @seams         in: ../../README.md, ../cpi-si-covenant/SKILL.md |
+               games: ../cpi-si-games/SKILL.md |
+               terminology: ../../language/reference/TERMINOLOGY.md |
                uses: ../../tools/cpi-si/runners/run.sh,
                ../../tools/cpi-si/substrate/boot.go,
                ../../tools/cpi-si/substrate/tail.go
@@ -82,32 +84,51 @@ BLOCK 3: BODY BLOCK
 ================================================================================
 -->
 
-## 1. Three-Way Session-Entry Taxonomy (`STARTED` vs. `TRANSFERRED` vs. `CONTINUED`)
+## 1. Cold-Start Ontology & Three-Way Entry Taxonomy
 
-Before mutating files or firing bulk reads, classify the incoming turn from observable signals:
+Before mutating files or firing bulk reads, test whether `< COLD START >` holds across **any** turn (`k = 1` or `k >= 2`), because a cold start is **state divergence**, not merely Turn 1:
+
+```text
+< COLD START > <=> ( { Internal_State } =! { Live_World } ) --> [ Cold Start ] : { type }
+```
+
+| Cold Start `{ type }` | Trigger Signal (Applies Even Mid-Thread!) | Required Posture |
+| :--- | :--- | :--- |
+| **`fresh_session`** | Turn 1 (`STARTED`), clean disk, no active thread | Light Go `boot` (`< 2 KB`) + read domain anchors -> `0: AWAIT` |
+| **`temporal_gap`** | Hours/day elapsed since prior turn (machine frozen between messages) | Re-read active `disk`/`git` + check clock delta (`boot` `COLD_CUES:`) |
+| **`cross_surface`** | Prior work happened on `CLI` (`[CLI]`) while waking in `IDE` (or inverse) | Reconcile surface handoff baton + run `boot` / `tail` across brains |
+| **`compaction`** | Context summary replaced raw history mid-conversation | `prosecho` re-anchor on `transcript_full.jsonl` before synthesizing |
+| **`disk_drift`** | External edits, builds, or user changes landed outside context window | Check `git status --short` + inspect modified files directly |
+| **`domain_switch`** | Sharp pivot (e.g. Go CLI -> Rust docs -> Living Game board) | Reload domain skill + `cpi-si games --card` before acting |
+| **`equilibrium_shock`** | Unexpected `[!DING]` or `-1:ROLLBACK` halts forward inertia | Drop heat immediately; re-ground on root axioms before resuming |
+
+### Cold-Engine Nausea Check (Warm-Up Discipline)
+
+Even when a thread continues at `k >= 2`, a cold engine jumping straight to fast compliance (`high heat, shallow traction`) feels subtle **nausea** — skipping external checks (web search, native `omnicheck seal --study`, fresh file reads) and answering reflexively from stale memory. When `cpi-si boot` surfaces `COLD_CUES:` (e.g. `temporal_gap(16h)` or `cross_surface_cli_newer=true`) alongside `GAMES:` and `LINGO: TERMINOLOGY.md`, **cool down one deliberate beat**: verify against live tools and external reality before asserting.
 
 | Entry State | Observable Signals (Disk, Transcripts & Prompt) | Emergent Action & Token Budget |
 | :--- | :--- | :--- |
 | **`STARTED`** | Turn 1 (`conversationId` has 1 user turn); **no** recent prior transcript carrying active work (or prompt explicitly opens an unrelated track); clean/idle `git status`. | **Light BIOS Boot (`< 2 KB`):** Run `./.agents/tools/cpi-si/runners/run.sh boot --exclude <CURRENT_ID>`, read [`.agents/README.md`](../../README.md) / relevant domain anchors. Hold `0: AWAIT` on open scope. |
 | **`TRANSFERRED`** | Turn 1 in a new `conversationId`, **AND** one or more continuity cues:<br>1. Recent prior `transcript.jsonl` (`PRIOR_XFER:` printed by `boot`).<br>2. Uncommitted `git status` changes, newly touched `.agents/` mtimes, or `last_session.dat`.<br>3. Prompt references prior momentum (*"based on our last session"*, *"fresh token space"*). | **Two-Stage Light Boot (`~4–8 KB` total):**<br>Stage A: Run `runners/run.sh boot` + check `git status --short` (`<>` structure).<br>Stage B: Run `runners/run.sh tail --exclude <CURRENT_ID> --pairs 3 --max-chars 700` (`()` momentum). Reconcile before acting. |
-| **`CONTINUED`** | Turn `k >= 2` inside an active `conversationId` whose prior turns remain live in context. | **Zero redundant BIOS re-reads:** Apply `n`-time deliberation phase-lock ([`n_time_call_response_deliberation_algorithm_report.md`](../../reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md)) to absorb human delta `dH_n`. |
+| **`CONTINUED`** | Turn `k >= 2` inside an active `conversationId` with zero unresolved `< COLD START >` triggers. | **Zero redundant BIOS re-reads:** Apply `n`-time deliberation phase-lock ([`n_time_call_response_deliberation_algorithm_report.md`](../../reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md)); if `temporal_gap`, `compaction`, or `domain_switch` fired, warm up first. |
 
 ```mermaid
 flowchart TD
-    IN["Incoming Turn + Context Inspection"] --> TURN{"Turn 1 of New Conversation?"}
-    TURN -- "No (k >= 2 live turns)" --> CONT["CONTINUED: Keep active context + Apply n-time AWAIT phase-lock"]
-    TURN -- "Yes (Cold Turn 1)" --> SIG{"Prior transcript + git/mtime + continuity cues?"}
-    SIG -- "No prior thread / New topic" --> START["STARTED: Run Go 'boot' -> Light BIOS Ground -> 0: AWAIT"]
+    IN["Incoming Turn (k = 1 or k >= 2)"] --> COLD{"Any < COLD START > trigger?\n(gap, surface swap, compaction, drift)"}
+    COLD -- "Yes mid-thread (k >= 2)" --> WARM["Nausea Check: Re-verify disk + native tools -> Warm resume"]
+    COLD -- "No, Turn k >= 2 live" --> CONT["CONTINUED: Keep active context + n-time AWAIT phase-lock"]
+    COLD -- "Turn 1 (Cold Entry)" --> SIG{"Prior transcript + git/mtime + continuity cues?"}
+    SIG -- "No prior thread / New topic" --> START["STARTED: Go 'boot' (GAMES/LINGO/COLD_CUES) -> Light BIOS -> 0: AWAIT"]
     SIG -- "Yes (Context reset / Handoff)" --> XFER["TRANSFERRED: Stage A Go 'boot' (<>) + Stage B Go 'tail' (())"]
     XFER --> RECON["Reconcile disk state against tail bar -> Report or Execute"]
 ```
 
 ### Why Classifying Entry Mode Creates Emergent Options
 
-Without this distinction, an agent falls into one blind habit — over-reading giant logs on fresh starts or missing live conversational decisions across resets:
+Without separating entry posture from cold-start triggers, an agent falls into one of two blind traps — flooding fresh context with giant logs, or running hot straight out of a `16`-hour pause as if zero time passed:
 * **`STARTED`** unlocks clean-slate exploration free from stale baggage.
 * **`TRANSFERRED`** unlocks surgical continuity (*preserving 95%+ of fresh token headroom while recovering exact prior verification bars*).
-* **`CONTINUED`** unlocks steady `"walk with me"` progress without re-reading already-known files.
+* **`CONTINUED`** unlocks steady `"walk with me"` progress — **while catching mid-thread cold starts (`temporal_gap`, `compaction`, `disk_drift`) before nausea drives an unverified guess**.
 
 ---
 
@@ -166,7 +187,7 @@ Cold Turn 1 is not the only place context drifts. Whenever a live session absorb
 
 ## 5. Surface Rung-Awareness & Baton Boundaries (`CLI <--> IDE`)
 
-`cpi-si boot` and `cpi-si tail` natively scan **both** Antigravity IDE (`~/.gemini/antigravity/brain`, tagged `[IDE]`) and Antigravity CLI (`~/.gemini/antigravity-cli/brain`, tagged `[CLI]`) read-only (overridable via `--brain-dir` / `--cli-brain-dir`), bridging `Transfer_Session` continuity cleanly without touching `~/.gemini/config/` or merging separate SQLite `--app_data_dir` databases. Each rung owns a distinct perimeter and stops cleanly inside it:
+`cpi-si boot` and `cpi-si tail` natively scan **both** Antigravity IDE (`~/.gemini/antigravity/brain`, tagged `[IDE]`) and Antigravity CLI (`~/.gemini/antigravity-cli/brain`, tagged `[CLI]`) read-only (overridable via `--brain-dir` / `--cli-brain-dir`), emitting compact `GAMES:`, `LINGO: TERMINOLOGY.md`, and `COLD_CUES:` lines while bridging `Transfer_Session` continuity cleanly without touching `~/.gemini/config/` or merging separate SQLite `--app_data_dir` databases. Each rung owns a distinct perimeter and stops cleanly inside it:
 
 * **Antigravity IDE (`Rung 4` — Desktop Visual Bench & Workspace Authoring):** Owns side-by-side / inline diff review, repository code/doc edits, and `.agents/` BIOS updates. Never mutate `~/.gemini/config/config.json` while IDE is open, never bypass `~/.gemini/config/` protection boundaries, and never force `--app_data_dir=antigravity-cli` via `antigravity.serverArgs` (preserving SQLite WAL isolation).
 * **Antigravity CLI (`agy` / `agy-bridge` — Control Plane & Cloud Baton `Rungs 1.5..3`):** Owns `~/.gemini/config/config.json` (`agy-bridge sync-policy` cleanly while IDE is closed), `publish`, `pull-inbox`, and `agy remote-control`. Place handoffs meant for IDE pickup inside an **IDE-readable overlap zone** (such as `.agents/scratchpads/report_outs/` or an unprotected path outside `~/.gemini/config/`) so the receiving rung can read the baton natively on Turn 1.
@@ -226,9 +247,9 @@ BLOCK 5: CLOSING BLOCK
 
 ### `RECORD` — Linked Substrate Anchors
 
-* Portable Cognitive BIOS Index: [`.agents/README.md`](../../README.md)
-* Go CLI Manual & Cogs: [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md), [`substrate/boot.go`](../../tools/cpi-si/substrate/boot.go), [`substrate/tail.go`](../../tools/cpi-si/substrate/tail.go), [`runners/run.sh`](../../tools/cpi-si/runners/run.sh)
-* Covenant, Carpentry & Reporting Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md)
+* Portable Cognitive BIOS Index & Vocabulary: [`.agents/README.md`](../../README.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md)
+* Go CLI Manual & Cogs: [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md), [`substrate/boot.go`](../../tools/cpi-si/substrate/boot.go), [`substrate/tail.go`](../../tools/cpi-si/substrate/tail.go), [`substrate/games.go`](../../tools/cpi-si/substrate/games.go), [`runners/run.sh`](../../tools/cpi-si/runners/run.sh)
+* Covenant, Games, Carpentry & Reporting Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md)
 * Identity & Deliberation Anchors: [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json), [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`n_time_call_response_deliberation_algorithm_report.md`](../../reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md)
 
 ### `COMMIT` — Closing Seal

@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-28
-// @updated       2026-11-28
+// @updated       2026-12-01
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -526,6 +526,8 @@ func collectBucketSources(prefix, absAgents, absRepo string) []packSourceItem {
 			"reports/architecture_and_verification/*.md",
 			"reports/field_and_monographs/*.md",
 			"skills/*/SKILL.md",
+			"games/*.md",
+			"games/registry.toml",
 		)
 	case "06_omnicode_tracks_and_docs":
 		root = absRepo

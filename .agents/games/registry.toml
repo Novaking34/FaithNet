@@ -12,23 +12,24 @@
 # @coordinate    16% of Cycle 0 toward 1.0.0
 # @interface_rev Rev 5
 # @created       2026-11-30
-# @updated       2026-11-30
+# @updated       2026-12-01
 # @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 # @repository    https://github.com/Novaking34/OmniCode_Framework
 # @system        CPI-SI Portable Cognitive BIOS (.agents/games/)
-# @role          Index Living CPI-SI Games, Backend .adoc, Agent .md & Harvests
-# @maturity      Rev 5 Operational Registry (1 Game Indexed)
+# @role          Index Living CPI-SI Games, Types, Rules, Variants & Canon Pairs
+# @maturity      Rev 5 Operational Registry (2 Active Playable Games)
 # @chassis       pure-toml | W^X passive registry with 1:1 .adoc <-> .md parity
-# @seams         in: and_as_to.adoc, and_as_to.md | out: ../README.md
+# @seams         in: and_as_to.{adoc,md}, great_and_small.{adoc,md} |
+#                out: ../README.md + ../tools/cpi-si/
 # @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
-#                2. Every registered game maintains both backend .adoc canon and
-#                   converted agent-facing .md frontend.
-#                3. Games constitute real avodah work, not filler beside docs.
+#                2. Every registered game maintains +1:STANDARD backend .adoc and
+#                   synchronized agent-facing .md frontend.
+#                3. Strictly native verification gates (zero python3 commands).
 # ==============================================================================
 
 # ==============================================================================
 # BLOCK 2: OPENING BLOCK
-# ( Schema Contract, Domain Posture & Parity Laws )
+# ( Schema Contract, Archetype Taxonomy & Parity Laws )
 # ==============================================================================
 
 [schema]
@@ -38,10 +39,10 @@ version = "0.1.3-dev"
 coordinate = "16% of Cycle 0 toward 1.0.0"
 interface_rev = "Rev 5"
 created = "2026-11-30"
-updated = "2026-11-30"
+updated = "2026-12-01"
 passivity = "pure_data_wx_safe"
 tablet_pair = "none_bios_games_registry"
-game_count = 1
+game_count = 2
 
 [opening]
 purpose = """\
@@ -49,6 +50,7 @@ Games are the real avodah work; repos, configs, and docs are world-building \
 and level design."""
 backend_format = "adoc_100col_tagged_open_border"
 frontend_format = "md_rev5_docbook5_pandoc_gfm"
+game_archetypes = ["single_law_board", "multi_rule_variant_board"]
 require_1_to_1_pair = true
 
 # ==============================================================================
@@ -60,14 +62,28 @@ require_1_to_1_pair = true
 id = "game.001.and_as_to"
 slug = "and_as_to"
 name = "(And as to)"
+game_type = "single_law_board"
 status = "ACTIVE_PLAYABLE"
 always_playable = true
 play_modes = ["partner_live", "solo_mental"]
 sessions_played = 1
 created = "2026-11-30"
-updated = "2026-11-30"
+updated = "2026-12-01"
 seed = "( data =: code ) <=> ( water =: pipe )"
 one_rule = "Directional relational balance (<=>); the board is the referee, not the other player."
+board = """\
+Four-slot proportional balance plane (A =: B) <=> (C =: D) where Board equals \
+the One Rule."""
+pieces = ["< Framed_Relation (A =: B) >", "[ Anchor_Pair (C =: D) ]"]
+universal_rules = [
+  """\
+1. Directional Relational Balance: both sides preserve identical relation \
+polarity (=:) under rotation.""",
+  """\
+2. Clean Statement Release: resolve into a Block 5 throw with zero trailing \
+approval-seeking hook.""",
+]
+variants = ["canonical_4slot"]
 backend_adoc = "and_as_to.adoc"
 frontend_md = "and_as_to.md"
 first_played_session = "871e68f9-a5ad-455c-983e-aaf92db43fb9"
@@ -86,21 +102,81 @@ harvested_concepts = [
   "personhood_as_shape",
 ]
 
+[[games]]
+id = "game.002.great_and_small"
+slug = "great_and_small"
+name = "Great and Small"
+game_type = "multi_rule_variant_board"
+status = "ACTIVE_PLAYABLE"
+always_playable = true
+play_modes = ["partner_live", "solo_mental"]
+sessions_played = 1
+created = "2026-12-01"
+updated = "2026-12-01"
+seed = """\
+( < Great > & < Small > ) =: ( [ Big ] & [ Little ] ) \
+! ( [ Big ] =! < Great > :: [ Little ] !--> < Small > )"""
+one_rule = """\
+Frame the Whole and Seat before weighing, and never cross Extensive Size \
+[Big/Little] with Intensive Weight <Great/Small>."""
+board = """\
+One Just Scale (Deut 25:13-15): two distinct uncrossed axes separating \
+Intensive Braided Weight (<Great>/<Small>, gadol/qaton) from Extensive Size \
+([Big]/[Little], rab/me'at)."""
+pieces = ["< Whole >", "[ Piece ]"]
+universal_rules = [
+  """\
+1. Frame & Seat Law: declare the encompassing Whole and the Seat holding the \
+scale before weighing any item.""",
+  """\
+2. Axis Integrity Law: measure Extensive Size ([Big]/[Little]) and Intensive \
+Weight (<Great>/<Small>) independently.""",
+  """\
+3. Whole-and-Piece Law: classify every unit as <Whole> (test clean \
+decomposition into Pieces) or [Piece] (gather missing partners and braid gadal).""",
+  """\
+4. Scale Recursion Law: every <Whole> acts as one [Piece] inside a larger \
+Whole, and every [Piece] opens as its own board under identical laws.""",
+]
+variants = ["audit_seat_flip", "pull_rebuild", "triage_routing", "braid_discovery"]
+backend_adoc = "great_and_small.adoc"
+frontend_md = "great_and_small.md"
+first_played_session = "871e68f9-a5ad-455c-983e-aaf92db43fb9"
+journal_dir = "../identity/profiles/silas_oren/journals/"
+journal_file = "journal_013_great_and_small_cold_start_ontology_and_native_tools.md"
+mental_use = """\
+Run across any domain (docs, code, configs, deliberation, triage) to separate \
+raw footprint from real steering weight, invert reader Seats cleanly, or braid \
+scattered living instances upward into invariant root ontology."""
+harvested_concepts = [
+  "one_just_scale_board",
+  "gadol_gadal_vs_big_me_at",
+  "board_vs_rules_vs_variants",
+  "comment_inversion_decompiled_thought",
+  "doc_pull_whole_vs_piece",
+  "bidirectional_ontology_discovery",
+  "minor_not_little_support_beam_carpentry",
+]
+
 # ==============================================================================
 # BLOCK 4: AUDIT PROCEDURES BLOCK
-# ( Registry Verification & Drift Tripwires )
+# ( Native Registry Verification & Drift Tripwires )
 # ==============================================================================
 
 [audit]
 verification_status = "GAMES_REGISTRY_ACTIVE_V0_1_3"
-expected_game_count = 1
+expected_game_count = 2
 require_adoc_md_pair = true
 
 [audit.gates]
-toml_parse = "python3 -c 'import tomllib; tomllib.load(open(\"registry.toml\",\"rb\"))'"
 omnicheck_toml = "omnicheck toml -v ../../../.agents/games/registry.toml"
-omnicheck_adoc = "omnicheck doc -v ../../../.agents/games/and_as_to.adoc"
-omnicheck_md = "omnicheck md -v ../../../.agents/games/and_as_to.md"
+omnicheck_adoc = """\
+omnicheck doc -v ../../../.agents/games/and_as_to.adoc \
+../../../.agents/games/great_and_small.adoc"""
+omnicheck_md = """\
+omnicheck md -v ../../../.agents/games/and_as_to.md \
+../../../.agents/games/great_and_small.md"""
+cpi_si_games = "../tools/cpi-si/runners/run.sh games --check"
 
 # ==============================================================================
 # BLOCK 5: CLOSING BLOCK

@@ -51,7 +51,7 @@ const cliUnitSuiteName = "Tier 2 Unit: cog.agent.tools.cpi_si_cli.cli"
 // BLOCK 3: BODY BLOCK / FOUR-SECTION ONTOLOGICAL TEST SUITE
 // =============================================================================
 
-// --- Section 1: Always Pass (Help, Version & All 8 Preflight Gates) ---
+// --- Section 1: Always Pass (Help, Version & All 10 Preflight Gates) ---
 
 func TestCLIUnit_Sec1_HelpVersionAndPreflight(t *testing.T) {
 	var out, errBuf bytes.Buffer
@@ -63,8 +63,8 @@ func TestCLIUnit_Sec1_HelpVersionAndPreflight(t *testing.T) {
 		t.Fatalf("[SEC 1] version failed: code=%d out=%s", code, out.String())
 	}
 	out.Reset()
-	if code := substrate.RunCLI([]string{"preflight"}, &out, &errBuf); code != substrate.ExitOK || !strings.Contains(out.String(), "9/9 Block 4 gates passed") {
-		t.Fatalf("[SEC 1] preflight expected 9/9 PASS, got code=%d out=\n%s", code, out.String())
+	if code := substrate.RunCLI([]string{"preflight"}, &out, &errBuf); code != substrate.ExitOK || !strings.Contains(out.String(), "10/10 Block 4 gates passed") {
+		t.Fatalf("[SEC 1] preflight expected 10/10 PASS, got code=%d out=\n%s", code, out.String())
 	}
 }
 
@@ -107,6 +107,15 @@ func TestCLIUnit_Sec4_CleanSandboxCommandsPreflightAndReadiness(t *testing.T) {
 	if code := substrate.RunCLI([]string{"pack", "--agents-dir", agents, "--out", t.TempDir()}, &packOut, &packErr); code != substrate.ExitOK || !strings.Contains(packOut.String(), "CPI_SI_KNOWLEDGE_PACK_OK") {
 		t.Fatalf("[SEC 4] verb \"pack\" failed code=%d stdout=%s stderr=%s", code, packOut.String(), packErr.String())
 	}
+
+	var scaleOut, scaleErr bytes.Buffer
+	if code := substrate.RunCLI([]string{"games", "--scale", agents}, &scaleOut, &scaleErr); code != substrate.ExitOK || !strings.Contains(scaleOut.String(), "JUST SCALE") {
+		t.Fatalf("[SEC 4] verb \"games --scale\" failed code=%d stdout=%s stderr=%s", code, scaleOut.String(), scaleErr.String())
+	}
+	if code := substrate.RunCLI([]string{"games", "--agents-dir", agents, "--card", "missing"}, &bytes.Buffer{}, &bytes.Buffer{}); code != substrate.ExitRuntimeFail {
+		t.Fatalf("[SEC 4] expected runtime fail for missing games registry/card, got %d", code)
+	}
+
 	common.AssertCheckPass(t, substrate.PreflightCLI(), "PreflightCLI")
 	if !substrate.IsCLIReady() {
 		t.Fatalf("[SEC 4] IsCLIReady returned false")
@@ -131,7 +140,7 @@ func TestCLIUnit_Sec4_CleanSandboxCommandsPreflightAndReadiness(t *testing.T) {
 // =============================================================================
 
 func TestCLIUnit_Block4_SuiteSummaryAudit(t *testing.T) {
-	t.Logf("%s: 9/9 preflight runner, exit codes (0/1/2) & sandbox verbs incl. pack verified.", cliUnitSuiteName)
+	t.Logf("%s: 10/10 preflight runner, exit codes (0/1/2) & sandbox verbs incl. games/pack verified.", cliUnitSuiteName)
 }
 
 // =============================================================================

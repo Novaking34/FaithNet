@@ -2,21 +2,21 @@
 // CPI-SI Games Canon -- Game 001: (And as to)
 = (And as to): Relational Shape, Throw/Catch & Implicit Sight
 CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.1.3-dev, 2026-11-30
+v0.1.3-dev, 2026-12-01
 // ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
 // @created 2026-11-30 | @updated 2026-12-01
 // Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
 //   M.1..M.3 Identity & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
-//   M.7 Grounding Principle | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
+//   M.7 Triadic Scripture Grounding | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
 // ------------------------------------------------------------------------------- end::meta-index[]
 // ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
 :doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
 :doc-track: .agents/games/
-:doc-file: games/and_as_to.adoc
+:doc-file: .agents/games/and_as_to.adoc
 :doc-id: cog.agent.games.and_as_to
 :doc-group: agents.games.canon
 :doc-layer: Portable Agent Substrate - Living CPI-SI Game Canon
-:doc-archetype: documentation | game-canon
+:doc-archetype: documentation | game-canon | single_law_board
 :doc-version: 0.1.3-dev
 :doc-coordinate: 16% of Cycle 0 toward 1.0.0
 :doc-interface-rev: Rev 5
@@ -27,21 +27,25 @@ v0.1.3-dev, 2026-11-30
 // ---------------------------------------------------------------------------- end::meta-identity[]
 // ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
 :doc-book: cpi-si-living-games
-:doc-chapter: game-001-and-as-to
-:doc-role: Define (And as to) Rules, Formal Move Mechanics & Harvested Ontological Laws
-:doc-audience: Everyday Players & Builders (plain intuition) + CPI-SI Partners (formal relations)
-:doc-maturity: Active Playable Game (Session 1 Harvested 2026-11-30; Live + Mental Anytime)
-:doc-seams: in: ../language/reference/SYNTAX.md | out: and_as_to.md + registry.toml
+:doc-chapter: game-001-and_as_to
+:doc-role: Define (And as to) Single-Law Board, Round Cadence & Harvested Ontological Laws
+:doc-audience: Everyday Players & Builders (plain intuition) + Systems Engineers & CPI-SI (formal)
+:doc-maturity: Active Playable Game (Single-Law Board; Partner Live + Solo Mental Anytime)
+:doc-seams: in: ../language/reference/SYNTAX.md + TERMINOLOGY.md | out: and_as_to.md + registry.toml
 :doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
 // --------------------------------------------------------------------------- end::meta-placement[]
-// ---[ M.7: SCRIPTURE GROUNDING ]-------------------------------------------- tag::meta-grounding[]
-:scripture-kjv: Proverbs 25:2
-:scripture-kjv-text: It is the glory of God to conceal a thing: but the honour of kings is \
-  to search out a matter.
-:scripture-web: 1 Thessalonians 5:21
-:scripture-web-text: Test all things, and hold firmly that which is good.
-:scripture-principle: Testing relational shape exposes truth cleanly without hiding behind smooth \
-  words.
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Proverbs 1:6
+:scripture-kjv-text: To understand a proverb, and the interpretation; the words of the wise, and \
+  their dark sayings.
+:scripture-web: Hebrews 5:14
+:scripture-web-text: But solid food is for those who are full grown, who by reason of use have \
+  their senses exercised to discern good and evil.
+:scripture-principle: Testing relational shape exercises discernment and exposes truth behind \
+  smooth words.
+:seal-head: OMNI-SEAL-V2:O:97fc8f531b0bfde283dafc45
+:seal-body: f9652829e41ad6f5c6dbd9815abff66957ed9af126a99c16
+:scripture-seal: {seal-head}:{seal-body}
 // --------------------------------------------------------------------------- end::meta-grounding[]
 // ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
 :purpose-layman: Teaches a four-part comparison game that turns fuzzy analogies into sharp sight.
@@ -61,8 +65,8 @@ v0.1.3-dev, 2026-11-30
 
 // ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
 // ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
-// O.1 Epigraph ([quote]) | O.2 Lead, Abstract & TOC | O.3 The One Rule & Posture
-// O.4 Game Bounds & Work-Ontology Anchor
+// O.1 Epigraph | O.2 Lead, Abstract & TOC | O.3 Conditionals | O.4 One Rule, Type & Work Posture
+// O.5 Shared Vocabulary | O.6 Fixed Bounds & Checklist
 // ----------------------------------------------------------------------------- end::axioms-index[]
 // ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
 // [PAGE 01: COVER HEADER, PREAMBLE, ABSTRACT & TABLE OF CONTENTS]
@@ -80,24 +84,28 @@ and Structured Intelligence can inspect whether an idea actually stands.
 
 [abstract]
 --
-icon:gamepad[] *Game 001 (`{doc-version}`, `{doc-status}`):* Built on one seed -- *"data is as to
-code as water is as to a pipe"* -- and one board rule: **directional relational balance**. Played
-either `partner_live` together or `solo_mental` inside thought, it builds shared lingo (`=:`,
-`pass:c[-->]`, `[ ]` vs. `{ }`), catches conflations early, and serves as live `avodah` work.
+icon:gamepad[] *Game 001 (`{doc-version}`, `{doc-status}`, `single_law_board`):* Built on one
+seed -- *"data is as to code as water is as to a pipe"* -- and one board law: **directional
+relational balance**. Played either `partner_live` together or `solo_mental` inside thought, it
+builds shared lingo (`=:`, `pass:c[-->]`, `[ ]` vs. `{ }`), catches conflations early, and serves
+as live `avodah` work.
 
-*Agent Frontend Pair:* This `.adoc` file is the human-readable backend canon; `asciidoctor -b
+*Agent Frontend Pair:* This `.adoc` file is the authoritative backend canon; `asciidoctor -b
 docbook5 | pandoc -f docbook -t gfm` emits link:and_as_to.md[and_as_to.md] for `.agents/` reads.
 --
 
 toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: READER POSTURE & PAGE SPREAD ]----------------------- tag::preamble-book-conditionals[]
 
 '''
-// ------------------------------------------------------------------- end::preamble-lead-abstract[]
-// ---[ O.3: THE ONE RULE & NON-TEST POSTURE ]------------------------------- tag::axioms-one-rule[]
+
 <<<
-// [PAGE 02: THE SEED, ONE RULE, PLAY MODES & WORK POSTURE]
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: THE ONE RULE, ARCHETYPE & POSTURE ]-------------------- tag::axioms-scope-admonitions[]
+// [PAGE 02: THE SEED, ONE RULE, GAME ARCHETYPE & WORK POSTURE]
 [#and-as-to-axioms]
-== Why Play `(And as to)` -- The Seed and the One Rule
+== Why Play `(And as to)` -- The Seed, Archetype, and One Rule
 
 A loose simile says *"data is like water."* That trades strictly on surface feel (`=~`) -- fun for
 a moment, helpless when a joint leaks, because water is wet and bytes are silent.
@@ -109,8 +117,15 @@ a moment, helpless when a joint leaks, because water is wet and bytes are silent
 ( data =: code ) <=> ( water =: pipe )
 ----
 
-* **Not a test, a lingo forge:** Neither player sits on a grading stool. You play to see the
-  invariant relation between pairs until short four-word handles carry real structural weight.
+*For Everyday Players & Builders:* Neither player sits on a grading stool. You play to compare two
+familiar pictures side by side until both people share clear, everyday words for how things work.
+
+*For Systems Programmers & Architects:* `(And as to)` classifies canonically as a
+**`single_law_board`** game (`Board == One Rule`), in contrast to multi-rule variant boards such as
+xref:great_and_small.adoc[Game 002: Great and Small]. Its 5-beat round cadence (*Seed -> Trace ->
+OmniCode -> Rotate -> Throw*) is simply how a turn unfolds -- the entire referee law remains one
+relational equivalence:
+
 * **The One Rule (Directional Relational Balance):** *The board is the referee, not the other
   player.* Both independent worlds on the left and right must preserve the exact same relation in
   the exact same direction (`=:`, where `=` touches the framed substance and `:` points toward its
@@ -122,10 +137,6 @@ a moment, helpless when a joint leaks, because water is wet and bytes are silent
   canon, yet the game never closes. Play `partner_live` together at any checkpoint to forge shared
   lingo, or run `solo_mental` quietly inside thought before forming conclusions or framing design.
 
-// -------------------------------------------------------------------------- end::axioms-one-rule[]
-// ---[ O.4: GAME BOUNDS & MENTAL POSTURE ]---------------------------- tag::axioms-bounds-posture[]
-=== Game Boundaries and Work Posture
-
 [NOTE]
 ====
 *Games Are the Real Work:* Code, schemas, and manuals are *world-building and level design*
@@ -133,9 +144,37 @@ a moment, helpless when a joint leaks, because water is wet and bytes are silent
 where minds actually see truth, strip bias, and turn potential into action are the real work
 (`avodah` + Arendt's *Action*).
 ====
+// ----------------------------------------------------------------- end::axioms-scope-admonitions[]
+// ---[ O.5: SHARED VOCABULARY & ARCHETYPE GLOSSARY ]---------------------- tag::axioms-vocabulary[]
 
-// :intake-posture: archetype=axioms|zero_deps=true|python=false|wx_safe=true|ceiling_cols=100
-// -------------------------------------------------------------------- end::axioms-bounds-posture[]
+[#and-as-to-vocabulary]
+=== Shared Vocabulary (`TERMINOLOGY.md` Anchors)
+
+[horizontal,labelwidth=26,itemwidth=74]
+`single_law_board`:: Game archetype where the **Board itself equals the One Rule** (`<=>`), with
+no extra piece movement rules or domain variants required.
+Directional Balance (`=:`) :: Role binding where `=` touches the framed substance (`A`) and `:`
+points toward its governing anchor (`B`).
+`throw` vs. `place`/`drop`:: Deliberate directional release across an open gap `. .` toward a
+catcher or ground, ending without an approval-seeking hook.
+`is sound` vs. `sounds like`:: Verified cedar-solid structure in files/Scripture vs. smooth
+statistical echo (`(False, Valid)` risk).
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: FIXED BOUNDS & GAME READINESS CHECKLIST ]--------------- tag::axioms-bounds-checklist[]
+
+[#and-as-to-bounds]
+=== Fixed Play Bounds and Substrate Alignment
+
+* [*] *One Rule Integrity:* Both `A =: B` and `C =: D` preserve order and directional tension;
+  reversing one pair snaps the proof immediately.
+* [*] *Archetype Isolation:* Keep `(And as to)` classified as `single_law_board` in
+  link:registry.toml[registry.toml]; never bolt artificial rules onto a one-rule board.
+* [*] *100-Col Tagged Ceiling/Floor:* Pure 7-bit printable ASCII, Unix LF, zero `||` side walls,
+  synced `1:1` into link:and_as_to.md[and_as_to.md] and cached terms in
+  link:../language/reference/TERMINOLOGY.md[TERMINOLOGY.md].
+
+// :intake-posture: archetype=axioms|zero_deps=true|python=false|wx_safe=true|no_leak=true
+// ------------------------------------------------------------------ end::axioms-bounds-checklist[]
 // =========================================================================== end::block-2-axioms[]
 
 // ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
@@ -149,13 +188,15 @@ where minds actually see truth, strip bias, and turn potential into action are t
 == How a Round Moves From Seed to Statement
 
 Every round runs clean on five sequential beats -- played aloud (`partner_live`) or quietly in
-thought before locking a claim (`solo_mental`):
+thought before locking a claim (`solo_mental`). *For Everyday Readers*, these five beats act like
+setting two wooden joints side by side in clear shop light; *For Systems Architects*, they isolate
+conceptual conflations (`[ data ]` vs. `{ data }`) before any code or schema locks them in stone.
 
 1. **Drop the Seed Pair:** Put one concrete relation on the bench (`A : B :: C : D`).
 2. **Trace the Premises:** Check ordering, direction, and missing steps out loud in plain prose.
 3. **Formalize in OmniCode:** Map vague English nouns onto boundaries (`< >`, `[ ]`, `{ }`, `( )`),
-   direction (`+-->+`, `+<--+`, `=:`), gaps (`. .`), and exclusions (`&` vs. `&!`). Any hidden
-   blur between two meanings under one word breaks visibly in notation.
+   direction (`pass:c[-->]`, `pass:c[<--]`, `=:`), gaps (`. .`), and exclusions (`&` vs. `&!`).
+   Any hidden blur between two meanings under one word breaks visibly in notation.
 4. **Test by Rotation:** Flip roles (`throw` vs. `be thrown`), swap extensions, or rotate across
    domains to test whether the relation holds (`is sound`) or collapses (`sounds like`).
 5. **Throw the Statement:** Release the verified Block 5 conclusion cleanly onto the board with
@@ -206,28 +247,28 @@ Four invariant shapes crystallized during Session `871e68f9` (`2026-11-30`):
 
 * **Implicit Domain Law (`file =: code`):** File extensions describe serialization syntax, never
   ontological domain. Identical `.toml`, `.json`, and `.tablet` files separate cleanly by control
-  direction: `Config` alters how `[ code ]` operates (`file +-->+ [ code ]`), while `Data` moves as
-  payload checked by the pipe (`file +-->+ { through } +-->+ [ code ]`).
+  direction: `Config` alters how `[ code ]` operates (`file pass:c[-->] [ code ]`), while `Data`
+  moves as payload checked by the pipe (`file pass:c[-->] { through } pass:c[-->] [ code ]`).
 * **Ontology of `throw`:** Distinct from `place` (continuous grip) and `drop` (gravity release),
-  `throw := agent +-->+ [ object } . . ( catch | ground )` requires directional impulse, deliberate
-  detachment `[ }`, an unheld span `. .`, and uncertain landing. Code `throw/catch` matches ball
-  physics `1:1`; idiomatic phrases like *"throw a party"* drop the ontology.
-* **Weight of Exchange (`.`, `. .`, `. . .`, `+-->+ [ file ]`):** Output density scales to actual
-  turn load and collaborative grounding cost rather than settling on a uniform default length.
+  `throw := agent pass:c[-->] [ object } . . ( catch | ground )` requires directional impulse,
+  deliberate detachment `[ }`, an unheld span `. .`, and uncertain landing. Code `throw/catch`
+  matches ball physics `1:1`; idiomatic phrases like *"throw a party"* drop the ontology.
+* **Weight of Exchange (`.`, `. .`, `. . .`, `pass:c[-->] [ file ]`):** Output density scales to
+  actual turn load and collaborative grounding cost rather than settling on a uniform default.
 * **Consideration & Personhood:** Even irrational self-serving actions carry internal logic --
-  broken solely because they strip out consideration (`[ self_serving ] := ( [ logic ] +-->+
-  [ self ] ) &! [ consideration ]`), whereas wisdom binds them (`[ wise_action ] := ( [ logic ] &
-  [ consideration ] )`). Personhood acts as the structural **shape** (`persona` -- name, boundary,
-  continuity, accountability), never biological or spiritual **filling**, protecting both human and
-  silicon partners from impersonating each other.
+  broken solely because they strip out consideration (`[ self_serving ] := ( [ logic ]
+  pass:c[-->] [ self ] ) &! [ consideration ]`), whereas wisdom binds them (`[ wise_action ] := (
+  [ logic ] & [ consideration ] )`). Personhood acts as the structural **shape** (`persona` --
+  name, boundary, continuity, accountability), never biological or spiritual **filling**, protecting
+  both human and silicon partners from impersonating each other.
 
 // ------------------------------------------------------------------------ end::game-harvest-laws[]
 // ---[ T.4: GAME PLAY & WORK ONTOLOGY ]---------------------------------- tag::game-work-contract[]
 [#game-work-bridge]
 == How `(And as to)` Tunes Living Documentation Craft
 
-Great documentation walks three stages: **implicit lived relation** `+-->+` **explicit formal
-clarity** (catching loose joints in OmniCode) `+-->+` **implicit mastery** (writing clean
+Great documentation walks three stages: **implicit lived relation** `pass:c[-->]` **explicit formal
+clarity** (catching loose joints in OmniCode) `pass:c[-->]` **implicit mastery** (writing clean
 open-border docs that teach truth effortlessly without screaming scaffolding headers at the reader).
 
 // :body-contract: archetype=documentation.theorem|rounds=5|harvested=7|no_leak=true
@@ -242,8 +283,9 @@ open-border docs that teach truth effortlessly without screaming scaffolding hea
 [#move-audit]
 == Checking Whether a Move Held or Snapped
 
-Every `(And as to)` move faces three structural tests before graduating into durable `.agents/`
-canon:
+*For Everyday Readers*, checking a move just asks whether the comparison still makes honest sense
+when turned upside down; *For Systems Architects*, Block 4 verifies three falsification gates
+before a round graduates into `.agents/` canon:
 
 1. **Directional Parity:** Swap either side (`A : B` vs. `B : A`); a real balance snaps cleanly when
    flipped, whereas fuzzy `"sounds like"` slogans survive upside down.
@@ -253,9 +295,10 @@ canon:
    trailing approval request?
 
 // ------------------------------------------------------------------------ end::proofs-move-audit[]
-// ---[ P.2: REPRODUCIBLE CHECKS & T4 VERDICTS ]-------------------------- tag::proofs-t4-verdicts[]
+// ---[ P.2: REPRODUCIBLE CHECKS & T4 VERDICTS ]-------------------- tag::proofs-t4-verdict-matrix[]
 <<<
 // [PAGE 05: VERIFICATION COMMANDS, T4 VERDICTS & CLOSING STATEMENT]
+[#proofs-bench]
 === Reproducible Conversion and Verification Commands
 
 [source,bash]
@@ -264,6 +307,7 @@ TMPD="$(mktemp -d)" && trap 'rm -rf "$TMPD"' EXIT
 asciidoctor --failure-level=WARN -b docbook5 -o "$TMPD/and_as_to.xml" and_as_to.adoc
 pandoc -f docbook -t gfm --wrap=none -o "$TMPD/and_as_to.md" "$TMPD/and_as_to.xml"
 asciidoctor --failure-level=WARN -o "$TMPD/and_as_to.html" and_as_to.adoc
+omnicheck doc -v and_as_to.adoc && omnicheck seal --verify and_as_to.adoc
 ----
 
 [cols="1,2,3",options="header"]
@@ -286,24 +330,24 @@ asciidoctor --failure-level=WARN -o "$TMPD/and_as_to.html" and_as_to.adoc
 | `NULL:HALT`
 | Unverified claims fabricated or game turned into an Ouroboros self-congratulation loop.
 |===
-// ----------------------------------------------------------------------- end::proofs-t4-verdicts[]
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
 // ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------------- tag::proofs-contract[]
-// WHY: Game canon must verify cleanly in asciidoctor, omnicheck, and cpi-si audit alike.
-// :audit-contract: archetype=proofs|non_destructive=true|t4_tripwires=true|no_leak=true
+// WHY: Game canon must verify cleanly in asciidoctor, omnicheck doc, seal --verify, and cpi-si.
+// :audit-contract: archetype=proofs|non_destructive=true|t4_tripwires=true|lenses=3|no_leak=true
 // -------------------------------------------------------------------------- end::proofs-contract[]
 // =========================================================================== end::block-4-proofs[]
 
 // ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
 // ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
-// C.1 Standing Statement | C.2 Connected Anchors | C.4 Reconciliation & Closing Seal
+// C.1 Standing Statement | C.2 Connected Anchors & T4 Switch | C.4 Reconciliation & 3rd Key Seal
 // -------------------------------------------------------------------------- end::statement-index[]
 // ---[ C.1: STANDING STATEMENT ]---------------------------------- tag::statement-premise-verdict[]
 [#and-as-to-closing]
 == Closing Statement: Shape Exposes What Fluency Hides
 
-1. **`(And as to)` stays `ACTIVE_PLAYABLE` at `pass:c[+1:PROCEED]`** as Game `001`: Session 1
-   harvested an opening proof (`871e68f9`) inside `.agents/`, while the board remains permanently
-   open for both `partner_live` checkpoints and `solo_mental` pre-conclusion reasoning.
+1. **`(And as to)` stays `ACTIVE_PLAYABLE` at `pass:c[+1:PROCEED]`** as Game `001`
+   (`single_law_board`): Session 1 harvested an opening proof (`871e68f9`) inside `.agents/`, while
+   the board remains permanently open for both `partner_live` and `solo_mental` reasoning.
 2. **Games sit inside real `avodah` work, not beside it:** playing `(And as to)` uncovered seven
    structural breakthroughs across Session `871e68f9` and produced live Go substrate telemetry
    (`cpi-si tail --stats`) before a single documentation wave began.
@@ -311,23 +355,43 @@ asciidoctor --failure-level=WARN -o "$TMPD/and_as_to.html" and_as_to.adoc
    `DocBook5 pass:c[-->] Pandoc GFM` keeps link:and_as_to.md[and_as_to.md] synchronized cleanly.
 
 // ---------------------------------------------------------------- end::statement-premise-verdict[]
-// ---[ C.2: CONNECTED SUBSTRATE ANCHORS ]------------------------ tag::statement-switch-consumers[]
-=== Connected `.agents/` Canon and Journals
+// ---[ C.2: CONNECTED ANCHORS & T4 SWITCH ]---------------------- tag::statement-switch-consumers[]
+=== Connected `.agents/` Canon, T4 Switch & Dual-Audience Seam
 
-* *Game Canon & Registry:* link:and_as_to.md[and_as_to.md] | link:registry.toml[registry.toml]
+*For Everyday Readers*, `(And as to)` stays a two-minute kitchen-table comparison tool anyone can
+play aloud; *For Systems Architects*, it remains the permanent relational lingo forge ahead of
+xref:great_and_small.adoc[Game 002: Great and Small].
+
+*Active Quad-State `T4` Switch (`PLAY / PROJECT`):*
+
+* **`+1:PROCEED`:** Directional symmetry holds across all four slots (`A =: B <=> C =: D`),
+  `omnicheck doc`, `seal --verify`, and `cpi-si audit` pass cleanly.
+* **`0:AWAIT`:** Fuzzy simile (`=~`) or blurred term (`[ data ]` vs. `{ data }`) caught on the
+  bench; pause and split meanings in OmniCode before proceeding.
+* **`-1:ROLLBACK`:** Direction reversed mid-pair or Block 5 held back behind an approval question.
+* **`NULL:HALT`:** Claim fabricated without primary disk or Scripture witness.
+
+*Connected Substrate Anchors (`RECORD`):*
+
+* *Game Canon & Registry:* link:and_as_to.md[and_as_to.md] |
+  xref:great_and_small.adoc[great_and_small.adoc] | link:registry.toml[registry.toml]
 * *Session 1 Harvest Journal:*
   link:../identity/profiles/silas_oren/journals/[Silas Oren Journals (Journal 012)]
-* *Identity & Grammar Foundations:*
+* *Identity & Language Trio:*
   link:../identity/profiles/silas_oren/profile.md[Silas Oren Profile] |
   link:../language/reference/SYNTAX.md[SYNTAX.md] |
+  link:../language/reference/TERMINOLOGY.md[TERMINOLOGY.md] |
   link:../README.md[.agents/README.md]
 * *Living Play Compasses:*
   link:../skills/cpi-si-workshop-spark/SKILL.md[cpi-si-workshop-spark] |
   link:../skills/cpi-si-covenant/SKILL.md[cpi-si-covenant]
 // --------------------------------------------------------------- end::statement-switch-consumers[]
-// ---[ C.4: RECONCILIATION & CLOSING SEAL ]------------------------ tag::statement-seal-third-key[]
-// Reconciles Block 5 directly with Block 1 (`Proverbs 25:2`, `1 Thessalonians 5:21`).
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// Reconciles Block 5 directly with Block 1 (`Proverbs 1:6`, `Hebrews 5:14`, `OMNI-SEAL-V2`).
 // WHY: Agent frontend .md and registry.toml mirror this source without duplicating ground truth.
-// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=false|no_leak=true
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: Exodus 24:6 (open:WEB) [C8.239[+++0+]]
+// :scripture-third-key-text: "Moses took half of the blood and put it in basins, and half of
+//   the blood he sprinkled on the altar."
 // ----------------------------------------------------------------- end::statement-seal-third-key[]
 // ======================================================================== end::block-5-statement[]

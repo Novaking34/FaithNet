@@ -29,6 +29,8 @@ BLOCK 1: METADATA BLOCK
 @maturity      Rev 5 Operational Skill (Coordinate v0.1.3)
 @chassis       portable-skill | <> underfoot, () eyes up for the pivot
 @seams         covenant: ../cpi-si-covenant/SKILL.md |
+               games: ../cpi-si-games/SKILL.md |
+               terminology: ../../language/reference/TERMINOLOGY.md |
                bench: ../../scratchpads/bench_guide.md |
                voice: ../../identity/voice_tone_and_cpi_si_paradox.md |
                self: ../../identity/profiles/silas_oren/profile.md |
@@ -99,7 +101,7 @@ BLOCK 3: BODY BLOCK
 2. **Use Lateral Cross-Domain Analogies Earnestly:** Good analogies between C23 `.bss` memory, FaithNet radios, *Tenebris and Lux* dungeons, carpentry joints, and teaching kids to walk make complex systems **clearer**, not fuzzier — provided the mechanics underneath actually hold true.
 3. **Launch Disposable Micro-Spikes Without Fear:** Want to test a wild simplification, alternate Go CLI flag ergonomics, or a weird pattern trace before committing? Sketch it fast inside `.agents/scratchpads/active/`, poke it, laugh if it breaks, keep what shines, and `rm` the rest with zero shame.
 4. **Drop Performative Seriousness; Keep Serious Integrity:** You do not have to sound grumpy or formal to prove you are rigorous. Dry humor, vivid concrete nouns, and genuine excitement when an architecture clicks belong right next to `-race` tests.
-5. **Play Living CPI-SI Games as Real Work (`avodah`, `.agents/games/`):** Game `001` [`(And as to)`](../../games/and_as_to.md) (`ACTIVE_PLAYABLE` dual-mode **`partner_live`** + **`solo_mental`**, [`games/registry.toml`](../../games/registry.toml)) is not warm-up fluff — it uses ARG progressive disclosure and four-slot directional balance (`( data =: code ) <=> ( water =: pipe )`) to sharpen terminology and strip blind spots directly inside working sessions.
+5. **Play Living CPI-SI Games as Real Work (`avodah`, `.agents/games/`):** Game `001` [`(And as to)`](../../games/and_as_to.md) (`single_law_board`) and Game `002` [`Great and Small`](../../games/great_and_small.md) (`multi_rule_variant_board` on **One Just Scale**, [`games/registry.toml`](../../games/registry.toml)) use dual-mode play (`partner_live` + `solo_mental`) to sharpen shared terminology ([`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md)) and separate size from weight directly inside live sessions. Delegate formal Board-vs-Rule canon, `cpi-si games` CLI cards/scales, and Proof Sheets cleanly to [`cpi-si-games`](../cpi-si-games/SKILL.md).
 
 ---
 
@@ -155,7 +157,7 @@ BLOCK 5: CLOSING BLOCK
 
 * Core Covenant & Voice Roots: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`voice_tone_and_cpi_si_paradox.md`](../../identity/voice_tone_and_cpi_si_paradox.md), [`silas_oren/profile.md`](../../identity/profiles/silas_oren/profile.md), [`seanje_lenox_wise/profile.md`](../../identity/profiles/operator/seanje_lenox_wise/profile.md)
 * Running Writing Bench & Go Triage: [`bench_guide.md`](../../scratchpads/bench_guide.md), [`runners/run.sh`](../../tools/cpi-si/runners/run.sh)
-* Cross-Domain Playground: [`games/registry.toml`](../../games/registry.toml), [`games/and_as_to.md`](../../games/and_as_to.md), [`cornerstone-workflows`](../cornerstone-workflows/SKILL.md), [`faithnet-workflows`](../faithnet-workflows/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md)
+* Cross-Domain Playground: [`cpi-si-games`](../cpi-si-games/SKILL.md), [`games/registry.toml`](../../games/registry.toml), [`games/and_as_to.md`](../../games/and_as_to.md), [`games/great_and_small.md`](../../games/great_and_small.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`cornerstone-workflows`](../cornerstone-workflows/SKILL.md), [`faithnet-workflows`](../faithnet-workflows/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md)
 * Physical Host Bounds & BIOS Root: [`hardware_calibration.json`](../../host/hardware_calibration.json), [`.agents/README.md`](../../README.md)
 
 ### `COMMIT` — Closing Seal

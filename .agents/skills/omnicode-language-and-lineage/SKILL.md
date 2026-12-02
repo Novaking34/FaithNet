@@ -30,6 +30,8 @@ BLOCK 1: METADATA BLOCK
 @chassis       portable-skill | Lossless ladder + read-only archive boundaries
 @seams         charter: ../../language/language_living_charter.md |
                lang_reg: ../../language/language_registry.json |
+               terminology: ../../language/reference/TERMINOLOGY.md |
+               games: ../cpi-si-games/SKILL.md |
                quarry: ../../lineage/lineage_quarry_guide.md |
                lineage_reg: ../../lineage/lineage_harvest_registry.json |
                study: ../../scratchpads/studies/
@@ -77,7 +79,7 @@ BLOCK 3: BODY BLOCK
 Governed by [`language_living_charter.md`](../../language/language_living_charter.md) and indexed in [`language_registry.json`](../../language/language_registry.json):
 
 * **`tier_0_bedrock` (Sticky Bedrock):** Symbolic Assembly core — `T4` (`+1`, `0`, `-1`, `NULL`), `16` ontological borders, `14` directionals, Freestanding weights, and Five-Block lifecycle headers ([`SYNTAX.md`](../../language/reference/SYNTAX.md)). Never casually mutate Tier 0 symbols!
-* **`tier_1_working` (Promoted Working Grammar):** Verified `.tape` -> `.omni` keywords documented cleanly in [`KEYWORD.md`](../../language/reference/KEYWORD.md).
+* **`tier_1_working` (Promoted Working Grammar & Shared House Vocabulary):** Verified `.tape` -> `.omni` keywords documented in [`KEYWORD.md`](../../language/reference/KEYWORD.md), paired directly beside working workshop vocabulary in [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md) (`terminology_ref` in `language_registry.json`) so runtime flows and house idioms cache cleanly without bloating keyword tables.
 * **`tier_2_quarantine` (Lowercase Trial Sandbox):** Emerging domain verbs remain `lowercase` inside `<concept>` / `{context}` blocks (recorded in [`quarantine_and_change_ledger.md`](../../language/evolution/quarantine_and_change_ledger.md)).
 
 ### The 5-Question Change Gate Before Any Grammar Promotion
@@ -111,7 +113,11 @@ Demonstrated in [`manifest_omni_translation_scratchpad.md`](../../scratchpads/st
   Level 0: Ternary / Bare Silicon (libtrit, Tryte5, Cornerstone C23/MillenniumOS)
 ```
 
-Whenever auditing or proposing `.omni` changes, check both directions: readable Assembly must lift into natural speech without guessing, and human prompts must map downward cleanly into unambiguous structure. Meanwhile, Track 7's disk templates (`<TRACK 7>/validator/templates/{c,rust,toml,cmake}/` for closed `143+1` walls and `adoc/document_wireframe.adoc` for open-border `143`-col ceilings/floors with `<= 1024`-col prose) anchor how structural blocks realize cleanly in code and documentation without losing the four-era lessons recorded in [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md).
+Whenever auditing or proposing `.omni` changes, check both directions: readable Assembly must lift into natural speech without guessing, and human prompts must map downward cleanly into unambiguous structure.
+
+### Bidirectional Ontology Discovery (`{ instance } --^ < ROOT >`)
+
+The deeper strength of OmniCode is **not** merely carrying a fixed hand-written ontology — it is enabling the machine to **discover root ontology upward directly from structured instances**: classify concrete types cleanly (`< COLD START > --> [ Cold Start ] : { type }`), extract the invariant axis linking all instances, and then cross-verify that discovered root externally (web + Scripture). Meanwhile, Track 7's disk templates (`<TRACK 7>/validator/templates/{c,rust,toml,cmake}/` for closed `143+1` walls and `adoc/document_wireframe.adoc` for open-border `143`-col ceilings/floors with `<= 1024`-col prose) anchor how structural blocks realize cleanly in code and documentation without losing the four-era lessons recorded in [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md).
 
 ---
 
@@ -169,9 +175,9 @@ BLOCK 5: CLOSING BLOCK
 ### `RECORD` — Linked Substrate Anchors
 
 * Living Grammar Governance: [`language_living_charter.md`](../../language/language_living_charter.md), [`language_registry.json`](../../language/language_registry.json), [`quarantine_and_change_ledger.md`](../../language/evolution/quarantine_and_change_ledger.md), [`language_change_proposal.template.md`](../../language/evolution/language_change_proposal.template.md)
-* Reference Floor & Rosettas: [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`KEYWORD.md`](../../language/reference/KEYWORD.md), [`manifest_omni_translation_scratchpad.md`](../../scratchpads/studies/manifest_omni_translation_scratchpad.md)
+* Reference Floor & Rosettas: [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`KEYWORD.md`](../../language/reference/KEYWORD.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`manifest_omni_translation_scratchpad.md`](../../scratchpads/studies/manifest_omni_translation_scratchpad.md)
 * Active Provenance Quarry: [`lineage_quarry_guide.md`](../../lineage/lineage_quarry_guide.md), [`lineage_harvest_registry.json`](../../lineage/lineage_harvest_registry.json), [`01_nth_depth_quarry_survey_algorithm.md`](../../algorithms/01_nth_depth_quarry_survey_algorithm.md), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md), [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md), [`dive_06_present_past_registry_hubs_and_two_year_throughline.md`](../../lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md), [`03_omnicode_abstraction_stack_assembly_to_prose.md`](../../lineage/proofs_and_bridges/03_omnicode_abstraction_stack_assembly_to_prose.md)
-* Domain Workflows Compass: [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
+* Domain & Games Skills: [`omnicode-workflows`](../omnicode-workflows/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md)
 
 ### `COMMIT` — Closing Seal
 

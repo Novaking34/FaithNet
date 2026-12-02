@@ -28,3 +28,15 @@ The IDE stayed strictly inside its own rung boundaries (no edits to `~/.gemini/c
 3. **Optional Operator & Ergonomics Checks (`0: AWAIT` on Seanje):**
    * Add `"$schema": "https://antigravity.google/schemas/v1/settings.json"` at the top of `~/.gemini/antigravity-cli/settings.json` for schema hints/validation inside IDE `2.9.0`.
    * Confirm with Seanje whether he wants `"antigravity.autoAcceptOnChat": false` in `~/.config/Antigravity IDE/User/settings.json` for cumulative multi-turn diff review when IDE serves as Rung 4 visual inspection.
+
+---
+
+## 3. Wave-End Addendum (`2026-12-01` Close-of-Opening Housekeeping Complete)
+
+* **Updated:** `2026-12-01`
+* **Landing Posture:** `0: AWAIT @ { Doc Pull work }` — zero edits made to `omnicode/docs/`, root `docs/`, Track `0..7` source files, or `~/.gemini/config/config.json`.
+* **What Landed Since First-Link Handoff:**
+  * Shared vocabulary [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md) wired via `terminology_ref` in [`language_registry.json`](../../language/language_registry.json).
+  * Living Games Canon updated (`games/registry.toml` `game_count = 2`, Game `001` `and_as_to.{adoc,md}`, Game `002` `great_and_small.{adoc,md}` sealed via `omnicheck seal` `seq=173`/`seq=174`, zero Python gates).
+  * Native Go 1.26 `substrate/games.go` + `games_test.go` (`cpi-si games [--list|--card|--proof-sheet|--scale|--check]`), `boot.go` (`GAMES:`, `LINGO:`, `COLD_CUES:`), and `10/10` preflight gates wired and `-race` verified.
+  * New skill `cpi-si-games` created + 6 cross-cutting skills aligned; `journal_013`, `profile.{md,json}` (`Failure Mode #11`, `tree_9`), `.agents/README.md`, and active Doc Pull bench pad [`2026-12-01_omnicode_docs_pull_posture_and_handoff.md`](../active/2026-12-01_omnicode_docs_pull_posture_and_handoff.md) grounded and synced cleanly across all 6 workspace mirrors + skill-by-skill runtime mount (preserving `antigravity-bridge/`).

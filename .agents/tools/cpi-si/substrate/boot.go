@@ -224,6 +224,22 @@ func RunBoot(agentsDir string, opts BootOptions, w io.Writer) error {
 		return err
 	}
 
+	gamesSummary := "0 registered"
+	if reg, gErr := LoadGamesRegistry(agentsDir); gErr == nil && len(reg.Games) > 0 {
+		slugs := make([]string, 0, len(reg.Games))
+		for _, g := range reg.Games {
+			slugs = append(slugs, g.Slug)
+		}
+		gamesSummary = fmt.Sprintf("%d active (%s)", len(reg.Games), strings.Join(slugs, ", "))
+	}
+	lingoSummary := "SYNTAX+KEYWORD"
+	if FileExists(filepath.Join(agentsDir, "language", "reference", "TERMINOLOGY.md")) {
+		lingoSummary = "TERMINOLOGY.md"
+	}
+	if _, err := fmt.Fprintf(w, "GAMES:       %s | LINGO: %s\n", gamesSummary, lingoSummary); err != nil {
+		return err
+	}
+
 	if !opts.SkipTailProbe {
 		if strings.TrimSpace(opts.BrainDir) == "" && strings.TrimSpace(opts.CLIBrainDir) == "" {
 			ideOK := DirExists(ExpandHome(DefaultBrainDir))
@@ -239,32 +255,46 @@ func RunBoot(agentsDir string, opts BootOptions, w io.Writer) error {
 		}
 		prior, err := DiscoverMultiBrainTranscripts(opts.BrainDir, opts.CLIBrainDir, opts.ExcludeID)
 		if err == nil && len(prior) > 0 {
+			now := time.Now()
 			latest := prior[0]
+			var cues []string
+			if now.Sub(latest.ModTime) >= 4*time.Hour {
+				cues = append(cues, fmt.Sprintf("temporal_gap(%s)", FormatAge(latest.ModTime, now)))
+			}
+			if latest.Surface == "CLI" {
+				cues = append(cues, "cross_surface_cli_newer=true")
+			}
+			cueSummary := "none (<4h)"
+			if len(cues) > 0 {
+				cueSummary = strings.Join(cues, ", ")
+			}
 			if latest.Surface != "" {
 				_, err = fmt.Fprintf(
 					w,
-					"PRIOR_XFER:  [%s] %s (%s, %d bytes) -> run 'cpi-si tail --exclude %s'\n",
+					"PRIOR_XFER:  [%s] %s (%s, %d bytes) -> run 'cpi-si tail --exclude %s'\nCOLD_CUES:   %s\n",
 					latest.Surface,
 					latest.SessionID,
-					FormatAge(latest.ModTime, time.Now()),
+					FormatAge(latest.ModTime, now),
 					latest.SizeBytes,
 					opts.ExcludeID,
+					cueSummary,
 				)
 			} else {
 				_, err = fmt.Fprintf(
 					w,
-					"PRIOR_XFER:  %s (%s, %d bytes) -> run 'cpi-si tail --exclude %s'\n",
+					"PRIOR_XFER:  %s (%s, %d bytes) -> run 'cpi-si tail --exclude %s'\nCOLD_CUES:   %s\n",
 					latest.SessionID,
-					FormatAge(latest.ModTime, time.Now()),
+					FormatAge(latest.ModTime, now),
 					latest.SizeBytes,
 					opts.ExcludeID,
+					cueSummary,
 				)
 			}
 			if err != nil {
 				return err
 			}
 		} else {
-			if _, err := fmt.Fprintln(w, "PRIOR_XFER:  none discovered (STARTED posture)"); err != nil {
+			if _, err := fmt.Fprintln(w, "PRIOR_XFER:  none discovered (STARTED posture)\nCOLD_CUES:   fresh_session (STARTED)"); err != nil {
 				return err
 			}
 		}

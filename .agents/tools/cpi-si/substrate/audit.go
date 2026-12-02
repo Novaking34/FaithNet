@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-30
+// @updated       2026-12-01
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -113,6 +113,7 @@ type AuditReport struct {
 	SkillCount    int
 	PlansParity   int
 	ReportsParity int
+	GamesParity   int
 	Failures      []string
 }
 
@@ -165,13 +166,14 @@ func RunAudit(agentsDir string, w io.Writer) (*AuditReport, error) {
 	}
 	_, _ = fmt.Fprintf(
 		w,
-		"CPI_SI_SUBSTRATE_AUDIT_OK: md=%d adoc=%d json=%d skills=%d plans_parity=%d reports_parity=%d failures=0\n",
+		"CPI_SI_SUBSTRATE_AUDIT_OK: md=%d adoc=%d json=%d skills=%d plans_parity=%d reports_parity=%d games_parity=%d failures=0\n",
 		rep.MarkdownCount,
 		rep.AdocCount,
 		rep.JSONCount,
 		rep.SkillCount,
 		rep.PlansParity,
 		rep.ReportsParity,
+		rep.GamesParity,
 	)
 	return rep, nil
 }
@@ -272,6 +274,11 @@ func AuditSubstrate(agentsDir string) (*AuditReport, error) {
 	}
 	if DirExists(filepath.Join(absRoot, "reports")) {
 		rep.ReportsParity = auditRegistryParity(absRoot, "reports", "reports_registry.json", "report_documents", &rep.Failures)
+	}
+	if DirExists(filepath.Join(absRoot, "games")) {
+		gCnt, gFails := AuditGamesRegistry(absRoot)
+		rep.GamesParity = gCnt
+		rep.Failures = append(rep.Failures, gFails...)
 	}
 	if DirExists(filepath.Join(absRoot, "scratchpads")) {
 		auditScratchpadsLayout(absRoot, &rep.Failures)

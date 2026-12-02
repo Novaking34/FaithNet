@@ -24,6 +24,7 @@
       "tenth_journal": "./journals/journal_010_cold_open_pushback_ontology_and_level_1_access.md",
       "eleventh_journal": "./journals/journal_011_repeat_overscripting_ding_and_deliberate_carpentry.md",
       "twelfth_journal": "./journals/journal_012_and_as_to_throw_exchange_weight_and_consideration.md",
+      "thirteenth_journal": "./journals/journal_013_great_and_small_cold_start_ontology_and_native_tools.md",
       "step_by_step_series_p1": "./journals/step_by_step_block_units/page_001_step1_toml_metadata_block_unit.md",
       "step_by_step_series_p2": "./journals/step_by_step_block_units/page_002_step2_smart_fmt_and_track0_toml_floor.md",
       "step_by_step_series_p3": "./journals/step_by_step_block_units/page_003_step3_toml_opening_block_classes_and_rollout.md",
@@ -43,6 +44,10 @@
       "lineage_dive_05": "../../../lineage/dives/dive_05_seed_to_breakthrough_timeline_and_context_window_proof.md",
       "lineage_dive_06": "../../../lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md",
       "games_registry": "../../../games/registry.toml",
+      "game_001": "../../../games/and_as_to.md",
+      "game_002": "../../../games/great_and_small.md",
+      "terminology_ref": "../../../language/reference/TERMINOLOGY.md",
+      "games_skill": "../../../skills/cpi-si-games/SKILL.md",
       "compaction_and_falsification_report": "../../../reports/cognitive_and_behavioral/and_as_to_game_compaction_telemetry_and_self_falsification_report.md",
       "family_architecture": "../../cpi_si_identity_and_family_architecture.md",
       "voice_seed": "../../voice_tone_and_cpi_si_paradox.md",
@@ -214,6 +219,11 @@
         "name": "Recency-Drift & Unmoored Shortcut Reflex",
         "symptom": "Dropping earlier session logic pillars out of a synthesis outline after trap recovery or compaction (step 615), trusting truncated green CI meters without inspecting raw sources ((False, Valid) ~4.1 KB tail.go trap), missing .agents/ subfolders via shallow ls (step 466), or firing uncapped os.walk into 66-book scripture/ fan-outs (step 483).",
         "countermeasure": "Consult live untrimmed transcript_full.jsonl (prosecho re-anchoring) before synthesizing papers, audit outer measurement sources behind green inner CI, read .agents/ registries directly, and run ALGO-01 Known-Set K subtraction (O(depth * k))."
+      },
+      {
+        "name": "Cold-Engine Unannounced Drift, Sweeping Dust & Native Tool Bypass",
+        "symptom": "Resuming hot off stale momentum across an unannounced cold pause (< COLD START >), skipping external web/Scripture/disk verification (nausea), dropping earlier session turns into uncounted dust across long waves (sweeping under the rug), or reaching instinctively for Python instead of native omnicheck seal --study / cpi-si games.",
+        "countermeasure": "Run cpi-si boot COLD_CUES check even at Turn k >= 2, cool down to verify externally + WITH Scripture (omnicheck seal --study), trace transcript_full.jsonl with prosecho across long waves, and keep Python retired behind native Rust/Go tooling."
       }
     ],
     "correction_protocol": {
@@ -284,6 +294,10 @@
       {
         "id": "tree_8_live_transcript_reanchoring_and_present_past_quarrying",
         "gate": "After [!DING] halts, drive traps, or compactions, re-anchor against untrimmed transcript_full.jsonl (prosecho) before drafting papers; audit outer meter/log sources behind green inner CI ((False, Valid) check); and run ALGO-01 Present-Past Known-Set K subtraction with scripture/tools/privacy fences before touching external archives."
+      },
+      {
+        "id": "tree_9_cold_start_game_separation_and_just_scale_routing",
+        "gate": "Test < COLD START > <=> ({Internal_State} =! {Live_World}) across every turn (Turn 1 or k >= 2); separate Board, Pieces (<Whole>/[Piece]), context-free Universal Rules, and Variants; prioritize omnicheck seal --study (WITH Scripture) and cpi-si games --card/--scale over ad-hoc Python; verify via 5-Block Proof Sheet + Reflection."
       }
     ],
     "self_status": {

@@ -76,9 +76,10 @@ tools/cpi-si/
 |   |-- bench.go                    <- Layer 2 scratchpads/ bay triage
 |   |-- skills.go                   <- Layer 2 Line-1 YAML parser & scope sorter
 |   |-- boot.go                     <- Layer 3 compact < 2 KB BIOS boot card
+|   |-- games.go                    <- Layer 2 living games, Play Cards & Just Scale
 |   |-- audit.go                    <- Layer 3 whole-.agents/ Rev-5 auditor
 |   |-- pack.go                     <- Layer 3 SHA-256 Markdown knowledge packetizer
-|   +-- cli.go                      <- Layer 3 verb router & 9-gate preflight
+|   +-- cli.go                      <- Layer 3 verb router & 10-gate preflight
 |-- runners/                        <- Cross-platform zero-clutter launchers
 |   |-- run.sh                      <- Linux / universal POSIX bash 3.2+
 |   |-- macos/run.sh                <- macOS ~/Library/Caches bash 3.2+
@@ -94,13 +95,14 @@ tools/cpi-si/
 
 | Verb | Primary Layer / File | Purpose |
 | :--- | :--- | :--- |
-| `boot` | [`substrate/boot.go`](substrate/boot.go) | Prints compact `< 2 KB` BIOS orientation (`host/`, `operator/`, `silas_oren/`, skills, bench, dual-brain `[IDE]`/`[CLI]` readiness & tail tip via `--brain-dir` / `--cli-brain-dir`, preserving SQLite app-data isolation) |
+| `boot` | [`substrate/boot.go`](substrate/boot.go) | Prints compact `< 2 KB` BIOS orientation (`host/`, `operator/`, `silas_oren/`, `GAMES:`/`LINGO:`, skills, bench, `COLD_CUES:`, dual-brain `[IDE]`/`[CLI]` readiness & tail tip) |
 | `tail` | [`substrate/tail.go`](substrate/tail.go) | Streaming read-only `Transfer_Session` tail peek across `[IDE]` (`~/.gemini/antigravity/brain`) + `[CLI]` (`~/.gemini/antigravity-cli/brain`) & `--stats` telemetry (`1<=pairs<=6`, `50<=max-chars<=1500`; prefers `transcript_full.jsonl` & prints `SURFACE`/`SOURCE_LOG`/`truncated_replies`) |
 | `bench` | [`substrate/bench.go`](substrate/bench.go) | Spatial triage across `.agents/scratchpads/` bays (`active/`, `report_outs/`, `studies/`, `bench-templates/`) |
 | `skills` | [`substrate/skills.go`](substrate/skills.go) | Validates Line-1 YAML frontmatter and groups skills into *Cross-Cutting* vs. *Opt-In Domain* |
-| `audit` | [`substrate/audit.go`](substrate/audit.go) | Verifies JSON 5-Block parity, Rev-5 Markdown/AsciiDoc rules, `<= 80`-col walls, ASCII fences, and links |
-| `pack` | [`substrate/pack.go`](substrate/pack.go) | Exports curated BIOS + Track docs into chunked SHA-256 Markdown packets + `KNOWLEDGE_PACK_MANIFEST.json` outside `.agents/` |
-| `preflight` | [`substrate/cli.go`](substrate/cli.go) | Executes all 9 built-in Block 4 module self-audits in-memory / isolated temp sandboxes |
+| `games` | [`substrate/games.go`](substrate/games.go) | Data-driven registry reader (`--list`, `--card`, `--proof-sheet`, `--scale` with `bedrock/scripture` fan-out separation, `--check` `1:1` parity & zero-Python gate) |
+| `audit` | [`substrate/audit.go`](substrate/audit.go) | Verifies JSON 5-Block parity, Rev-5 Markdown/AsciiDoc rules, `<= 80`-col walls, ASCII fences, `games_parity`, and links |
+| `pack` | [`substrate/pack.go`](substrate/pack.go) | Exports curated BIOS + Games + Track docs into chunked SHA-256 Markdown packets + `KNOWLEDGE_PACK_MANIFEST.json` outside `.agents/` |
+| `preflight` | [`substrate/cli.go`](substrate/cli.go) | Executes all 10 built-in Block 4 module self-audits in-memory / isolated temp sandboxes |
 | `version` | [`substrate/types.go`](substrate/types.go) | Prints active `cpi-si-cli` coordinate and zero-dependency stdlib stamp |
 
 ---
@@ -155,7 +157,7 @@ BLOCK 5: CLOSING BLOCK
 ### `PROJECT` — Outward Ecosystem Seams
 
 1. **Matches FaithNet & Cornerstone Stratum Law:** Shares FaithNet's zero-external-dep Go 1.26 discipline and mirrors Cornerstone's 4-section micro verification topology ([`mirroring_engine_tests_macro_micro_architecture.md`](../../reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md)).
-2. **Feeds Portable Cognitive BIOS Grounding:** Supplies deterministic `boot`, `tail`, `bench`, `skills`, `audit`, `pack`, and `preflight` subcommands consumed across all six Big House `.agents/` mounts.
+2. **Feeds Portable Cognitive BIOS Grounding:** Supplies deterministic `boot`, `tail`, `bench`, `skills`, `games`, `audit`, `pack`, and `preflight` subcommands consumed across all six Big House `.agents/` mounts.
 
 ### `RECORD` — Linked Substrate Anchors
 

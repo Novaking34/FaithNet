@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-12-01
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -115,9 +115,12 @@ func TestAuditUnit_Sec4_ToolsAuditedActiveExemptPreflightAndReadiness(t *testing
 	}
 	agents := common.BuildMinimalCleanSubstrate(t)
 	common.WriteFixtureFile(t, filepath.Join(agents, "tools", "cpi-si", "README.md"), common.ValidMarkdownDoc("README.md"))
+	common.WriteFixtureFile(t, filepath.Join(agents, "games", "registry.toml"), "[schema]\ngame_count = 1\n[[games]]\nid = \"g1\"\nslug = \"g1\"\nname = \"G1\"\ngame_type = \"single_law_board\"\nstatus = \"ACTIVE_PLAYABLE\"\nbackend_adoc = \"g1.adoc\"\nfrontend_md = \"g1.md\"\n[audit]\nexpected_game_count = 1\n")
+	common.WriteFixtureFile(t, filepath.Join(agents, "games", "g1.adoc"), "////\nBLOCK 1..5\n////\n// BLOCK 1\n// @created 2026-12-01\n// @updated 2026-12-01\n// BLOCK 2\n// BLOCK 3\n// BLOCK 4\n// BLOCK 5\n")
+	common.WriteFixtureFile(t, filepath.Join(agents, "games", "g1.md"), common.ValidMarkdownDoc("g1.md"))
 	rep, err := substrate.AuditSubstrate(agents)
-	if err != nil || !rep.IsClean() {
-		t.Fatalf("[SEC 4] tools README failed audit unexpectedly: err=%v failures=%v", err, rep.Failures)
+	if err != nil || !rep.IsClean() || rep.GamesParity != 1 {
+		t.Fatalf("[SEC 4] tools+games audit failed unexpectedly: err=%v rep=%+v", err, rep)
 	}
 	common.AssertCheckPass(t, substrate.PreflightAudit(), "PreflightAudit")
 	if !substrate.IsAuditReady() {

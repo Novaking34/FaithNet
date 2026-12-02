@@ -101,7 +101,7 @@ func TestCmdCLIUnit_Sec1_CompiledBinaryNominalVerbs(t *testing.T) {
 	}
 
 	preOut, err := exec.Command(bin, "preflight").CombinedOutput()
-	if err != nil || !strings.Contains(string(preOut), "9/9 Block 4 gates passed") {
+	if err != nil || !strings.Contains(string(preOut), "10/10 Block 4 gates passed") {
 		t.Fatalf("[SEC 1] binary preflight failed: err=%v out=%s", err, string(preOut))
 	}
 }
@@ -160,7 +160,7 @@ func TestCmdCLIUnit_Sec4_CleanSandboxEndToEndFromBinary(t *testing.T) {
 // =============================================================================
 
 func TestCmdCLIUnit_Block4_SuiteSummaryAudit(t *testing.T) {
-	t.Logf("%s: real compiled binary exit codes (0/1/2), clean tree & 9/9 preflight verified.", cmdCLIUnitSuiteName)
+	t.Logf("%s: real compiled binary exit codes (0/1/2), clean tree & 10/10 preflight verified.", cmdCLIUnitSuiteName)
 }
 
 // =============================================================================

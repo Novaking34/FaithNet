@@ -62,7 +62,7 @@ func TestBootUnit_Sec1_NominalBootCardHydration(t *testing.T) {
 		t.Fatal(err)
 	}
 	out := buf.String()
-	for _, want := range []string{"Silas Oren", "seanje_lenox_wise", "test-box", "SKILLS:      1", "active=1"} {
+	for _, want := range []string{"Silas Oren", "seanje_lenox_wise", "test-box", "SKILLS:      1", "active=1", "GAMES:       0 registered", "LINGO: SYNTAX+KEYWORD"} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("[SEC 1] boot card missing %q:\n%s", want, out)
 		}
@@ -140,7 +140,9 @@ func TestBootUnit_Sec4_DualBrainPriorXferAndUnder2KB(t *testing.T) {
 
 	row, _ := json.Marshal(map[string]any{"step_index": 0, "type": "USER_INPUT", "created_at": "2026-12-01T12:00:00Z", "content": "hi"})
 	common.WriteFakeTranscript(t, ideBrain, "ide-sess", []string{string(row)}, now.Add(-1*time.Hour))
-	common.WriteFakeTranscript(t, cliBrain, "cli-sess", []string{string(row)}, now.Add(-5*time.Minute))
+	common.WriteFakeTranscript(t, cliBrain, "cli-sess", []string{string(row)}, now.Add(-6*time.Hour))
+	common.WriteFixtureFile(t, filepath.Join(agents, "language", "reference", "TERMINOLOGY.md"), common.ValidMarkdownDoc("TERMINOLOGY.md"))
+	common.WriteFixtureFile(t, filepath.Join(agents, "games", "registry.toml"), "[schema]\ngame_count = 1\n[[games]]\nid = \"g1\"\nslug = \"demo\"\nname = \"Demo\"\ngame_type = \"single_law_board\"\nstatus = \"ACTIVE_PLAYABLE\"\nbackend_adoc = \"demo.adoc\"\nfrontend_md = \"demo.md\"\n[audit]\nexpected_game_count = 1\n")
 
 	var buf bytes.Buffer
 	if err := substrate.RunBoot(agents, substrate.BootOptions{
@@ -154,8 +156,23 @@ func TestBootUnit_Sec4_DualBrainPriorXferAndUnder2KB(t *testing.T) {
 	if buf.Len() >= substrate.MaxBootCardBytes {
 		t.Fatalf("[SEC 4] dual-brain boot card exceeded %dB (%dB)", substrate.MaxBootCardBytes, buf.Len())
 	}
-	if !strings.Contains(out, "PRIOR_XFER:  [CLI] cli-sess") {
-		t.Fatalf("[SEC 4] expected [CLI] cli-sess PRIOR_XFER:\n%s", out)
+	if !strings.Contains(out, "PRIOR_XFER:  [IDE] ide-sess") || !strings.Contains(out, "GAMES:       1 active (demo) | LINGO: TERMINOLOGY.md") || !strings.Contains(out, "COLD_CUES:   none (<4h)") {
+		t.Fatalf("[SEC 4] expected dual-brain + games + terminology + cold cues:\n%s", out)
+	}
+
+	// Verify temporal_gap + cross_surface_cli_newer cue firing when CLI is newest and >= 4h old.
+	cliOldDir := t.TempDir()
+	common.WriteFakeTranscript(t, cliOldDir, "cli-old", []string{string(row)}, now.Add(-5*time.Hour))
+	var coldBuf bytes.Buffer
+	if err := substrate.RunBoot(agents, substrate.BootOptions{
+		BrainDir:    t.TempDir(),
+		CLIBrainDir: cliOldDir,
+		ExcludeID:   "cur-sess",
+	}, &coldBuf); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(coldBuf.String(), "temporal_gap(") || !strings.Contains(coldBuf.String(), "cross_surface_cli_newer=true") {
+		t.Fatalf("[SEC 4] expected COLD_CUES temporal_gap + cross_surface_cli_newer:\n%s", coldBuf.String())
 	}
 }
 

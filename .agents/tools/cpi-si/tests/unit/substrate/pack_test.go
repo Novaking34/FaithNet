@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-28
-// @updated       2026-11-28
+// @updated       2026-12-01
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -61,7 +61,10 @@ func TestPackUnit_Sec1_ExportsCuratedPacketsAndManifest(t *testing.T) {
 	common.WriteFixtureFile(t, filepath.Join(agents, "identity", "profiles", "silas_oren", "journals", "journal_009.md"), "# Journal 009\n")
 	common.WriteFixtureFile(t, filepath.Join(agents, "plans", "active", "offshoot.md"), "# Plan\n")
 	common.WriteFixtureFile(t, filepath.Join(agents, "reports", "reports_charter.md"), "# Reports\n")
+	common.WriteFixtureFile(t, filepath.Join(agents, "games", "registry.toml"), "[schema]\ngame_count = 1\n")
+	common.WriteFixtureFile(t, filepath.Join(agents, "games", "great_and_small.md"), "# Great and Small\n")
 	common.WriteFixtureFile(t, filepath.Join(agents, "language", "reference", "SYNTAX.md"), "# Syntax\n")
+	common.WriteFixtureFile(t, filepath.Join(agents, "language", "reference", "TERMINOLOGY.md"), "# Terminology\n")
 	common.WriteFixtureFile(t, filepath.Join(repo, "docs", "KEYWORD.md"), "# Keywords\n")
 
 	out := filepath.Join(t.TempDir(), "knowledge_pack")

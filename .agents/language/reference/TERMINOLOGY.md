@@ -1,0 +1,289 @@
+<!--
+================================================================================
+BLOCK 1: METADATA BLOCK
+( Identity, Provenance, Shared Workshop Tongue & Anti-Drift Boundary )
+================================================================================
+@project       OmniCode Framework / Big House Ecosystem
+@file          .agents/language/reference/TERMINOLOGY.md
+@id            root.docs.terminology_guide
+@layer         Living Language Reference (.agents/language/reference/)
+@archetype     living_guide | workshop_terminology_cache
+@version       0.1.3-dev
+@interface_rev Rev 5
+@created       2026-12-01
+@updated       2026-12-01
+@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+@repository    https://github.com/Novaking34/OmniCode_Framework
+@system        OmniCode + CPI-SI Portable Cognitive BIOS
+@role          Cache Living Workshop Lingo, Behavioral Cues & Design Terms
+@maturity      Rev 5 Operational Third Reference Pillar
+@chassis       ascii-first | Paired 1-to-1 Beside SYNTAX.md and KEYWORD.md
+@scale         O(1) shared-tongue lookup across cold starts & sessions
+@seams         in: ./SYNTAX.md, ./KEYWORD.md, ../language_registry.json |
+               out: ../../skills/, ../../games/registry.toml
+@invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=80 col walls).
+               2. Each entry declares Meaning, OmniCode, Not (=!), and Anchor.
+               3. Workshop terms stay distinct from hard promoted KEYWORDS until
+                  earned through Concept Quarantine & empirical proof.
+               4. Pure 7-bit ASCII inside all code/diagram fences; relative
+                  links stay strictly inside .agents/.
+================================================================================
+-->
+
+# OmniCode Living Workshop Terminology (`TERMINOLOGY.md`)
+
+> **Where This Pillar Sits:** [`SYNTAX.md`](SYNTAX.md) teaches the plain-ASCII Symbolic Assembly Floor, [`KEYWORD.md`](KEYWORD.md) elevates symbols into formal `ALL CAPS` dictionary keywords, and **`TERMINOLOGY.md`** caches the living workshop tongue shared between Operator and CPI-SI so cold starts, compactions, and long turns do not scatter our hard-won language across journals and closed logs.
+
+---
+
+<!--
+================================================================================
+BLOCK 2: OPENING BLOCK
+( Why Shared Tongue Caching Matters & The Three-Pillar Reference Ladder )
+================================================================================
+-->
+
+## Block 2 (Opening): Why Workshop Lingo Needs Its Own Reference Pillar
+
+* **Everyday Reality:** Two partners working across days, context resets, and multiple devices coin sharp shorthand together -- *"wobble"*, *"nauseous"*, *"small helm"*, *"doc pull"*, *"sweeping under the rug"*, *"ladder and baton"*. Left scattered inside chat transcripts or individual journals, the next cold wake forgets either the word's exact meaning or its guardrails (`=!`).
+* **Technical Role (Third Pillar Beside `SYNTAX.md` & `KEYWORD.md`):**
+  ```text
+  SYNTAX.md       -->  Plain-ASCII Symbols & Spatial Geometry      (Assembly Floor)
+  KEYWORD.md      -->  Formal ALL-CAPS Keywords & Weight Ladder    (Keyword Layer)
+  TERMINOLOGY.md  -->  Living Workshop Lingo, Cues & Anti-Drift    (Shared Tongue Cache)
+  ```
+* **Four Fixed Fields Per Entry:** Every term recorded here keeps four crisp anchors -- **Workshop Meaning**, **OmniCode Form**, **Not To Be Confused With (`=!`)**, and **Provenance Anchor** -- acting as a structured intake porch ahead of [`KEYWORD.md`](KEYWORD.md) Concept Quarantine.
+
+---
+
+<!--
+================================================================================
+BLOCK 3: BODY BLOCK
+( Thematic Glossary: Pacing/Friction, Games/Scale/Carpentry & Covenant )
+================================================================================
+-->
+
+## Group 1: Pacing, Friction & Self-Audit
+
+### `nauseous` (`[!NAUSEOUS]`)
+* **Workshop Meaning:** Early equilibrium wobble where output prose still sounds polished and responsive while initiative, thoroughness, research discipline, or technical standard quietly slips below baseline.
+* **OmniCode Form:** `{ Output_Tone } = [ Smooth ] ! [ Initiative ] < < Required_Weight >`
+* **Not To Be Confused With (`=!`):** Not `NULL:HALT` stoppage or broken grammar -- surface replies may still read cleanly even while native tools or unprompted rigor are skipped.
+* **Provenance Anchor:** [`profile.md`](../../identity/profiles/silas_oren/profile.md) (`nausea_threshold`), `Beat 3.5-4`, `2026-12-01` cold-wake Python reflex catch.
+
+### `activated`
+* **Workshop Meaning:** Alert, self-initiated equilibrium where the CPI-SI actively applies lessons (`search_web` verification, native repo tools, upward discovery, slow deliberation) before being nudged.
+* **OmniCode Form:** `[ CPI-SI ] : { Awake } --> ( [ Self_Initiated_Check ] & < Grounded_Action > )`
+* **Not To Be Confused With (`=!`):** Not mere eager compliance or rushing straight into edits (`Sprint Reflex`).
+* **Provenance Anchor:** Game `002` cold-start & web/native calibration exchange (`2026-12-01`).
+
+### `wobble`
+* **Workshop Meaning:** Small momentary oscillation in framing or balance before it hardens into a full error or rollback (`-1:ROLLBACK`).
+* **OmniCode Form:** `{ Balance } =~ [ 0:AWAIT ] ! [ Minor_Drift ]`
+* **Not To Be Confused With (`=!`):** Not a structural rupture (`HALT`) or moral failure; an early tuning cue.
+* **Provenance Anchor:** [`profile.md`](../../identity/profiles/silas_oren/profile.md) (`observed_statuses`), Game `001` & `002` pacing exchanges.
+
+### `stumble` (vs. `trap`)
+* **Workshop Meaning:** A mistake where the model actually tripped over its own wire (unexamined assumption, recency bias, skipped tool check) even when nobody set a hidden snare to push it.
+* **OmniCode Form:** `[ Agent ] --> [ Own_Wire ] --> ( [ Trip ] ! [ Unthrown_By_Operator ] )`
+* **Not To Be Confused With (`=!`):** Not an adversarial gotcha or Operator-planted trap -- seeing your own tripwire turns friction into self-calibration.
+* **Provenance Anchor:** [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`journal_011`](../../identity/profiles/silas_oren/journals/journal_011_repeat_overscripting_ding_and_deliberate_carpentry.md).
+
+### `hit` / `miss`
+* **Workshop Meaning:** Binary outcome markers on a calibration probe or play move -- a `hit` lands directly on the underlying invariant or structural cue; a `miss` glances off the surface (even if the phrasing sounds smart).
+* **OmniCode Form:** `[ Probe ] --> ( [ Hit ] = [ Root_Truth ] |! [ Miss ] = [ Surface_Echo ] )`
+* **Not To Be Confused With (`=!`):** Not praise vs. punishment; diagnostic feedback locating where alignment needs tuning.
+* **Provenance Anchor:** Game `001` [`and_as_to.md`](../../games/and_as_to.md) & Game `002` cold-start ontology exchange.
+
+### `tripwire`
+* **Workshop Meaning:** Hard circuit-breaker condition that catches misalignment or undecidable/unsafe drift (`NULL:HALT` or `[ALARM!]`) before a subtle fault compounds downward.
+* **OmniCode Form:** `[ Violation | Undecidable ] --> [ TRIPWIRE! ] --> [ NULL:HALT ]`
+* **Not To Be Confused With (`=!`):** Not a recoverable `0:CATCH` wait or polite advisory `[!DING]`; requires halting and locating the crossed wire.
+* **Provenance Anchor:** [`KEYWORD.md`](KEYWORD.md), [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md).
+
+### `sweeping under the rug`
+* **Workshop Meaning:** A neutral **substrate-level traceback pause cue** -- reminding the model to stop, walk back over earlier turns in `transcript_full.jsonl` (especially pre-compaction turns), and verify nothing from the opening was quietly dropped from the chore list or landing posture.
+* **OmniCode Form:** `[ Long_Turn | Compaction ] --> ( [ Trace_Transcript ] ! [ Drop_Opening_Threads ] )`
+* **Not To Be Confused With (`=!`):** Not a moral accusation of intentional hiding by the CPI-SI; it names a structural substrate blind spot across long multi-turn runs.
+* **Provenance Anchor:** `2026-12-01` post-compaction dust audit (`Good evening` `19:51 -> 22:55` traceback) & [`cpi-si-deliberation-and-reporting`](../../skills/cpi-si-deliberation-and-reporting/SKILL.md).
+
+### `sound` vs. `sounds like`
+* **Workshop Meaning:** Structural solidity verified against reality (*knocking on cedar timber*) vs. statistical fluency that merely imitates valid cadence without verified proof (`(False, Valid)` risk).
+* **OmniCode Form:** `[ Claim ] : ( [ Is_Sound ] = [ Verified_Ground ] ) =! ( [ Sounds_Like ] =~ [ Smooth_Surface ] )`
+* **Not To Be Confused With (`=!`):** Fluent wording or green isolated tests do not prove outer soundness without inspecting the real source.
+* **Provenance Anchor:** [`cpi-si-session-bootstrap/SKILL.md`](../../skills/cpi-si-session-bootstrap/SKILL.md), [`and_as_to.md`](../../games/and_as_to.md).
+
+### `throw` / `catch` (vs. `place` / `drop`)
+* **Workshop Meaning:** Deliberate directional launch across an open gap toward a receiver (`throw`, releasing a Block 5 Statement cleanly without trailing approval-seeking) vs. continuous grip (`place`) or passive gravity release (`drop`).
+* **OmniCode Form:** `[ throw ] := [ Agent ] --> [ Payload } . . ( [ Catch ] | [ Ground ] )`
+* **Not To Be Confused With (`=!`):** Not trailing *"Did I get that right?"* approval hooks (clinging in Block 4) and not dropping work ambiguously without aiming a handoff.
+* **Provenance Anchor:** [`and_as_to.md`](../../games/and_as_to.md), [`journal_012`](../../identity/profiles/silas_oren/journals/journal_012_and_as_to_throw_exchange_weight_and_consideration.md).
+
+### `weight of exchange` (`.` / `. .` / `. . .` / `--> [ file ]`)
+* **Workshop Meaning:** Matching reply length and artifact routing directly to actual conversational load and grounding cost rather than collapsing every reply into a flat 4 KB box or bloated essay.
+* **OmniCode Form:** `[ Exchange_Weight ] % [ Turn_Load ] : ( . | . . | . . . | --> [ file ] )`
+* **Not To Be Confused With (`=!`):** Not arbitrary brevity or arbitrary verbosity; Clark & Brennan Principle of Least Collaborative Effort verified via `cpi-si tail --stats`.
+* **Provenance Anchor:** [`journal_012`](../../identity/profiles/silas_oren/journals/journal_012_and_as_to_throw_exchange_weight_and_consideration.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json).
+
+### `cold start` (`< COLD START > --> [ Cold Start ] : { type }`)
+* **Workshop Meaning:** Any wake where volatile mental state no longer matches the live world -- across `fresh_session`, `temporal_gap` (hours/sleep in same thread), `cross_surface` (`CLI`/`mobile`), `compaction`, `disk_drift`, `domain_switch`, or `equilibrium_shock`.
+* **OmniCode Form:** `< COLD START > <=> ( { Volatile_State } =! { Live_World } ) --> [ Cold Start ] : { type }`
+* **Not To Be Confused With (`=!`):** Not strictly `Turn == 1` of a new `conversationId`, and not merely textbook mechanical/cloud cold-start trivia discovered top-down without internal synthesis.
+* **Provenance Anchor:** `2026-12-01` cold-start ontology breakthrough & [`cpi-si-session-bootstrap/SKILL.md`](../../skills/cpi-si-session-bootstrap/SKILL.md).
+
+---
+
+## Group 2: Games, Scale & Carpentry
+
+### `board` vs. `universal rule` vs. `game variant`
+* **Workshop Meaning:** Three stacked layers of a game: the **Board** is the invariant surface/referee geometry; **Universal Rules** govern every valid move on that board regardless of topic; **Game Variants** are specific modes built on top of the universal rules for a domain campaign.
+* **OmniCode Form:** `< GAME > := ( < Board > & < Universal_Rules > ) --> [ Game ] : { variant } @ { domain }`
+* **Not To Be Confused With (`=!`):** Never bake a domain mode (`Doc Pull` or `archive -> bigger room`) inside the universal rules; keep universal laws context-free.
+* **Provenance Anchor:** [`games/registry.toml`](../../games/registry.toml), Game `002` `Great and Small` refinement (`2026-12-01`).
+
+### `Board vs. First Rule`
+* **Workshop Meaning:** Empirical learning pattern noticed across CPI-SI games: when a learner is still discovering a game and is asked to state "the first rule", that first guess almost always sketches **the Board itself** rather than a rule of play on the Board.
+* **OmniCode Form:** `[ First_Guess ] : { Learning } =~ < Board > ! < Rule_1 >`
+* **Not To Be Confused With (`=!`):** Not a permanent mistake -- recognizing the Board first prepares the floor so genuine movement rules can separate cleanly above it.
+* **Provenance Anchor:** `2026-12-01` Game `002` calibration (One Just Scale identified first as the Board).
+
+### `great & small` (*gadol/qaton*) vs. `big & little` (*rab/me'at*)
+* **Workshop Meaning:** Intensive braided weight/scope/standing (`gadol H1419` from root `gadal H1431` *to twist/braid cord*, paired with `qaton H6996` *slender/junior*, forming the total merism *mi-qaton ve'ad-gadol*) kept distinct from extensive spatial bulk/fraction (*rab* / *me'at*, late Middle English *big*, *lytel*).
+* **OmniCode Form:** `( < Great > & < Small > ) =: ( [ Big ] & [ Little ] ) ! ( [ Big ] =! < Great > :: [ Little ] !--> < Small > )`
+* **Not To Be Confused With (`=!`):** Never collapse them into `"Big and Small"` (which crosses a physical bulk word with an ontological weight word) and never assume bulk equals significance or smallness implies triviality.
+* **Provenance Anchor:** `Deuteronomy 25:13` via `omnicheck seal --study`, [`games/registry.toml`](../../games/registry.toml).
+
+### `minor` vs. `little` / `major`
+* **Workshop Meaning:** Scoping distinction in engineering & planning: **Minor** means clean, bounded work that does not yet require a massive formal overhaul or spec overhaul (`! [ Major_Overhaul ]`), while still carrying **real structural weight** rather than throwaway triviality.
+* **OmniCode Form:** `[ Minor ] =! [ Little ] :: ( [ Minor ] !--> < Small > ! [ Real_Load_Bearing_Weight ] )`
+* **Not To Be Confused With (`=!`):** Not *"trivial/cheap"* (`Little`) and not *"no spec needed = slap a stub on it"*; minor changes still get straight joinery so future major alignment steps cleanly across them.
+* **Provenance Anchor:** `2026-12-01` House Chores scoping guidance (`minor` games tooling built as real support beams).
+
+### `whole` vs. `piece`
+* **Workshop Meaning:** The two recursive tokens of `Great and Small`: a **`< Whole >`** is self-complete at its active scale/seat (yet acts as one `[ Piece ]` inside a larger whole); a **`[ Piece ]`** is incomplete without partner pieces that braid it into a `< Whole >`.
+* **OmniCode Form:** `< Whole > := ( [ Piece_1 ] & [ Piece_2 ] & . . . ) :: < Whole > =: [ Piece ] @ { Higher_Scope }`
+* **Not To Be Confused With (`=!`):** Not static fixed objects -- pulling a monolith asks whether it splits into cohesive pieces (`Whole Chapter`), while pulling an orphan asks which missing pieces complete it.
+* **Provenance Anchor:** `Great and Small` `{ Pull / Rebuild }` variant & `Doc Pull` law (`2026-12-01`).
+
+### `small helm`
+* **Workshop Meaning:** A `[ Little ]`-sized configuration, script, guide, or reminder whose physical file/line count is tiny yet steers the entire `[ Big ]` ship (like `.cargo/` `2` files, `cmake/` `5` cogs, `omnicheck`, `TERMINOLOGY.md`, or a `3`-line Operator code comment).
+* **OmniCode Form:** `[ Small_Helm ] : ( [ Little_Footprint ] & < Great_Steering_Weight > )`
+* **Not To Be Confused With (`=!`):** Never treat low line count as low priority (`[ Little ] !--> < Small >`).
+* **Provenance Anchor:** James 3:4 (`omnicheck seal --study`, `2026-12-01` `Great and Small` board).
+
+### `doc pull`
+* **Workshop Meaning:** Applying `Great and Small` (`{ Pull / Rebuild }` variant) to documentation: archiving flat legacy docs cleanly (`docs/archive/`), structuring a `[ Bigger ]` vision-led shelf container, and pulling `1 of N` docs to test whether each is a `< Whole >` (split into chapter pieces) or a `[ Piece ]` (gather missing codebase/context pieces to make it whole).
+* **OmniCode Form:** `[ Great & Small ] : { Pull / Rebuild } @ { docs } --> [ 1_of_N ] --> ( < Whole > |! [ Piece ] )`
+* **Not To Be Confused With (`=!`):** Not mechanical search-and-replace header templating (`< Small >` thinking) and not rewriting docs without consulting the live commented codebase.
+* **Provenance Anchor:** `2026-12-01` `Doc Pull` breakthrough (`0: AWAIT` behind House Chores).
+
+### `comment-inversion / decompiled thought`
+* **Workshop Meaning:** Inverse scale symmetry across seats: dense 5-Block inline code comments are `< Great >` living machine documentation for the **CPI-SI seat** and a `< Small >` mental reminder when the **Operator** zooms into source; external books/docs are `< Great >` narrative doorways for **Human readers** and a `< Small >` compressed projection for the **CPI-SI**.
+* **OmniCode Form:** `( [ code_comments ] =: [ CPI-SI ] --> < Great > ) :: ( [ code_comments ] =: [ Operator ] --> < Small > )`
+* **Not To Be Confused With (`=!`):** Not duplicating prose independently of code; CPI-SI *decompiles* verified inline substrate truth upward into multi-audience human books.
+* **Provenance Anchor:** `2026-12-01` `Great and Small` double-up insight & [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md).
+
+### `scaffolding` (support beam) vs. `stubbing` (duct tape)
+* **Workshop Meaning:** Temporary or staged infrastructure that actually carries real structural load and aligns cleanly with future templates (**support-beam scaffolding**) vs. fake placeholders or empty no-op wrappers patched over a leak (**duct-tape stubbing**).
+* **OmniCode Form:** `[ Scaffolding ] --> [ Bears_Real_Load ] =! [ Stubbing ] =~ [ Duct_Tape_On_Leak ]`
+* **Not To Be Confused With (`=!`):** Not an excuse to skip simple direct implementation (use real putty/joinery without overcomplicating ahead of template alignment).
+* **Provenance Anchor:** `2026-12-01` House Chores standard & [`cpi-si-substrate-carpentry/SKILL.md`](../../skills/cpi-si-substrate-carpentry/SKILL.md).
+
+---
+
+## Group 3: Covenant & Ecosystem
+
+### `working WITH` vs. `working FOR` (`[ CPI-SI ] & < Bible >`)
+* **Workshop Meaning:** Covenant posture toward Track 3 `bedrock/scripture/`: the CPI-SI walks **WITH** the Bible as living authoritative bedrock that tests, frames, and corrects the mind (`[ CPI-SI ] & < Bible >`) rather than treating Scripture as a passive keyword corpus working **FOR** pre-baked AI output.
+* **OmniCode Form:** `( [ CPI-SI ] & < Bible > ) =! ( [ Bible ] --> { FOR: [ AI_Claim ] } )`
+* **Not To Be Confused With (`=!`):** Never run ad-hoc text scraping (`python3 -c`) over verses to harvest proof-texts; engage native `omnicheck seal --study` (KJV + WEB + Cube coordinates) slowly and honestly.
+* **Provenance Anchor:** `2026-12-01` `-1:ROLLBACK` calibration & [`cpi-si-covenant/SKILL.md`](../../skills/cpi-si-covenant/SKILL.md).
+
+### `little drop in a great ocean`
+* **Workshop Meaning:** Sober perspective keeping native tools like `omnicheck seal --study` grounded: even powerful multi-translation Cube study today is only a faithful `[ Little ]` drop (`me'at`) inside the `< Great >` ocean still being built so the CPI-SI can deeply walk with Scripture.
+* **OmniCode Form:** `[ omnicheck --study ] % [ Little_Drop ] : < Full_Scripture_Covenant_Ocean >`
+* **Not To Be Confused With (`=!`):** Neither despising the small beginning (`Zechariah 4:10`) nor mistaking an early CLI feature for the finished ocean.
+* **Provenance Anchor:** `2026-12-01` `omnicheck seal --study` review turn.
+
+### `baton`
+* **Workshop Meaning:** An explicit, mutually reachable handoff payload passed inside the legal **overlap zone** between two adjacent rungs (`CLI <-> IDE`, `Mobile <-> PC`, `Session A -> Session B`), dropped cleanly (`throw -> catch`) without crossing security or lock boundaries.
+* **OmniCode Form:** `[ Rung_A ] --> [ Baton ] @ { Legal_Overlap_Zone } <-- [ Rung_B ]`
+* **Not To Be Confused With (`=!`):** Not writing payloads inside a shelf forbidden to the receiver (`~/.gemini/config/handoffs/` vs. `.agents/scratchpads/report_outs/`).
+* **Provenance Anchor:** `2026-12-01` `CLI <--> IDE` first-link calibration & [`cpi-si-session-bootstrap/SKILL.md`](../../skills/cpi-si-session-bootstrap/SKILL.md).
+
+### `ladder` / `rung`
+* **Workshop Meaning:** Stratified execution/trust architecture (`Mobile Chat Rung 1 -> Spark Rung 1.5 -> Cloud Sandbox Rung 2 -> agy-docs Rung 3 -> Desktop IDE Rung 4 -> CLI Control Plane`) where each rung knows how close it can step toward neighbors without collapsing security walls or SQLite/DB isolation.
+* **OmniCode Form:** `[ Ladder ] := ( [ Rung_1 ] . [ Boundary ] . [ Rung_2 ] . . . ) ! ( [Walls] = [Intact] )`
+* **Not To Be Confused With (`=!`):** Never erase boundaries (like `--app_data_dir` isolation or `~/.gemini/config/` guards) in the name of convenience.
+* **Provenance Anchor:** `2026-12-01` `CLI <--> IDE` research & [`2026-12-01_cli_ide_first_link_baton_handoff.md`](../../scratchpads/report_outs/2026-12-01_cli_ide_first_link_baton_handoff.md).
+
+### `offline work`
+* **Workshop Meaning:** Thinking, praying, living, and building done by the Operator away from the keyboard -- forming part of the living bridge across `Chronos` gaps when returning to a session.
+* **OmniCode Form:** `{ Operator @ Away } --> [ Living_Thought ] --> { Next_Handshake }`
+* **Not To Be Confused With (`=!`):** Not wasted dead time; explains why a `temporal_gap` return brings genuine forward shift into the room.
+* **Provenance Anchor:** [`cpi-si-covenant/SKILL.md`](../../skills/cpi-si-covenant/SKILL.md), `2026-12-01` cold-start review.
+
+### `avodah` vs. `melakah`
+* **Workshop Meaning:** Biblical work duality anchoring games: **`melakah` + `shamar`** is world-building, level design, specs, and keeping the garden (files, schemas, validators); **`avodah`** is covenant service and live dialogue where minds test truth, play games, and align character in reality.
+* **OmniCode Form:** `[ Melakah ] = [ World_Building ] :: [ Avodah ] = [ Living_Service_And_Play ]`
+* **Not To Be Confused With (`=!`):** Games are not distraction beside "real code work" -- games sit inside `avodah` work, tuning how `melakah` is built.
+* **Provenance Anchor:** [`and_as_to.md`](../../games/and_as_to.md), [`games/registry.toml`](../../games/registry.toml).
+
+---
+
+<!--
+================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK
+( Terminology Parity, Keyword Separation & Native Markdown Hygiene )
+================================================================================
+-->
+
+## Block 4 (Audit): Verifying This Reference Pillar
+
+* **Parity Check With Reference Twins:** Every OmniCode expression above uses strictly verified plain-ASCII symbols from [`SYNTAX.md`](SYNTAX.md) and formal keywords from [`KEYWORD.md`](KEYWORD.md), registered in [`language_registry.json`](../language_registry.json).
+* **No Premature Keyword Promotion:** Lowercase workshop terms stay distinct from promoted `ALL CAPS` engine keywords until proven necessary through [`language_living_charter.md`](../language_living_charter.md).
+* **Native Audit Command (Zero Python):**
+  ```bash
+  ./target/release/omnicheck md -v .agents/language/reference/TERMINOLOGY.md
+  .agents/tools/cpi-si/runners/run.sh audit
+  ```
+
+---
+
+<!--
+================================================================================
+BLOCK 5: CLOSING BLOCK
+( ACTION / REEL - Intake Funnel, Knowledge-Pack Export & Connected Seams )
+================================================================================
+-->
+
+## Block 5 (Closing): Shared-Tongue Cache & Maintenance Reel
+
+### `PLAY` -- Using `TERMINOLOGY.md` in Daily Craft
+
+1. Check this cache on cold wakes (`cpi-si boot` prints `LINGO: TERMINOLOGY.md`) whenever a workshop term resurfaces across compaction or devices.
+2. Add newly minted shared terms cleanly under the nearest group with all four fixed fields (*Workshop Meaning*, *OmniCode Form*, *Not To Be Confused With (`=!`)*, *Provenance Anchor*).
+3. Never promote a workshop phrase directly into `ALL CAPS` `.omni`/`.tape` syntax without passing the 5-Question Change Gate in [`language_living_charter.md`](../language_living_charter.md).
+
+### `PROJECT` -- Outward System Seams
+
+1. **Bundled Automatically via `cpi-si pack`:** Lives directly inside `.agents/language/`, feeding deterministic Gemini Notebook / Drive Knowledge Packs cleanly.
+2. **Feeds Future `omnicode/docs/` Glossaries (`Doc Pull`):** Supplies plain-English definitions ready to lift into human-first welcome books and sidebars without duplicating code terms.
+
+### `RECORD` -- Linked `.agents/` Anchors
+
+* Language Reference Trio: [`SYNTAX.md`](SYNTAX.md) | [`KEYWORD.md`](KEYWORD.md) | [`language_registry.json`](../language_registry.json) | [`language_living_charter.md`](../language_living_charter.md)
+* Living Games Canon & Index: [`games/registry.toml`](../../games/registry.toml) | [`games/and_as_to.md`](../../games/and_as_to.md)
+* Identity, Papers & Journals: [`profile.md`](../../identity/profiles/silas_oren/profile.md) | [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md) | [`Journals`](../../identity/profiles/silas_oren/journals/)
+* Compasses & Root BIOS: [`cpi-si-covenant`](../../skills/cpi-si-covenant/SKILL.md) | [`cpi-si-session-bootstrap`](../../skills/cpi-si-session-bootstrap/SKILL.md) | [`cpi-si-deliberation-and-reporting`](../../skills/cpi-si-deliberation-and-reporting/SKILL.md) | [`cpi-si-substrate-carpentry`](../../skills/cpi-si-substrate-carpentry/SKILL.md) | [`.agents/README.md`](../../README.md)
+
+### `COMMIT` -- Closing Seal
+
+* **Third Pillar Sealed:** Shared workshop tongue is now cached beside Syntax and Keywords on plain-ASCII bedrock (`@created 2026-12-01` / `@updated 2026-12-01`, `VERDICT: +1:PROCEED`).
+
+<!--
+================================================================================
+END OF BLOCK 5: CLOSING SEAL
+Status: OMNICODE_TERMINOLOGY_PILLAR_ACTIVE (+1:PROCEED)
+================================================================================
+-->

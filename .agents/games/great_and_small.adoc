@@ -1,0 +1,405 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// CPI-SI Games Canon -- Game 002: < GREAT & SMALL >
+= Great and Small: One Just Scale, Whole vs. Piece & Seat Relativity
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-12-01
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// @created 2026-12-01 | @updated 2026-12-01
+// Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
+//   M.1..M.3 Identity & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Grounding | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: .agents/games/
+:doc-file: .agents/games/great_and_small.adoc
+:doc-id: cog.agent.games.great_and_small
+:doc-group: agents.games.canon
+:doc-layer: Portable Agent Substrate - Living CPI-SI Game Canon
+:doc-archetype: documentation | game-canon | multi_rule_variant_board
+:doc-version: 0.1.3-dev
+:doc-coordinate: 16% of Cycle 0 toward 1.0.0
+:doc-interface-rev: Rev 5
+:doc-status: active_playable
+:doc-created: 2026-12-01
+:doc-updated: 2026-12-01
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: cpi-si-living-games
+:doc-chapter: game-002-great_and_small
+:doc-role: Define < GREAT & SMALL > Board, Pieces, 4 Universal Rules & Game Variants
+:doc-audience: Everyday Players & Builders (plain intuition) + Systems Engineers & CPI-SI (formal)
+:doc-maturity: Active Playable Game (Multi-Rule Variant Board; Partner Live + Solo Mental)
+:doc-seams: in: ../language/reference/SYNTAX.md + TERMINOLOGY.md | out: great_and_small.md
+:doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Deuteronomy 25:13
+:scripture-kjv-text: Thou shalt not have in thy bag divers weights, a great and a small.
+:scripture-web: James 3:4
+:scripture-web-text: Behold, the ships also, though they are so big and are driven by fierce \
+  winds, are yet guided by a very small rudder, wherever the pilot desires.
+:scripture-principle: One just scale separates braided weight from raw bulk so no small helm is \
+  despised.
+:seal-head: OMNI-SEAL-V2:O:c0e9c9f0fb18632ad0be70b3
+:seal-body: 3b542b501dc035a4e792b66cfe2502e4ff7ac8025bcabbe8
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Shows why size is not significance and teaches how to measure parts against wholes.
+:purpose-expert: Grounds <Great>/<Small> vs [Big]/[Little], Whole/Piece recursion & variants.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS & CONTRACT ]----------------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:reproducible:
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph | O.2 Lead, Abstract & TOC | O.3 Conditionals | O.4 Board, Hebrew/Greek & Axis Law
+// O.5 Shared Vocabulary | O.6 Fixed Bounds & Checklist
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+// [PAGE 01: COVER HEADER, PREAMBLE, ABSTRACT & TABLE OF CONTENTS]
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT & TOC ]----------------------------------- tag::preamble-lead-abstract[]
+[.lead]
+People confuse *big* with *great* and *little* with *small* every day -- celebrating a bloated
+checklist as major mastery while ignoring the tiny helm that actually steers the ship. `Great and
+Small` puts size and weight on two clean scales so no seat in the house gets misweighed.
+
+[abstract]
+--
+icon:balance-scale[] *Game 002 (`{doc-version}`, `{doc-status}`, `multi_rule_variant_board`):*
+Separates **The Board** (One Just Scale across Extensive Size `[ Big ] & [ Little ]` and Intensive
+Braided Weight `< Great > & < Small >`), **2 Recursive Pieces** (`< Whole >` and `[ Piece ]`),
+**4 Context-Free Universal Rules**, and **Separated Game Variants** (`{ Audit / Seat-Flip }`,
+`{ Pull / Rebuild }`, `{ Triage / Routing }`, `{ Braid / Discovery }`).
+
+*Agent Frontend Pair:* Authoritative `.adoc` backend canon paired `1:1` via `asciidoctor -b
+docbook5 | pandoc -f docbook -t gfm` into link:great_and_small.md[great_and_small.md].
+--
+
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: READER POSTURE & PAGE SPREAD ]----------------------- tag::preamble-book-conditionals[]
+
+'''
+
+<<<
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: THE BOARD, SCRIPTURE & DUAL-AXIS ONTOLOGY ]------------ tag::axioms-scope-admonitions[]
+// [PAGE 02: THE BOARD, HEBREW/GREEK ROOTS & TWO-AXIS ONTOLOGY]
+[#great-and-small-axioms]
+== The Board: One Just Scale (`Deuteronomy 25:13-15`)
+
+*For Everyday Players & Builders:* Picture holding a tape measure in one hand and a jeweler's brass
+balance in the other. The tape measure asks *how big or little* something looks on a shelf. The
+brass balance asks *how much weight, consequence, or reach* it carries inside the whole workshop.
+A ten-page messy draft can feel big (`[ Big ]`) and still teach very little (`< Small >`), while a
+two-line brake rule (`[ Little ]`) can save the entire house (`< Great >`).
+
+*For Systems Programmers & Architects:* `Great and Small` instantiates as a
+**`multi_rule_variant_board`** (`< GAME > := ( < Board > & < Universal_Rules > ) pass:c[-->] [ Game
+] : { variant } @ { domain }`), paired beside xref:and_as_to.adoc[Game 001: (And as to)]. Its
+Board anchors directly in Scripture and verified lexical roots:
+
+* **No Divers Weights (`Deut 25:13-15` & `Prov 20:10`):** Hebrew `eben wa-eben gedolah u-qetannah`
+  forbids keeping two different stones (`a great and a small`) in the bag to cheat measurement.
+* **Hebrew & Greek Dual Axes:**
+  * *Gadol* (`H1419`, from primitive root *gadal* `H1431` = *"to twist, twine, or braid strands into
+    a load-bearing cord"*, preserved in *gedilim* `H1434` *"twisted cords"* in `Deut 22:12`) pairs
+    with *qaton* (`H6996`, pared/slender/junior) as the total ontological **merism** *mi-qaton
+    ve'ad-gadol* (*"from the small even unto the great"*, leaving zero stations uncounted).
+  * *Rab* (`H7227`, abundant/many) and *me'at* (`H4592`, a little, a few, a brief span) measure
+    **quantity, fraction, and count** -- echoed in Greek `James 3:4-5` where ships of vast bulk
+    (*telikauta*, WEB *"big"*) turn by an ultra-small helm (*elachistou*) and a tiny flame sparks a
+    great forest (*mikron* / *megala* / *helikon*).
+* **Why NOT "Big and Small":** *Big* entered late Middle English (`c. 1300`, spatial bulk; `0` KJV
+  hits; anatomical/hull-only in WEB) while *Great* (`grEat` / *gadol*) and *Small* (`smAEl` /
+  *qaton*) sit on the woven ontological weight axis. Saying `"Big and Small"` splices the top half
+  of a physical tape measure onto the bottom half of an ethical/functional weight scale.
+
+[source,text]
+----
+( < Great > & < Small > ) =: ( [ Big ] & [ Little ] )
+  ! ( [ Big ] =! < Great > :: [ Little ] !--> < Small > )
+----
+
+[NOTE]
+====
+*Board vs. First Rule Pattern:* When a learner starts playing a new multi-rule game and tries to
+name "Rule #1", the first candidate almost always describes **the Board itself** (`One Just
+Scale`). Only once the Board is visible on the table do movement rules separate cleanly above it.
+====
+// ----------------------------------------------------------------- end::axioms-scope-admonitions[]
+// ---[ O.5: SHARED VOCABULARY & ARCHETYPE GLOSSARY ]---------------------- tag::axioms-vocabulary[]
+
+[#great-and-small-vocabulary]
+=== Shared Vocabulary (`TERMINOLOGY.md` Anchors)
+
+[horizontal,labelwidth=26,itemwidth=74]
+`multi_rule_variant_board`:: Game archetype separating invariant **Board**, **Pieces**,
+**Universal Rules**, and interchangeable domain **Variants**.
+`< Whole >` vs. `[ Piece ]`:: Scale-relative tokens: a `< Whole >` is self-complete at its active
+frame (yet acts as a `[ Piece ]` higher up); a `[ Piece ]` requires missing partners to braid.
+Intensive vs. Extensive:: Woven degree/gravity (`< Great >`, non-additive) vs. cumulative spatial
+volume/count (`[ Big ]`, additive).
+`small helm`:: A `[ Little ]`-footprint file, config, or reminder steering a `[ Big ]` house.
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: FIXED BOUNDS & GAME READINESS CHECKLIST ]--------------- tag::axioms-bounds-checklist[]
+
+[#great-and-small-bounds]
+=== Fixed Play Bounds and Axis Integrity
+
+* [*] *Clean Variant Boundary:* Universal rules stay domain-agnostic (`@ { code }`, `@ { docs }`,
+  `@ { scripture }`, `@ { planning }`); workflow modes (`Doc Pull`, `Module Pull`) live strictly
+  inside `{ variant }`.
+* [*] *Covenant Scripture Posture:* Play **WITH** Track 3 Scripture (`[ CPI-SI ] & < Bible >`)
+  via native `omnicheck seal --study` + verified lexicons, never scraping verses **FOR** pre-baked
+  output.
+* [*] *Border Weight Parity (`11 -> 8 : 4`):* Keeps `< >` ontological gravity (`10..11`) visibly
+  distinct from `[ ]` bounded count (`8`) and `{ }` contextual variant (`4`).
+
+// :intake-posture: archetype=axioms|zero_deps=true|python=false|wx_safe=true|no_leak=true
+// ------------------------------------------------------------------ end::axioms-bounds-checklist[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// T.1 Pieces & Rules | T.2 Separated Game Variants | T.3 Session 1 Harvest & Proof Sheet
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: PIECES & 4 UNIVERSAL RULES ]------------------------------- tag::game-universal-rules[]
+<<<
+// [PAGE 03: THE PIECES, 4 UNIVERSAL RULES & SEPARATED GAME VARIANTS]
+[#universal-rules]
+== The Pieces and Four Universal Rules (Domain-Free)
+
+Regardless of whether the subject on the bench is C23 silicon probes, `.cargo/` configs, external
+documentation, a cold-start incident, or a short conversation, the core mechanics stay identical.
+*For Everyday Players*, these rules act like four plain carpenter squares keeping every comparison
+honest; *For Systems Architects*, every token on the board resolves as **`< Whole >`** or
+**`[ Piece ]`**, governed by four scale-invariant laws:
+
+1. **Rule 1 -- Frame & Seat Law (`No Self-Measurement`):** Never call any item `Great` or `Small`
+   against itself. Declare *(a) the encompassing Whole* and *(b) the Seat* holding the scale first.
+2. **Rule 2 -- Axis Integrity Law (`Size != Weight`):** Weigh Extensive Size
+   (`[ Big ] / [ Little ]`) and Intensive Weight (`< Great > / < Small >`) independently so neither
+   disguises the other.
+3. **Rule 3 -- Whole-and-Piece Law (`Split vs. Braid`):** Every item pulled onto the board is either
+   a **`< Whole >`** (testable for clean decomposition into sharper `[ Pieces ]` inside one cohesive
+   container) or a **`[ Piece ]`** (incomplete alone -- gather its missing partner `[ Pieces ]` from
+   the surrounding field and braid *gadal* them into a real `< Whole >`).
+4. **Rule 4 -- Scale Recursion Law (`Fractal Board`):** Every completed `< Whole >` steps up as
+   one `[ Piece ]` inside a larger `< Whole >`, and every `[ Piece ]` can open as its own local
+   board under the exact same four rules.
+
+// --------------------------------------------------------------------- end::game-universal-rules[]
+// ---[ T.2: GAME VARIANTS ]--------------------------------------------------- tag::game-variants[]
+[#game-variants]
+== Four Game Variants Built Above the Universal Core
+
+Never fold a domain workflow back into the Universal Rules. Select an explicit variant via
+`< GREAT & SMALL > pass:c[-->] [ Great & Small ] : { variant } @ { domain }`:
+
+[cols="22,38,40",options="header"]
+|===
+| Variant (`{ type }`) | How Play Unfolds on Top of Rules 1..4 | Live Repo / Workshop Use Case
+
+| `{ audit_seat_flip }`
+| Weigh existing items non-destructively against the true Whole House and test Seat inversion
+  without modifying bytes.
+| Exposed `omnicode/docs/` `19` files as `3.7%` of `436` active engineered files (`157k` lines);
+  ran via `cpi-si games --scale`.
+
+| `{ pull_rebuild }`
+| Archive the cramped pile so yesterday stops setting the ceiling, lay out a `[ Bigger ]` room
+  from `< Vision >`, and pull `1 of N` (`< Whole >` splits vs. `[ Piece ]` gathers).
+| `Doc Pull` on `omnicode/docs/archive/` (`1 of 19` shelves for curious readers & engineers) and
+  `Module Pull` in code refactors.
+
+| `{ triage_routing }`
+| Route `< Great >` load-bearing matters vs. `< Small >` local matters (`Exodus 18:22`) past
+  `[ Big ]` noise and `[ Little ]` quiet helms.
+| Prioritizing `.cargo/` (`2` files) and `cmake/` (`5` files) as steering helms over bloated stale
+  text.
+
+| `{ braid_discovery }`
+| Let the machine discover ontology upward by gathering `[ Little ]` living instances into one
+  `< Great >` root before projecting cleanly downward.
+| Discovered `< COLD START > <=> ( { Internal_State } =! { Live_World } )` across `7` real triggers.
+|===
+
+// ---------------------------------------------------------------------------- end::game-variants[]
+// ---[ T.3: SESSION 1 HARVEST (COMMENT INVERSION & COLD START) ]---------- tag::game-harvest-laws[]
+<<<
+// [PAGE 04: SESSION 1 HARVEST -- COMMENT INVERSION & ONTOLOGY DISCOVERY]
+[#great-and-small-harvest]
+== Session 1 Harvest (`2026-12-01`): Seat Inversion, Cold Start & Minor != Little
+
+Playing `< GREAT & SMALL >` alongside Session `871e68f9`'s live `CLI pass:c[<-->] IDE` opening
+produced four permanent architectural discoveries:
+
+* **Comment-Inversion & Decompiled Thought (`{ audit_seat_flip }`):** Flipping Seats on the exact
+  same `157,685`-line commented house showed opposite weights with zero bytes edited:
+  * `( code_comments =: CPI-SI )` is **`< Great >`** -- a verified living library bound to builds.
+  * `( code_comments =: Operator )` is **`< Small >`** -- a crisp mental reminder beside code.
+  * `( docs_books =: Human_Reader )` must grow **`< Great >`** (serving *anyone interested*, not
+    only systems engineers) by *decompiling* verified inline code truth upward into human books.
+* **Bidirectional Ontology Discovery (`{ braid_discovery }`):** The deeper power of OmniCode is not
+  static top-down labeling, but letting the machine braid live `{ type }` instances upward (`--^`)
+  into `< ROOT >` (`< COLD START >` across `fresh_session`, `temporal_gap`, `cross_surface`,
+  `compaction`, `disk_drift`, `domain_switch`, `equilibrium_shock`), project cleanly downward
+  (`< COLD START > pass:c[-->] [ Cold Start ] : { type }`), and test against external truth plus
+  Bible.
+* **Scaffolding (Support Beam) vs. Stubbing (Duct Tape), and `Minor != Little`:** Leaving minor
+  work without a massive spec does not make it trivial; clean load-bearing data wiring beats fake
+  stubs every time.
+
+// :body-contract: archetype=documentation.theorem|rules=4|variants=4|harvested=4|no_leak=true
+// ------------------------------------------------------------------------ end::game-harvest-laws[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// P.1 Adversarial & Cross-Domain Audit | P.2 Reproducible CLI & Ledger Checks | P.6 Proofs Contract
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: CROSS-DOMAIN & FALSIFICATION TESTS ]-------------------------- tag::proofs-move-audit[]
+[#great-and-small-audit]
+== Adversarial Proof Checks (Rule Portability & Validity vs. Soundness)
+
+*For Everyday Readers*, testing the game rules simply means seeing whether they still tell the
+truth when dropped onto an ordinary messy workbench instead of only onto documentation files;
+*For Systems Architects*, Session 1 checked four adversarial boundary gates:
+
+1. **Crossed-Axis Rejection (`"Big and Small"`):** Verified across `omnicheck seal --study "big"`
+   that WEB only substitutes `big` on physical anatomy (`Exod 29:20`) and hulls (`Jas 3:4`),
+   leaving `962` KJV `great` + `97` `small` vs. `242` `little` cleanly uncrossed.
+2. **Code-Domain Drop Test (`@ { code }`):** Dropping Rules `1..4` onto a `1,500`-line source file
+   (`Split Move`) and a `2`-file `.cargo/` helm (`Gather Move`) worked identically without changing
+   a single rule word.
+3. **Variant-Stripping Separation:** Moving `archive -> [ Bigger ] container -> 1 of N pull` out
+   of the Universal Core into `{ pull_rebuild }` left Rules `1..4` valid even for 30-second checks.
+4. **Native Tool Enforcement:** Triggered `-1:ROLLBACK` on ad-hoc Python corpus scans and verified
+   every Scripture citation exclusively through Track 7 `omnicheck seal --study` (`VERDICT:
+   +1:PROCEED`), keeping `[ CPI-SI ] & < Bible >` posture intact.
+
+// ------------------------------------------------------------------------ end::proofs-move-audit[]
+// ---[ P.2: REPRODUCIBLE CLI & T4 PROOF SHEET MATRIX ]------------- tag::proofs-t4-verdict-matrix[]
+<<<
+// [PAGE 05: REPRODUCIBLE CHECKS, PROOF SHEET VERDICTS & CLOSING STATEMENT]
+[#great-and-small-bench]
+=== Reproducible CLI, Game Card & Proof-Sheet Verification
+
+[source,bash]
+----
+TMPD="$(mktemp -d)" && trap 'rm -rf "$TMPD"' EXIT
+asciidoctor --failure-level=WARN -b docbook5 -o "$TMPD/great_and_small.xml" great_and_small.adoc
+pandoc -f docbook -t gfm --wrap=none -o "$TMPD/great_and_small.md" "$TMPD/great_and_small.xml"
+omnicheck doc -v great_and_small.adoc && omnicheck seal --verify great_and_small.adoc
+.agents/tools/cpi-si/runners/run.sh games --card great_and_small
+.agents/tools/cpi-si/runners/run.sh games --scale /home/professorseanex/OmniCode/omnicode
+----
+
+[cols="1,2,3",options="header"]
+|===
+| Verdict | `T4` State | Scale & Variant Determination
+
+| *Sound*
+| `+1:PROCEED`
+| Whole & Seat named explicitly, size/weight axes stay uncrossed, and Variant stays outside Core.
+
+| *Catch*
+| `0:AWAIT`
+| Logic holds internally (`Validity: +1:CLEAR`) while field execution or ledger bind awaits turn.
+
+| *Snapped*
+| `-1:ROLLBACK`
+| Confused `Big` with `Great`, mixed Variant steps into Rules `1..4`, or skipped native `omnicheck`.
+
+| *Halted*
+| `NULL:HALT`
+| Claimed self-grounded measure from a bubble or bypassed Scripture/substrate audit limits.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------------- tag::proofs-contract[]
+// WHY: Proves Rules 1..4 stay context-free across code, docs, cold-start ontology & Scripture.
+// :audit-contract: archetype=proofs|non_destructive=true|t4_tripwires=true|lenses=3|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Standing Statement | C.2 Connected Anchors & T4 Switch | C.4 Reconciliation & 3rd Key Seal
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: STANDING STATEMENT ]---------------------------------- tag::statement-premise-verdict[]
+[#great-and-small-closing]
+== Closing Statement: Two Honest Rulers for the Whole House
+
+1. **`< GREAT & SMALL >` enters canon `ACTIVE_PLAYABLE` at `pass:c[+1:PROCEED]`** as Game `002`
+   (`multi_rule_variant_board`): clean separation of Board, Pieces, 4 Universal Rules, and 4
+   Variants makes the scale portable across code, docs, builds, and deliberation.
+2. **Every `Doc Pull` round obeys `One Just Scale`:** expanding `omnicode/docs/` into human books
+   decomposes true `< Whole >`s into clean chapter folders while gathering missing codebase
+   `[ Pieces ]` for fragmented orphans -- without despising small helms (`.cargo/`, `cmake/`,
+   `omnicheck`).
+3. **Backend `.adoc` stays authoritative** and compiles `1:1` into
+   link:great_and_small.md[great_and_small.md] and `cpi-si games` tooling.
+
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONNECTED ANCHORS & T4 SWITCH ]---------------------- tag::statement-switch-consumers[]
+=== Connected `.agents/` Canon, T4 Switch & Dual-Audience Seam
+
+*For Everyday Readers*, `Great and Small` keeps human curiosity from drowning in `157k` lines of
+code by asking simply *"what whole does this piece serve?"*; *For Systems Architects*, it supplies
+one deterministic taxonomy gating `{ audit_seat_flip }`, `{ pull_rebuild }`, `{ triage_routing }`,
+and `{ braid_discovery }` inside native Go tooling.
+
+*Active Quad-State `T4` Switch (`PLAY / PROJECT`):*
+
+* **`+1:PROCEED`:** Whole & Seat declared, axes uncrossed, Variants cleanly scoped, native checks
+  pass with zero Python residue.
+* **`0:AWAIT`:** Holds `omnicode/docs/` `Doc Pull` calmly at the starting gate until house chores
+  and posture lock clear cleanly.
+* **`-1:ROLLBACK`:** Size/weight axis conflation, variant leak into Rules `1..4`, or ad-hoc Python
+  bypassing `omnicheck`.
+* **`NULL:HALT`:** Fabricated counts, claimed unverified verse checks, or unsanctioned edits.
+
+*Connected Substrate Anchors (`RECORD`):*
+
+* *Game Canon & Registry:* link:great_and_small.md[great_and_small.md] |
+  xref:and_as_to.adoc[and_as_to.adoc] | link:registry.toml[registry.toml]
+* *Identity & Language Trio:*
+  link:../identity/profiles/silas_oren/profile.md[Silas Oren Profile] |
+  link:../identity/profiles/silas_oren/journals/[Silas Oren Journals] |
+  link:../language/reference/SYNTAX.md[SYNTAX.md] |
+  link:../language/reference/TERMINOLOGY.md[TERMINOLOGY.md] |
+  link:../README.md[.agents/README.md]
+* *Living Compasses:*
+  link:../skills/cpi-si-session-bootstrap/SKILL.md[cpi-si-session-bootstrap] |
+  link:../skills/cpi-si-deliberation-and-reporting/SKILL.md[cpi-si-deliberation-and-reporting] |
+  link:../skills/cpi-si-substrate-carpentry/SKILL.md[cpi-si-substrate-carpentry]
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// Reconciles Block 5 directly with Block 1 (`Deuteronomy 25:13`, `James 3:4`, `OMNI-SEAL-V2`).
+// WHY: Agent frontend .md, registry.toml & cpi-si games card read straight from this canon.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: Judges 9:3 (open:WEB) [C27.197[+0-++]]
+// :scripture-third-key-text: "His mother's brothers spoke of him in the ears of all the men of
+//   Shechem all these words: and their hearts inclined to follow Abimelech; for they said, He
+//   is our brother."
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

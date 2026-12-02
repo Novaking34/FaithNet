@@ -29,6 +29,8 @@ BLOCK 1: METADATA BLOCK
 @maturity      Rev 5 Operational Skill (Coordinate v0.1.3)
 @chassis       portable-skill | Zero repo bloat & strict 6-mirror link safety
 @seams         bios: ../../README.md |
+               games: ../cpi-si-games/SKILL.md |
+               terminology: ../../language/reference/TERMINOLOGY.md |
                tools: ../../tools/cpi-si/README.md |
                plans: ../../plans/plans_charter.md |
                reports: ../../reports/reports_charter.md |
@@ -78,9 +80,9 @@ Across the Big House ecosystem, every programming language owns a sharp, intenti
 | Language | Owned Stratum | Why Here & What It Must Not Become |
 | :--- | :--- | :--- |
 | **C23 / C11** | Bare-metal zero-heap engines, cartridge ABI, kernel floor (`Cornerstone`, `libtrit`, `MillenniumOS`) | Deterministic hardware memory layout (`ALLOC_ZERO_HEAP`); zero dynamic heap allocations inside Layer 0/1 cogs |
-| **Rust (2024)** | Compilers, lexers, parsers, heavy workspace validators & toolchains (`OmniCode` Tracks `0..3`, `tl_tools`) | Deep static safety and compiler infrastructure; do **not** drop multi-GB `target/` builds into portable `.agents/` |
-| **0-Dep Go (`1.26.8` stdlib)** | Sovereign adaptive networking (`FaithNet`) + **CPI-SI operational substrate CLI** ([`tools/cpi-si/`](../../tools/cpi-si/README.md)) | Zero external deps, native `-race` 4-section unit suites, instant external cache compilation (`~/.cache`, `~/Library/Caches`, `%LOCALAPPDATA%`), zero repo binaries |
-| **Python 3** | Non-load-bearing exploratory math/simulation & one-off research scratch only (e.g. standalone math snippets) | Retired completely from `.agents/skills/` and operational runners so `__pycache__` / interpreter drift never pollutes the BIOS |
+| **Rust (2024)** | Compilers, lexers, parsers, heavy workspace validators & toolchains (`OmniCode` Tracks `0..3`, `tl_tools`, release `omnicheck`) | Deep static safety, TOML/Doc/MD/Fmt validators & `omnicheck seal --study` belong here first; do **not** drop multi-GB `target/` builds into portable `.agents/` |
+| **0-Dep Go (`1.26.8` stdlib)** | Sovereign adaptive networking (`FaithNet`) + **CPI-SI operational substrate CLI** ([`tools/cpi-si/`](../../tools/cpi-si/README.md)) | Zero external deps, `cpi-si boot/tail/games/audit/pack`, native `-race` 4-section suites, instant external cache builds, zero repo binaries |
+| **Python 3** | Non-load-bearing exploratory math/simulation scratch only | Retired completely from `.agents/skills/`, `.agents/games/registry.toml`, and operational probes (`omnicheck` and `cpi-si` always take precedence first) |
 
 ```mermaid
 flowchart LR
@@ -108,7 +110,8 @@ Always build and repair from foundation upward — never start downstream and ba
 
 Do **not** apply one uniform bureaucracy to folders with opposite jobs:
 
-* **Durable Canon (`plans/`, `reports/`, `language/`, `lineage/`, `games/`, `identity/.../papers/`):** Enforces 1:1 5-Block SSOT registries (`plans_registry.json`, `reports_registry.json`, `language_registry.json`, `lineage_harvest_registry.json`, `games/registry.toml`), authoritative `.adoc -> .md` game frontends, audited `journals/`/`decisions/`/`papers/` links inside `profile.{md,json}`, explicit `@created` and `@updated` tags (zero bare header `@date` lines), `<= 80`-column comment walls, `>= 20` non-empty Block 5 lines on new/updated `.md`, and pure 7-bit ASCII code/diagram fences.
+* **Durable Canon (`plans/`, `reports/`, `language/`, `lineage/`, `games/`, `identity/.../papers/`):** Enforces 1:1 5-Block SSOT registries (`plans_registry.json`, `reports_registry.json`, `language_registry.json`, `lineage_harvest_registry.json`, `games/registry.toml`), authoritative `.adoc -> .md` game frontends (`omnicheck seal` open-border `[OPEN]`), audited `journals/`/`decisions/`/`papers/` links inside `profile.{md,json}`, explicit `@created` and `@updated` tags (zero bare header `@date` lines), `<= 80`-column comment walls, `>= 20` non-empty Block 5 lines on new/updated `.md`, and pure 7-bit ASCII code/diagram fences.
+* **`Minor != Little` & Support-Beam Carpentry:** When building tooling that is *minor* in initial scope (meaning it does not yet require a multi-stage spec plan — e.g., [`substrate/games.go`](../../tools/cpi-si/substrate/games.go)), never replace real architecture with **duct-tape stubbing** (hardcoded tables or disposable band-aids). Build a clean **support beam** (`data-driven` registry reads + `Just Scale` Bedrock damping) knowing upcoming waves like the `Doc Pull` will bear real load on that beam.
 * **Disposable Workbench ([`scratchpads/`](../../scratchpads/bench_guide.md)):** Protected by the **Disposability Rule** and **Intentional No-Registry Law** — zero JSON parity index, zero Rev-5 ceremony inside `active/` or `report_outs/`, while durable `bench_guide.md`, `bench-templates/`, and `studies/` remain Rev-5 portable.
 * **Pure Go Tooling ([`tools/cpi-si/`](../../tools/cpi-si/README.md)):** Full 5-Block Go (`BLOCK 1..5`), dual-audience docstrings, Block 4 executable `Preflight*()`, Block 5 `Is*Ready()`, external `tests/unit/` mirroring with all 4 micro sections (*Always Pass*, *Never Fail*, *Invariants & Limits*, *Emergence*), and zero inline `*_test.go` or binaries.
 
@@ -153,8 +156,9 @@ Run directly after any `.agents/` structure or tool edit:
 # 1. Verify Go substrate CLI unit suites & race cleanliness
 (cd .agents/tools/cpi-si && go test -count=1 -race ./tests/...)
 
-# 2. Verify all 9 Block 4 preflight gates + cross-platform runners
+# 2. Verify all 10 Block 4 preflight gates + cross-platform runners + games check
 .agents/tools/cpi-si/runners/run.sh preflight
+.agents/tools/cpi-si/runners/run.sh games --check
 .agents/tools/cpi-si/runners/run.sh --audit-only
 .agents/tools/cpi-si/runners/macos/run.sh --audit-only
 pwsh -NoProfile -File .agents/tools/cpi-si/runners/windows/run.ps1 -AuditOnly
@@ -187,10 +191,10 @@ BLOCK 5: CLOSING BLOCK
 
 ### `RECORD` — Linked Substrate Anchors
 
-* Portable BIOS Index & Go Tooling: [`.agents/README.md`](../../README.md), [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md)
-* Domain Governance Charters: [`plans_charter.md`](../../plans/plans_charter.md), [`reports_charter.md`](../../reports/reports_charter.md), [`bench_guide.md`](../../scratchpads/bench_guide.md), [`language_living_charter.md`](../../language/language_living_charter.md)
+* Portable BIOS Index & Shared Vocabulary: [`.agents/README.md`](../../README.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md)
+* Domain Governance & Games Canon: [`plans_charter.md`](../../plans/plans_charter.md), [`reports_charter.md`](../../reports/reports_charter.md), [`bench_guide.md`](../../scratchpads/bench_guide.md), [`language_living_charter.md`](../../language/language_living_charter.md), [`great_and_small.md`](../../games/great_and_small.md)
 * Test Mirror Baseline: [`mirroring_engine_tests_macro_micro_architecture.md`](../../reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md)
-* Sibling Core & Domain Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-session-bootstrap`](../cpi-si-session-bootstrap/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
+* Sibling Core & Domain Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-session-bootstrap`](../cpi-si-session-bootstrap/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
 
 ### `COMMIT` — Closing Seal
 

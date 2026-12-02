@@ -7,13 +7,14 @@
     "version": "0.1.3-dev",
     "interface_rev": "Rev 5",
     "created": "2026-11-19",
-    "updated": "2026-11-27",
+    "updated": "2026-12-01",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable Registry of OmniCode Primitives by Stability Tier",
     "seams": {
       "living_charter": "./language_living_charter.md",
       "syntax_ref": "./reference/SYNTAX.md",
       "keyword_ref": "./reference/KEYWORD.md",
+      "terminology_ref": "./reference/TERMINOLOGY.md",
       "change_ledger": "./evolution/quarantine_and_change_ledger.md",
       "root_docs_pair": [
         "docs/SYNTAX.md",
@@ -61,7 +62,8 @@
       "core_principles": [
         "Standard Keyboard Floor (no Alt-key Unicode required at bedrock)",
         "Order Always Carries Meaning (flipped pairs never collide)",
-        "Concept Quarantine (<concept> precedes [KEYWORD] lock-in)"
+        "Concept Quarantine (<concept> precedes [KEYWORD] lock-in)",
+        "Bidirectional Ontology Discovery ({ type } --^ { Concept > := < ROOT > --> [ Instance ] : { type })"
       ]
     },
     "tier_1_working": {
