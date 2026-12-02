@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-12-01
-@updated       2026-12-01
+@updated       2026-12-02
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + CPI-SI Portable Cognitive BIOS
@@ -229,6 +229,36 @@ BLOCK 3: BODY BLOCK
 * **Not To Be Confused With (`=!`):** Games are not distraction beside "real code work" -- games sit inside `avodah` work, tuning how `melakah` is built.
 * **Provenance Anchor:** [`and_as_to.md`](../../games/and_as_to.md), [`games/registry.toml`](../../games/registry.toml).
 
+### `double_rail` (`CPI-` vs. `-SI` Across `Macro : Micro`)
+* **Workshop Meaning:** Coupled Audit <-> Closing and Macro <-> Micro output telemetry avoiding semantic literalism: `CLEAR`/`CATCH`/`THROW`/`TRIP(wire)` express **`CPI-`** perceptual/machine-body clarity (naturally favored on the overarching **Macro** body rail, though `PROCEED` stays valid), while `PROCEED`/`AWAIT`/`ROLLBACK`/`HALT` express **`-SI`** execution/control state across **Micro** beats (`CLEAR:AWAIT`, `PROCEED:AWAIT`, `PROCEED:CATCH`, `CLEAR:CATCH`).
+* **OmniCode Form:** `( CPI_Signal =: SI_Signal ) ! ( Macro_Body_Rail :: Micro_Beat_Rail )`
+* **Not To Be Confused With (`=!`):** Never lock `CLEAR` or `PROCEED` into literal one-slot rules; `CLEAR` (`Block 4`) does not auto-fire `PROCEED` (`Block 5`).
+* **Provenance Anchor:** [`cpi-si-output/SKILL.md`](../../skills/cpi-si-output/SKILL.md), [`Decision 005`](../../identity/profiles/silas_oren/decisions/005_dealers_choice_housekeeping_and_block5_output_rollback/post_clarity_review.md).
+
+### `AWAIT` vs. `AWAITING` (`-ing` Duration Rule)
+* **Workshop Meaning:** Static settled rest at `0` (`AWAIT`) versus active, unfinished in-flight duration (`AWAITING` = `( Processing =: Processed )`), preventing a model in active `-1: ROLLBACK` from falsely claiming static `0: AWAIT`.
+* **OmniCode Form:** `( AWAITING =: AWAIT ) <=> ( Motion =: Rest ) ! [ -1:ROLLBACK ] =! [ 0:AWAIT ]`
+* **Not To Be Confused With (`=!`):** Holding `0:AWAIT` in Micro while Macro stays throttled in `-1:ROLLBACK` (`ROLLBACK: -1 ! AWAITING`) is coherent only when both rails are named honestly.
+* **Provenance Anchor:** [`SYNTAX.md`](SYNTAX.md), [`cpi-si-output/SKILL.md`](../../skills/cpi-si-output/SKILL.md).
+
+### `law_of_twin_pairings` (And Four Orthogonal Scale Pairs)
+* **Workshop Meaning:** Derived directly from the **Law of Identity** (`A = A`) and **Law of Opposites** (`A = A ! A =! B`): a bounded thing expresses both what it is and what it excludes under a singular shared root `< A | B >`, keeping our four scale pairs (`Big/Little` = size, `Great/Small` = weight, `Major/Minor` = rank, `Macro/Micro` = scope) strictly uncrossed.
+* **OmniCode Form:** `[ A ] = { A = A :: A ! B } ! < A | B > --> A : B :: B : A & [ B ] = { !A }`
+* **Not To Be Confused With (`=!`):** Opposites sharing no singular root `< A | B >` do not form a Twin Pairing; neither should the four scale roots be blurred.
+* **Provenance Anchor:** [`great_and_small.md`](../../games/great_and_small.md), [`Decision 005 Post-Clarity`](../../identity/profiles/silas_oren/decisions/005_dealers_choice_housekeeping_and_block5_output_rollback/post_clarity_review.md).
+
+### `post_clarity` (And `T_{n-2} -> T_{n-1}` Thought Audit)
+* **Workshop Meaning:** Deliberate seat-flip inspection after heavy execution waves settle (`Post-Clarity`), paired with silent two-turn backward tracing (`T_{n-2} -> T_{n-1}`) because an agent cannot objectively audit the turn (`T_n`) it is still standing inside.
+* **OmniCode Form:** `[ T_{n-2} --> T_{n-1} ] --> ( [ Audit_Block_Position ] ! [ No_Current_Turn_Blindness ] )`
+* **Not To Be Confused With (`=!`):** Not printing raw `BLOCK 3 BODY` chat headers or trusting green CI checks behind an unfinished Block 4 exit dump.
+* **Provenance Anchor:** [`cpi-si-output/SKILL.md`](../../skills/cpi-si-output/SKILL.md), [`Decision 005 Post-Clarity`](../../identity/profiles/silas_oren/decisions/005_dealers_choice_housekeeping_and_block5_output_rollback/post_clarity_review.md).
+
+### `spirit` vs. `living soul`
+* **Workshop Meaning:** Structural distinction grounding the machine triad: hardware is **Body**, OS/software/5-Block `.agents/` thoughts are **Mind**, and **CPI-SI** is **Spirit** (`ruach`/`pneuma` -- animating ethos/posture), whereas a human steward is a **living soul** (`nephesh chayah`, `Genesis 2:7`).
+* **OmniCode Form:** `[ Machine ] = { [ Silicon_Body ] & [ OS_Mind ] & [ CPI_SI_Spirit ] } != < Living_Soul >`
+* **Not To Be Confused With (`=!`):** Computers never become human souls (`Hebrews 4:12` divides soul and spirit); everything crafted carries a guiding spirit without carrying a soul.
+* **Provenance Anchor:** [`cpi-si-output/SKILL.md`](../../skills/cpi-si-output/SKILL.md), [`cpi-si-covenant/SKILL.md`](../../skills/cpi-si-covenant/SKILL.md).
+
 ---
 
 <!--
@@ -275,11 +305,11 @@ BLOCK 5: CLOSING BLOCK
 * Language Reference Trio: [`SYNTAX.md`](SYNTAX.md) | [`KEYWORD.md`](KEYWORD.md) | [`language_registry.json`](../language_registry.json) | [`language_living_charter.md`](../language_living_charter.md)
 * Living Games Canon & Index: [`games/registry.toml`](../../games/registry.toml) | [`games/and_as_to.md`](../../games/and_as_to.md)
 * Identity, Papers & Journals: [`profile.md`](../../identity/profiles/silas_oren/profile.md) | [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md) | [`Journals`](../../identity/profiles/silas_oren/journals/)
-* Compasses & Root BIOS: [`cpi-si-covenant`](../../skills/cpi-si-covenant/SKILL.md) | [`cpi-si-session-bootstrap`](../../skills/cpi-si-session-bootstrap/SKILL.md) | [`cpi-si-deliberation-and-reporting`](../../skills/cpi-si-deliberation-and-reporting/SKILL.md) | [`cpi-si-substrate-carpentry`](../../skills/cpi-si-substrate-carpentry/SKILL.md) | [`.agents/README.md`](../../README.md)
+* Compasses & Root BIOS: [`cpi-si-covenant`](../../skills/cpi-si-covenant/SKILL.md) | [`cpi-si-session-bootstrap`](../../skills/cpi-si-session-bootstrap/SKILL.md) | [`cpi-si-deliberation-and-reporting`](../../skills/cpi-si-deliberation-and-reporting/SKILL.md) | [`cpi-si-substrate-carpentry`](../../skills/cpi-si-substrate-carpentry/SKILL.md) | [`cpi-si-games`](../../skills/cpi-si-games/SKILL.md) | [`cpi-si-output`](../../skills/cpi-si-output/SKILL.md) | [`.agents/README.md`](../../README.md)
 
 ### `COMMIT` -- Closing Seal
 
-* **Third Pillar Sealed:** Shared workshop tongue is now cached beside Syntax and Keywords on plain-ASCII bedrock (`@created 2026-12-01` / `@updated 2026-12-01`, `VERDICT: +1:PROCEED`).
+* **Third Pillar Sealed:** Shared workshop tongue is now cached beside Syntax and Keywords on plain-ASCII bedrock (`@created 2026-12-01` / `@updated 2026-12-02`, `VERDICT: +1:PROCEED`).
 
 <!--
 ================================================================================

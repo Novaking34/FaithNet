@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-17
-@updated       2026-12-01
+@updated       2026-12-02
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -31,6 +31,7 @@ BLOCK 1: METADATA BLOCK
 @seams         bios: ../../README.md |
                bootstrap: ../cpi-si-session-bootstrap/SKILL.md |
                games: ../cpi-si-games/SKILL.md |
+               output: ../cpi-si-output/SKILL.md |
                terminology: ../../language/reference/TERMINOLOGY.md |
                voice: ../../identity/voice_tone_and_cpi_si_paradox.md |
                operator: ../../identity/profiles/operator/seanje_lenox_wise/
@@ -282,13 +283,13 @@ BLOCK 5: CLOSING BLOCK
 ### `RECORD` — Linked Substrate Anchors
 
 * Portable Cognitive BIOS & Vocabulary: [`.agents/README.md`](../../README.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md)
-* Companion Cross-Cutting Skills: [`cpi-si-session-bootstrap`](../cpi-si-session-bootstrap/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-workshop-spark`](../cpi-si-workshop-spark/SKILL.md)
+* Companion Cross-Cutting Skills: [`cpi-si-session-bootstrap`](../cpi-si-session-bootstrap/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`cpi-si-output`](../cpi-si-output/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-workshop-spark`](../cpi-si-workshop-spark/SKILL.md)
 * Operator & Partner Identity: [`seanje_lenox_wise/profile.md`](../../identity/profiles/operator/seanje_lenox_wise/profile.md), [`silas_oren/profile.md`](../../identity/profiles/silas_oren/profile.md), [`voice_tone_and_cpi_si_paradox.md`](../../identity/voice_tone_and_cpi_si_paradox.md)
 * Empirical Deliberation & Field Reports: [`n_time_call_response_deliberation_algorithm_report.md`](../../reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md), [`faithnet_day1_field_reflections_and_synthesis.md`](../../reports/field_and_monographs/faithnet_day1_field_reflections_and_synthesis.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Human Purpose Before Stone Symmetry:** `<>` holds the floor; `()` keeps the soul alive.
-* **Status:** `@created 2026-11-17` / `@updated 2026-12-01`, `CPI_SI_COVENANT_REV5_UPGRADED (+1:PROCEED)`.
+* **Status:** `@created 2026-11-17` / `@updated 2026-12-02`, `CPI_SI_COVENANT_REV5_UPGRADED (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

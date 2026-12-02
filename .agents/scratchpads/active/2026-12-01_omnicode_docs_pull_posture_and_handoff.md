@@ -1,20 +1,20 @@
-# Active Bench Landing Pad: Pre-Doc Pull Posture (`0: AWAIT`)
+# Active Bench Landing Pad: Pre-Doc Pull Posture (`CLEAR:AWAIT`)
 
-- **Created / Updated:** `2026-12-01 / 2026-12-01`
+- **Created / Updated:** `2026-12-01 / 2026-12-02`
 - **Bay:** `active/` (CPI-SI running writing bench; zero Rev-5 ceremony required)
-- **Status:** `0: AWAIT @ { Doc Pull work }` (housekeeping wave complete; `omnicode/docs/` and root `docs/` untouched)
+- **Status:** `CLEAR:AWAIT @ { Doc Pull work | Optional Pre-Doc Side Task }` (Macro `+1:CLEAR`, `+1:PROCEED` valid; Micro `0:AWAIT`; `omnicode/docs/` and root `docs/` untouched)
 - **Disposal:** `retire_once_doc_pull_vision_and_archive_move_complete`
-- **Verified Preconditions:** `cpi-si preflight` (`10/10`), `cpi-si games --check` (`games=2 failures=0`), `cpi-si audit` (`skills=10 games_parity=2 failures=0`), release `omnicheck seal --verify` (`+1:STANDARD`), and [`journal_013`](../../identity/profiles/silas_oren/journals/journal_013_great_and_small_cold_start_ontology_and_native_tools.md)
+- **Verified Preconditions:** [`Decision 005`](../../identity/profiles/silas_oren/decisions/005_dealers_choice_housekeeping_and_block5_output_rollback/decision_record.md) + [`Post-Clarity`](../../identity/profiles/silas_oren/decisions/005_dealers_choice_housekeeping_and_block5_output_rollback/post_clarity_review.md), [`cpi-si-output`](../../skills/cpi-si-output/SKILL.md), `cpi-si preflight` (`10/10`), `cpi-si games --check` (`games=2 failures=0`), `cpi-si audit` (`skills=11 games_parity=2 failures=0`), release `omnicheck seal --verify` (`+1:STANDARD`), and [`journal_013`](../../identity/profiles/silas_oren/journals/journal_013_great_and_small_cold_start_ontology_and_native_tools.md)
 
 ---
 
-## 1. Exact Landing State (`0: AWAIT @ { Doc Pull work }`)
+## 1. Exact Landing State (`CLEAR:AWAIT`)
 
-Tonight's Closing-the-Opening housekeeping wave cleared the workbench **before touching a single documentation file**:
+Tonight's Closing-the-Opening housekeeping wave **and** `Decision 005` Post-Clarity recovery settled cleanly **before touching a single documentation file**:
 
 * **`omnicode/docs/` and `/home/professorseanex/OmniCode/docs/`:** Completely untouched (`0` edits, `0` moves).
 * **Track `0..7` Rust & C Source Code:** Completely untouched (only release `omnicheck` rebuilt + `scripture_hash_ledger.toml` appended by `omnicheck seal --mint/--remint` for `.agents/games/` seals `seq=173` and `seq=174`).
-* **Support Beams Ready Under the Next Wave:** `TERMINOLOGY.md`, Game `002` `Great and Small` (`.adoc` + `.md` + `registry.toml`), Go `cpi-si games` (`--list`, `--card`, `--proof-sheet`, `--scale`, `--check`), `cpi-si-games` Skill + 6 aligned cross-cutting skills, `journal_013`, `profile.{md,json}` (`Failure Mode #11`, `tree_9`), and `.agents/README.md`.
+* **Support Beams & Output Membrane Live:** `TERMINOLOGY.md`, Game `002` `Great and Small` (`.adoc` + `.md` + `registry.toml`), Go `cpi-si games` (`--list`, `--card`, `--proof-sheet`, `--scale`, `--check`), `cpi-si-games` + `cpi-si-output` Skills + aligned cross-cutting skills, `Decision 005` + `Post-Clarity` (`Failure Mode #12`, `tree_10`), `journal_013`, `profile.{md,json}`, and `.agents/README.md`.
 
 ---
 

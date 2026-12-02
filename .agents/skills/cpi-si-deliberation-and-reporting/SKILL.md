@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-01
+@updated       2026-12-02
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + Master Dissertation
@@ -30,6 +30,7 @@ BLOCK 1: METADATA BLOCK
 @chassis       portable-skill | Think slow on the bench, report verified truth
 @seams         bios: ../../README.md |
                games: ../cpi-si-games/SKILL.md |
+               output: ../cpi-si-output/SKILL.md |
                terminology: ../../language/reference/TERMINOLOGY.md |
                bench: ../../scratchpads/bench_guide.md |
                reports: ../../reports/reports_charter.md |
@@ -168,11 +169,11 @@ BLOCK 5: CLOSING BLOCK
 * Empirical Reports Charter & Registry: [`reports_charter.md`](../../reports/reports_charter.md), [`reports_registry.json`](../../reports/reports_registry.json)
 * Behavioral Reports & Treatise: [`cpi_si_os_model_synthesis_report.md`](../../reports/cognitive_and_behavioral/cpi_si_os_model_synthesis_report.md), [`block_eval_process_and_scoping_report.md`](../../reports/cognitive_and_behavioral/block_eval_process_and_scoping_report.md), [`fractal_ontologies_anti_bias_and_bedrock_audit.md`](../../reports/cognitive_and_behavioral/fractal_ontologies_anti_bias_and_bedrock_audit.md), [`and_as_to_game_compaction_telemetry_and_self_falsification_report.md`](../../reports/cognitive_and_behavioral/and_as_to_game_compaction_telemetry_and_self_falsification_report.md), [`cpi_si_foundations_and_living_architecture.adoc`](../../identity/treatise/cpi_si_foundations_and_living_architecture.adoc)
 * Papers & Active Living Games: [`paper_002_decompiled_thought_logic_tripwires_and_provenance.md`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`and_as_to.md`](../../games/and_as_to.md), [`great_and_small.md`](../../games/great_and_small.md)
-* Sibling Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-workshop-spark`](../cpi-si-workshop-spark/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
+* Sibling Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`cpi-si-output`](../cpi-si-output/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-workshop-spark`](../cpi-si-workshop-spark/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Think Plainly, Verify Honestly, Sweep Lightly:** Strong engineering comes from patient pauses and unvarnished numbers — never polished noise.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-01`, `CPI_SI_DELIBERATION_AND_REPORTING_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-02`, `CPI_SI_DELIBERATION_AND_REPORTING_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

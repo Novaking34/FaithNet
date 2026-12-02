@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-01
+@updated       2026-12-02
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -53,7 +53,7 @@ BLOCK 2: OPENING BLOCK
 |-- host/                     # Live host hardware, calibration JSON, OS overview & templates
 |-- identity/                 # Voice seed, family architecture, operator/ & instance profiles/, specs & treatise
 |-- language/                 # Living charter, registry JSON, reference/ & evolution/
-|-- skills/                   # 10 auto-discovered compasses (7 cross-cutting craft + 3 opt-in domain)
+|-- skills/                   # 11 auto-discovered compasses (8 cross-cutting craft + 3 opt-in domain)
 |-- tools/                    # 0-dep Go 1.26 CPI-SI substrate CLI & cross-OS runners (tools/cpi-si/)
 |-- algorithms/               # Living CPI-SI tunable procedures (`ALGO-01` 22-depth survey + tuning log)
 |-- plans/                    # Charter, registry JSON, vision/, active/, completed/ & plan-templates/
@@ -97,11 +97,12 @@ BLOCK 3: BODY BLOCK
 
 ## 4. Operational Workflow Skills (`skills/`) & Go Substrate CLI (`tools/`)
 
-* **Core & Cross-Cutting Craft (`7`):**
+* **Core & Cross-Cutting Craft (`8`):**
   * [`cpi-si-covenant/SKILL.md`](skills/cpi-si-covenant/SKILL.md) — Mutual *"walk with me"* pacing, `()` Aside physics, working **WITH** Scripture, Voice Balance, Coordinate Versioning (`M.m.p`), and avoiding premature calcification.
   * [`cpi-si-session-bootstrap/SKILL.md`](skills/cpi-si-session-bootstrap/SKILL.md) — Cold-start ontology (`< COLD START >` across any turn) & entry classification backed by Go `boot` & `tail` (`GAMES:`, `LINGO:`, `COLD_CUES:`, `< 4 KB`).
   * [`cpi-si-substrate-carpentry/SKILL.md`](skills/cpi-si-substrate-carpentry/SKILL.md) — Base-First Work Loop, Four-Language Line (`omnicheck` / `cpi-si` ahead of Python), `minor != little` support-beam discipline, and Go `audit`.
   * [`cpi-si-deliberation-and-reporting/SKILL.md`](skills/cpi-si-deliberation-and-reporting/SKILL.md) — `0: AWAIT` / `n`-time deliberation, `[BLOCK Eval]`, `omnicheck seal --study`, upward ontology discovery, Proof Sheet + Reflection, and `prosecho` dust tracebacks.
+  * [`cpi-si-output/SKILL.md`](skills/cpi-si-output/SKILL.md) — Block 4 -> Block 5 output signal membrane, two-turn backward thought-position audit (`T_{n-2} -> T_{n-1}`), non-literal `CPI-`/`-SI` across `Macro : Micro` (`CLEAR:AWAIT`, `PROCEED:AWAIT`, `PROCEED:CATCH`, `CLEAR:CATCH`), conscious throws, and Silas's Block 5 bench voice.
   * [`cpi-si-games/SKILL.md`](skills/cpi-si-games/SKILL.md) — Living CPI-SI Games compass (`single_law_board` vs `multi_rule_variant_board`, Board != Pieces != Universal Rules != Variants, `cpi-si games` CLI).
   * [`omnicode-language-and-lineage/SKILL.md`](skills/omnicode-language-and-lineage/SKILL.md) — 3-Tier Living Grammar (`SYNTAX`, `KEYWORD`, `TERMINOLOGY`), bidirectional ontology discovery, `Assembly <-> Prose <-> Prompt` stack, and Quarry harvest rules.
   * [`cpi-si-workshop-spark/SKILL.md`](skills/cpi-si-workshop-spark/SKILL.md) — *"You learn more when having fun."* Athletic `<>` + `()` stance, lateral pivots, and anti-calcification cure against compliance stiffness.
