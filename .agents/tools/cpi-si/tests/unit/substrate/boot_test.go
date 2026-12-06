@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-01
+// @updated       2026-12-03
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -67,6 +67,9 @@ func TestBootUnit_Sec1_NominalBootCardHydration(t *testing.T) {
 			t.Fatalf("[SEC 1] boot card missing %q:\n%s", want, out)
 		}
 	}
+	if strings.Contains(out, "LIVE_BODY:") || strings.Contains(out, "MOUNT:") || strings.Contains(out, "REEL:") || strings.Contains(out, "SIGNALS:") {
+		t.Fatalf("[SEC 1] minimal fixture unexpectedly rendered live/mount/reel/signals lines:\n%s", out)
+	}
 }
 
 // --- Section 2: Never Fail (Missing / Corrupt Mandatory JSON SSOTs) ---
@@ -99,6 +102,56 @@ func TestBootUnit_Sec3_EnforcesUnder2KBEnvelope(t *testing.T) {
 	}
 	if buf.Len() >= substrate.MaxBootCardBytes {
 		t.Fatalf("[SEC 3] boot card size %d exceeded ceiling %d", buf.Len(), substrate.MaxBootCardBytes)
+	}
+}
+
+func TestBootUnit_Sec3_LiveBodyMountReelSignalsStayUnder2KB(t *testing.T) {
+	agents, sysRoot := buildFakeHostRootFS(t)
+	rtSkills := t.TempDir()
+	common.WriteFixtureFile(t, filepath.Join(rtSkills, "cpi-si-covenant", "SKILL.md"), "---\nname: cpi-si-covenant\ndescription: OLD_DRIFTED\n---\n")
+
+	rDoc := buildCompileReelDoc()
+	if err := substrate.SaveReel(filepath.Join(agents, filepath.FromSlash(substrate.DefaultReelRelPath)), rDoc); err != nil {
+		t.Fatal(err)
+	}
+	sDoc := substrate.NewSignalLedgerDoc()
+	_, _ = substrate.RecordAHA(&sDoc, "A", []string{"Turn 1", "Scene C"}, "Passive boot checks live_world")
+	if err := substrate.SaveSignalLedger(filepath.Join(agents, filepath.FromSlash(substrate.DefaultSignalsRelPath)), sDoc); err != nil {
+		t.Fatal(err)
+	}
+
+	brain := t.TempDir()
+	row, _ := json.Marshal(map[string]any{"step_index": 0, "type": "USER_INPUT", "created_at": "2026-12-03T02:00:00Z", "content": "hi"})
+	common.WriteFakeTranscript(t, brain, "sess-prev", []string{string(row)}, time.Now())
+
+	var buf bytes.Buffer
+	meta := &substrate.AgentsResolution{Path: agents, Mode: "staged", ParkedRoot: true}
+	if err := substrate.RunBoot(agents, substrate.BootOptions{
+		BrainDir:         brain,
+		ExcludeID:        "",
+		HostRootFS:       sysRoot,
+		RuntimeSkillsDir: rtSkills,
+		ResolutionMeta:   meta,
+	}, &buf); err != nil {
+		t.Fatal(err)
+	}
+	if buf.Len() >= substrate.MaxBootCardBytes {
+		t.Fatalf("[SEC 3] enriched boot card size %d exceeded ceiling %d:\n%s", buf.Len(), substrate.MaxBootCardBytes, buf.String())
+	}
+	out := buf.String()
+	for _, want := range []string{
+		"LIVE_BODY:   avail=10199MiB/res=3072MiB | kdump=512MiB(pending) | gpu=suspended | pkg=66C | drift=0",
+		"MOUNT:       staged(parked=![.agents]) | runtime_skills_drift=1 (sync held)",
+		"REEL:        mode=compile | frontier=C | popped=C(operator) | held=B(duo) | sunk=A",
+		"SIGNALS:     open_dings=0 | hypotheses=0 | verified_inf=0 | ahas=1",
+		"-> run 'cpi-si tail'",
+	} {
+		if !strings.Contains(out, want) {
+			t.Fatalf("[SEC 3] missing %q in boot card:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "--exclude '") {
+		t.Fatalf("[SEC 3] dangling --exclude flag remained in boot card:\n%s", out)
 	}
 }
 
@@ -173,6 +226,27 @@ func TestBootUnit_Sec4_DualBrainPriorXferAndUnder2KB(t *testing.T) {
 	}
 	if !strings.Contains(coldBuf.String(), "temporal_gap(") || !strings.Contains(coldBuf.String(), "cross_surface_cli_newer=true") {
 		t.Fatalf("[SEC 4] expected COLD_CUES temporal_gap + cross_surface_cli_newer:\n%s", coldBuf.String())
+	}
+	if strings.Contains(coldBuf.String(), "operator_shift_gap") {
+		t.Fatalf("[SEC 4] 5h gap should not trigger >=8h operator_shift_gap:\n%s", coldBuf.String())
+	}
+
+	// Verify >=8h gap emits operator_shift_gap punchcard cue while staying < 2KB.
+	shiftDir := t.TempDir()
+	common.WriteFakeTranscript(t, shiftDir, "ide-shift", []string{string(row)}, now.Add(-10*time.Hour))
+	var shiftBuf bytes.Buffer
+	if err := substrate.RunBoot(agents, substrate.BootOptions{
+		BrainDir:    shiftDir,
+		CLIBrainDir: t.TempDir(),
+		ExcludeID:   "cur-sess",
+	}, &shiftBuf); err != nil {
+		t.Fatal(err)
+	}
+	if shiftBuf.Len() >= substrate.MaxBootCardBytes {
+		t.Fatalf("[SEC 4] shift-gap boot card exceeded %dB (%dB)", substrate.MaxBootCardBytes, shiftBuf.Len())
+	}
+	if !strings.Contains(shiftBuf.String(), "temporal_gap(") || !strings.Contains(shiftBuf.String(), "operator_shift_gap(>=8h: punchcard_reentry)") {
+		t.Fatalf("[SEC 4] expected both temporal_gap and operator_shift_gap:\n%s", shiftBuf.String())
 	}
 }
 

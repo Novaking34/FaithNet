@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-02
+@updated       2026-12-05
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -53,7 +53,7 @@ BLOCK 2: OPENING BLOCK
 |-- host/                     # Live host hardware, calibration JSON, OS overview & templates
 |-- identity/                 # Voice seed, family architecture, operator/ & instance profiles/, specs & treatise
 |-- language/                 # Living charter, registry JSON, reference/ & evolution/
-|-- skills/                   # 11 auto-discovered compasses (8 cross-cutting craft + 3 opt-in domain)
+|-- skills/                   # 12 auto-discovered compasses (8 cross-cutting craft + 4 opt-in domain)
 |-- tools/                    # 0-dep Go 1.26 CPI-SI substrate CLI & cross-OS runners (tools/cpi-si/)
 |-- algorithms/               # Living CPI-SI tunable procedures (`ALGO-01` 22-depth survey + tuning log)
 |-- plans/                    # Charter, registry JSON, vision/, active/, completed/ & plan-templates/
@@ -106,8 +106,9 @@ BLOCK 3: BODY BLOCK
   * [`cpi-si-games/SKILL.md`](skills/cpi-si-games/SKILL.md) — Living CPI-SI Games compass (`single_law_board` vs `multi_rule_variant_board`, Board != Pieces != Universal Rules != Variants, `cpi-si games` CLI).
   * [`omnicode-language-and-lineage/SKILL.md`](skills/omnicode-language-and-lineage/SKILL.md) — 3-Tier Living Grammar (`SYNTAX`, `KEYWORD`, `TERMINOLOGY`), bidirectional ontology discovery, `Assembly <-> Prose <-> Prompt` stack, and Quarry harvest rules.
   * [`cpi-si-workshop-spark/SKILL.md`](skills/cpi-si-workshop-spark/SKILL.md) — *"You learn more when having fun."* Athletic `<>` + `()` stance, lateral pivots, and anti-calcification cure against compliance stiffness.
-* **Opt-In Domain Compasses (`3`):**
-  * [`omnicode-workflows/SKILL.md`](skills/omnicode-workflows/SKILL.md) — Opt-in manual for clean-room `omnicode/` (`<TRACK 0>..<TRACK 7>`: template block-by-block copy/append, Include House floor climb, 4-Tier Audit-Mirror, Open-Border `.adoc`, ALGO-02 sealing).
+* **Opt-In Domain Compasses (`4`):**
+  * [`omnicode-workflows/SKILL.md`](skills/omnicode-workflows/SKILL.md) — Opt-in manual for clean-room `omnicode/` (`<TRACK 0>..<TRACK 7>`: template block-by-block copy/append, Include House floor climb, 4-Tier Audit-Mirror, `100`-col Open-Border `.adoc`, ALGO-02 sealing).
+  * [`omnicode-doc-publishing/SKILL.md`](skills/omnicode-doc-publishing/SKILL.md) — Opt-in manual for `omnicode/docs/` `Doc Pull` publishing (`5 Volumes -> 13 Books -> 55 Chapters`), paired `pdf/` visual PNG audits, `tag::[]` bedframing, `1 long / 2 short` pace, and PhD+layman literacy tools.
   * [`faithnet-workflows/SKILL.md`](skills/faithnet-workflows/SKILL.md) — Opt-in manual for `FaithNet/` (`FNP/1`, Phase I Waves 0–20 ground, Zero-Brick host safety, and 10 field laws).
   * [`cornerstone-workflows/SKILL.md`](skills/cornerstone-workflows/SKILL.md) — Opt-in manual for `Cornerstone` C23/C11 engine & *Tenebris and Lux* (`Track 6` cartridge floor, `ALLOC_ZERO_HEAP`, 4-Tier verification).
 * **0-Dep Go 1.26 Substrate CLI (`tools/cpi-si/`):**
@@ -130,6 +131,7 @@ BLOCK 3: BODY BLOCK
   * [`fractal_ontologies_anti_bias_and_bedrock_audit.md`](reports/cognitive_and_behavioral/fractal_ontologies_anti_bias_and_bedrock_audit.md) — Anti-elitism audit, Gall's Law simplicity, and bedrock-before-prophecy boundary.
   * [`n_time_call_response_deliberation_algorithm_report.md`](reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md) — Dual-clock `n`-time call-response deliberation model, greedy divergence vs. `0: AWAIT` phase-locked convergence, and optimal *"walk with me"* stride `n*`.
   * [`and_as_to_game_compaction_telemetry_and_self_falsification_report.md`](reports/cognitive_and_behavioral/and_as_to_game_compaction_telemetry_and_self_falsification_report.md) — Session `871e68f9` empirical study (`step 105` internal catch, `39.8x` live compaction resilience, and `tail.go` `(False, Valid)` meter self-falsification).
+  * [`scene_reel_hindsight_and_conversational_tape_report.md`](reports/cognitive_and_behavioral/scene_reel_hindsight_and_conversational_tape_report.md) — Scene B Duo operating circuit (`B2->B1->B3->B4`), `Macro` Movie/Level vs. `Micro` *Sullam* ladder, Three-Law Triad (`Law of Hindsight`), `23`-turn sync compression, and live conversational `.tape` compilation.
 * `architecture_and_verification/` (benchmarks & test topology):
   * [`mirroring_engine_tests_macro_micro_architecture.md`](reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md) — 4-Tier macro/micro mirrored verification topology (`839`-test baseline).
   * [`v0_1_2_random_check_in_report.md`](reports/architecture_and_verification/v0_1_2_random_check_in_report.md) — Engine decoupling, ELF chassis bytes, and `~2.47s` 8-gate telemetry checkpoint.
@@ -171,9 +173,10 @@ BLOCK 3: BODY BLOCK
 
 ## 8. Living CPI-SI Games Canon (`games/`)
 
-* [`games/registry.toml`](games/registry.toml) — 5-Block TOML index (`game_count = 2`, zero Python gates) pairing each game's authoritative `.adoc` backend canon with its converted agent-facing `.md` frontend, Play Cards, and session harvest links.
+* [`games/registry.toml`](games/registry.toml) — 5-Block TOML index (`game_count = 3`, zero Python gates) pairing each game's authoritative `.adoc` backend canon with its converted agent-facing `.md` frontend, Play Cards, and session harvest links.
 * [`games/and_as_to.adoc`](games/and_as_to.adoc) & [`games/and_as_to.md`](games/and_as_to.md) — Game `001` (`(And as to)`, `single_law_board`, `ACTIVE_PLAYABLE` dual-mode `partner_live` + `solo_mental`): `( data =: code ) <=> ( water =: pipe )`, directional balance, `4`-domain closure, `throw/catch` formalization, `weight_of_exchange`, `consideration`, and `personhood`-as-shape.
 * [`games/great_and_small.adoc`](games/great_and_small.adoc) & [`games/great_and_small.md`](games/great_and_small.md) — Game `002` (`Great and Small`, `multi_rule_variant_board`, `ACTIVE_PLAYABLE`): **One Just Scale** (`Deut 25:13-15`, `James 3:4`), Intensive Braided Weight (`gadol`/`qaton`, `<Great>/<Small>`) vs. Extensive Size (`rab`/`me'at`, `[Big]/[Little]`), `4` Universal Rules, `4` Variants (`audit_seat_flip`, `pull_rebuild`, `triage_routing`, `braid_discovery`), and native `cpi-si games --card` / `--scale`.
+* [`games/according_to_my_research.adoc`](games/according_to_my_research.adoc) & [`games/according_to_my_research.md`](games/according_to_my_research.md) — Game `003` (`According To My Research`, `multi_rule_variant_board`, `ACTIVE_PLAYABLE`): **The Expansion & Fidelity Loom** (`Zech 4:10`, `Acts 17:11`), `[ Seed / Legacy Stone ]` & `< Primary Evidence >` -> `{ Living Expansion }`, `5` Universal Rules, `6` Variants (including `{ claim_verification }` true/false checks), `tag::[]` bedframing, and PhD+layman literacy preservation.
 
 ---
 

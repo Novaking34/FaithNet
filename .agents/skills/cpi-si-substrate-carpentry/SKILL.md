@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-01
+@updated       2026-12-05
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -137,7 +137,7 @@ When authoring or splitting Option A files in OmniCode (`<TRACK 0>..<TRACK 7>`),
   3. *Closed-loop formatter alignment:* `omnicheck fmt` scores directly against those disk templates, hitting `align=100%` / `struct=100%` out of the gate.
   4. *Safe progressive slimming:* Leaf-by-leaf extraction avoids half-migrated broken states where two files duplicate or drop symbols.
   5. *Physical `[BLOCK Eval]` pacing:* Forces a clean breath and verification checkpoint per block, preventing Greedy Completion Syndrome.
-* **Closed Code vs. Open-Border AsciiDoc:** Code, TOML, and CMake files stay strictly inside closed Option A walls (`143+1`), whereas documentation templates (`<TRACK 7>/validator/templates/adoc/document_wireframe.adoc` + `.vscode/settings.json` `[asciidoc]` `wordWrapColumn: 143`) use **open borders**: `143`-col `=` ceiling and floor beams inside `////` blocks, **zero `||` side walls**, and prose/comments up to `1024` columns.
+* **Closed Code vs. Open-Border AsciiDoc:** Code, TOML, and CMake files stay strictly inside closed Option A walls (`143+1`), whereas documentation templates (`<TRACK 7>/validator/templates/adoc/document_wireframe.adoc`) use **`100`-column tagged open borders**: exact `100`-col `// ===` and `// ---` beams paired `1:1` with `tag::[]` / `end::[]`, **zero `||` side walls**, hard `<= 100`-column ceiling on all lines, and symmetric `<= 72`-column verbatim ASCII diagrams for A4 print fidelity (see [`omnicode-doc-publishing`](../omnicode-doc-publishing/SKILL.md)).
 
 ---
 
@@ -156,7 +156,7 @@ Run directly after any `.agents/` structure or tool edit:
 # 1. Verify Go substrate CLI unit suites & race cleanliness
 (cd .agents/tools/cpi-si && go test -count=1 -race ./tests/...)
 
-# 2. Verify all 10 Block 4 preflight gates + cross-platform runners + games check
+# 2. Verify all 14 Block 4 preflight gates + cross-platform runners + games check
 .agents/tools/cpi-si/runners/run.sh preflight
 .agents/tools/cpi-si/runners/run.sh games --check
 .agents/tools/cpi-si/runners/run.sh --audit-only
@@ -199,6 +199,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` — Closing Seal
 
 * **Clear Boundaries Outlast Clever Hacks:** Base-first ordering, four sharp language lanes, template-backed block joinery, and automated Go verification keep the substrate reliable across machines and sessions.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-01`, `CPI_SI_SUBSTRATE_CARPENTRY_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-03`, `CPI_SI_SUBSTRATE_CARPENTRY_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

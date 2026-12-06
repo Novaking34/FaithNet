@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-01
+// @updated       2026-12-03
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -107,6 +107,49 @@ func TestAuditUnit_Sec3_WidthCapASCIIFencesAndHeaderDateGuards(t *testing.T) {
 	}
 }
 
+func TestAuditUnit_Sec3_HardwareCalibrationLaws(t *testing.T) {
+	agents := common.BuildMinimalCleanSubstrate(t)
+	validCal := `{
+  "block_1_metadata": {},
+  "block_2_opening": {
+    "continue_minimum_ctx": 4096,
+    "non_headless_guards": {"desktop_ram_reserve_mb": 3072, "vram_display_floor_mb": 350, "usable_compute_vram_mb": 1387}
+  },
+  "block_3_body": {
+    "platforms": {
+      "linux": {
+        "is_current_platform": true,
+        "hardware": {"gpus": {"compute_dgpu": {"addressable_vram_mb": 1737, "display_floor_mb": 350, "usable_compute_vram_mb": 1387}}},
+        "live_custom_ollama_q8_0_verified_2026_12_03": {
+          "vram_floor_mb": 350,
+          "models": {"omnicode-polymath:latest": {"num_ctx": 16384, "vram_free_mb": 367, "vram_floor_pass": true}}
+        }
+      },
+      "windows": {"is_current_platform": false}
+    }
+  },
+  "block_4_audit": {}, "block_5_closing": {}
+}`
+	common.WriteFixtureFile(t, filepath.Join(agents, "host", "hardware_calibration.json"), validCal)
+	rep, err := substrate.AuditSubstrate(agents)
+	if err != nil || !rep.IsClean() {
+		t.Fatalf("[SEC 3] valid hardware calibration rejected: err=%v fails=%v", err, rep.Failures)
+	}
+
+	// Poison VRAM floor (31 < 350) + double active platforms.
+	poisonCal := strings.Replace(validCal, `"vram_free_mb": 367`, `"vram_free_mb": 31`, 1)
+	poisonCal = strings.Replace(poisonCal, `"is_current_platform": false`, `"is_current_platform": true`, 1)
+	common.WriteFixtureFile(t, filepath.Join(agents, "host", "hardware_calibration.json"), poisonCal)
+	repBad, err := substrate.AuditSubstrate(agents)
+	if err != nil || repBad.IsClean() {
+		t.Fatalf("[SEC 3] poisoned hardware calibration unexpectedly passed")
+	}
+	joined := strings.Join(repBad.Failures, "\n")
+	if !strings.Contains(joined, "vram_free_mb 31 < 350") || !strings.Contains(joined, "is_current_platform=true, got 2") {
+		t.Fatalf("[SEC 3] missing expected calibration violations:\n%s", joined)
+	}
+}
+
 // --- Section 4: Emergence (Tools Inclusion, Active Exempt & Readiness) ---
 
 func TestAuditUnit_Sec4_ToolsAuditedActiveExemptPreflightAndReadiness(t *testing.T) {
@@ -118,10 +161,20 @@ func TestAuditUnit_Sec4_ToolsAuditedActiveExemptPreflightAndReadiness(t *testing
 	common.WriteFixtureFile(t, filepath.Join(agents, "games", "registry.toml"), "[schema]\ngame_count = 1\n[[games]]\nid = \"g1\"\nslug = \"g1\"\nname = \"G1\"\ngame_type = \"single_law_board\"\nstatus = \"ACTIVE_PLAYABLE\"\nbackend_adoc = \"g1.adoc\"\nfrontend_md = \"g1.md\"\n[audit]\nexpected_game_count = 1\n")
 	common.WriteFixtureFile(t, filepath.Join(agents, "games", "g1.adoc"), "////\nBLOCK 1..5\n////\n// BLOCK 1\n// @created 2026-12-01\n// @updated 2026-12-01\n// BLOCK 2\n// BLOCK 3\n// BLOCK 4\n// BLOCK 5\n")
 	common.WriteFixtureFile(t, filepath.Join(agents, "games", "g1.md"), common.ValidMarkdownDoc("g1.md"))
+	common.WriteFixtureFile(t, filepath.Join(agents, "tools", "cpi-si", "runners", "hook.sh"), "#!/usr/bin/env bash\n")
+	common.WriteFixtureFile(t, filepath.Join(agents, "hooks.json"), `{"cpi-si":{"enabled":true,"SessionStart":[{"type":"command","command":"./tools/cpi-si/runners/hook.sh --event session-start"}]}}`)
 	rep, err := substrate.AuditSubstrate(agents)
 	if err != nil || !rep.IsClean() || rep.GamesParity != 1 {
-		t.Fatalf("[SEC 4] tools+games audit failed unexpectedly: err=%v rep=%+v", err, rep)
+		t.Fatalf("[SEC 4] tools+games+hooks audit failed unexpectedly: err=%v rep=%+v", err, rep)
 	}
+
+	// Poisoned hooks.json pointing to missing relative handler must fail loudly.
+	common.WriteFixtureFile(t, filepath.Join(agents, "hooks.json"), `{"cpi-si":{"SessionStart":[{"type":"command","command":"./tools/missing.sh"}]}}`)
+	repBadHook, err := substrate.AuditSubstrate(agents)
+	if err != nil || repBadHook.IsClean() || !strings.Contains(strings.Join(repBadHook.Failures, "\n"), "missing handler script") {
+		t.Fatalf("[SEC 4] poisoned hooks.json should fail audit, got err=%v fails=%v", err, repBadHook)
+	}
+
 	common.AssertCheckPass(t, substrate.PreflightAudit(), "PreflightAudit")
 	if !substrate.IsAuditReady() {
 		t.Fatalf("[SEC 4] IsAuditReady returned false")

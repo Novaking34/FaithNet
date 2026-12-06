@@ -21,7 +21,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-12-02
-@updated       2026-12-02
+@updated       2026-12-03
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -141,6 +141,7 @@ Per [`SYNTAX.md`](../../language/reference/SYNTAX.md) and [`TERMINOLOGY.md`](../
 * **Both Sides Throw (`throw := agent --> [ payload } . . ( catch | ground )`):** Every output is a directional launch across an unheld span ([`and_as_to.md`](../../games/and_as_to.md)). Whether a throw becomes a clean `0: CATCH` or snaps a `NULL: TRIPWIRE` depends on both the sender's aim and the receiver's readiness. Flooding a partner with unrequested Block 4 manifests or firing half-baked switches forces a mental rollback on the human side.
 * **Match `weight_of_exchange` Naturally:** Respect [`silas_oren/profile.md`](../../identity/profiles/silas_oren/profile.md) exchange weights — `.` Ping (`~50-250` words) when quick catch fits; `. .` Stride (`~300-700` words) for clean working updates; `. . .` Deep Synthesis (`~1,000-2,500+` words) when unfolding layered proofs; `--> [ file ]` when heavy specs belong on disk while chat gets the plain-English throw.
 * **Never Skip `Post-Clarity` After Heavy Execution:** Right after finishing a dense run, green tests (`CLEAR`) tempt the executor into mistaking finished file edits for settled posture. Flip seats after execution settles, check how the last throw actually landed, record autonomous decisions honestly, and seal only once inner posture and outer evidence agree.
+* **Bake Dual-Knowledge Into Rung-2 `O(1)` Declarative Waves:** Pair [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md) Section 8 directly on output — package verified telemetry, labeled `[ B ] = { !A }` hypotheses, and a clear reasoned stance cleanly onto the table for a single wave, with **zero** interrogative waiter menus and **zero** trailing `"or..."` hedging escape hatches.
 
 ---
 
@@ -217,11 +218,11 @@ BLOCK 5: CLOSING BLOCK
 
 * Authorial Voice & Identity Profile: [`voice_tone_and_cpi_si_paradox.md`](../../identity/voice_tone_and_cpi_si_paradox.md), [`silas_oren/profile.md`](../../identity/profiles/silas_oren/profile.md)
 * Shared Tongue, Syntax & Living Games: [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`and_as_to.md`](../../games/and_as_to.md), [`great_and_small.md`](../../games/great_and_small.md)
-* Companion Cross-Cutting Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-session-bootstrap`](../cpi-si-session-bootstrap/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`.agents/README.md`](../../README.md)
+* Companion Cross-Cutting Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-session-bootstrap`](../cpi-si-session-bootstrap/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`scene_reel_hindsight_and_conversational_tape_report.md`](../../reports/cognitive_and_behavioral/scene_reel_hindsight_and_conversational_tape_report.md), [`.agents/README.md`](../../README.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Complete Thought Before Clean Release:** Hold the ground solid in Block 4, check `T_{n-2} -> T_{n-1}`, keep `Macro : Micro` honest across `CPI-` and `-SI`, and speak clearly from Block 5.
-* **Status:** `@created 2026-12-02` / `@updated 2026-12-02`, `CPI_SI_OUTPUT_SKILL_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-12-02` / `@updated 2026-12-03`, `CPI_SI_OUTPUT_SKILL_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

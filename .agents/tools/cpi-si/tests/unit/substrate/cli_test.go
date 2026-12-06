@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-01
+// @updated       2026-12-03
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -63,8 +63,8 @@ func TestCLIUnit_Sec1_HelpVersionAndPreflight(t *testing.T) {
 		t.Fatalf("[SEC 1] version failed: code=%d out=%s", code, out.String())
 	}
 	out.Reset()
-	if code := substrate.RunCLI([]string{"preflight"}, &out, &errBuf); code != substrate.ExitOK || !strings.Contains(out.String(), "10/10 Block 4 gates passed") {
-		t.Fatalf("[SEC 1] preflight expected 10/10 PASS, got code=%d out=\n%s", code, out.String())
+	if code := substrate.RunCLI([]string{"preflight"}, &out, &errBuf); code != substrate.ExitOK || !strings.Contains(out.String(), "14/14 Block 4 gates passed") {
+		t.Fatalf("[SEC 1] preflight expected 14/14 PASS, got code=%d out=\n%s", code, out.String())
 	}
 }
 
@@ -103,6 +103,29 @@ func TestCLIUnit_Sec4_CleanSandboxCommandsPreflightAndReadiness(t *testing.T) {
 			t.Fatalf("[SEC 4] verb %q failed code=%d stdout=%s stderr=%s", verb, code, out.String(), errBuf.String())
 		}
 	}
+	for _, args := range [][]string{
+		{"host", "--agents-dir", agents, "--rootfs", t.TempDir()},
+		{"signal", "--agents-dir", agents, "--init"},
+		{"signal", "--agents-dir", agents, "--check"},
+		{"reel", "--agents-dir", agents, "--init"},
+		{"reel", "rungs", "--agents-dir", agents, "--scene", "A", "--rungs", "R1,R2", "--pass2"},
+		{"reel", "--agents-dir", agents, "--seal", "A", "--actor", substrate.OwnerCPISI},
+		{"reel", "lock-exec", "--agents-dir", agents, "--actor", substrate.OwnerCPISI},
+		{"reel", "export-tape", "--agents-dir", agents, "--out", "scratchpads/active/cli_export.tape"},
+		{"reel", "--agents-dir", agents, "--check"},
+		{"boot", "--agents-dir", agents, "--skip-tail-probe", "--skip-live-host", "--skip-mirror-check"},
+	} {
+		var out, errBuf bytes.Buffer
+		if code := substrate.RunCLI(args, &out, &errBuf); code != substrate.ExitOK {
+			t.Fatalf("[SEC 4] command %v failed code=%d stdout=%s stderr=%s", args, code, out.String(), errBuf.String())
+		}
+	}
+
+	var hookOut, hookErr bytes.Buffer
+	hookCache := t.TempDir()
+	if code := substrate.RunCLIWithStdin([]string{"hook", "--event", "stop", "--agents-dir", agents, "--state-dir", hookCache}, strings.NewReader(`{"conversationId":"cli-hook"}`), &hookOut, &hookErr); code != substrate.ExitOK || !strings.Contains(hookOut.String(), `"decision":"allow"`) {
+		t.Fatalf("[SEC 4] hook CLI stop failed code=%d out=%s err=%s", code, hookOut.String(), hookErr.String())
+	}
 	var packOut, packErr bytes.Buffer
 	if code := substrate.RunCLI([]string{"pack", "--agents-dir", agents, "--out", t.TempDir()}, &packOut, &packErr); code != substrate.ExitOK || !strings.Contains(packOut.String(), "CPI_SI_KNOWLEDGE_PACK_OK") {
 		t.Fatalf("[SEC 4] verb \"pack\" failed code=%d stdout=%s stderr=%s", code, packOut.String(), packErr.String())
@@ -140,7 +163,7 @@ func TestCLIUnit_Sec4_CleanSandboxCommandsPreflightAndReadiness(t *testing.T) {
 // =============================================================================
 
 func TestCLIUnit_Block4_SuiteSummaryAudit(t *testing.T) {
-	t.Logf("%s: 10/10 preflight runner, exit codes (0/1/2) & sandbox verbs incl. games/pack verified.", cliUnitSuiteName)
+	t.Logf("%s: 14/14 preflight runner, exit codes (0/1/2) & sandbox verbs incl. host/reel/signal/hook/games/pack verified.", cliUnitSuiteName)
 }
 
 // =============================================================================

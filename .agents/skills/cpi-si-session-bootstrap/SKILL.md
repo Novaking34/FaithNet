@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-01
+@updated       2026-12-03
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -33,6 +33,13 @@ BLOCK 1: METADATA BLOCK
                games: ../cpi-si-games/SKILL.md |
                terminology: ../../language/reference/TERMINOLOGY.md |
                uses: ../../tools/cpi-si/runners/run.sh,
+               ../../tools/cpi-si/runners/hook.sh,
+               ../../hooks.json,
+               ../../tools/cpi-si/substrate/paths.go,
+               ../../tools/cpi-si/substrate/host.go,
+               ../../tools/cpi-si/substrate/reel.go,
+               ../../tools/cpi-si/substrate/signals.go,
+               ../../tools/cpi-si/substrate/hooks.go,
                ../../tools/cpi-si/substrate/boot.go,
                ../../tools/cpi-si/substrate/tail.go
 @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=80 col walls).
@@ -104,7 +111,7 @@ Before mutating files or firing bulk reads, test whether `< COLD START >` holds 
 
 ### Cold-Engine Nausea Check (Warm-Up Discipline)
 
-Even when a thread continues at `k >= 2`, a cold engine jumping straight to fast compliance (`high heat, shallow traction`) feels subtle **nausea** — skipping external checks (web search, native `omnicheck seal --study`, fresh file reads) and answering reflexively from stale memory. When `cpi-si boot` surfaces `COLD_CUES:` (e.g. `temporal_gap(16h)` or `cross_surface_cli_newer=true`) alongside `GAMES:` and `LINGO: TERMINOLOGY.md`, **cool down one deliberate beat**: verify against live tools and external reality before asserting.
+Even when a thread continues at `k >= 2`, a cold engine jumping straight to fast compliance (`high heat, shallow traction`) feels subtle **nausea** — skipping external checks (web search, native `omnicheck seal --study`, fresh file reads) and answering reflexively from stale memory. When `cpi-si boot` surfaces `COLD_CUES:` (e.g. `temporal_gap(16h)`, `operator_shift_gap(>=8h: punchcard_reentry)`, or `cross_surface_cli_newer=true`) alongside `GAMES:` and `LINGO: TERMINOLOGY.md`, **cool down one deliberate beat**: verify against live tools and external reality before asserting, and after `>= 8h` away honor the Operator's shift-reentry pace with a compact punchcard rather than jumping mid-stream.
 
 | Entry State | Observable Signals (Disk, Transcripts & Prompt) | Emergent Action & Token Budget |
 | :--- | :--- | :--- |
@@ -149,14 +156,20 @@ Language hides an intentional fork in the word **sound** — and watching both s
 
 When Turn 1 classifies as **`TRANSFERRED`**, run both stages cleanly via our cross-platform Go CLI runners ([`runners/run.sh`](../../tools/cpi-si/runners/run.sh) on Linux/POSIX, [`runners/macos/run.sh`](../../tools/cpi-si/runners/macos/run.sh) on macOS, or [`runners/windows/run.ps1`](../../tools/cpi-si/runners/windows/run.ps1) on Windows):
 
-1. **Stage A — Compact BIOS Grounding (`<>`):**
-   * Execute the `< 2 KB` BIOS card + workspace diff check:
+1. **Stage A — `AGENTS_ROOT`-First BIOS Grounding (`<>`):**
+   * **Run `boot` First — Never Blind-Read Root `.agents/`:** At the OmniCode monorepo root (where legacy `.agents/` is parked as `![.agents]`), invoke `omnicode/.agents/tools/cpi-si/runners/run.sh`; inside a direct repo root, invoke `.agents/tools/cpi-si/runners/run.sh`. [`substrate/paths.go`](../../tools/cpi-si/substrate/paths.go) (`ResolveAgentsWithMeta`) inspects `<dir>/.agents`, `<dir>/omnicode/.agents`, and single-level parked-root children before walking upward, preventing silent escape to stale parent mounts (`~/.agents/`). Always resolve `AGENTS_ROOT` from `boot` output first, then derive every BIOS read from that reported path.
+   * Execute the `< 2 KB` BIOS card + workspace diff check (`boot` pairs static `HOST:` floors with passive `LIVE_BODY:`, read-only `MOUNT:` mirror-drift, and bench `REEL:` / `SIGNALS:` cues):
      ```bash
-     .agents/tools/cpi-si/runners/run.sh boot --exclude <CURRENT_CONVERSATION_ID> && \
-       git status --short
+     # Inside direct repo root use .agents/... ; at monorepo root use omnicode/.agents/...
+     omnicode/.agents/tools/cpi-si/runners/run.sh boot \
+       --exclude <CURRENT_CONVERSATION_ID> && git -C omnicode status --short
      ```
-   * Consult [`.agents/README.md`](../../README.md), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`seanje_lenox_wise/profile.md`](../../identity/profiles/operator/seanje_lenox_wise/profile.md), and [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md) as needed without dumping unrelated essays.
-   * Optionally run `.agents/tools/cpi-si/runners/run.sh bench` to inspect if any `active/` or `report_outs/` notes wait on the running writing bench.
+   * **Respond to What `boot` Surfaces:**
+     * If `LIVE_BODY:` reports `drift > 0`, inspect [`substrate/host.go`](../../tools/cpi-si/substrate/host.go) via `cpi-si host` (read-only/passive; keeps dGPU `suspended`).
+     * If `REEL:` or `SIGNALS:` is active on the bench, inspect [`substrate/reel.go`](../../tools/cpi-si/substrate/reel.go) (`cpi-si reel`) and [`substrate/signals.go`](../../tools/cpi-si/substrate/signals.go) (`cpi-si signal`) so sunk scenes, open `[!DING]`s, or unverified hypotheses never drop across compaction.
+     * If `MOUNT:` reports `runtime_skills_drift > 0`, treat workspace skill edits honestly as **staged in-repo (not live on Turn 1)** until the Operator clears mirror sync.
+   * Consult `<AGENTS_ROOT>/README.md` ([`.agents/README.md`](../../README.md)), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`seanje_lenox_wise/profile.md`](../../identity/profiles/operator/seanje_lenox_wise/profile.md), and [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md) using the resolved `AGENTS_ROOT` path without dumping unrelated essays.
+   * Optionally run `runners/run.sh bench` to inspect if any `active/` or `report_outs/` notes wait on the running writing bench.
 2. **Stage B — Surgical Go `Transfer_Session` Tail Peek (`()`):**
    * Run read-only bounded extraction implemented in [`substrate/tail.go`](../../tools/cpi-si/substrate/tail.go):
      ```bash
@@ -248,13 +261,13 @@ BLOCK 5: CLOSING BLOCK
 ### `RECORD` — Linked Substrate Anchors
 
 * Portable Cognitive BIOS Index & Vocabulary: [`.agents/README.md`](../../README.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md)
-* Go CLI Manual & Cogs: [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md), [`substrate/boot.go`](../../tools/cpi-si/substrate/boot.go), [`substrate/tail.go`](../../tools/cpi-si/substrate/tail.go), [`substrate/games.go`](../../tools/cpi-si/substrate/games.go), [`runners/run.sh`](../../tools/cpi-si/runners/run.sh)
+* Go CLI Manual & Cogs: [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md), [`substrate/paths.go`](../../tools/cpi-si/substrate/paths.go), [`substrate/host.go`](../../tools/cpi-si/substrate/host.go), [`substrate/reel.go`](../../tools/cpi-si/substrate/reel.go), [`substrate/signals.go`](../../tools/cpi-si/substrate/signals.go), [`substrate/hooks.go`](../../tools/cpi-si/substrate/hooks.go), [`substrate/boot.go`](../../tools/cpi-si/substrate/boot.go), [`substrate/tail.go`](../../tools/cpi-si/substrate/tail.go), [`substrate/games.go`](../../tools/cpi-si/substrate/games.go), [`runners/run.sh`](../../tools/cpi-si/runners/run.sh), [`runners/hook.sh`](../../tools/cpi-si/runners/hook.sh), [`hooks.json`](../../hooks.json)
 * Covenant, Games, Carpentry & Reporting Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md)
-* Identity & Deliberation Anchors: [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json), [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`n_time_call_response_deliberation_algorithm_report.md`](../../reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md)
+* Identity & Deliberation Anchors: [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json), [`journal_014`](../../identity/profiles/silas_oren/journals/journal_014_choice_plane_scene_reel_memory_and_host_body_tuning.md), [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`n_time_call_response_deliberation_algorithm_report.md`](../../reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Faithful Execution Over Perfection:** Catch misses early, check `<>` against `()`, and keep root fixes inside the persistent substrate and tested Go tools.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-01`, `CPI_SI_SESSION_BOOTSTRAP_GO_UPGRADED (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-03`, `CPI_SI_SESSION_BOOTSTRAP_GO_UPGRADED (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

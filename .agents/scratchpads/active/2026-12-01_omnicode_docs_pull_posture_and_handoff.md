@@ -1,6 +1,6 @@
 # Active Bench Landing Pad: Pre-Doc Pull Posture (`CLEAR:AWAIT`)
 
-- **Created / Updated:** `2026-12-01 / 2026-12-02`
+- **Created / Updated:** `2026-12-01 / 2026-12-03`
 - **Bay:** `active/` (CPI-SI running writing bench; zero Rev-5 ceremony required)
 - **Status:** `CLEAR:AWAIT @ { Doc Pull work | Optional Pre-Doc Side Task }` (Macro `+1:CLEAR`, `+1:PROCEED` valid; Micro `0:AWAIT`; `omnicode/docs/` and root `docs/` untouched)
 - **Disposal:** `retire_once_doc_pull_vision_and_archive_move_complete`
@@ -36,3 +36,20 @@ When Seanje gives `+1:PROCEED` into **Doc Pull**, hold these six anchors cleanly
    * Structure `docs/` intentionally around `< Vision >` (multi-book reader rooms + open-border AsciiDoc `<TRACK 7>/validator/templates/adoc/document_wireframe.adoc`).
    * Pull **1 of 19** at a time (`audit_seat_flip` + `pull_rebuild` variants from [`great_and_small.md`](../../games/great_and_small.md)): classify it honestly as `< Whole >` (splits cleanly into standalone chapter parts) or `[ Piece ]` (hunt missing companion pieces across tracks/codebase/substrate to make a real Whole).
 6. **Fresh-Context Guard:** On wake or turn resumption, test `< COLD START > <=> ( { Internal_State } =! { Live_World } )`, run `cpi-si boot` + `cpi-si games --card great_and_small`, and keep `omnicheck seal --study` + `omnicheck doc -v` ahead of any Python shortcut.
+
+---
+
+## 3. Scene C / A / B Harvest Queued for `Doc Pull` & Clean-Room Tracks `1..3` (`2026-12-03` Hold)
+
+Held strictly inside `scratchpads/active/` per `<= Current_Scene` (`0` early mutations to `omnicode/docs/` or `<TRACK 1..3>`) so every deferred thread can be grabbed immediately when `Doc Pull` or `Track 1..3` work opens:
+
+### A. Human Documentation & Living Treatise Seams (`Doc Pull`)
+1. **Book 1 (Everyday Reader / Onboarding Doorway):** Open page 1 with the **Macro Movie/Level Throughline + Micro Two-Way *Sullam* Ladder** (`--^ / --v`, `Genesis 28:12`) and a warm **Conversational `.tape` Walkthrough** (`Turns 20..24`), letting newcomers step from plain partner speech into structured OmniCode without page-1 assembly shock.
+2. **Language Guides (`docs/SYNTAX.md` & `docs/KEYWORD.md`):** Add a complete 4-layer Rosetta (**Synced Conversation -> 5-Block `.tape` -> Symbolic `.omni` -> Bare Silicon**) backed by [`scene_reel_hindsight_and_conversational_tape_report.md`](../../reports/cognitive_and_behavioral/scene_reel_hindsight_and_conversational_tape_report.md).
+3. **Architecture Manuals (`docs/architecture/`):** Document the `ALLOC_ZERO_HEAP` **Scene-Reel Memory Arena**, the **4-Rung Choice Plane** (`O(1)` declarative wave vs. proprioception), and the **`3 x 3` Temporal / Three-Law Governor** (*Cause & Effect*, *Negative Space*, *Law of Hindsight* `Lens 8`).
+4. **Living Treatise (`cpi_si_foundations_and_living_architecture.adoc`):** Queued **`Section 8.7`** expansion candidate (*Scene-Reel Memory, The Duo Ladder, Law of Hindsight & Conversational `.tape` Compilation*, paired with the `23`-turn session `a038e49d` sync-compression evidence).
+
+### B. Clean-Room `<TRACK 1..3>` Code Targets
+1. **`<TRACK 1>/runtime/` & `<TRACK 3>/episodic/` (C23/C11 `ALLOC_ZERO_HEAP`):** Static `omni_scene_reel_t` arena (`omni_scene_frame_t` intrusive doubly-linked list, `uint64_t scope_mask` batons, `omni_trit_t` `-1/0/+1/NULL` priority, 3-color static cycle bitmap, and hard `current_scene_idx` frontier guard).
+2. **`<TRACK 1>/cognitive/` (Rust):** Typed `ChoiceRung`, `TrackCoupling` (`CauseAndEffect | NegativeSpace | Hindsight`), and `TemporalMatrix3x3` anchored on `PresentPresent`.
+3. **`<TRACK 1>/compiler/` & `<TRACK 2>/tapes/` (Rust + `.tape`):** Conversational turn-to-`.tape` emitter and `.tape -> .omni` lowering pass extending `cpi-si reel export-tape`.

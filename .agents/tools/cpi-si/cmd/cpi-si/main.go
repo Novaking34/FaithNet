@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-12-03
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -175,7 +175,8 @@ func ExecuteToolSpecCard() string {
 			"+------------------------------------------------------------+\n"+
 			"| Module:   %-48s |\n"+
 			"| Deps:     0-Deps Pure Go Stdlib (Linux / macOS / Windows)  |\n"+
-			"| Verbs:    boot | tail | bench | skills | audit | preflight |\n"+
+			"| Verbs:    boot | host | reel | signal | hook | tail        |\n"+
+			"|           bench | games | skills | audit | pack | preflight|\n"+
 			"+------------------------------------------------------------+",
 		ModuleIDMain+" (v0.1.3-dev, zero deps)",
 	)

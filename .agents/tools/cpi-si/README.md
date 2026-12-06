@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-01
+@updated       2026-12-03
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -71,17 +71,22 @@ tools/cpi-si/
 |-- cmd/cpi-si/main.go              <- Thin Layer-4 CLI entrypoint + Spec Card
 |-- substrate/                      <- Exported cogs (ZERO inline *_test.go)
 |   |-- types.go                    <- Layer 0 AuditSeverity & CheckResult
-|   |-- paths.go                    <- Layer 1 .agents/ root & ~ resolution
+|   |-- paths.go                    <- Layer 1 .agents/, staged/parked & drift lookup
+|   |-- host.go                     <- Layer 2 passive /proc+/sys host-body probe
+|   |-- reel.go                     <- Layer 2 4-directional Scene-Reel & batons
+|   |-- signals.go                  <- Layer 2 DING, Inference, AHA & log scanner
 |   |-- tail.go                     <- Layer 2 bounded Transfer_Session tail peek
 |   |-- bench.go                    <- Layer 2 scratchpads/ bay triage
 |   |-- skills.go                   <- Layer 2 Line-1 YAML parser & scope sorter
 |   |-- boot.go                     <- Layer 3 compact < 2 KB BIOS boot card
+|   |-- hooks.go                    <- Layer 3 fail-open lifecycle hook bridge
 |   |-- games.go                    <- Layer 2 living games, Play Cards & Just Scale
 |   |-- audit.go                    <- Layer 3 whole-.agents/ Rev-5 auditor
 |   |-- pack.go                     <- Layer 3 SHA-256 Markdown knowledge packetizer
-|   +-- cli.go                      <- Layer 3 verb router & 10-gate preflight
+|   +-- cli.go                      <- Layer 3 verb router & 14-gate preflight
 |-- runners/                        <- Cross-platform zero-clutter launchers
 |   |-- run.sh                      <- Linux / universal POSIX bash 3.2+
+|   |-- hook.sh                     <- Sub-25ms cached hook entrypoint (.agents/hooks.json)
 |   |-- macos/run.sh                <- macOS ~/Library/Caches bash 3.2+
 |   +-- windows/{run.ps1,run.cmd}   <- Windows PowerShell 5.1/7+ & CMD shim
 +-- tests/                          <- 1:1 mirrored 4-section micro suite
@@ -95,14 +100,18 @@ tools/cpi-si/
 
 | Verb | Primary Layer / File | Purpose |
 | :--- | :--- | :--- |
-| `boot` | [`substrate/boot.go`](substrate/boot.go) | Prints compact `< 2 KB` BIOS orientation (`host/`, `operator/`, `silas_oren/`, `GAMES:`/`LINGO:`, skills, bench, `COLD_CUES:`, dual-brain `[IDE]`/`[CLI]` readiness & tail tip) |
+| `boot` | [`substrate/boot.go`](substrate/boot.go) | Prints compact `< 2 KB` BIOS orientation (`host/`, `LIVE_BODY:`, `MOUNT:`, `REEL:`/`SIGNALS:`, `operator/`, `silas_oren/`, `GAMES:`/`LINGO:`, skills, bench, `COLD_CUES:` incl. `operator_shift_gap`, `[IDE]`/`[CLI]` readiness & tail tip) |
+| `host` | [`substrate/host.go`](substrate/host.go) | Passive read-only `/proc` + `/sys` calibration diff (`MemAvailable`, `kexec_crash_size`, sysctls, HWP, passive `RTD3` sleep check, `renderD129`, Ollama `q8_0`, thermal zone) without waking suspended GPUs |
+| `reel` | [`substrate/reel.go`](substrate/reel.go) | Validates & updates 4-directional Scene-Reel state (`-1`/`0`/`+1`/`NULL`), micro-ladder `--rungs`, `<= Current_Scene`, cycle/ownership guards, Law of Hindsight `lock-exec` (`compile -> executable`), and 5-Block `.tape` `export-tape` |
+| `signal` | [`substrate/signals.go`](substrate/signals.go) | Records & verifies `[!DING]` alarms, `HYPOTHESIS -> VERIFIED|REFUTED` inferences, multi-link `AHA` breakthroughs, Pass-2 beat checks, and bounded public transcript cue scans |
+| `hook` | [`substrate/hooks.go`](substrate/hooks.go) | Fail-open `SessionStart`, `PreInvocation` (SHA-256 delta dedupe), `PostToolUse` (noise-filtered logging), and `Stop` (`0: AWAIT` allow) handler invoked via [`runners/hook.sh`](runners/hook.sh) |
 | `tail` | [`substrate/tail.go`](substrate/tail.go) | Streaming read-only `Transfer_Session` tail peek across `[IDE]` (`~/.gemini/antigravity/brain`) + `[CLI]` (`~/.gemini/antigravity-cli/brain`) & `--stats` telemetry (`1<=pairs<=6`, `50<=max-chars<=1500`; prefers `transcript_full.jsonl` & prints `SURFACE`/`SOURCE_LOG`/`truncated_replies`) |
 | `bench` | [`substrate/bench.go`](substrate/bench.go) | Spatial triage across `.agents/scratchpads/` bays (`active/`, `report_outs/`, `studies/`, `bench-templates/`) |
 | `skills` | [`substrate/skills.go`](substrate/skills.go) | Validates Line-1 YAML frontmatter and groups skills into *Cross-Cutting* vs. *Opt-In Domain* |
 | `games` | [`substrate/games.go`](substrate/games.go) | Data-driven registry reader (`--list`, `--card`, `--proof-sheet`, `--scale` with `bedrock/scripture` fan-out separation, `--check` `1:1` parity & zero-Python gate) |
-| `audit` | [`substrate/audit.go`](substrate/audit.go) | Verifies JSON 5-Block parity, Rev-5 Markdown/AsciiDoc rules, `<= 80`-col walls, ASCII fences, `games_parity`, and links |
+| `audit` | [`substrate/audit.go`](substrate/audit.go) | Verifies JSON 5-Block parity, `hooks.json` handlers, Rev-5 Markdown/AsciiDoc rules, `<= 80`-col walls, ASCII fences, `games_parity`, hardware calibration safety floors, and links |
 | `pack` | [`substrate/pack.go`](substrate/pack.go) | Exports curated BIOS + Games + Track docs into chunked SHA-256 Markdown packets + `KNOWLEDGE_PACK_MANIFEST.json` outside `.agents/` |
-| `preflight` | [`substrate/cli.go`](substrate/cli.go) | Executes all 10 built-in Block 4 module self-audits in-memory / isolated temp sandboxes |
+| `preflight` | [`substrate/cli.go`](substrate/cli.go) | Executes all 14 built-in Block 4 module self-audits in-memory / isolated temp sandboxes |
 | `version` | [`substrate/types.go`](substrate/types.go) | Prints active `cpi-si-cli` coordinate and zero-dependency stdlib stamp |
 
 ---
@@ -157,7 +166,7 @@ BLOCK 5: CLOSING BLOCK
 ### `PROJECT` — Outward Ecosystem Seams
 
 1. **Matches FaithNet & Cornerstone Stratum Law:** Shares FaithNet's zero-external-dep Go 1.26 discipline and mirrors Cornerstone's 4-section micro verification topology ([`mirroring_engine_tests_macro_micro_architecture.md`](../../reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md)).
-2. **Feeds Portable Cognitive BIOS Grounding:** Supplies deterministic `boot`, `tail`, `bench`, `skills`, `games`, `audit`, `pack`, and `preflight` subcommands consumed across all six Big House `.agents/` mounts.
+2. **Feeds Portable Cognitive BIOS Grounding:** Supplies deterministic `boot`, `host`, `reel`, `signal`, `hook`, `tail`, `bench`, `skills`, `games`, `audit`, `pack`, and `preflight` subcommands consumed across all six Big House `.agents/` mounts.
 
 ### `RECORD` — Linked Substrate Anchors
 
@@ -170,6 +179,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` — Closing Seal
 
 * **Zero External Deps, Zero Binary Residue:** Pure Go stdlib compiled out-of-tree across Linux, macOS, and Windows with strict 1:1 micro test mirroring.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-01`, `CPI_SI_TOOLS_EYE_TEST_ARCHITECTURE_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-03`, `CPI_SI_TOOLS_EYE_TEST_ARCHITECTURE_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

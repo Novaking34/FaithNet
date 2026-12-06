@@ -1,0 +1,424 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// CPI-SI Games Canon -- Game 003: < ACCORDING TO MY RESEARCH >
+= According To My Research: Evidence-Backed Expansion, Distillation and Claim Verification
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-12-05
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// @created 2026-12-05 | @updated 2026-12-05
+// Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
+//   M.1..M.3 Identity & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Grounding | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: .agents/games/
+:doc-file: .agents/games/according_to_my_research.adoc
+:doc-id: cog.agent.games.according_to_my_research
+:doc-group: agents.games.canon
+:doc-layer: Portable Agent Substrate - Living CPI-SI Game Canon
+:doc-archetype: documentation | game-canon | multi_rule_variant_board
+:doc-version: 0.1.3-dev
+:doc-coordinate: 16% of Cycle 0 toward 1.0.0
+:doc-interface-rev: Rev 5
+:doc-status: active_playable
+:doc-created: 2026-12-05
+:doc-updated: 2026-12-05
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: cpi-si-living-games
+:doc-chapter: game-003-according_to_my_research
+:doc-role: Define Game 003 Board, Pieces, 5 Universal Rules and 6 Research Game Variants
+:doc-audience: Everyday Learners (layman truth-checking) + Systems Engineers & CPI-SI (formal)
+:doc-maturity: Active Playable Game (Multi-Rule Variant Board; Partner Live + Solo Mental)
+:doc-seams: in: ../language/reference/TERMINOLOGY.md + registry.toml | \
+  out: according_to_my_research.md
+:doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Zechariah 4:10
+:scripture-kjv-text: For who hath despised the day of small things? for they shall rejoice, and \
+  shall see the plummet in the hand of Zerubbabel with those seven; they are the eyes of the \
+  LORD, which run to and fro through the whole earth.
+:scripture-web: Acts 17:11
+:scripture-web-text: Now these were more noble than those in Thessalonica, in that they received \
+  the word with all readiness of the mind, examining the Scriptures daily to see whether these \
+  things were so.
+:scripture-principle: Never despise small beginnings, and examine every claim against primary \
+  evidence to see whether these things are so.
+:seal-head: OMNI-SEAL-V2:O:58395e50447fcb3bd8cbe57d
+:seal-body: a0707345f6d577e63e055743d69d3d5f52682ede75fafdde
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Turns everyday "according to my research" talk into honest reading, source \
+  checks, and patient building from small beginnings.
+:purpose-expert: Formalizes Expansion and Fidelity axes, explicit-floorboard distillation, \
+  tag::[] bedframing, and true/false claim verification.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS & CONTRACT ]----------------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:reproducible:
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph | O.2 Lead, Abstract & TOC | O.3 Reader Posture | O.4 Board & Linguistic Hook
+// O.5 Shared Vocabulary | O.6 Fixed Bounds & Checklist
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+// [PAGE 01: COVER HEADER, PREAMBLE, ABSTRACT & TABLE OF CONTENTS]
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT & TOC ]----------------------------------- tag::preamble-lead-abstract[]
+[.lead]
+Every time someone opens a sentence with *"According to my research..."*, they just put a claim
+on the table and staked their credibility on receipts. Game `003` turns that familiar phrase into a
+rigorous, playful board where legacy seeds grow into dissertation-grade understanding without ever
+hiding weak evidence.
+
+[abstract]
+--
+*Game 003 (`{doc-version}`, `{doc-status}`, `multi_rule_variant_board`):* Defines **The Board**
+(*The Expansion & Fidelity Loom* pairing Horizontal Fidelity to primary sources with Vertical
+Expansion into living bedframed pages), **3 Pieces** (`[ Seed / Legacy Stone ]`, `< Primary
+Evidence >`, `{ Living Expansion }`), **5 Domain-Free Universal Rules**, and **6 Separated
+Variants** (`{ banter_spar }`, `{ claim_verification }`, `{ doc_pull_reconstruction }`,
+`{ code_to_bedframe_expansion }`, `{ cross_world_grounding }`, `{ verbose_to_distilled_polish }`).
+
+*Agent Frontend Pair:* Authoritative `.adoc` backend canon paired `1:1` via `asciidoctor -b
+docbook5 | pandoc -f docbook -t gfm` into link:according_to_my_research.md[the agent .md mirror].
+--
+
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: READER POSTURE & PAGE SPREAD ]----------------------- tag::preamble-book-conditionals[]
+ifdef::backend-pdf[]
+_Print Edition:_ CPI-SI Living Games Canon -- Game `003` (`{doc-id}`, `{doc-interface-rev}`).
+endif::[]
+ifndef::backend-pdf[]
+_Agent / Web Frontend:_ Generated from `{doc-file}` (`{doc-interface-rev}`).
+endif::[]
+
+'''
+
+<<<
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: THE BOARD & LINGUISTIC HOOK ]-------------------------- tag::axioms-scope-admonitions[]
+// [PAGE 02: THE BOARD, LINGUISTIC HOOK, VOCABULARY & AXIOM BOUNDS]
+[#research-axioms]
+== The Board: The Expansion and Fidelity Loom (`Zechariah 4:10` / `Acts 17:11`)
+
+*For Everyday Players & Builders (Layman Seat):* Imagine weaving cloth on a two-way loom. Going
+sideways checks your facts against the real world so not a single stitch hangs in thin air. Going
+upward weaves rough notes, old drafts, or spoken ideas into clear teaching that anyone willing to
+learn can actually use -- keeping real depth intact instead of throwing away "old junk" or dumbing
+things down.
+
+*For Systems Programmers & Architects:* `According To My Research` instantiates as a
+**`multi_rule_variant_board`** (`< GAME > := ( < Board > & < Universal_Rules > ) pass:c[-->] [ Game
+] : { variant } @ { domain }`) completing the active 3-game circuit beside
+xref:and_as_to.adoc[Game 001: (And as to)] and xref:great_and_small.adoc[Game 002: Great and Small].
+Its Board crosses two perpendicular axes:
+
+* **Horizontal Fidelity Axis (`Acts 17:11`):** Binds every factual, historical, visual, or technical
+  assertion directly to checkable primary ground -- rendered PDFs/PNGs, source code, build output,
+  primary academic papers, and verbatim Track 3 Scripture (`"to see whether these things were so"`).
+* **Vertical Expansion Axis (`Zechariah 4:10`):** Reconstructs rough legacy artifacts (`archive/`
+  or spoken dictation) upward into PhD-grade, layman-accessible, `tag::[]`-anchored pages without
+  inflating fluff or despising humble beginnings (`"the day of small things"`).
+
+[source,text]
+----
+( [ Seed / Legacy_Stone ] & < Primary_Evidence > ) --> { Living_Expansion }
+  :: ( "According to my research..." =? [ True | Partial | False ] )
+----
+
+[NOTE]
+====
+*The Linguistic Hook (`Title == Move Opener`):* Unlike `(And as to)` (balanced clause bridge) or
+`Great and Small` (scale polarity), *"According To My Research"* is simultaneously the **name of
+the game** and the **opening clause of a verifiable turn**. Saying the title out loud initiates a
+play whose validity hinges on evidence rather than rank or tone.
+====
+// ----------------------------------------------------------------- end::axioms-scope-admonitions[]
+// ---[ O.5: SHARED VOCABULARY & TOKEN GLOSSARY ]-------------------------- tag::axioms-vocabulary[]
+
+[#research-vocabulary]
+=== Shared Vocabulary (`TERMINOLOGY.md` Anchors)
+
+[horizontal,labelwidth=26,itemwidth=74]
+`[ Seed / Legacy Stone ]`:: A rough note, archived doc, spoken hunch, or early codebase clue held
+as real raw material for future reconstruction rather than disposable trash.
+`< Primary Evidence >`:: Checkable ground truth -- disk source, test output, rendered PDF pixels,
+primary scholarly papers, or verbatim Scripture -- tested independently before acceptance.
+`{ Living Expansion }`:: Structured dual-audience prose woven cleanly onto `< Primary Evidence >`
+with permanent `tag::[]` anchors and full navigation tools.
+`Distillation != Compression`:: Distillation extracts enduring structural essence so future rooms
+grow cleaner; compression merely crushes word count and breaks load-bearing reasoning.
+`Explicit Under Floorboards`:: Explicit `5-Block` rails, contracts, and citations hidden in source
+comments while visible surface prose reads cleanly without mechanical leaks.
+`Bedframing`:: Narrative pages anchored with `tag::[]` spans so downstream code, data, and config
+modules cite deep rationale directly instead of duplicating fragile prose.
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: FIXED BOUNDS & GAME READINESS CHECKLIST ]--------------- tag::axioms-bounds-checklist[]
+
+[#research-bounds]
+=== Fixed Play Bounds and Separation Integrity
+
+* [*] *Active Opening Move:* Never demand a pre-drawn board before investigating; research is how a
+  player steps onto the loom in the first place.
+* [*] *Two-Chair Integrity:* Preserve doctoral rigor (`[abstract]`, `toc::[]`, `cf.`, footnotes,
+  falsification criteria, `[bibliography]`) AND teach everyday readers how to wield those tools.
+* [*] *Privacy & Archive Boundary:* External Project drives and private notes may corroborate truth
+  quietly during research, but private local paths never leak into published repo docs.
+
+// WHY: Dual-audience orientation for everyday layman players and systems architects alike.
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ------------------------------------------------------------------ end::axioms-bounds-checklist[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// T.1 Pieces & 5 Universal Rules | T.2 6 Separated Game Variants | T.3 3-Game Circuit & Harvest
+// T.4 Body Handoff & Contract
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: PIECES & 5 UNIVERSAL RULES ]------------------------------- tag::game-universal-rules[]
+<<<
+// [PAGE 03: THE PIECES, FIVE UNIVERSAL RULES & SIX SEPARATED VARIANTS]
+[#universal-rules]
+== The Pieces and Five Universal Rules (Domain-Free)
+
+Whether auditing a rendered PDF page, mining a legacy archive, grounding a hardware theorem, or
+testing a bold claim in live conversation, *For Everyday Players*, these rules work like an honest
+fact-checking workbench; *For Systems Architects*, every token maps strictly onto
+`[ Seed / Legacy Stone ]`, `< Primary Evidence >`, or `{ Living Expansion }` under five laws:
+
+1. **Rule 1 -- Active Discovery First (`Never Lay Out the Board Cold`):** Do not wait for someone
+   to hand you the geometry pre-chewed; enter the board by investigating live terrain first.
+2. **Rule 2 -- No Claim Without Receipts (`Acts 17:11`):** Opening with *"According to my
+   research..."* stakes the claim on reproducible verification (`true`, `partial`, or `false`).
+3. **Rule 3 -- Honor Small Beginnings (`Zechariah 4:10`):** Early drafts, spoken dictations, and
+   rough notes stay preserved as future reconstruction inputs rather than wasted clutter.
+4. **Rule 4 -- Distillation Over Compression (`Explicit Floorboards, Implicit Surface`):** Keep
+   machine contracts in comment rails while surface prose remains natural, deep, and free of bloat.
+5. **Rule 5 -- Honest Pacing and Backbone (`Colossians 3:23`):** Declare sustainable throughput
+   (`1 long / 2 short` dissertation pages per pass) before quality erodes into machine nausea.
+// --------------------------------------------------------------------- end::game-universal-rules[]
+// ---[ T.2: SIX GAME VARIANTS ]----------------------------------------------- tag::game-variants[]
+
+[#game-variants]
+== Six Game Variants Built Above the Universal Core
+
+Domain-specific play modes live exclusively inside `{ variant }` without mutating Rules `1..5`
+via `< ACCORDING TO MY RESEARCH > pass:c[-->] [ Research ] : { variant } @ { domain }`:
+
+[cols="24,38,38",options="header"]
+|===
+| Variant (`{ type }`) | How Play Unfolds Above Rules 1..5 | Live Repo / Workshop Use Case
+
+| `{ banter_spar }`
+| Playful *"According to my research..."* back-and-forth testing wit, recall, and fast primary
+  source confirmation without stiffness.
+| Opening banter framing `Doc Pull` rhythm while spotting *"According to my research..."* as a
+  live sentence opener.
+
+| `{ claim_verification }`
+| One partner asserts claims under *"according to MY research"* (true, partial, or false); the
+  other verifies directly against ground truth before agreeing or refuting.
+| Checking whether Page `001`'s rendered PDF really split Section `1.2` and whether Section `2`
+  expansion balances `"Patching clever..."`.
+
+| `{ doc_pull_reconstruction }`
+| Pulling archived monoliths into Volumes/Books/Chapters/Pages while marking each source either
+  exhausted (`done and done`) or still active downstream.
+| Tracking `archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc` across Chapter `1` into
+  Chapters `2..3` and Volumes `IV..V`.
+
+| `{ code_to_bedframe_expansion }`
+| Shaping deep readable pages with `tag::[]` spans so future C, Rust, Go, and `.toml` modules link
+  cleanly back to design rationale.
+| Exporting `tag::vision-sovereignty[]` and `tag::dual-audience-contract[]` from Page `001` as
+  shared bedframe beams.
+
+| `{ cross_world_grounding }`
+| Bringing external scholarly literature, read-only archives, and Drive notes alongside native work
+  as corroboration without leaking private mounts.
+| Engaging Kleppmann (`2019`), Brooks (`1975`), and Knuth (`1984`) cleanly inside published
+  `omnicode/docs/` prose.
+
+| `{ verbose_to_distilled_polish }`
+| Converting `.adoc` into print PDFs, rendering PNG spreads, fixing visual splits, and preserving
+  scholarly navigation tools for laymen.
+| Catching `adocweave` flags, `+<= 100+` arrows, `"Block 2"` prose leaks, and orphaned bullets on
+  rendered PDF pages.
+|===
+// ---------------------------------------------------------------------------- end::game-variants[]
+// ---[ T.3: THREE-GAME CIRCUIT & SESSION HARVEST ]------------------------ tag::game-harvest-laws[]
+<<<
+// [PAGE 04: THE THREE-GAME CIRCUIT & V1/B1/C1 LAUNCH HARVEST]
+[#three-game-circuit]
+== Connecting the Three-Game Circuit (`001 -> 002 -> 003`)
+
+Playing `According To My Research` alongside `(And as to)` and `Great and Small` completes one
+continuous cognitive workbench:
+
+1. **Game `001` -- `(And as to)` (`Relational Polarity`):** Balances two pairs side by side
+   (`( A =: B ) <=> ( C =: D )`) so categories never conflate.
+2. **Game `002` -- `Great and Small` (`Scale & Seat Integrity`):** Separates Bulk `[Big/Little]`
+   from Gravity `<Great/Small>`, decomposes `< Whole >` vs. `[ Piece ]`, and checks who sits in the
+   reader chair.
+3. **Game `003` -- `According To My Research` (`Evidence & Living Expansion`):** Governs how true
+   `< Whole >`s and humble `[ Seeds ]` expand into verified, readable, navigable living books --
+   holding PhD scholarly instruments intact while handing everyday learners the keys to use them.
+
+// Dual-audience WHY: Plain steps serve everyday readers while Formal axioms anchor systems tools.
+// :body-contract: archetype=documentation.theorem|ceiling_cols=100|open_sides=true|no_leak=true
+// ------------------------------------------------------------------------ end::game-harvest-laws[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// P.1 Adversarial & True/False Claim Checks | P.2 Reproducible CLI & Verification Matrix
+// P.6 Proofs Handoff & Contract
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: ADVERSARIAL & CLAIM VERIFICATION CHECKS ]--------------------- tag::proofs-move-audit[]
+[#research-audit]
+== Adversarial Proof Checks (Validity vs. Soundness)
+
+*For Everyday Readers*, checking this game means testing whether calling *"according to my
+research"* actually keeps people honest instead of turning into a bluff; *For Systems Architects*,
+Game `003` enforces four falsifiable gates:
+
+1. **No Unchecked Authority Acceptance (`{ claim_verification }`):** Even when Seanje frames an
+   editorial observation as *"according to MY research"*, Silas must open the rendered PNGs or
+   files directly (`read_file` / `omnicheck`) and prove it **True**, **Partial**, or **False**.
+2. **Boundary Integrity (`Project/` and Drive Quarantine):** Supporting archives never convert into
+   dead local links inside `omnicode/docs/`; every published citation resolves offline in-repo or
+   through named primary literature (`DOI`/page citation).
+3. **Distillation Over Pruning (`Literacy Preservation`):** Stripping `[abstract]`, `toc::[]`,
+   `cf.`, footnotes, or `[bibliography]` to "simplify" a page counts as `-1:ROLLBACK` (removing
+   literacy tools rather than teaching how to use them).
+4. **Native Verification Priority (Zero Python):** All canon syntax, TOML registry entries, and
+   Scripture seals pass native `omnicheck` and `cpi-si` Go tooling before syncing outward.
+// ------------------------------------------------------------------------ end::proofs-move-audit[]
+// ---[ P.2: REPRODUCIBLE CLI & T4 PROOF MATRIX ]------------------- tag::proofs-t4-verdict-matrix[]
+
+[#research-bench]
+=== Reproducible CLI, Game Card and Proof-Sheet Matrix
+
+[source,bash]
+----
+TMPD="$(mktemp -d)" && trap 'rm -rf "$TMPD"' EXIT
+asciidoctor --failure-level=WARN -b docbook5 -o "$TMPD/research.xml" according_to_my_research.adoc
+pandoc -f docbook -t gfm --wrap=none -o "$TMPD/research.md" "$TMPD/research.xml"
+omnicheck doc -v according_to_my_research.adoc
+omnicheck seal --verify according_to_my_research.adoc
+.agents/tools/cpi-si/runners/run.sh games --card according_to_my_research
+----
+
+[cols="1,2,3",options="header"]
+|===
+| Verdict | `T4` State | Claim & Expansion Determination
+
+| *Sound*
+| `+1:PROCEED`
+| Primary receipts inspected live, true/false claims tested cleanly, and dual-audience prose holds.
+
+| *Catch*
+| `0:AWAIT`
+| Draft analysis holds logically while a sibling visual PDF pass or external audit waits turn.
+
+| *Snapped*
+| `-1:ROLLBACK`
+| Parroted an unverified claim blindly, leaked private mount paths, inflated fluff, or hit nausea.
+
+| *Halted*
+| `NULL:HALT`
+| Fabricated tool citations, forged an `ALGO-02` seal, or violated archive read-only custody.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------------- tag::proofs-contract[]
+// WHY: Proves Rules 1..5 and 6 Variants keep research verifiable across code, PDFs, and laymen.
+// :audit-contract: archetype=proofs|lenses=4|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Standing Statement | C.2 Connected Anchors & T4 Switch | C.4 Reconciliation & 3rd Key Seal
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: STANDING STATEMENT ]---------------------------------- tag::statement-premise-verdict[]
+<<<
+// [PAGE 05: CLOSING STATEMENT, CONNECTED CANON & TRIADIC THIRD KEY]
+[#research-closing]
+== Closing Statement: Research That Earns Its Sentence Opener
+
+1. **`< ACCORDING TO MY RESEARCH >` enters canon `ACTIVE_PLAYABLE` at `pass:c[+1:PROCEED]`** as
+   Game `003` (`multi_rule_variant_board`): uniting honest evidence trails with reconstructive
+   writing across every `Doc Pull` chapter and live engineering claim.
+2. **Claim verification stays mutual (`{ claim_verification }`):** *"According to MY research"* is
+   never a rubber stamp; every claim faces primary-source inspection whether true or false.
+3. **Rigorous PhD tools stay accessible to everyone:** preserving abstracts, TOCs, citations, and
+   falsification gates alongside plain instruction lifts everyday literacy instead of rationing it.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONNECTED ANCHORS & T4 SWITCH ]---------------------- tag::statement-switch-consumers[]
+
+=== Connected `.agents/` Canon, `T4` Switch & Dual-Audience Seam
+
+*For Everyday Readers*, Game `003` makes research less intimidating by treating small scraps as real
+starting stones and teaching you how serious papers prove their claims; *For Systems Architects*,
+it anchors `Doc Pull`, visual PDF checks, and `{ claim_verification }` cleanly in
+link:../skills/omnicode-doc-publishing/SKILL.md[omnicode-doc-publishing].
+
+*Active Quad-State `T4` Switch (`PLAY / PROJECT`):*
+
+* **`+1:PROCEED`:** Receipts verified directly, dual-audience tools intact, pace holds cleanly under
+  `Colossians 3:23`, and all native `omnicheck` + `cpi-si` checks pass.
+* **`0:AWAIT`:** Holds edit waves patiently while visual PNG inspection or claim verification audits
+  complete before touching canon files.
+* **`-1:ROLLBACK`:** Unverified claim acceptance, stripped scholarly apparatus, private mount leak,
+  or pace rushed past sustainable craft quality.
+* **`NULL:HALT`:** Fabricated sources, altered read-only archives, or broken cryptographic seals.
+
+*Connected Substrate Anchors (`RECORD`):*
+
+* *Game Canon & Registry:* link:according_to_my_research.md[according_to_my_research.md] |
+  xref:great_and_small.adoc[great_and_small.adoc] | xref:and_as_to.adoc[and_as_to.adoc] |
+  link:registry.toml[registry.toml]
+* *Identity & Language Trio:*
+  link:../identity/profiles/silas_oren/profile.md[Silas Oren Profile] |
+  link:../language/reference/SYNTAX.md[SYNTAX.md] |
+  link:../language/reference/TERMINOLOGY.md[TERMINOLOGY.md] |
+  link:../README.md[.agents/README.md]
+* *Living Compasses:*
+  link:../skills/cpi-si-games/SKILL.md[cpi-si-games] |
+  link:../skills/omnicode-doc-publishing/SKILL.md[omnicode-doc-publishing] |
+  link:../skills/cpi-si-deliberation-and-reporting/SKILL.md[cpi-si-deliberation-and-reporting]
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+
+[quote, "Psalms 67:2 (WEB) -- Derived Block 5 Third Key [C61.76[-++00]]"]
+____
+That your way may be known on earth, and your salvation among all nations,
+____
+
+// Reconciles Block 5 directly with Block 1 (`Zechariah 4:10`, `Acts 17:11`, `OMNI-SEAL-V2`).
+// WHY: Agent frontend .md, layman learners & systems architects read straight from this canon.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: Psalms 67:2 (open:WEB) [C61.76[-++00]]
+// :scripture-third-key-text: "That your way may be known on earth, and your salvation among all
+//   nations,"
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-01
+// @updated       2026-12-03
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -18,11 +18,13 @@
 // @maturity      Rev 5 Operational Baseline | Wave A Tools Alignment
 // @chassis       zero-external-deps | Bounded JSON unmarshal (< 2 KB output)
 // @scale         O(1) fixed JSON reads + O(N_skills + N_scratchpads) counts
-// @seams         in: substrate/types, substrate/paths, substrate/tail,
+// @seams         in: substrate/types, substrate/paths, substrate/host,
+//                substrate/reel, substrate/signals, substrate/tail,
 //                substrate/bench, substrate/skills
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 //                2. Never prints full multi-MB transcripts or bulk Markdown.
 //                3. Enforces < 2 KB output envelope cleanly.
+//                4. Separates static <> floors from passive live_world probes.
 //
 // PURPOSE & ARCHITECTURAL ROLE:
 //   Composes a compact cold-boot orientation card directly from verified
@@ -86,16 +88,23 @@ const (
 // BootOptions configures the compact BIOS boot summary probe.
 //
 // ### For Architects, Operators & Non-Programmers:
-// Selects brain transcript directory, optional excluded active session ID, and
-// whether to skip scanning prior transcripts.
+// Selects brain transcript directory, optional excluded session ID, passive
+// host probe controls, optional runtime skill mirror check, and active reel /
+// signal bench pointers cleanly under the 2 KB boot ceiling.
 //
 // ### For Systems Programmers & Engine Architects:
-// Passed directly into `RunBoot` after `ResolveAgentsDir`.
+// Passed directly into `RunBoot` after `ResolveAgentsWithMeta`.
 type BootOptions struct {
-	BrainDir      string
-	CLIBrainDir   string
-	ExcludeID     string
-	SkipTailProbe bool
+	BrainDir          string
+	CLIBrainDir       string
+	ExcludeID         string
+	SkipTailProbe     bool
+	SkipLiveHostProbe bool
+	HostRootFS        string
+	RuntimeSkillsDir  string
+	ResolutionMeta    *AgentsResolution
+	ReelFile          string
+	SignalsFile       string
 }
 
 type hostCalDoc struct {
@@ -116,6 +125,9 @@ type hostCalDoc struct {
 			DesktopSession string `json:"desktop_session"`
 		} `json:"active_host_summary"`
 	} `json:"block_2_opening"`
+	Block3 struct {
+		Platforms map[string]json.RawMessage `json:"platforms"`
+	} `json:"block_3_body"`
 }
 
 type operatorDBDoc struct {
@@ -211,6 +223,20 @@ func RunBoot(agentsDir string, opts BootOptions, w io.Writer) error {
 	); err != nil {
 		return err
 	}
+	if !opts.SkipLiveHostProbe && (len(host.Block3.Platforms) > 0 || strings.TrimSpace(opts.HostRootFS) != "") {
+		if live, lErr := ProbeLiveHost(agentsDir, HostOptions{RootFS: opts.HostRootFS}); lErr == nil && live.Available {
+			if line := FormatLiveBodyLine(live); line != "" {
+				if _, err := fmt.Fprintf(w, "LIVE_BODY:   %s\n", line); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if mountLine := formatMountLine(agentsDir, opts); mountLine != "" {
+		if _, err := fmt.Fprintf(w, "MOUNT:       %s\n", mountLine); err != nil {
+			return err
+		}
+	}
 
 	if _, err := fmt.Fprintf(
 		w,
@@ -240,6 +266,42 @@ func RunBoot(agentsDir string, opts BootOptions, w io.Writer) error {
 		return err
 	}
 
+	reelPath := strings.TrimSpace(opts.ReelFile)
+	if reelPath == "" {
+		reelPath = filepath.Join(agentsDir, filepath.FromSlash(DefaultReelRelPath))
+	}
+	if FileExists(reelPath) {
+		if rDoc, rErr := LoadReel(reelPath); rErr == nil {
+			if line := FormatReelLine(rDoc); line != "" {
+				if _, err := fmt.Fprintf(w, "REEL:        %s\n", line); err != nil {
+					return err
+				}
+			}
+		} else {
+			if _, err := fmt.Fprintf(w, "REEL:        INVALID (%v)\n", rErr); err != nil {
+				return err
+			}
+		}
+	}
+
+	sigPath := strings.TrimSpace(opts.SignalsFile)
+	if sigPath == "" {
+		sigPath = filepath.Join(agentsDir, filepath.FromSlash(DefaultSignalsRelPath))
+	}
+	if FileExists(sigPath) {
+		if sDoc, sErr := LoadSignalLedger(sigPath); sErr == nil {
+			if line := FormatSignalsLine(sDoc); line != "" {
+				if _, err := fmt.Fprintf(w, "SIGNALS:     %s\n", line); err != nil {
+					return err
+				}
+			}
+		} else {
+			if _, err := fmt.Fprintf(w, "SIGNALS:     INVALID (%v)\n", sErr); err != nil {
+				return err
+			}
+		}
+	}
+
 	if !opts.SkipTailProbe {
 		if strings.TrimSpace(opts.BrainDir) == "" && strings.TrimSpace(opts.CLIBrainDir) == "" {
 			ideOK := DirExists(ExpandHome(DefaultBrainDir))
@@ -261,6 +323,9 @@ func RunBoot(agentsDir string, opts BootOptions, w io.Writer) error {
 			if now.Sub(latest.ModTime) >= 4*time.Hour {
 				cues = append(cues, fmt.Sprintf("temporal_gap(%s)", FormatAge(latest.ModTime, now)))
 			}
+			if now.Sub(latest.ModTime) >= 8*time.Hour {
+				cues = append(cues, "operator_shift_gap(>=8h: punchcard_reentry)")
+			}
 			if latest.Surface == "CLI" {
 				cues = append(cues, "cross_surface_cli_newer=true")
 			}
@@ -268,25 +333,29 @@ func RunBoot(agentsDir string, opts BootOptions, w io.Writer) error {
 			if len(cues) > 0 {
 				cueSummary = strings.Join(cues, ", ")
 			}
+			tailCmd := "cpi-si tail"
+			if ex := strings.TrimSpace(opts.ExcludeID); ex != "" {
+				tailCmd = fmt.Sprintf("cpi-si tail --exclude %s", ex)
+			}
 			if latest.Surface != "" {
 				_, err = fmt.Fprintf(
 					w,
-					"PRIOR_XFER:  [%s] %s (%s, %d bytes) -> run 'cpi-si tail --exclude %s'\nCOLD_CUES:   %s\n",
+					"PRIOR_XFER:  [%s] %s (%s, %d bytes) -> run '%s'\nCOLD_CUES:   %s\n",
 					latest.Surface,
 					latest.SessionID,
 					FormatAge(latest.ModTime, now),
 					latest.SizeBytes,
-					opts.ExcludeID,
+					tailCmd,
 					cueSummary,
 				)
 			} else {
 				_, err = fmt.Fprintf(
 					w,
-					"PRIOR_XFER:  %s (%s, %d bytes) -> run 'cpi-si tail --exclude %s'\nCOLD_CUES:   %s\n",
+					"PRIOR_XFER:  %s (%s, %d bytes) -> run '%s'\nCOLD_CUES:   %s\n",
 					latest.SessionID,
 					FormatAge(latest.ModTime, now),
 					latest.SizeBytes,
-					opts.ExcludeID,
+					tailCmd,
 					cueSummary,
 				)
 			}
@@ -300,6 +369,30 @@ func RunBoot(agentsDir string, opts BootOptions, w io.Writer) error {
 		}
 	}
 	return nil
+}
+
+func formatMountLine(agentsDir string, opts BootOptions) string {
+	var parts []string
+	if opts.ResolutionMeta != nil {
+		switch opts.ResolutionMeta.Mode {
+		case "staged":
+			if opts.ResolutionMeta.ParkedRoot {
+				parts = append(parts, "staged(parked=![.agents])")
+			} else {
+				parts = append(parts, "staged")
+			}
+		case "parent":
+			parts = append(parts, "parent_walk")
+		}
+	}
+	if strings.TrimSpace(opts.RuntimeSkillsDir) != "" {
+		drift := CheckRuntimeSkillsDrift(agentsDir, opts.RuntimeSkillsDir)
+		driftCount := len(drift.DriftedSkills) + len(drift.MissingSkills)
+		if drift.RuntimeExists && driftCount > 0 {
+			parts = append(parts, fmt.Sprintf("runtime_skills_drift=%d (sync held)", driftCount))
+		}
+	}
+	return strings.Join(parts, " | ")
 }
 
 func readJSONFile(path string, dst any) error {
@@ -351,13 +444,23 @@ func PreflightBoot() CheckResult {
 		_ = os.MkdirAll(filepath.Dir(p), 0o755)
 		_ = os.WriteFile(p, []byte(body), 0o644)
 	}
-	mustWrite("host/hardware_calibration.json", `{"block_2_opening":{"active_platform":"linux","non_headless_guards":{"desktop_ram_reserve_mb":3072,"vram_display_floor_mb":350,"usable_compute_vram_mb":1387},"active_host_summary":{"hostname":"sandbox","os":"Ubuntu 26.04.1 LTS","ram_mb":15160}}}`)
+	mustWrite("host/hardware_calibration.json", `{"block_2_opening":{"active_platform":"linux","non_headless_guards":{"desktop_ram_reserve_mb":3072,"vram_display_floor_mb":350,"usable_compute_vram_mb":1387},"active_host_summary":{"hostname":"sandbox","os":"Ubuntu 26.04.1 LTS","ram_mb":15160}},"block_3_body":{"platforms":{"linux":{"hardware":{"memory_and_swap":{"crashkernel_reserved_mb_current_boot":512},"gpus":{"display_igpu":{"render_node":"/dev/dri/renderD129"}},"system_guards":{"ollama_kv_cache_type":"q8_0","kdump_crashkernel_state":"disabled_armed"}}}}}}`)
 	mustWrite("identity/profiles/operator/operator_database.json", `{"block_2_opening":{"active_operator_id":"seanje_lenox_wise","registered_operator_count":1}}`)
 	mustWrite("identity/profiles/silas_oren/profile.json", `{"block_2_opening":{"identity":{"name":"Silas Oren","name_status":"sealed","family_role":"Joiner","version":"0.1.3-dev"}}}`)
 
+	sysRoot := filepath.Join(tmp, "sysroot")
+	writeSys := func(absSlash, body string) {
+		p := rootJoin(sysRoot, absSlash)
+		_ = os.MkdirAll(filepath.Dir(p), 0o755)
+		_ = os.WriteFile(p, []byte(body), 0o644)
+	}
+	writeSys("/proc/meminfo", "MemTotal:       15524076 kB\nMemAvailable:   10443776 kB\n")
+	writeSys("/sys/kernel/kexec_crash_size", "536870912\n")
+	writeSys("/dev/dri/renderD129", "")
+
 	// Micro Check 1 & 3 (Always Pass & MaxBootCardBytes Limit).
 	var out strings.Builder
-	if err := RunBoot(tmp, BootOptions{BrainDir: filepath.Join(tmp, "nobrain")}, &out); err != nil {
+	if err := RunBoot(tmp, BootOptions{BrainDir: filepath.Join(tmp, "nobrain"), HostRootFS: sysRoot}, &out); err != nil {
 		return CheckFail(SeverityCritical, ModuleIDBoot, check, fmt.Sprintf("Sec 1 nominal RunBoot failed: %v", err))
 	}
 	txt := out.String()
@@ -365,9 +468,10 @@ func PreflightBoot() CheckResult {
 		return CheckFail(SeverityCritical, ModuleIDBoot, check, fmt.Sprintf("Sec 3 boot card exceeded %dB (%dB)", MaxBootCardBytes, len(txt)))
 	}
 
-	// Micro Check 4 (Emergence): Empty brain yields crisp STARTED posture notice.
-	if !strings.Contains(txt, "Silas Oren") || !strings.Contains(txt, "STARTED posture") {
-		return CheckFail(SeverityCritical, ModuleIDBoot, check, "Sec 4 missing identity or STARTED posture notice")
+	// Micro Check 4 (Emergence): Empty brain yields crisp STARTED posture notice
+	// and live fake sysroot yields compact LIVE_BODY pulse.
+	if !strings.Contains(txt, "Silas Oren") || !strings.Contains(txt, "STARTED posture") || !strings.Contains(txt, "LIVE_BODY:") {
+		return CheckFail(SeverityCritical, ModuleIDBoot, check, "Sec 4 missing identity, LIVE_BODY, or STARTED posture notice")
 	}
 
 	return CheckPass(ModuleIDBoot, check, "Compact < 2 KB BIOS boot card passed all 4 micro gates.")

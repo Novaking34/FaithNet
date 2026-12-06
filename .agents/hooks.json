@@ -1,0 +1,38 @@
+{
+  "cpi-si-substrate-persistence": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "./tools/cpi-si/runners/hook.sh --event session-start",
+        "timeout": 5
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "./tools/cpi-si/runners/hook.sh --event pre-invocation",
+        "timeout": 5
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./tools/cpi-si/runners/hook.sh --event post-tool",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./tools/cpi-si/runners/hook.sh --event stop",
+        "timeout": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "block_1_metadata": {
+    "created": "2026-12-03",
+    "file": ".agents/scratchpads/active/active_signals.json",
+    "id": "cog.agent.scratchpad.active_signals",
+    "interface_rev": "Rev 5",
+    "project": "OmniCode Framework",
+    "updated": "2026-12-04",
+    "version": "0.1.3-dev"
+  },
+  "block_2_opening": {
+    "timestamp": "2026-12-04",
+    "schema": "cpi-si-signal-ledger-v1"
+  },
+  "block_3_body": {
+    "signals": [
+      {
+        "id": "ding-001",
+        "kind": "DING",
+        "scene": "A",
+        "timestamp": "2026-12-03T20:51:33-06:00",
+        "status": "RESOLVED",
+        "expected": "resolve OmniCode staged .agents/",
+        "observed": "walked past parked ![.agents] to stale ~/.agents",
+        "resolution": "ResolveAgentsWithMeta checks omnicode/.agents \u0026 parked ![.agents] children first"
+      },
+      {
+        "id": "ding-002",
+        "kind": "DING",
+        "scene": "A",
+        "timestamp": "2026-12-03T20:51:33-06:00",
+        "status": "RESOLVED",
+        "expected": "live_world boot telemetry",
+        "observed": "Pass-1 BODY_GUARDS echoed static calibration JSON",
+        "resolution": "Replaced static echo with passive sysfs ProbeLiveHost (LIVE_BODY:) keeping dGPU suspended"
+      },
+      {
+        "id": "inf-001",
+        "kind": "INFERENCE",
+        "scene": "C",
+        "timestamp": "2026-12-03T20:51:33-06:00",
+        "status": "VERIFIED",
+        "premise": "NVIDIA MX570 A GA107M 2GB 64-bit bus",
+        "inferred": "NVENC fused off and VRAM cap is silicon/bus boundary",
+        "evidence": "ffmpeg h264_nvenc rejected + Intel iHD VA-API verified on renderD129"
+      },
+      {
+        "id": "inf-002",
+        "kind": "INFERENCE",
+        "scene": "C",
+        "timestamp": "2026-12-03T20:51:33-06:00",
+        "status": "VERIFIED",
+        "premise": "omnicode-polymath saturated VRAM at 31 MiB free",
+        "inferred": "shedding 4 GPU layers above \u003e=350 MiB floor stops thrashing",
+        "evidence": "q8_0 num_gpu=18 hit 367 MiB free and 22.03-24.62 tok/s vs 12.85"
+      },
+      {
+        "id": "inf-003",
+        "kind": "INFERENCE",
+        "scene": "A",
+        "timestamp": "2026-12-03T20:51:33-06:00",
+        "status": "VERIFIED",
+        "premise": "staged vs ~/.gemini/config/skills/cpi-si-session-bootstrap diff",
+        "inferred": "staged skill edits are not active on Turn-1 runtime mirror yet",
+        "evidence": "CheckRuntimeSkillsDrift flags runtime_skills_drift=1 while mirror sync stays held"
+      },
+      {
+        "id": "aha-001",
+        "kind": "AHA",
+        "scene": "A",
+        "timestamp": "2026-12-03T20:51:33-06:00",
+        "status": "SYNTHESIZED",
+        "links": [
+          "Scene C host tune-up",
+          "Law of Cause and Effect \u0026 Negative Space"
+        ],
+        "invariant": "Operator tracks mutate CPI-SI tools via Cause \u0026 Effect; CPI-SI shapes Negative Space via read-only drift cues without crossing sovereignty"
+      },
+      {
+        "id": "aha-002",
+        "kind": "AHA",
+        "scene": "A",
+        "timestamp": "2026-12-03T20:51:33-06:00",
+        "status": "SYNTHESIZED",
+        "links": [
+          "Turn 1 cold-boot friction",
+          "Compile-mode reel backpatch C-\u003eA"
+        ],
+        "invariant": "In compile mode backpatching downstream Scene C hardware lessons into upstream Scene A prepares an immutable straight-shot executable tape"
+      },
+      {
+        "id": "beat-001",
+        "kind": "BEAT_CHECK",
+        "scene": "A",
+        "timestamp": "2026-12-03T20:51:33-06:00",
+        "status": "PASS",
+        "pass": 2,
+        "notes": "7 self-owned tooling pillars + 13/13 preflight + passive GPU non-wake verified"
+      },
+      {
+        "id": "aha-003",
+        "kind": "AHA",
+        "scene": "B",
+        "timestamp": "2026-12-04T00:29:04-06:00",
+        "status": "SYNTHESIZED",
+        "links": [
+          "Scene C+A premise completion",
+          "RFC-2026-11-23 Lens 8 Hindsight",
+          "Session a038e49d Turns 20-24 Conversational .tape"
+        ],
+        "invariant": "Even with all premises from Scene C and A on disk, Duo Scene B had to be walked out under the Law of Hindsight to expose B2-\u003eB1-\u003eB3-\u003eB4 unity, invert C-\u003eA-\u003eB compile history into executable A--\u003eB--\u003eC, and prove synced English turns naturally compile into 5-Block .tape code"
+      },
+      {
+        "id": "beat-002",
+        "kind": "BEAT_CHECK",
+        "scene": "B",
+        "timestamp": "2026-12-04T00:29:04-06:00",
+        "status": "PASS",
+        "pass": 2,
+        "notes": "Scene B unified B2-\u003eB1-\u003eB3-\u003eB4 spine codified in report+covenant Sec 8+siblings+TERMINOLOGY, Doc Pull/Track holds jotted in active scratchpad, Go lock-exec \u0026 export-tape verified with -race"
+      }
+    ]
+  },
+  "block_4_audit": {
+    "invariants": [
+      "Inference verification requires concrete evidence.",
+      "AHA synthesis requires \u003e= 2 linked seams and invariant."
+    ]
+  },
+  "block_5_closing": {
+    "posture": "CLEAR:AWAIT"
+  }
+}

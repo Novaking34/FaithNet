@@ -12,14 +12,15 @@
 # @coordinate    16% of Cycle 0 toward 1.0.0
 # @interface_rev Rev 5
 # @created       2026-11-30
-# @updated       2026-12-01
+# @updated       2026-12-05
 # @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 # @repository    https://github.com/Novaking34/OmniCode_Framework
 # @system        CPI-SI Portable Cognitive BIOS (.agents/games/)
 # @role          Index Living CPI-SI Games, Types, Rules, Variants & Canon Pairs
-# @maturity      Rev 5 Operational Registry (2 Active Playable Games)
+# @maturity      Rev 5 Operational Registry (3 Active Playable Games)
 # @chassis       pure-toml | W^X passive registry with 1:1 .adoc <-> .md parity
-# @seams         in: and_as_to.{adoc,md}, great_and_small.{adoc,md} |
+# @seams         in: and_as_to.{adoc,md}, great_and_small.{adoc,md},
+#                    according_to_my_research.{adoc,md} |
 #                out: ../README.md + ../tools/cpi-si/
 # @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 #                2. Every registered game maintains +1:STANDARD backend .adoc and
@@ -39,10 +40,10 @@ version = "0.1.3-dev"
 coordinate = "16% of Cycle 0 toward 1.0.0"
 interface_rev = "Rev 5"
 created = "2026-11-30"
-updated = "2026-12-01"
+updated = "2026-12-05"
 passivity = "pure_data_wx_safe"
 tablet_pair = "none_bios_games_registry"
-game_count = 2
+game_count = 3
 
 [opening]
 purpose = """\
@@ -158,6 +159,75 @@ harvested_concepts = [
   "minor_not_little_support_beam_carpentry",
 ]
 
+[[games]]
+id = "game.003.according_to_my_research"
+slug = "according_to_my_research"
+name = "According To My Research"
+game_type = "multi_rule_variant_board"
+status = "ACTIVE_PLAYABLE"
+always_playable = true
+play_modes = ["partner_live", "solo_mental"]
+sessions_played = 1
+created = "2026-12-05"
+updated = "2026-12-05"
+seed = """\
+( [ Seed / Legacy_Stone ] & < Primary_Evidence > ) --> { Living_Expansion } \
+:: ( "According to my research..." =? [ True | Partial | False ] )"""
+one_rule = """\
+Never assert or expand without primary receipts; verify every "according to \
+my research" claim independently before accepting, and preserve scholarly \
+navigation tools while widening everyday clarity."""
+board = """\
+The Expansion & Fidelity Loom (Zechariah 4:10 / Acts 17:11): Horizontal \
+Fidelity (checkable evidence: files, rendered PNGs, papers, Scripture) \
+crossed with Vertical Expansion (reconstructing seeds into bedframed books)."""
+pieces = [
+  "[ Seed / Legacy Stone ]",
+  "< Primary Evidence >",
+  "{ Living Expansion }",
+]
+universal_rules = [
+  """\
+1. Active Discovery First: enter through live investigation instead of asking \
+for the board pre-chewed.""",
+  """\
+2. No Claim Without Receipts (Acts 17:11): staking "according to my research" \
+invites direct true/partial/false primary verification.""",
+  """\
+3. Honor Small Beginnings (Zechariah 4:10): archived drafts and dictated notes \
+stay setups for reconstruction, never disposable junk.""",
+  """\
+4. Distillation Over Compression (Explicit Floorboards): keep 5-Block rails \
+in comments while prose flows cleanly without dumbing down depth.""",
+  """\
+5. Honest Pacing & Backbone (Colossians 3:23): hold sustainable throughput \
+(1 long / 2 short pages per pass) before fatigue produces quality nausea.""",
+]
+variants = [
+  "banter_spar",
+  "claim_verification",
+  "doc_pull_reconstruction",
+  "code_to_bedframe_expansion",
+  "cross_world_grounding",
+  "verbose_to_distilled_polish",
+]
+backend_adoc = "according_to_my_research.adoc"
+frontend_md = "according_to_my_research.md"
+first_played_session = "a038e49d-ac58-44bb-a647-a37788045f9a"
+journal_dir = "../identity/profiles/silas_oren/journals/"
+journal_file = "pending_v1_b1_c1_doc_pull_session_journal"
+mental_use = """\
+Run before writing, polishing, or verifying any doc pull chapter or claim to \
+check primary evidence, keep PhD + layman tools intact, and guard honest pace."""
+harvested_concepts = [
+  "title_as_verifiable_move_opener",
+  "claim_verification_true_false_audit",
+  "explicit_under_floorboards_implicit_surface",
+  "code_to_doc_bedframing",
+  "phd_apparatus_as_layman_literacy_bridge",
+  "one_long_two_short_doc_pacing",
+]
+
 # ==============================================================================
 # BLOCK 4: AUDIT PROCEDURES BLOCK
 # ( Native Registry Verification & Drift Tripwires )
@@ -165,17 +235,19 @@ harvested_concepts = [
 
 [audit]
 verification_status = "GAMES_REGISTRY_ACTIVE_V0_1_3"
-expected_game_count = 2
+expected_game_count = 3
 require_adoc_md_pair = true
 
 [audit.gates]
 omnicheck_toml = "omnicheck toml -v ../../../.agents/games/registry.toml"
 omnicheck_adoc = """\
 omnicheck doc -v ../../../.agents/games/and_as_to.adoc \
-../../../.agents/games/great_and_small.adoc"""
+../../../.agents/games/great_and_small.adoc \
+../../../.agents/games/according_to_my_research.adoc"""
 omnicheck_md = """\
 omnicheck md -v ../../../.agents/games/and_as_to.md \
-../../../.agents/games/great_and_small.md"""
+../../../.agents/games/great_and_small.md \
+../../../.agents/games/according_to_my_research.md"""
 cpi_si_games = "../tools/cpi-si/runners/run.sh games --check"
 
 # ==============================================================================

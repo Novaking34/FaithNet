@@ -10,14 +10,14 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-01
+// @updated       2026-12-03
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
-// @role          Dispatch boot|tail|bench|skills|games|audit|pack|preflight|version
-// @maturity      Rev 5 Operational Baseline | Wave A Tools Alignment
+// @role          Dispatch boot|host|reel|signal|hook|tail|bench|skills|games|audit|pack|preflight|version
+// @maturity      Rev 5 Operational Baseline | Scene A Self-Owned Tooling
 // @chassis       zero-external-deps | Pure stdlib flag.ContinueOnError router
-// @scale         O(1) subcommand dispatch + 10-gate preflight orchestration
+// @scale         O(1) subcommand dispatch + 14-gate preflight orchestration
 // @seams         in: all substrate cogs | used_by: cmd/cpi-si/main.go
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 //                2. Deterministic exit codes: 0 ok, 1 runtime/audit fail, 2
@@ -103,13 +103,24 @@ const (
 // RunCLI parses subcommands and writes output strictly to stdout / stderr.
 //
 // ### For Architects, Operators & Non-Programmers:
-// Handles `boot`, `tail`, `bench`, `skills`, `audit`, `pack`, `preflight`,
-// `version`, and `help` without hiding errors or mutating repository files.
+// Handles `boot`, `host`, `reel`, `signal`, `hook`, `tail`, `bench`, `skills`,
+// `games`, `audit`, `pack`, `preflight`, `version`, and `help` cleanly without
+// hiding errors or mutating repository files.
 //
 // ### For Systems Programmers & Engine Architects:
-// Purely reentrant dispatcher safe under `go test -race` across concurrent
-// tests.
+// Delegates directly to `RunCLIWithStdin` passing `os.Stdin` cleanly.
 func RunCLI(args []string, stdout, stderr io.Writer) int {
+	return RunCLIWithStdin(args, os.Stdin, stdout, stderr)
+}
+
+// RunCLIWithStdin parses subcommands using an explicit stdin stream cleanly.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Identical to `RunCLI`, letting tests and callers pipe hook payloads cleanly.
+//
+// ### For Systems Programmers & Engine Architects:
+// Reentrant `-race`-safe dispatcher taking `stdin`, `stdout`, `stderr`.
+func RunCLIWithStdin(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	if len(args) == 0 {
 		PrintUsage(stdout)
 		return ExitOK
@@ -129,6 +140,14 @@ func RunCLI(args []string, stdout, stderr io.Writer) int {
 		return runTailCmd(rest, stdout, stderr)
 	case "boot":
 		return runBootCmd(rest, stdout, stderr)
+	case "host":
+		return runHostCmd(rest, stdout, stderr)
+	case "reel":
+		return runReelCmd(rest, stdout, stderr)
+	case "signal":
+		return runSignalCmd(rest, stdout, stderr)
+	case "hook":
+		return runHookCmd(rest, stdin, stdout, stderr)
 	case "bench":
 		return runSimpleSubstrateCmd(rest, stdout, stderr, RunBench)
 	case "skills":
@@ -158,7 +177,11 @@ func RunCLI(args []string, stdout, stderr io.Writer) int {
 func PrintUsage(w io.Writer) {
 	_, _ = fmt.Fprintln(w, "cpi-si: 0-dependency Go CLI for the CPI-SI Portable Cognitive BIOS")
 	_, _ = fmt.Fprintln(w, "Usage:")
-	_, _ = fmt.Fprintln(w, "  cpi-si boot      [--agents-dir PATH] [--brain-dir PATH] [--cli-brain-dir PATH] [--exclude ID] [--skip-tail-probe]")
+	_, _ = fmt.Fprintln(w, "  cpi-si boot      [--agents-dir PATH] [--brain-dir PATH] [--cli-brain-dir PATH] [--exclude ID] [--skip-tail-probe] [--skip-live-host] [--skip-mirror-check]")
+	_, _ = fmt.Fprintln(w, "  cpi-si host      [--agents-dir PATH] [--rootfs PATH]")
+	_, _ = fmt.Fprintln(w, "  cpi-si reel      [--agents-dir PATH] [--file PATH] [--init|--check|--status|--pop ID|--sink ID|--seal ID|--pull BATON|--push BATON|rungs|lock-exec|export-tape]")
+	_, _ = fmt.Fprintln(w, "  cpi-si signal    [--agents-dir PATH] [--file PATH] [--init|--check|--status|--ding|--resolve-ding ID|--inference|--verify-inference ID|--aha|--scan-session ID|--scan-latest]")
+	_, _ = fmt.Fprintln(w, "  cpi-si hook      [--event session-start|pre-invocation|post-tool|stop] [--agents-dir PATH] [--state-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si tail      [--brain-dir PATH] [--cli-brain-dir PATH] [--exclude ID] [--session ID] [--pairs 3] [--max-chars 700] [--list-only] [--stats]")
 	_, _ = fmt.Fprintln(w, "  cpi-si bench     [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si skills    [--agents-dir PATH]")
@@ -212,22 +235,218 @@ func runBootCmd(args []string, stdout, stderr io.Writer) int {
 	cliBrainDir := fs.String("cli-brain-dir", "", "Optional explicit Antigravity CLI brain dir (default: auto ~/.gemini/antigravity-cli/brain)")
 	excludeID := fs.String("exclude", "", "Current conversation ID to skip during tail check")
 	skipTail := fs.Bool("skip-tail-probe", false, "Skip prior transcript metadata check")
+	skipLiveHost := fs.Bool("skip-live-host", false, "Skip passive live host telemetry probe")
+	hostRootFS := fs.String("host-rootfs", "", "Optional /proc+/sys root dir override")
+	skipMirror := fs.Bool("skip-mirror-check", false, "Skip read-only runtime skill mirror SHA-256 comparison")
+	rtSkillsDir := fs.String("runtime-skills-dir", DefaultRuntimeSkillsDir, "Runtime skills directory for read-only parity check")
+	reelFile := fs.String("reel-file", "", "Optional override path to active_reel.json")
+	signalsFile := fs.String("signals-file", "", "Optional override path to active_signals.json")
+	if err := fs.Parse(args); err != nil {
+		return ExitUsageError
+	}
+	res, err := ResolveAgentsWithMeta(*agentsDirFlag)
+	if err != nil {
+		_, _ = fmt.Fprintf(stderr, "boot error: %v\n", err)
+		return ExitRuntimeFail
+	}
+	runtimeSkills := *rtSkillsDir
+	if *skipMirror {
+		runtimeSkills = ""
+	}
+	err = RunBoot(res.Path, BootOptions{
+		BrainDir:          *brainDir,
+		CLIBrainDir:       *cliBrainDir,
+		ExcludeID:         *excludeID,
+		SkipTailProbe:     *skipTail,
+		SkipLiveHostProbe: *skipLiveHost,
+		HostRootFS:        *hostRootFS,
+		RuntimeSkillsDir:  runtimeSkills,
+		ResolutionMeta:    &res,
+		ReelFile:          *reelFile,
+		SignalsFile:       *signalsFile,
+	}, stdout)
+	if err != nil {
+		_, _ = fmt.Fprintf(stderr, "boot error: %v\n", err)
+		return ExitRuntimeFail
+	}
+	return ExitOK
+}
+
+func runHostCmd(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("host", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	agentsDirFlag := fs.String("agents-dir", "", "Explicit path to .agents/ root")
+	rootFS := fs.String("rootfs", "", "Optional /proc+/sys root dir override (default: / on Linux)")
 	if err := fs.Parse(args); err != nil {
 		return ExitUsageError
 	}
 	agentsDir, err := ResolveAgentsDir(*agentsDirFlag)
 	if err != nil {
-		_, _ = fmt.Fprintf(stderr, "boot error: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "host error: %v\n", err)
 		return ExitRuntimeFail
 	}
-	err = RunBoot(agentsDir, BootOptions{
+	if err := RunHost(agentsDir, HostOptions{RootFS: *rootFS}, stdout); err != nil {
+		_, _ = fmt.Fprintf(stderr, "host error: %v\n", err)
+		return ExitRuntimeFail
+	}
+	return ExitOK
+}
+
+func runReelCmd(args []string, stdout, stderr io.Writer) int {
+	subAction := ""
+	parseArgs := args
+	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
+		subAction = strings.TrimSpace(args[0])
+		parseArgs = args[1:]
+		switch subAction {
+		case "rungs", "lock-exec", "export-tape":
+		default:
+			_, _ = fmt.Fprintf(stderr, "reel error: unknown reel sub-action %q\n", subAction)
+			return ExitUsageError
+		}
+	}
+
+	fs := flag.NewFlagSet("reel", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	agentsDirFlag := fs.String("agents-dir", "", "Explicit path to .agents/ root")
+	filePath := fs.String("file", "", "Optional reel JSON path (default: scratchpads/active/active_reel.json)")
+	sigPath := fs.String("signals-file", "", "Optional signal ledger path for open-ding/hindsight checks")
+	initFlag := fs.Bool("init", false, "Initialize default active_reel.json")
+	checkFlag := fs.Bool("check", false, "Validate reel invariants cleanly")
+	statusFlag := fs.Bool("status", false, "Print active reel status")
+	popID := fs.String("pop", "", "Pop scene ID to +1 active focus")
+	sinkID := fs.String("sink", "", "Sink scene ID to -1 background")
+	sealID := fs.String("seal", "", "Seal scene ID to NULL and pop overlapping sunk scopes")
+	pullID := fs.String("pull", "", "Pull baton ID backward onto --scene")
+	pushID := fs.String("push", "", "Push baton ID forward onto --scene (<= Current_Scene)")
+	targetScene := fs.String("scene", "", "Target scene ID for baton pull/push or --rungs")
+	actor := fs.String("actor", OwnerCPISI, "Acting owner (cpi-si|operator|duo)")
+	scope := fs.String("scope", "", "Comma-separated scope tags for seal auto-pop")
+	rungs := fs.String("rungs", "", "Comma-separated ordered micro-ladder rungs for --scene or --seal")
+	pass2 := fs.Bool("pass2", false, "Confirm Pass-2 double-check complete on --seal or --scene")
+	mode := fs.String("mode", "", "Tape mode override (compile|executable)")
+	lockExecFlag := fs.Bool("lock-exec", false, "Lock compile reel into executable mode via Law of Hindsight")
+	exportTapeFlag := fs.Bool("export-tape", false, "Export active reel + signals as 5-Block OmniCode .tape")
+	outPath := fs.String("out", "", "Optional output file path for export-tape")
+	if err := fs.Parse(parseArgs); err != nil {
+		return ExitUsageError
+	}
+	if subAction == "lock-exec" {
+		*lockExecFlag = true
+	}
+	if subAction == "export-tape" {
+		*exportTapeFlag = true
+	}
+	if subAction == "rungs" && strings.TrimSpace(*rungs) == "" {
+		_, _ = fmt.Fprintln(stderr, "reel error: --rungs CSV required for rungs sub-action")
+		return ExitUsageError
+	}
+
+	agentsDir, err := ResolveAgentsDir(*agentsDirFlag)
+	if err != nil {
+		_, _ = fmt.Fprintf(stderr, "reel error: %v\n", err)
+		return ExitRuntimeFail
+	}
+	if err := RunReel(agentsDir, ReelOptions{
+		File:        *filePath,
+		SignalsFile: *sigPath,
+		Init:        *initFlag,
+		Check:       *checkFlag,
+		Status:      *statusFlag,
+		PopID:       *popID,
+		SinkID:      *sinkID,
+		SealID:      *sealID,
+		PullBatonID: *pullID,
+		PushBatonID: *pushID,
+		TargetScene: *targetScene,
+		Actor:       *actor,
+		Scope:       *scope,
+		Rungs:       *rungs,
+		Pass2:       *pass2,
+		Mode:        *mode,
+		LockExec:    *lockExecFlag,
+		ExportTape:  *exportTapeFlag,
+		OutPath:     *outPath,
+	}, stdout); err != nil {
+		_, _ = fmt.Fprintf(stderr, "reel error: %v\n", err)
+		return ExitRuntimeFail
+	}
+	return ExitOK
+}
+
+func runSignalCmd(args []string, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("signal", flag.ContinueOnError)
+	fs.SetOutput(stderr)
+	agentsDirFlag := fs.String("agents-dir", "", "Explicit path to .agents/ root")
+	filePath := fs.String("file", "", "Optional signal ledger path (default: scratchpads/active/active_signals.json)")
+	initFlag := fs.Bool("init", false, "Initialize empty 5-Block signal ledger")
+	checkFlag := fs.Bool("check", false, "Validate signal ledger invariants cleanly")
+	statusFlag := fs.Bool("status", false, "Print signal ledger status")
+	dingFlag := fs.Bool("ding", false, "Record new OPEN [!DING] mismatch")
+	resolveDing := fs.String("resolve-ding", "", "Mark ding ID RESOLVED")
+	infFlag := fs.Bool("inference", false, "Record new HYPOTHESIS inference")
+	verifyInf := fs.String("verify-inference", "", "Verify/refute inference ID using --verdict & --evidence")
+	verdict := fs.String("verdict", "", "VERIFIED|REFUTED (for inference) or PASS|HOLD (for beat-check)")
+	ahaFlag := fs.Bool("aha", false, "Record multi-seam AHA synthesis (--links & --invariant)")
+	beatFlag := fs.Bool("beat-check", false, "Record Pass-1/Pass-2 scene beat check")
+	scene := fs.String("scene", "", "Target scene ID")
+	expected := fs.String("expected", "", "Expected posture (for --ding)")
+	observed := fs.String("observed", "", "Observed reality (for --ding)")
+	resolution := fs.String("resolution", "", "Fix explanation (for --resolve-ding)")
+	premise := fs.String("premise", "", "Observed premise (for --inference)")
+	inferred := fs.String("inferred", "", "Inferred hypothesis (for --inference)")
+	evidence := fs.String("evidence", "", "Concrete verification evidence (for --verify-inference)")
+	links := fs.String("links", "", "Comma-separated linked seams (>=2 required for --aha)")
+	invariant := fs.String("invariant", "", "Synthesized invariant (for --aha)")
+	passNum := fs.Int("pass", 2, "Pass number 1 or 2 (for --beat-check)")
+	notes := fs.String("notes", "", "Beat-check notes")
+	scanSession := fs.String("scan-session", "", "Scan public turns of session ID for [!DING]/AHA/DRIFT cues")
+	scanLatest := fs.Bool("scan-latest", false, "Scan newest prior transcript for [!DING]/AHA/DRIFT cues")
+	brainDir := fs.String("brain-dir", "", "Explicit IDE brain dir for transcript scan")
+	cliBrainDir := fs.String("cli-brain-dir", "", "Explicit CLI brain dir for transcript scan")
+	excludeID := fs.String("exclude", "", "Conversation ID to skip during --scan-latest")
+	if err := fs.Parse(args); err != nil {
+		return ExitUsageError
+	}
+	var agentsDir string
+	if strings.TrimSpace(*scanSession) == "" && !*scanLatest {
+		resolved, err := ResolveAgentsDir(*agentsDirFlag)
+		if err != nil {
+			_, _ = fmt.Fprintf(stderr, "signal error: %v\n", err)
+			return ExitRuntimeFail
+		}
+		agentsDir = resolved
+	}
+	if err := RunSignal(agentsDir, SignalOptions{
+		File:          *filePath,
+		Init:          *initFlag,
+		Check:         *checkFlag,
+		Status:        *statusFlag,
+		Ding:          *dingFlag,
+		ResolveDingID: *resolveDing,
+		Inference:     *infFlag,
+		VerifyInfID:   *verifyInf,
+		Verdict:       *verdict,
+		AHA:           *ahaFlag,
+		BeatCheck:     *beatFlag,
+		Scene:         *scene,
+		Expected:      *expected,
+		Observed:      *observed,
+		Resolution:    *resolution,
+		Premise:       *premise,
+		Inferred:      *inferred,
+		Evidence:      *evidence,
+		Links:         *links,
+		Invariant:     *invariant,
+		Pass:          *passNum,
+		Notes:         *notes,
+		ScanSessionID: *scanSession,
+		ScanLatest:    *scanLatest,
 		BrainDir:      *brainDir,
 		CLIBrainDir:   *cliBrainDir,
 		ExcludeID:     *excludeID,
-		SkipTailProbe: *skipTail,
-	}, stdout)
-	if err != nil {
-		_, _ = fmt.Fprintf(stderr, "boot error: %v\n", err)
+	}, stdout); err != nil {
+		_, _ = fmt.Fprintf(stderr, "signal error: %v\n", err)
 		return ExitRuntimeFail
 	}
 	return ExitOK
@@ -242,7 +461,7 @@ func runSimpleSubstrateCmd(args []string, stdout, stderr io.Writer, fn func(stri
 	}
 	agentsDir, err := ResolveAgentsDir(*agentsDirFlag)
 	if err != nil {
-		_, _ = fmt.Fprintf(stderr, "resolve error: %v\n", err)
+		_, _ = fmt.Fprintf(stderr, "command error: %v\n", err)
 		return ExitRuntimeFail
 	}
 	if err := fn(agentsDir, stdout); err != nil {
@@ -250,6 +469,36 @@ func runSimpleSubstrateCmd(args []string, stdout, stderr io.Writer, fn func(stri
 		return ExitRuntimeFail
 	}
 	return ExitOK
+}
+
+func runHookCmd(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
+	fs := flag.NewFlagSet("hook", flag.ContinueOnError)
+	fs.SetOutput(io.Discard)
+	event := fs.String("event", "", "Hook event (session-start|pre-invocation|post-tool|stop)")
+	agentsDirFlag := fs.String("agents-dir", "", "Optional explicit path to .agents/ root")
+	stateDir := fs.String("state-dir", "", "Optional external cache state directory")
+	skipLiveHost := fs.Bool("skip-live-host", false, "Skip passive /proc and /sys host probe")
+	skipTail := fs.Bool("skip-tail-probe", false, "Skip prior transcript metadata check")
+	skipMirror := fs.Bool("skip-mirror-check", false, "Skip read-only runtime skill mirror SHA-256 comparison")
+	rtSkillsDir := fs.String("runtime-skills-dir", DefaultRuntimeSkillsDir, "Runtime skills directory for read-only parity check")
+	if err := fs.Parse(args); err != nil {
+		if strings.EqualFold(strings.TrimSpace(*event), HookEventStop) {
+			return writeHookJSON(stdout, hookStopOutput{Decision: "allow"})
+		}
+		return writeHookJSON(stdout, struct{}{})
+	}
+	rtSkills := *rtSkillsDir
+	if *skipMirror {
+		rtSkills = ""
+	}
+	return RunHook(HookOptions{
+		Event:            *event,
+		AgentsDir:        *agentsDirFlag,
+		StateDir:         *stateDir,
+		SkipLiveHost:     *skipLiveHost,
+		SkipTail:         *skipTail,
+		RuntimeSkillsDir: rtSkills,
+	}, stdin, stdout)
 }
 
 func runAuditCmd(args []string, stdout, stderr io.Writer) int {
@@ -361,17 +610,16 @@ func runGamesCmd(args []string, stdout, stderr io.Writer) int {
 	return ExitOK
 }
 
-// RunPreflightCmd executes all 10 substrate Block 4 self-audit cogs cleanly.
+// RunPreflightCmd executes all 14 substrate Block 4 self-audit cogs cleanly.
 //
 // ### For Architects, Operators & Non-Programmers:
-// Runs every module's built-in 4-section self-audit (`types`, `paths`, `tail`,
-// `bench`, `skills`, `games`, `boot`, `audit`, `pack`, `cli`) in under a
-// second and prints a clear 10/10 readiness summary.
+// Runs every module's built-in 4-section self-audit (`types`, `paths`, `host`,
+// `signals`, `reel`, `hooks`, `tail`, `bench`, `skills`, `games`, `boot`,
+// `audit`, `pack`, `cli`) in under a second and prints a clear 14/14 summary.
 //
 // ### For Systems Programmers & Engine Architects:
 // Rejects extraneous flags via FlagSet cleanly, invokes every Block 4 gate
-// once,
-// and returns `ExitRuntimeFail` if any CheckResult fails `IsPass()`.
+// once, and returns `ExitRuntimeFail` if any CheckResult fails `IsPass()`.
 func RunPreflightCmd(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("preflight", flag.ContinueOnError)
 	fs.SetOutput(stderr)
@@ -382,6 +630,10 @@ func RunPreflightCmd(args []string, stdout, stderr io.Writer) int {
 	checks := []func() CheckResult{
 		PreflightTypes,
 		PreflightPaths,
+		PreflightHost,
+		PreflightSignals,
+		PreflightReel,
+		PreflightHooks,
 		PreflightTail,
 		PreflightBench,
 		PreflightSkills,
@@ -462,7 +714,7 @@ func PreflightCLI() CheckResult {
 	out.Reset()
 	PrintUsage(&out)
 	usage := out.String()
-	for _, verb := range []string{"boot", "tail", "bench", "skills", "games", "audit", "pack", "preflight", "version"} {
+	for _, verb := range []string{"boot", "host", "reel", "signal", "hook", "tail", "bench", "skills", "games", "audit", "pack", "preflight", "version"} {
 		if !strings.Contains(usage, verb) {
 			return CheckFail(SeverityCritical, ModuleIDCLI, check, fmt.Sprintf("Sec 4 PrintUsage missing verb %q", verb))
 		}

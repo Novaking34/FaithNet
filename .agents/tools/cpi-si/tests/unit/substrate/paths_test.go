@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-11-20
+// @updated       2026-12-03
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -82,11 +82,70 @@ func TestPathsUnit_Sec1_ResolveExplicitAndWalkUp(t *testing.T) {
 	}
 }
 
+func TestPathsUnit_Sec1_ResolveStagedMonorepoAndPreventParentEscape(t *testing.T) {
+	parent := t.TempDir()
+	staleParentAgents := filepath.Join(parent, ".agents")
+	common.WriteFixtureFile(t, filepath.Join(staleParentAgents, "README.md"), "# Stale Parent BIOS\n")
+	_ = os.MkdirAll(filepath.Join(staleParentAgents, "skills"), 0o755)
+
+	workspace := filepath.Join(parent, "workspace")
+	_ = os.MkdirAll(filepath.Join(workspace, "![.agents]"), 0o755)
+	stagedAgents := filepath.Join(workspace, substrate.StagedAgentsChild, ".agents")
+	common.WriteFixtureFile(t, filepath.Join(stagedAgents, "README.md"), "# Staged Monorepo BIOS\n")
+	_ = os.MkdirAll(filepath.Join(stagedAgents, "skills"), 0o755)
+
+	if got, err := substrate.ResolveAgentsDir(workspace); err != nil || got != stagedAgents {
+		t.Fatalf("[SEC 1] explicit monorepo resolve expected %s, got %q (err=%v)", stagedAgents, got, err)
+	}
+
+	t.Setenv(substrate.EnvAgentsDir, "")
+	origWD, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = os.Chdir(origWD) }()
+
+	if err := os.Chdir(workspace); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := substrate.ResolveAgentsDir(""); err != nil || got != stagedAgents {
+		t.Fatalf("[SEC 1] monorepo walk-up escaped to %q instead of %s (err=%v)", got, stagedAgents, err)
+	}
+
+	nestedDocs := filepath.Join(workspace, "docs", "nested")
+	_ = os.MkdirAll(nestedDocs, 0o755)
+	if err := os.Chdir(nestedDocs); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := substrate.ResolveAgentsDir(""); err != nil || got != stagedAgents {
+		t.Fatalf("[SEC 1] nested monorepo walk-up expected %s, got %q (err=%v)", stagedAgents, got, err)
+	}
+
+	directAgents := filepath.Join(workspace, ".agents")
+	common.WriteFixtureFile(t, filepath.Join(directAgents, "README.md"), "# Direct Workspace BIOS\n")
+	_ = os.MkdirAll(filepath.Join(directAgents, "skills"), 0o755)
+	if got, err := substrate.ResolveAgentsDir(workspace); err != nil || got != directAgents {
+		t.Fatalf("[SEC 1] direct .agents precedence expected %s, got %q (err=%v)", directAgents, got, err)
+	}
+
+	// Verify generalized single-level child behind ![.agents] when StagedAgentsChild is absent.
+	altRoot := filepath.Join(parent, "alt-workspace")
+	_ = os.MkdirAll(filepath.Join(altRoot, substrate.ParkedAgentsMarker), 0o755)
+	altStaged := filepath.Join(altRoot, "bios-stage", ".agents")
+	common.WriteFixtureFile(t, filepath.Join(altStaged, "README.md"), "# Alt Staged\n")
+	_ = os.MkdirAll(filepath.Join(altStaged, "host"), 0o755)
+	res, err := substrate.ResolveAgentsWithMeta(altRoot)
+	if err != nil || res.Path != altStaged || res.Mode != "staged" || !res.ParkedRoot {
+		t.Fatalf("[SEC 1] generalized parked-root staged resolve mismatch: res=%+v err=%v", res, err)
+	}
+}
+
 // --- Section 2: Never Fail (Reject Plain Non-BIOS Repos & Missing Paths) ---
 
 func TestPathsUnit_Sec2_RejectsPlainRepoAndInvalidExplicit(t *testing.T) {
 	tmp := t.TempDir()
 	common.WriteFixtureFile(t, filepath.Join(tmp, "README.md"), "# Plain Repo\n")
+	common.WriteFixtureFile(t, filepath.Join(tmp, substrate.StagedAgentsChild, "README.md"), "# Staged Without Agents\n")
 	if _, err := substrate.ResolveAgentsDir(tmp); err == nil {
 		t.Fatalf("[SEC 2] plain README repo should not pass IsAgentsRoot")
 	}
@@ -109,6 +168,38 @@ func TestPathsUnit_Sec3_PredicatesAndHomeExpansion(t *testing.T) {
 	}
 	if substrate.ExpandHome("/abs/unchanged") != "/abs/unchanged" || substrate.ExpandHome("") != "" {
 		t.Fatalf("[SEC 3] ExpandHome altered non-home path")
+	}
+}
+
+func TestPathsUnit_Sec3_RuntimeSkillsDriftReadOnly(t *testing.T) {
+	agents := common.BuildMinimalCleanSubstrate(t)
+	common.WriteFixtureFile(t, filepath.Join(agents, "skills", "alpha", "SKILL.md"), "---\nname: alpha\ndescription: A\n---\n")
+	common.WriteFixtureFile(t, filepath.Join(agents, "skills", "beta", "SKILL.md"), "---\nname: beta\ndescription: B\n---\n")
+
+	missingRT := substrate.CheckRuntimeSkillsDrift(agents, filepath.Join(t.TempDir(), "absent"))
+	if missingRT.RuntimeExists {
+		t.Fatalf("[SEC 3] missing runtime dir unexpectedly marked RuntimeExists=true")
+	}
+
+	rtDir := t.TempDir()
+	// cpi-si-covenant matches BuildMinimalCleanSubstrate, alpha drifts, beta missing.
+	covenantBytes, err := os.ReadFile(filepath.Join(agents, "skills", "cpi-si-covenant", "SKILL.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	common.WriteFixtureFile(t, filepath.Join(rtDir, "cpi-si-covenant", "SKILL.md"), string(covenantBytes))
+	common.WriteFixtureFile(t, filepath.Join(rtDir, "alpha", "SKILL.md"), "---\nname: alpha\ndescription: OLD\n---\n")
+	common.WriteFixtureFile(t, filepath.Join(rtDir, "unrelated-plugin-skill", "SKILL.md"), "ignored")
+
+	drift := substrate.CheckRuntimeSkillsDrift(agents, rtDir)
+	if !drift.RuntimeExists || drift.Checked != 3 {
+		t.Fatalf("[SEC 3] expected 3 checked skills on existing runtime, got %+v", drift)
+	}
+	if len(drift.DriftedSkills) != 1 || drift.DriftedSkills[0] != "alpha" {
+		t.Fatalf("[SEC 3] expected drifted=[alpha], got %+v", drift.DriftedSkills)
+	}
+	if len(drift.MissingSkills) != 1 || drift.MissingSkills[0] != "beta" {
+		t.Fatalf("[SEC 3] expected missing=[beta], got %+v", drift.MissingSkills)
 	}
 }
 

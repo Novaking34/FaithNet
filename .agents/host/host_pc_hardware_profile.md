@@ -11,12 +11,12 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-28
+@updated       2026-12-03
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        Inspiron-16-5640 (Ubuntu 26.04.1 LTS / Linux 7.0.0 / Wayland)
 @role          Dual-Audience Host Hardware Profile, Guardrails & Action Playbook
-@maturity      Rev 5 Live Verified Telemetry (2026-11-25 Probe)
+@maturity      Rev 5 Live Verified Telemetry (2026-12-03 Tune-Up)
 @chassis       x86_64 | Core 7 150U (2P+8E/12T) + MX570 A (2GB) + RTL8852CE
 @seams         data: ./hardware_calibration.json |
                overview: ./host_environments_overview.md |
@@ -61,10 +61,10 @@ BLOCK 2: OPENING BLOCK
 > **If You Are Not a Programmer, Start Here:**
 > Picture this Dell Inspiron 16 5640 like a small, disciplined workshop instead of a giant cloud warehouse:
 >
-> - **Hybrid CPU (`2` P-cores + `8` E-cores):** Two fast sprint mechanics (`5.4 GHz`) handle bursty interactive work, while eight steady marathon workers (`4.0 GHz`) carry background builds and heavy compilation without bogging the laptop down.
-> - **Memory (`14.8 GiB` RAM + `7.4 GiB` `zram0`):** RAM is the workbench. We keep a strict `3,072 MiB` corner cleared off so Ubuntu, GNOME, your browser, and audio never stutter. `zram0` compresses overflow inside RAM at priority `100` before touching the SSD (`priority -1`).
-> - **Two GPUs (Intel iGPU + NVIDIA MX570 A):** The Intel chip paints your Wayland desktop smoothly so the `2 GB` NVIDIA chip can act as our small AI accelerator (`1,387 MiB` truly usable after hardware and screen-safety reserves).
-> - **One DRAM-less SSD + One Shared Wi-Fi Chip:** Our `1 TB` Micron SSD stores `937 GiB` cleanly (`775 GiB` free), and we keep writes tidy because it has no onboard DRAM cache. Our Realtek Wi-Fi card runs normal internet (`wlp3s0`) AND can broadcast `FaithNet-HomeRoom` (`ap0`) off the same single radio channel—so one careless command could drop both links if we ignore the rules. (`ap0` is currently paused via `faithnet-ap.service` for clean high-throughput work.)
+> - **Hybrid CPU (`2` P-cores + `8` E-cores):** Two fast sprint mechanics (`5.4 GHz`) handle bursty interactive work, while eight steady marathon workers (`4.0 GHz`) carry background builds and heavy compilation without bogging the laptop down (`hwp_dynamic_boost=1` active; non-HX voltage undervolt locked in hardware).
+> - **Memory (`14.8 GiB` Dual-Channel DDR5 + `7.4 GiB` `zram0`):** RAM is the workbench (`2 x 8 GB` confirmed via EDAC). We keep a strict `3,072 MiB` corner cleared off so Ubuntu, GNOME, your browser, and audio never stutter. Stopping idle Docker Desktop + K8s (`+4.0 GiB` reclaimed), tuning `zram0` (`page-cluster=0`, `watermark_boost_factor=0`), and arming `/usr/local/sbin/kdump-crashkernel-toggle` (`+512 MiB` next restart) keeps `~10.2 GiB` cleanly available.
+> - **Two GPUs (Intel iGPU + NVIDIA MX570 A):** The Intel `96-EU` iGPU paints your Wayland desktop (`2560x1600 @ 120 Hz`) AND runs Quick Sync VA-API video encode/decode (`renderD129`), while the `2 GB` NVIDIA chip suspends to `0 W` (`RTD3`) at rest and accelerates local AI (`1,387 MiB` usable inside our `350 MiB` CUDA/allocator safety cushion; `0` NVENC encoders in silicon).
+> - **One DRAM-less SSD + One Shared Wi-Fi Chip:** Our `1 TB` Micron SSD stores `937 GiB` cleanly (`775 GiB` free) with `HMB=1` Host Memory Buffer active and `preload` disabled. Our Realtek Wi-Fi card runs normal internet (`wlp3s0`) AND broadcasts `FaithNet-HomeRoom` (`ap0`) off the same single radio channel—so one careless command could drop both links if we ignore the rules. (`faithnet-ap.service` is currently `active_running`.)
 
 ### Reading Paths by Audience
 
@@ -97,7 +97,7 @@ flowchart TB
     IGPU["Display iGPU (PCI 00:02.0): Intel Raptor Lake-U<br/>Drives Wayland Desktop Scanout"]
     DGPU["Compute dGPU (PCI 01:00.0): NVIDIA MX570 A (2,048 MiB GDDR6)<br/>311 MiB HW Reserve + 350 MiB Display Floor -> 1,387 MiB Usable"]
     STO["Storage (PCI 02:00.0): Micron 2550 NVMe (DRAM-less)<br/>937G root / (115G used, 775G avail, 13%) | +1.8T Crucial X9 Archive"]
-    RAD["Radio (PCI 03:00.0): Realtek RTL8852CE (rtw89_8852ce)<br/>Single-Channel: wlp3s0 (UP) + ap0 (FaithNet-HomeRoom, currently paused)"]
+    RAD["Radio (PCI 03:00.0): Realtek RTL8852CE (rtw89_8852ce)<br/>Single-Channel: wlp3s0 (UP) + ap0 (FaithNet-HomeRoom, active_running)"]
 
     CPU --> RAM
     RAM --> RES
@@ -112,20 +112,20 @@ flowchart TB
 
 ## 2. Core Hardware & Operating System Matrix
 
-Every component below pairs plain-English meaning with verified live Linux probes (`2026-11-25`) and explicitly separates standard hardware/OS behavior (**`[STANDARD OS BEDROCK]`**) from what our system adds (**`[OMNICODE ENHANCEMENT]`**).
+Every component below pairs plain-English meaning with verified live Linux probes (`2026-11-25` baseline + `2026-12-03` tune-up verification) and explicitly separates standard hardware/OS behavior (**`[STANDARD OS BEDROCK]`**) from what our system adds (**`[OMNICODE ENHANCEMENT]`**).
 
-| Subsystem | Plain-English Role | Verified Measured Specification (`2026-11-25`) | Standard Bedrock vs. OmniCode Layer |
+| Subsystem | Plain-English Role | Verified Measured Specification (`2026-12-03`) | Standard Bedrock vs. OmniCode Layer |
 | :--- | :--- | :--- | :--- |
-| **Host, BIOS & OS** | Main workstation OS running builds and desktop tools | `professorseanex-Inspiron-16-5640`, Dell BIOS `1.24.0` (`08/25/2026`), `Ubuntu 26.04.1 LTS` (`x86_64`), Kernel `7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC` | **`[STANDARD OS BEDROCK]`** Ubuntu Linux preemption + **`[OMNICODE ENHANCEMENT]`** Active `is_current_platform: true` host contract & `earlyoom` guard |
-| **Display Session** | Draws windows, text, and games on screen | `XDG_SESSION_TYPE=wayland`, `XDG_CURRENT_DESKTOP=ubuntu:GNOME`, panel `eDP-1` `2560x1600 @ 120 Hz` (`1920x1200` logical at `4/3` scale) | **`[STANDARD OS BEDROCK]`** GNOME Wayland compositor (`X11` is not the active session) + **`[OMNICODE ENHANCEMENT]`** Calibrated `.vscode` Option A panel grid |
-| **Hybrid CPU** | Mixes fast sprint cores with efficient background cores | `Intel(R) Core(TM) 7 150U` (`10C / 12T`, `VT-x`, `avx2`/`aes`/`sha_ni`): `2` P-cores / `4T` (`0..3`, `5.4 GHz`) + `8` E-cores / `8T` (`4..11`, `4.0 GHz`); `powerprofilesctl=performance` | **`[STANDARD OS BEDROCK]`** Intel `VT-x` + hybrid P/E scheduler + **`[OMNICODE ENHANCEMENT]`** Thread-pinned tier budgets & Track 0 CPUID probes |
-| **System RAM & Swap** | Fast active workspace plus smart compressed overflow | `15,160 MiB` (`14.8 GiB`) RAM; `11,676 MiB` swap (`7.4G` `/dev/zram0` `lz4` prio `100` + `4G` `/swap.img` prio `-1`); `swappiness=15`, `vfs_cache_pressure=50`, `earlyoom` active | **`[STANDARD OS BEDROCK]`** Linux `zram` swap compression + **`[OMNICODE ENHANCEMENT]`** `3,072 MiB` non-headless floor & `ALLOC_ZERO_HEAP` |
-| **Display iGPU** | Dedicated graphics chip just for screen output | `Intel Corporation Raptor Lake-U [Intel Graphics]` (`rev 04`, `PCI 00:02.0`) | **`[STANDARD OS BEDROCK]`** Intel i915/xe display pipeline |
-| **Compute dGPU** | Small Nvidia card doing AI math & rendering | `NVIDIA GeForce MX570 A` (`GA107M`, `PCI 01:00.0`, Driver `595.99.02`), `2,048 MiB` GDDR6 (`1,387 MiB` usable compute) | **`[STANDARD OS BEDROCK]`** NVIDIA CUDA/NVML + **`[OMNICODE ENHANCEMENT]`** Strict `350 MiB` display floor before compute allocation |
-| **NVMe & Archive** | Fast internal SSD without DRAM cache + 2 TB archive SSD | Internal `Micron 2550 NVMe SSD (DRAM-less)` (`nvme0n1`, `953.9 GiB`), `/` `/dev/nvme0n1p2` (`115G` used / `775G` free, `13%`, `journald` capped at `500M`); External `Crucial X9 SSD` (`sda`, `1.8T`, `/run/media/professorseanex/Project`) | **`[STANDARD OS BEDROCK]`** Linux ext4/NVMe I/O + `fstrim.timer` + **`[OMNICODE ENHANCEMENT]`** Bounded Track 3 writes & read-only `Project` quarry discipline |
-| **Battery & Thermal** | Portable power & active thermal pacing | Battery `DELL XDY9K46` (`43.04 Wh` full / `53.46 Wh` design, `80.5%` capacity), `thermald` active | **`[STANDARD OS BEDROCK]`** ACPI/thermald throttling protection |
+| **Host, BIOS & OS** | Main workstation OS running builds and desktop tools | `professorseanex-Inspiron-16-5640`, Dell BIOS `1.24.0` (`08/25/2026`), `Ubuntu 26.04.1 LTS` (`x86_64`), Kernel `7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC`; idle `docker-desktop.service` disabled (`KubernetesEnabled=false`, `+4.0 GiB` RAM / `-24.5%` CPU reclaimed) | **`[STANDARD OS BEDROCK]`** Ubuntu Linux preemption + **`[OMNICODE ENHANCEMENT]`** Active `is_current_platform: true` host contract & `earlyoom` guard |
+| **Display Session** | Draws windows, text, and games on screen | `XDG_SESSION_TYPE=wayland`, `XDG_CURRENT_DESKTOP=ubuntu:GNOME`, panel `eDP-1` `2560x1600 @ 120 Hz` (`1920x1200` logical at `4/3` scale); Mutter `scale-monitor-framebuffer` + `xwayland-native-scaling` active; cleared as non-ceiling (runs on Intel iGPU, zero dGPU scanout) | **`[STANDARD OS BEDROCK]`** GNOME Wayland compositor (`X11` is not the active session) + **`[OMNICODE ENHANCEMENT]`** Calibrated `.vscode` Option A panel grid |
+| **Hybrid CPU** | Mixes fast sprint cores with efficient background cores | `Intel(R) Core(TM) 7 150U` (`10C / 12T`, `VT-x`, `avx2`/`aes`/`sha_ni`): `2` P-cores / `4T` (`0..3`, `5.4 GHz`) + `8` E-cores / `8T` (`4..11`, `4.0 GHz`); `powerprofilesctl=performance`, `hwp_dynamic_boost=1` (`/etc/tmpfiles.d/99-intel-hwp-boost.conf`); non-HX MSR `0x150`/`0x195` undervolt locked | **`[STANDARD OS BEDROCK]`** Intel `VT-x` + hybrid P/E scheduler + **`[OMNICODE ENHANCEMENT]`** Thread-pinned tier budgets & Track 0 CPUID probes |
+| **System RAM & Swap** | Fast active workspace plus smart compressed overflow | `15,160 MiB` (`2 x 8 GB` dual-channel DDR5 verified via EDAC `MC#0`+`MC#1`, `0` errors; `~10,199 MiB` available post-tune-up); `11,676 MiB` swap (`7.4G` `/dev/zram0` `lz4` prio `100` + `4G` `/swap.img` prio `-1`, `0 B` disk used); `swappiness=15`, `vfs_cache_pressure=50`, `page-cluster=0`, `watermark_boost_factor=0` (`/etc/sysctl.d/99-zram-tuning.conf`), `earlyoom` active; `/usr/local/sbin/kdump-crashkernel-toggle` armed (`+512 MiB` reclaim next restart) | **`[STANDARD OS BEDROCK]`** Linux `zram` swap compression + **`[OMNICODE ENHANCEMENT]`** `3,072 MiB` non-headless floor & `ALLOC_ZERO_HEAP` |
+| **Display iGPU** | Dedicated graphics chip for screen output and hardware video | `Intel Corporation Raptor Lake-U [Intel Graphics]` (`rev 04`, `PCI 00:02.0`, `96` EUs @ `1.3 GHz`, `/dev/dri/renderD129`); Mesa `26.0.8`, Vulkan `1.4.335`; `intel-media-va-driver-non-free 26.1.2+ds1-1` (`iHD` driver, `h264_vaapi` & `hevc_vaapi` live-verified) | **`[STANDARD OS BEDROCK]`** Intel i915/xe display & Quick Sync VA-API pipeline |
+| **Compute dGPU** | Small Nvidia card doing AI math & rendering | `NVIDIA GeForce MX570 A` (`GA107M`, `10de:25aa`, Dell `1028:0c9f`, PCI `01:00.0`, VBIOS `94.07.8F.40.34`, Driver `595.99.02` `nvidia-open` + GSP + HMM), `2,048` CUDA / `64` Tensor / `16` RT cores (`cc 8.6`), `2,048 MiB` GDDR6 (`64-bit`, `~96 GB/s`), `30.0 W` locked TGP, `4G` ReBAR (`PCIe Gen 4 x4`), RTD3 `suspended` at rest, **`0` NVENC encoders** (`ffmpeg h264_nvenc` rejected in silicon); `1,387 MiB` usable inside `350 MiB` CUDA/allocator cushion | **`[STANDARD OS BEDROCK]`** NVIDIA CUDA/NVML + **`[OMNICODE ENHANCEMENT]`** Strict `>= 350 MiB` VRAM safety cushion before compute allocation |
+| **NVMe & Archive** | Fast internal SSD without DRAM cache + 2 TB archive SSD | Internal `Micron 2550 NVMe SSD (DRAM-less)` (`nvme0n1`, `953.9 GiB`, `hmb=1` active, scheduler `[none]`, `preload.service` disabled), `/` `/dev/nvme0n1p2` (`115G` used / `775G` free, `13%`, `journald` capped at `500M`); External `Crucial X9 SSD` (`sda`, `1.8T`, `/run/media/professorseanex/Project`) | **`[STANDARD OS BEDROCK]`** Linux ext4/NVMe I/O + `fstrim.timer` + **`[OMNICODE ENHANCEMENT]`** Bounded Track 3 writes & read-only `Project` quarry discipline |
+| **Battery & Thermal** | Portable power & active thermal pacing | Battery `DELL XDY9K46` (`43.04 Wh` full / `53.46 Wh` design, `80.5%` capacity), `thermald --adaptive` active (`63-67 C` settled E-cores; brief `89 C` P-core pulse on `5.4 GHz` burst) | **`[STANDARD OS BEDROCK]`** ACPI/thermald throttling protection |
 | **Audio Bus** | Sound mixer and voice/signal test channel | `Intel Corporation Raptor Lake-P/U/H cAVS` (`rev 01`, `PCI 00:1f.3`) | **`[STANDARD OS BEDROCK]`** ALSA/PipeWire + **`[OMNICODE ENHANCEMENT]`** FaithNet Rung 1 AFSK/Morse audio-carrier testing |
-| **Wi-Fi Radio** | Shared antenna for home internet and FaithNet AP | `Realtek RTL8852CE` (`rtw89_8852ce`, `PCI 03:00.0`); `wlp3s0` (`UP`), `ap0` (`FaithNet-HomeRoom`) paused via `faithnet-ap.service` (`inactive`) | **`[STANDARD OS BEDROCK]`** `nl80211`/`mac80211` vif + **`[OMNICODE ENHANCEMENT]`** Zero-Brick STA+AP concurrency laws (`Track 4`) |
+| **Wi-Fi Radio** | Shared antenna for home internet and FaithNet AP | `Realtek RTL8852CE` (`rtw89_8852ce`, `PCI 03:00.0`); `wlp3s0` (`UP`), `faithnet-ap.service` + `faithnet-node` (`Home-Anchor`) currently `active_running` (`0.2%` CPU, `~19 MB` RAM) | **`[STANDARD OS BEDROCK]`** `nl80211`/`mac80211` vif + **`[OMNICODE ENHANCEMENT]`** Zero-Brick STA+AP concurrency laws (`Track 4`) |
 
 <details>
 <summary>Expand Engineering Spec Drawer: CPU Caches, PCI Bus Topology, Swap Priorities &amp; Installed Toolchains</summary>
@@ -212,6 +212,20 @@ Every tier defines three envelopes in `the_room` (`min`, `ideal`, `max`) paired 
 | **`7b`** | `4,096` / `0` / `1` | **`8,192` / `4` / `10`** | `16,384` / `5` / `12` | Heavy local reasoning (`4` GPU layers keep KV math safe inside VRAM) |
 
 </details>
+
+### 3.1 Verified `q8_0` Live Custom Modelfile Benchmarks & Silicon Tuning Boundaries (`2026-12-03`)
+
+With `/etc/systemd/system/ollama.service.d/override.conf` enforcing `OLLAMA_FLASH_ATTENTION=1` and `OLLAMA_KV_CACHE_TYPE=q8_0` (halving KV cache VRAM with near-lossless accuracy), custom Modelfiles were retuned and verified live strictly inside the `>= 350 MiB` free VRAM safety floor:
+
+| Custom Model | Tuned Modelfile Defaults | Live VRAM Used / Free | Live Speed (`prompt` / `eval`) | Empirical Note |
+| :--- | :--- | :--- | :--- | :--- |
+| **`omnicode-fast-1.5b:latest`** | `16,384` ctx / `num_gpu=28` / `thr=6` | `1,343` / **`395 MiB` free** | **`2,159.4`** / **`64.23 tok/s`** | **2.86x** pre-tune-up eval speed (`22.44 tok/s`); `100%` model blocks on `96 GB/s` GDDR6 |
+| **`omnicode-polymath:latest`** | `16,384` ctx / `num_gpu=18` / `thr=6` | `1,371` / **`367 MiB` free** | **`902.3`** / **`22.03-24.62 tok/s`** | Shedding 4 VRAM-pinched layers eliminated thrash (`12.85 -> 22.03+ tok/s`) |
+| **`omnicode-architect-7b:latest`** | `16,384` ctx / `num_gpu=5` / `thr=10` | `1,387` / **`351 MiB` free** | **`350.9`** / **`8.35 tok/s`** cool | `num_thread=10` (`2P+8E`) beats `thr=4/6/8`; drops to `3.41 tok/s` under back-to-back thermal soak |
+| **`cornerstone-coder:latest`** | `4,096` ctx / `thr=8` | `699` / **`1,039 MiB` free** | `495.1` / `6.90 tok/s` | Baseline unchanged; large VRAM headroom |
+
+> [!NOTE]
+> **Hardware Tuning Boundaries (`2026-12-03`):** Software CPU undervolting is hardware-locked (`MSR 0x150` / `0x195` on non-HX Raptor Lake-U), `MX570 A` carries `2 GB` discrete GDDR6 rather than locked `CMP 170HX` HBM2e (`cmpunlocker` applies to `GA100` HBM stacks, not consumer GDDR PCBs), and `nv-uefi-unlocker` targets FP16-accumulate Tensor throughput rather than our `2 GB` / `64-bit` memory-bandwidth ceiling. Any further physical thermal headroom comes strictly from physical cooling/PTM7950 phase-change pad maintenance if the chassis is ever opened later.
 
 ---
 
@@ -313,7 +327,7 @@ Block 5 turns the measured facts in Blocks 1–4 into concrete day-to-day action
 
 ### 4. Reconciliation Back to Block 1 & Portable Anchors (`COMMIT`)
 
-All four Block 1 invariants stand reconciled against verified `2026-11-25` host telemetry (`Wayland` corrected, all 4 AI tiers documented without placeholders, `0` non-portable `../../` links escaping `.agents/`, and full Block 5 operational handoff active):
+All four Block 1 invariants stand reconciled against verified `2026-11-25` baseline and `2026-12-03` post-tune-up host telemetry (`Wayland` verified non-ceiling, `q8_0` KV cache & `>= 350 MiB` custom Modelfiles verified, `0` NVENC + `renderD129` Intel Quick Sync live, `0` non-portable `../../` links escaping `.agents/`, and full Block 5 operational handoff active):
 
 - [`hardware_calibration.json`](./hardware_calibration.json) — Machine-readable multi-platform calibration SSOT (`linux: true`, `windows`/`macos`/`millenniumos: false`)
 - [`host_environments_overview.md`](./host_environments_overview.md) — Cross-platform OS architecture guide (**Linux**, **Windows**, **macOS**, **MillenniumOS**)

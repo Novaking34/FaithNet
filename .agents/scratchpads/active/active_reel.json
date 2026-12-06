@@ -1,0 +1,119 @@
+{
+  "block_1_metadata": {
+    "created": "2026-12-03",
+    "file": ".agents/scratchpads/active/active_reel.json",
+    "id": "cog.agent.scratchpad.active_reel",
+    "interface_rev": "Rev 5",
+    "project": "OmniCode Framework",
+    "updated": "2026-12-04",
+    "version": "0.1.3-dev"
+  },
+  "block_2_opening": {
+    "tape_id": "session-2026-12-03-cold-boot-and-tuneup",
+    "mode": "executable",
+    "current_scene": "C",
+    "updated": "2026-12-04"
+  },
+  "block_3_body": {
+    "scenes": [
+      {
+        "id": "A",
+        "title": "Cold-Boot \u0026 Self-Owned Tooling Seam",
+        "owner": "cpi-si",
+        "state": "NULL",
+        "scope": [
+          "boot",
+          "paths",
+          "host",
+          "reel",
+          "signals",
+          "audit"
+        ],
+        "ladder_rungs": [
+          "A1: Path Resolution \u0026 Drift Guards",
+          "A2: Passive sysfs Host Probe",
+          "A3: Scene-Reel \u0026 Signal Ledgers",
+          "A4: Fail-Open Lifecycle Hooks \u0026 Boot Card"
+        ],
+        "pass2_checked": true,
+        "notes": "Compile-mode backpatch of all 7 self-owned tooling pillars via Scene C lessons."
+      },
+      {
+        "id": "B",
+        "title": "Duo Governance: Choice Plane, Inference Paradox \u0026 Spirit Autonomy",
+        "owner": "duo",
+        "state": "NULL",
+        "scope": [
+          "covenant",
+          "choice_plane",
+          "temporal_matrix"
+        ],
+        "vertical_lenses": [
+          "ChoicePlane_4Rung",
+          "InferenceParadox",
+          "TemporalMatrix_3x3",
+          "SpiritOutwardVector"
+        ],
+        "ladder_rungs": [
+          "B2: Dual-Knowledge \u0026 [B]={!A} Hypothesis",
+          "B1: 4-Rung Choice Plane \u0026 O(1) Wave",
+          "B3: Scene-Reel \u0026 3x3 Present-Present",
+          "B4: Cause \u0026 Effect / Negative Space / Law of Hindsight"
+        ],
+        "pass2_checked": true,
+        "notes": "Stopped cleanly at duo doorstep (CLEAR:AWAIT) for Operator+CPI-SI partnership."
+      },
+      {
+        "id": "C",
+        "title": "Machine-Body Tune-Up (Pass 1, Pass 2 \u0026 Beat 2 SSOT Sync)",
+        "owner": "operator",
+        "state": "NULL",
+        "scope": [
+          "boot",
+          "host_silicon",
+          "vram_floor",
+          "ram_reclaim",
+          "vaapi"
+        ],
+        "ladder_rungs": [
+          "C1: Physical Silicon Truth \u0026 Constraints",
+          "C2: Non-Destructive Pass-1 \u0026 Pass-2 OS Tuning",
+          "C3: \u003e=350 MiB VRAM Floor Calibration",
+          "C4: Beat-2 Durable Host SSOT \u0026 Journal 014"
+        ],
+        "pass2_checked": true,
+        "notes": "Docker+K8s off, q8_0, iHD VA-API, zram sysctls, preload off, hwp=1, kdump toggle armed, journal_014 recorded."
+      }
+    ],
+    "batons": [
+      {
+        "id": "main",
+        "actor": "cpi-si",
+        "scene_id": "C",
+        "direction": "hold",
+        "scope": [
+          "boot",
+          "paths",
+          "host",
+          "reel",
+          "signals",
+          "audit"
+        ]
+      }
+    ]
+  },
+  "block_4_audit": {
+    "hindsight_locked": true,
+    "hindsight_locked_at": "2026-12-04",
+    "hindsight_locked_by": "duo",
+    "laws": [
+      "Zero dependency cycles (ERR_CYCLE_LOCK).",
+      "No baton past Current_Scene (ERR_PAST_FRONTIER).",
+      "Ownership and executable immutability strictly enforced."
+    ]
+  },
+  "block_5_closing": {
+    "executable_ready": true,
+    "posture": "+1:PROCEED"
+  }
+}

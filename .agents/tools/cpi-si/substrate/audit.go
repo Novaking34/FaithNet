@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-01
+// @updated       2026-12-03
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -252,6 +252,10 @@ func AuditSubstrate(agentsDir string) (*AuditReport, error) {
 			rep.Failures = append(rep.Failures, fmt.Sprintf("%s: invalid JSON: %v", relSlash, err))
 			continue
 		}
+		if relSlash == "hooks.json" {
+			auditHooksManifest(absRoot, raw, &rep.Failures)
+			continue
+		}
 		txt := string(raw)
 		upper := strings.ToUpper(txt)
 		hasBlocks := true
@@ -282,6 +286,9 @@ func AuditSubstrate(agentsDir string) (*AuditReport, error) {
 	}
 	if DirExists(filepath.Join(absRoot, "scratchpads")) {
 		auditScratchpadsLayout(absRoot, &rep.Failures)
+	}
+	if FileExists(filepath.Join(absRoot, "host", "hardware_calibration.json")) {
+		auditHostCalibration(absRoot, &rep.Failures)
 	}
 
 	for _, mf := range mdFiles {
@@ -402,6 +409,211 @@ func auditScratchpadsLayout(absRoot string, failures *[]string) {
 	for _, req := range []string{"bench_guide.md", filepath.Join("active", ".gitkeep"), filepath.Join("report_outs", ".gitkeep")} {
 		if !FileExists(filepath.Join(sp, req)) {
 			*failures = append(*failures, fmt.Sprintf("scratchpads/%s: missing required bench file", filepath.ToSlash(req)))
+		}
+	}
+}
+
+func auditHostCalibration(absRoot string, failures *[]string) {
+	calPath := filepath.Join(absRoot, "host", "hardware_calibration.json")
+	raw, err := os.ReadFile(calPath)
+	if err != nil {
+		return
+	}
+	var doc struct {
+		Block2 struct {
+			ContinueMinimumCtx int `json:"continue_minimum_ctx"`
+			NonHeadlessGuards  struct {
+				DesktopRAMReserveMB int `json:"desktop_ram_reserve_mb"`
+				VRAMDisplayFloorMB  int `json:"vram_display_floor_mb"`
+				UsableComputeVRAMMB int `json:"usable_compute_vram_mb"`
+			} `json:"non_headless_guards"`
+		} `json:"block_2_opening"`
+		Block3 struct {
+			Platforms map[string]map[string]json.RawMessage `json:"platforms"`
+		} `json:"block_3_body"`
+	}
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		return
+	}
+	if len(doc.Block3.Platforms) == 0 {
+		return
+	}
+
+	const prefix = "host/hardware_calibration.json"
+	if doc.Block2.NonHeadlessGuards.DesktopRAMReserveMB < 3072 {
+		*failures = append(*failures, fmt.Sprintf("%s: desktop_ram_reserve_mb %d < 3072 floor", prefix, doc.Block2.NonHeadlessGuards.DesktopRAMReserveMB))
+	}
+	if doc.Block2.NonHeadlessGuards.VRAMDisplayFloorMB < 350 {
+		*failures = append(*failures, fmt.Sprintf("%s: vram_display_floor_mb %d < 350 floor", prefix, doc.Block2.NonHeadlessGuards.VRAMDisplayFloorMB))
+	}
+
+	minCtx := doc.Block2.ContinueMinimumCtx
+	if minCtx < 4096 {
+		minCtx = 4096
+	}
+
+	platNames := make([]string, 0, len(doc.Block3.Platforms))
+	for name := range doc.Block3.Platforms {
+		platNames = append(platNames, name)
+	}
+	sort.Strings(platNames)
+
+	activeCount := 0
+	for _, pName := range platNames {
+		pFields := doc.Block3.Platforms[pName]
+		if rawActive, ok := pFields["is_current_platform"]; ok {
+			var isActive bool
+			if json.Unmarshal(rawActive, &isActive) == nil && isActive {
+				activeCount++
+			}
+		}
+		if rawHW, ok := pFields["hardware"]; ok {
+			var hw struct {
+				GPUs struct {
+					ComputeDGPU struct {
+						AddressableVRAMMB   int `json:"addressable_vram_mb"`
+						DisplayFloorMB      int `json:"display_floor_mb"`
+						UsableComputeVRAMMB int `json:"usable_compute_vram_mb"`
+					} `json:"compute_dgpu"`
+				} `json:"gpus"`
+			}
+			if json.Unmarshal(rawHW, &hw) == nil && hw.GPUs.ComputeDGPU.AddressableVRAMMB > 0 {
+				dGPU := hw.GPUs.ComputeDGPU
+				floor := dGPU.DisplayFloorMB
+				if floor == 0 {
+					floor = doc.Block2.NonHeadlessGuards.VRAMDisplayFloorMB
+				}
+				if dGPU.UsableComputeVRAMMB > dGPU.AddressableVRAMMB-floor {
+					*failures = append(*failures, fmt.Sprintf("%s (%s): usable_compute_vram_mb %d exceeds addressable(%d)-floor(%d)", prefix, pName, dGPU.UsableComputeVRAMMB, dGPU.AddressableVRAMMB, floor))
+				}
+			}
+		}
+
+		var keys []string
+		for k := range pFields {
+			if strings.HasPrefix(k, "live_custom_ollama_") {
+				keys = append(keys, k)
+			}
+		}
+		sort.Strings(keys)
+		for _, k := range keys {
+			var verified struct {
+				VRAMFloorMB int `json:"vram_floor_mb"`
+				Models      map[string]struct {
+					NumCtx        int  `json:"num_ctx"`
+					VRAMFreeMB    int  `json:"vram_free_mb"`
+					VRAMFloorPass bool `json:"vram_floor_pass"`
+				} `json:"models"`
+			}
+			if err := json.Unmarshal(pFields[k], &verified); err != nil {
+				*failures = append(*failures, fmt.Sprintf("%s (%s.%s): decode failed: %v", prefix, pName, k, err))
+				continue
+			}
+			vFloor := verified.VRAMFloorMB
+			if vFloor < 350 {
+				vFloor = 350
+			}
+			modelNames := make([]string, 0, len(verified.Models))
+			for mName := range verified.Models {
+				modelNames = append(modelNames, mName)
+			}
+			sort.Strings(modelNames)
+			for _, mName := range modelNames {
+				m := verified.Models[mName]
+				if m.VRAMFreeMB < vFloor {
+					*failures = append(*failures, fmt.Sprintf("%s (%s): model %s vram_free_mb %d < %d floor", prefix, pName, mName, m.VRAMFreeMB, vFloor))
+				}
+				if m.NumCtx < minCtx {
+					*failures = append(*failures, fmt.Sprintf("%s (%s): model %s num_ctx %d < %d continue floor", prefix, pName, mName, m.NumCtx, minCtx))
+				}
+				if !m.VRAMFloorPass {
+					*failures = append(*failures, fmt.Sprintf("%s (%s): model %s vram_floor_pass is false", prefix, pName, mName))
+				}
+			}
+		}
+	}
+
+	if activeCount != 1 {
+		*failures = append(*failures, fmt.Sprintf("%s: expected exactly 1 platform with is_current_platform=true, got %d", prefix, activeCount))
+	}
+}
+
+func auditHooksManifest(absRoot string, raw []byte, failures *[]string) {
+	var top map[string]map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &top); err != nil || len(top) == 0 {
+		*failures = append(*failures, "hooks.json: expected non-empty object keyed by hook names")
+		return
+	}
+	hookNames := make([]string, 0, len(top))
+	for k := range top {
+		hookNames = append(hookNames, k)
+	}
+	sort.Strings(hookNames)
+
+	type cmdHandler struct {
+		Type    string `json:"type"`
+		Command string `json:"command"`
+	}
+	type matcherGroup struct {
+		Matcher string       `json:"matcher"`
+		Hooks   []cmdHandler `json:"hooks"`
+	}
+
+	checkCommand := func(hookName, evName, cmd string) {
+		fields := strings.Fields(cmd)
+		if len(fields) == 0 {
+			*failures = append(*failures, fmt.Sprintf("hooks.json (%s.%s): empty command string", hookName, evName))
+			return
+		}
+		if strings.HasPrefix(fields[0], "./") {
+			target := filepath.Join(absRoot, filepath.FromSlash(strings.TrimPrefix(fields[0], "./")))
+			if !FileExists(target) {
+				*failures = append(*failures, fmt.Sprintf("hooks.json (%s.%s): missing handler script %s", hookName, evName, fields[0]))
+			}
+		}
+	}
+
+	for _, name := range hookNames {
+		events := top[name]
+		evNames := make([]string, 0, len(events))
+		for ev := range events {
+			evNames = append(evNames, ev)
+		}
+		sort.Strings(evNames)
+		for _, ev := range evNames {
+			switch ev {
+			case "enabled":
+				var en bool
+				if err := json.Unmarshal(events[ev], &en); err != nil {
+					*failures = append(*failures, fmt.Sprintf("hooks.json (%s.enabled): expected bool", name))
+				}
+			case "SessionStart", "PreInvocation", "PostInvocation", "Stop":
+				var list []cmdHandler
+				if err := json.Unmarshal(events[ev], &list); err != nil || len(list) == 0 {
+					*failures = append(*failures, fmt.Sprintf("hooks.json (%s.%s): expected non-empty handler array", name, ev))
+					continue
+				}
+				for _, h := range list {
+					checkCommand(name, ev, h.Command)
+				}
+			case "PreToolUse", "PostToolUse":
+				var groups []matcherGroup
+				if err := json.Unmarshal(events[ev], &groups); err != nil || len(groups) == 0 {
+					*failures = append(*failures, fmt.Sprintf("hooks.json (%s.%s): expected non-empty matcher group array", name, ev))
+					continue
+				}
+				for _, g := range groups {
+					if len(g.Hooks) == 0 {
+						*failures = append(*failures, fmt.Sprintf("hooks.json (%s.%s): matcher group has empty hooks list", name, ev))
+						continue
+					}
+					for _, h := range g.Hooks {
+						checkCommand(name, ev, h.Command)
+					}
+				}
+			default:
+				*failures = append(*failures, fmt.Sprintf("hooks.json (%s): unsupported lifecycle key %q", name, ev))
+			}
 		}
 	}
 }

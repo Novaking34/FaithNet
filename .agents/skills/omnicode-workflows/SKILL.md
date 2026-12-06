@@ -21,15 +21,16 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-26
-@updated       2026-11-26
+@updated       2026-12-05
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Clean-Room Tracks 0..7 (C/C++/ASM + Rust 2024 + ADOC)
 @role          Govern Block-by-Block Template Authoring, Include-House Scaling,
                4-Tier Test Mirrors, Open-Border Docs & ALGO-02 V2 Sealing
 @maturity      Rev 5 Operational Skill (Coordinate v0.1.3-dev)
-@chassis       domain-compass | Option A 143+1 LF = 144 B + 1024-Col Open ADOC
+@chassis       domain-compass | Option A 143+1 LF = 144 B + 100-Col Open ADOC
 @seams         bios: ../../README.md |
+               doc_publishing: ../omnicode-doc-publishing/SKILL.md |
                carpentry: ../cpi-si-substrate-carpentry/SKILL.md |
                covenant: ../cpi-si-covenant/SKILL.md |
                deliberation: ../cpi-si-deliberation-and-reporting/SKILL.md |
@@ -37,7 +38,7 @@ BLOCK 1: METADATA BLOCK
                algo_02: ../../algorithms/
                         02_scripture_dual_witness_hash_ledger_algorithm.md
 @invariants    1. Universal 5-Block Protocol (<= 80-col skill walls; Option A
-                  143+1 LF = 144 B for C/Rust/TOML/CMake; open-border ADOC).
+                  143+1 LF = 144 B for C/Rust/TOML/CMake; <= 100-col open ADOC).
                2. Line-1 YAML frontmatter preserved for native discovery.
                3. Always build Option A files block-by-block from templates.
                4. Include House climbs floor-by-floor with strict downward DAG.
@@ -106,10 +107,11 @@ Authoritative disk templates live in `<TRACK 7>/validator/templates/` across fiv
 
 ---
 
-## 4. Open-Border AsciiDoc Documentation Standard
+## 4. Open-Border `100`-Col Tagged AsciiDoc Standard (`omnicode/docs/`)
 
-* Modeled by `<TRACK 7>/validator/templates/adoc/document_wireframe.adoc` and VS Code `.vscode/settings.json` (`[asciidoc]` `wordWrapColumn: 143`, `maxTokenizationLineLength: 20000`, `formatOnSave: false`).
-* Inside structural `////` comment blocks: draw `143`-column `=` **ceiling and floor beams only** with **zero `||` side walls**. Prose and comments breathe up to `1024` columns cleanly while legacy closed `.adoc` docs keep working.
+* Modeled strictly by `<TRACK 7>/validator/templates/adoc/document_wireframe.adoc`: hard `<= 100`-column ceiling across **all** lines (compose long paths via `:v1:`/`:b1:`/`:c1:` attributes), zero `||` side walls, **exact `100`-col** tagged `// ===` and `// ---` beams paired `1:1` with `tag::[]` / `end::[]`, symmetric `<= 72`-col verbatim `----` ASCII diagrams for A4 PDF fidelity, `archetype=documentation.theorem`, and paired sibling `pdf/` companions compiled with `asciidoctor-pdf --failure-level=WARN`.
+* **Include House for Books (`Page -> chapter.adoc -> book.adoc`):** Keep permanent logical identity (`:doc-id:`, `:doc-page-order:`) while stamping discovered physical print spans (`page_<start>-<end>_*.{adoc,pdf}`) and cascading alignment shifts cleanly across siblings. Assemble live `chapter.adoc` spines via `include::...[tag=...,leveloffset=+1]` (verified via `asciidoctor --failure-level=WARN -o /tmp/ch_verify.html`, `omnicheck doc -v`, and `omnicheck seal --verify`) while deferring compiled Chapter PDF rendering until all chapter leaves finish.
+* For full `Doc Pull` library rules, cascading spans, `adocweave`, PNG visual pagination audits, and Asciidoctor traps (`+<= 100+`, `<` tables, `#anchor` `xref:`, `[%unbreakable]`, `\include::`), load [`omnicode-doc-publishing`](../omnicode-doc-publishing/SKILL.md).
 
 ---
 
@@ -171,7 +173,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### `RECORD` — Linked Substrate Anchors
 
-* Cross-Cutting Carpentry & Deliberation: [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md)
+* Doc Publishing & Cross-Cutting Compasses: [`omnicode-doc-publishing`](../omnicode-doc-publishing/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md)
 * Language & Lineage Anchor: [`omnicode-language-and-lineage`](../omnicode-language-and-lineage/SKILL.md), [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md)
 * Cryptographic Scripture Seal Spec: [`02_scripture_dual_witness_hash_ledger_algorithm.md`](../../algorithms/02_scripture_dual_witness_hash_ledger_algorithm.md)
 * Portable BIOS Root: [`.agents/README.md`](../../README.md)
@@ -179,6 +181,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` — Closing Seal
 
 * **Standard Operating Discipline:** Build from templates block-by-block, slim monoliths incrementally, test all 4+1 polyglot tiers, and never weaken an existing seal or floor dependency.
-* **Status:** `@created 2026-11-26` / `@updated 2026-11-26`, `OMNICODE_WORKFLOWS_DOMAIN_COMPASS_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-11-26` / `@updated 2026-12-05`, `OMNICODE_WORKFLOWS_DOMAIN_COMPASS_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

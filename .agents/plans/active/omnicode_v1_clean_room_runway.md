@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @coordinate    13% of Cycle 0 toward 1.0.0
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-11-21
+@updated       2026-12-05
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Clean-Room Staging (omnicode/) + FaithNet + T&L
@@ -126,8 +126,8 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 Run before advancing from **Wave A** to **Wave B**:
 
 ```bash
-git check-ignore -v omnicode/ && \
-python3 -c 'import json; r=json.load(open(".agents/plans/plans_registry.json")); print("PLANS_OK count=", len(r["block_3_body"]["plan_documents"]))'
+git -C .. check-ignore -v omnicode/ && \
+./.agents/tools/cpi-si/runners/run.sh audit
 ```
 
 | `T4` State | Observed Runway Condition | Required Action |
