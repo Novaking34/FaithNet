@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-01
+// @updated       2026-12-05
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -180,6 +180,8 @@ func TestTailUnit_Sec4_ExchangeStatsTelemetryAndMissingSession(t *testing.T) {
 		"TOTAL_STEPS: 7 | USER_TURNS: 3 | REPLY_TURNS: 3",
 		"REPLY_RUNES: min=200 max=5000 avg=3100 | TOTAL_OUT_TOKENS: 2360",
 		"TIERS: ping(.)=1 stride(. .)=1 synthesis(. . .)=1",
+		"SESSION_WEIGHT: compact=",
+		"| checkpoints=0 | steps_per_turn=2.3 | band=LIGHT",
 	} {
 		if !strings.Contains(out, want) {
 			t.Fatalf("[SEC 4] expected %q in stats output:\n%s", want, out)
@@ -249,6 +251,68 @@ func TestTailUnit_Sec4_ExchangeStatsTelemetryAndMissingSession(t *testing.T) {
 	}
 	if strings.TrimSpace(missBuf.String()) != "NO_PRIOR_TRANSCRIPT_FOUND" {
 		t.Fatalf("[SEC 4] expected NO_PRIOR_TRANSCRIPT_FOUND, got %q", missBuf.String())
+	}
+}
+
+func TestTailUnit_Sec4_SessionWeightBandsCheckpointsAndListFull(t *testing.T) {
+	cases := []struct {
+		name        string
+		compact     int64
+		full        int64
+		checkpoints int
+		want        string
+	}{
+		{"light", 1024, 2048, 0, substrate.WeightBandLight},
+		{"sweet_compact", 3500 * 1024, 0, 0, substrate.WeightBandSweetSpot},
+		{"sweet_full", 1024, 7 * 1024 * 1024, 0, substrate.WeightBandSweetSpot},
+		{"sweet_ckpts", 1024, 0, 4, substrate.WeightBandSweetSpot},
+		{"hop_compact", 9500 * 1024, 0, 0, substrate.WeightBandHopReady},
+		{"hop_full", 1024, 21 * 1024 * 1024, 0, substrate.WeightBandHopReady},
+		{"hop_ckpts", 1024, 0, 15, substrate.WeightBandHopReady},
+		{"crucible_compact", 12 * 1024 * 1024, 0, 0, substrate.WeightBandCrucibleHeavy},
+		{"crucible_full", 1024, 28 * 1024 * 1024, 0, substrate.WeightBandCrucibleHeavy},
+		{"crucible_ckpts", 1024, 0, 20, substrate.WeightBandCrucibleHeavy},
+	}
+	for _, tc := range cases {
+		if got := substrate.ClassifySessionWeight(tc.compact, tc.full, tc.checkpoints); got != tc.want {
+			t.Fatalf("[SEC 4] ClassifySessionWeight(%s) = %q, want %q", tc.name, got, tc.want)
+		}
+	}
+
+	brain := t.TempDir()
+	now := time.Now()
+	u1, _ := json.Marshal(map[string]any{"step_index": 0, "type": "USER_INPUT", "content": "start"})
+	ckpt, _ := json.Marshal(map[string]any{"step_index": 1, "type": "CHECKPOINT", "content": "compacted"})
+	p1, _ := json.Marshal(map[string]any{"step_index": 2, "type": "PLANNER_RESPONSE", "content": "done", "output_tokens": 42})
+
+	compactPath := common.WriteFakeTranscript(t, brain, "sess-ckpt", []string{string(u1), string(ckpt), string(p1)}, now)
+	fullPath := filepath.Join(filepath.Dir(compactPath), "transcript_full.jsonl")
+	if err := os.WriteFile(fullPath, []byte(string(u1)+"\n"+string(ckpt)+"\n"+string(p1)+"\n"), 0o644); err != nil {
+		t.Fatalf("[SEC 4] write sibling transcript_full.jsonl failed: %v", err)
+	}
+
+	var listBuf bytes.Buffer
+	if err := substrate.RunTail(substrate.TailOptions{BrainDir: brain, ListOnly: true}, &listBuf); err != nil {
+		t.Fatalf("[SEC 4] --list-only failed: %v", err)
+	}
+	listOut := listBuf.String()
+	if !strings.Contains(listOut, "(full ") || !strings.Contains(listOut, "| LIGHT | sess-ckpt") {
+		t.Fatalf("[SEC 4] expected full bytes and weight band in --list-only:\n%s", listOut)
+	}
+
+	var statsBuf bytes.Buffer
+	if err := substrate.RunTail(substrate.TailOptions{BrainDir: brain, SessionID: "sess-ckpt", StatsOnly: true}, &statsBuf); err != nil {
+		t.Fatalf("[SEC 4] --stats failed: %v", err)
+	}
+	statsOut := statsBuf.String()
+	for _, want := range []string{
+		"SESSION_WEIGHT: compact=",
+		" full=",
+		"| checkpoints=1 | steps_per_turn=3.0 | band=LIGHT",
+	} {
+		if !strings.Contains(statsOut, want) {
+			t.Fatalf("[SEC 4] expected %q in checkpoint stats output:\n%s", want, statsOut)
+		}
 	}
 }
 

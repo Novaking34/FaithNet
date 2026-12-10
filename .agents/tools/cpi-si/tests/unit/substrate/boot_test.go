@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-03
+// @updated       2026-12-05
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -33,6 +33,7 @@ package substrate_unit_test
 import (
 	"bytes"
 	"encoding/json"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -192,7 +193,10 @@ func TestBootUnit_Sec4_DualBrainPriorXferAndUnder2KB(t *testing.T) {
 	now := time.Now()
 
 	row, _ := json.Marshal(map[string]any{"step_index": 0, "type": "USER_INPUT", "created_at": "2026-12-01T12:00:00Z", "content": "hi"})
-	common.WriteFakeTranscript(t, ideBrain, "ide-sess", []string{string(row)}, now.Add(-1*time.Hour))
+	ideCompact := common.WriteFakeTranscript(t, ideBrain, "ide-sess", []string{string(row)}, now.Add(-1*time.Hour))
+	if err := os.WriteFile(filepath.Join(filepath.Dir(ideCompact), "transcript_full.jsonl"), []byte(string(row)+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
 	common.WriteFakeTranscript(t, cliBrain, "cli-sess", []string{string(row)}, now.Add(-6*time.Hour))
 	common.WriteFixtureFile(t, filepath.Join(agents, "language", "reference", "TERMINOLOGY.md"), common.ValidMarkdownDoc("TERMINOLOGY.md"))
 	common.WriteFixtureFile(t, filepath.Join(agents, "games", "registry.toml"), "[schema]\ngame_count = 1\n[[games]]\nid = \"g1\"\nslug = \"demo\"\nname = \"Demo\"\ngame_type = \"single_law_board\"\nstatus = \"ACTIVE_PLAYABLE\"\nbackend_adoc = \"demo.adoc\"\nfrontend_md = \"demo.md\"\n[audit]\nexpected_game_count = 1\n")
@@ -209,8 +213,8 @@ func TestBootUnit_Sec4_DualBrainPriorXferAndUnder2KB(t *testing.T) {
 	if buf.Len() >= substrate.MaxBootCardBytes {
 		t.Fatalf("[SEC 4] dual-brain boot card exceeded %dB (%dB)", substrate.MaxBootCardBytes, buf.Len())
 	}
-	if !strings.Contains(out, "PRIOR_XFER:  [IDE] ide-sess") || !strings.Contains(out, "GAMES:       1 active (demo) | LINGO: TERMINOLOGY.md") || !strings.Contains(out, "COLD_CUES:   none (<4h)") {
-		t.Fatalf("[SEC 4] expected dual-brain + games + terminology + cold cues:\n%s", out)
+	if !strings.Contains(out, "PRIOR_XFER:  [IDE] ide-sess") || !strings.Contains(out, "full ") || !strings.Contains(out, "weight=LIGHT") || !strings.Contains(out, "GAMES:       1 active (demo) | LINGO: TERMINOLOGY.md") || !strings.Contains(out, "COLD_CUES:   none (<4h)") {
+		t.Fatalf("[SEC 4] expected dual-brain + full/weight + games + terminology + cold cues:\n%s", out)
 	}
 
 	// Verify temporal_gap + cross_surface_cli_newer cue firing when CLI is newest and >= 4h old.

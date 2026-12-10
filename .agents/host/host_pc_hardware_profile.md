@@ -11,12 +11,12 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-03
+@updated       2026-12-06
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        Inspiron-16-5640 (Ubuntu 26.04.1 LTS / Linux 7.0.0 / Wayland)
 @role          Dual-Audience Host Hardware Profile, Guardrails & Action Playbook
-@maturity      Rev 5 Live Verified Telemetry (2026-12-03 Tune-Up)
+@maturity      Rev 5 Live Verified Telemetry (2026-12-05 Reclaim)
 @chassis       x86_64 | Core 7 150U (2P+8E/12T) + MX570 A (2GB) + RTL8852CE
 @seams         data: ./hardware_calibration.json |
                overview: ./host_environments_overview.md |
@@ -62,7 +62,7 @@ BLOCK 2: OPENING BLOCK
 > Picture this Dell Inspiron 16 5640 like a small, disciplined workshop instead of a giant cloud warehouse:
 >
 > - **Hybrid CPU (`2` P-cores + `8` E-cores):** Two fast sprint mechanics (`5.4 GHz`) handle bursty interactive work, while eight steady marathon workers (`4.0 GHz`) carry background builds and heavy compilation without bogging the laptop down (`hwp_dynamic_boost=1` active; non-HX voltage undervolt locked in hardware).
-> - **Memory (`14.8 GiB` Dual-Channel DDR5 + `7.4 GiB` `zram0`):** RAM is the workbench (`2 x 8 GB` confirmed via EDAC). We keep a strict `3,072 MiB` corner cleared off so Ubuntu, GNOME, your browser, and audio never stutter. Stopping idle Docker Desktop + K8s (`+4.0 GiB` reclaimed), tuning `zram0` (`page-cluster=0`, `watermark_boost_factor=0`), and arming `/usr/local/sbin/kdump-crashkernel-toggle` (`+512 MiB` next restart) keeps `~10.2 GiB` cleanly available.
+> - **Memory (`15.3 GiB` Dual-Channel DDR5 + `7.4 GiB` `zram0`):** RAM is the workbench (`2 x 8 GB` confirmed via EDAC). We keep a strict `3,072 MiB` corner cleared off so Ubuntu, GNOME, your browser, and audio never stutter. Stopping idle Docker Desktop + K8s (`+4.0 GiB` reclaimed), tuning `zram0` (`page-cluster=0`, `watermark_boost_factor=0`), and reclaiming `kdump` `crashkernel` via `/usr/local/sbin/kdump-crashkernel-toggle` (`+512 MiB` landed, `0 MiB` reserved) keeps `~10.2+ GiB` cleanly available.
 > - **Two GPUs (Intel iGPU + NVIDIA MX570 A):** The Intel `96-EU` iGPU paints your Wayland desktop (`2560x1600 @ 120 Hz`) AND runs Quick Sync VA-API video encode/decode (`renderD129`), while the `2 GB` NVIDIA chip suspends to `0 W` (`RTD3`) at rest and accelerates local AI (`1,387 MiB` usable inside our `350 MiB` CUDA/allocator safety cushion; `0` NVENC encoders in silicon).
 > - **One DRAM-less SSD + One Shared Wi-Fi Chip:** Our `1 TB` Micron SSD stores `937 GiB` cleanly (`775 GiB` free) with `HMB=1` Host Memory Buffer active and `preload` disabled. Our Realtek Wi-Fi card runs normal internet (`wlp3s0`) AND broadcasts `FaithNet-HomeRoom` (`ap0`) off the same single radio channel—so one careless command could drop both links if we ignore the rules. (`faithnet-ap.service` is currently `active_running`.)
 
@@ -91,7 +91,7 @@ BLOCK 3: BODY BLOCK
 ```mermaid
 flowchart TB
     CPU["CPU: Intel Core 7 150U (10C / 12T, VT-x)<br/>2 P-cores / 4T @ 5.4 GHz + 8 E-cores / 8T @ 4.0 GHz"]
-    RAM["RAM: 15,160 MiB Physical + Swap (7.4G zram0 prio 100 | 4G swap.img -1)"]
+    RAM["RAM: 15,672 MiB Physical + Swap (7.4G zram0 prio 100 | 4G swap.img -1)"]
     RES["Protected Desktop Reserve: >= 3,072 MiB RAM<br/>Wayland (ubuntu:GNOME) + Audio cAVS + OS"]
     CMP["Compute Budget: <= 11,064 MiB Headroom<br/>Rust / C Builds, QEMU KVM & Model Spill"]
     IGPU["Display iGPU (PCI 00:02.0): Intel Raptor Lake-U<br/>Drives Wayland Desktop Scanout"]
@@ -119,7 +119,7 @@ Every component below pairs plain-English meaning with verified live Linux probe
 | **Host, BIOS & OS** | Main workstation OS running builds and desktop tools | `professorseanex-Inspiron-16-5640`, Dell BIOS `1.24.0` (`08/25/2026`), `Ubuntu 26.04.1 LTS` (`x86_64`), Kernel `7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC`; idle `docker-desktop.service` disabled (`KubernetesEnabled=false`, `+4.0 GiB` RAM / `-24.5%` CPU reclaimed) | **`[STANDARD OS BEDROCK]`** Ubuntu Linux preemption + **`[OMNICODE ENHANCEMENT]`** Active `is_current_platform: true` host contract & `earlyoom` guard |
 | **Display Session** | Draws windows, text, and games on screen | `XDG_SESSION_TYPE=wayland`, `XDG_CURRENT_DESKTOP=ubuntu:GNOME`, panel `eDP-1` `2560x1600 @ 120 Hz` (`1920x1200` logical at `4/3` scale); Mutter `scale-monitor-framebuffer` + `xwayland-native-scaling` active; cleared as non-ceiling (runs on Intel iGPU, zero dGPU scanout) | **`[STANDARD OS BEDROCK]`** GNOME Wayland compositor (`X11` is not the active session) + **`[OMNICODE ENHANCEMENT]`** Calibrated `.vscode` Option A panel grid |
 | **Hybrid CPU** | Mixes fast sprint cores with efficient background cores | `Intel(R) Core(TM) 7 150U` (`10C / 12T`, `VT-x`, `avx2`/`aes`/`sha_ni`): `2` P-cores / `4T` (`0..3`, `5.4 GHz`) + `8` E-cores / `8T` (`4..11`, `4.0 GHz`); `powerprofilesctl=performance`, `hwp_dynamic_boost=1` (`/etc/tmpfiles.d/99-intel-hwp-boost.conf`); non-HX MSR `0x150`/`0x195` undervolt locked | **`[STANDARD OS BEDROCK]`** Intel `VT-x` + hybrid P/E scheduler + **`[OMNICODE ENHANCEMENT]`** Thread-pinned tier budgets & Track 0 CPUID probes |
-| **System RAM & Swap** | Fast active workspace plus smart compressed overflow | `15,160 MiB` (`2 x 8 GB` dual-channel DDR5 verified via EDAC `MC#0`+`MC#1`, `0` errors; `~10,199 MiB` available post-tune-up); `11,676 MiB` swap (`7.4G` `/dev/zram0` `lz4` prio `100` + `4G` `/swap.img` prio `-1`, `0 B` disk used); `swappiness=15`, `vfs_cache_pressure=50`, `page-cluster=0`, `watermark_boost_factor=0` (`/etc/sysctl.d/99-zram-tuning.conf`), `earlyoom` active; `/usr/local/sbin/kdump-crashkernel-toggle` armed (`+512 MiB` reclaim next restart) | **`[STANDARD OS BEDROCK]`** Linux `zram` swap compression + **`[OMNICODE ENHANCEMENT]`** `3,072 MiB` non-headless floor & `ALLOC_ZERO_HEAP` |
+| **System RAM & Swap** | Fast active workspace plus smart compressed overflow | `15,672 MiB` (`2 x 8 GB` dual-channel DDR5 verified via EDAC `MC#0`+`MC#1`, `0` errors; `~10,199+ MiB` available post-reclaim); `11,676 MiB` swap (`7.4G` `/dev/zram0` `lz4` prio `100` + `4G` `/swap.img` prio `-1`, `0 B` disk used); `swappiness=15`, `vfs_cache_pressure=50`, `page-cluster=0`, `watermark_boost_factor=0` (`/etc/sysctl.d/99-zram-tuning.conf`), `earlyoom` active; `kdump` `crashkernel` reclaimed via `/usr/local/sbin/kdump-crashkernel-toggle` (`+512 MiB` landed, `0 MiB` reserved) | **`[STANDARD OS BEDROCK]`** Linux `zram` swap compression + **`[OMNICODE ENHANCEMENT]`** `3,072 MiB` non-headless floor & `ALLOC_ZERO_HEAP` |
 | **Display iGPU** | Dedicated graphics chip for screen output and hardware video | `Intel Corporation Raptor Lake-U [Intel Graphics]` (`rev 04`, `PCI 00:02.0`, `96` EUs @ `1.3 GHz`, `/dev/dri/renderD129`); Mesa `26.0.8`, Vulkan `1.4.335`; `intel-media-va-driver-non-free 26.1.2+ds1-1` (`iHD` driver, `h264_vaapi` & `hevc_vaapi` live-verified) | **`[STANDARD OS BEDROCK]`** Intel i915/xe display & Quick Sync VA-API pipeline |
 | **Compute dGPU** | Small Nvidia card doing AI math & rendering | `NVIDIA GeForce MX570 A` (`GA107M`, `10de:25aa`, Dell `1028:0c9f`, PCI `01:00.0`, VBIOS `94.07.8F.40.34`, Driver `595.99.02` `nvidia-open` + GSP + HMM), `2,048` CUDA / `64` Tensor / `16` RT cores (`cc 8.6`), `2,048 MiB` GDDR6 (`64-bit`, `~96 GB/s`), `30.0 W` locked TGP, `4G` ReBAR (`PCIe Gen 4 x4`), RTD3 `suspended` at rest, **`0` NVENC encoders** (`ffmpeg h264_nvenc` rejected in silicon); `1,387 MiB` usable inside `350 MiB` CUDA/allocator cushion | **`[STANDARD OS BEDROCK]`** NVIDIA CUDA/NVML + **`[OMNICODE ENHANCEMENT]`** Strict `>= 350 MiB` VRAM safety cushion before compute allocation |
 | **NVMe & Archive** | Fast internal SSD without DRAM cache + 2 TB archive SSD | Internal `Micron 2550 NVMe SSD (DRAM-less)` (`nvme0n1`, `953.9 GiB`, `hmb=1` active, scheduler `[none]`, `preload.service` disabled), `/` `/dev/nvme0n1p2` (`115G` used / `775G` free, `13%`, `journald` capped at `500M`); External `Crucial X9 SSD` (`sda`, `1.8T`, `/run/media/professorseanex/Project`) | **`[STANDARD OS BEDROCK]`** Linux ext4/NVMe I/O + `fstrim.timer` + **`[OMNICODE ENHANCEMENT]`** Bounded Track 3 writes & read-only `Project` quarry discipline |
@@ -161,15 +161,15 @@ Every component below pairs plain-English meaning with verified live Linux probe
 - **External Archive (`sda`):** `CT2000X9SSD9` (`Crucial X9 SSD`, `1.8T` USB) -> read-only quarry at `/run/media/professorseanex/Project`.
 - **Journal & Guardrails:** `systemd-journald` capped (`SystemMaxUse=500M`, `MaxRetentionSec=1month`, `164.2M` current), `earlyoom` active, `fs.inotify.max_user_watches=524288`.
 
-#### D. Installed Build, Math, Ontology & AI Toolchains (`2026-11-28`)
+#### D. Installed Build, Math, Ontology & AI Toolchains (`2026-12-06`)
 
 | Toolchain | Verified Live Version | Primary OmniCode Track Seam |
 | :--- | :--- | :--- |
-| **`rustc` / `cargo`** | `1.100.0` (`2026-11-09` / `2026-11-05`) | Track 1 Rust exoskeleton, Track 7 `omnicheck` / `tl_tools` |
+| **`rustc` / `cargo`** | `1.100.0` (`2026-11-09` / `2026-11-05`; targets `x86_64-unknown-{linux-gnu,none,uefi}`) | Track 0 bare-metal/UEFI stubs, Track 1 Rust exoskeleton, Track 7 `omnicheck` / `tl_tools` |
 | **`go`** | `go1.26.8 linux/amd64` | Track 4 `FaithNet` (`FNP/1`) 0-dep daemon & `.agents/tools/cpi-si` CLI |
 | **`gcc` / `clang` / `cmake` / `ninja`** | `gcc 15.2.0`, `clang 21.1.8`, `cmake 4.2.3`, `ninja 1.13.2` | Track 6 `Cornerstone` C23/C11 engine, CTest & `Tenebris-and-Lux` |
 | **`mold` / `sccache`** | `mold 2.40.4`, `sccache 0.13.0` | Fast linking and shared Rust/C compilation caching |
-| **`nasm` / `qemu-system-x86_64`** | `NASM 3.01`, `QEMU 10.2.1` | Track 0 bare-metal boot/UEFI/Multiboot testing & MillenniumOS VM |
+| **`nasm` / `qemu` / `libvirt` / `virt-manager` / `mtools`** | `NASM 3.01`, `QEMU 10.2.1`, `OVMF 2025.11`, `SeaBIOS 1.17.0`, `libvirt / virsh 12.0.0`, `virt-manager 5.1.0`, `virt-viewer 11.0`, `mtools 4.0.49`, `swtpm 0.10.1`, `grim 1.4.0`, `gnome-screenshot 41.0` | Track 0 `bit -> trit -> bit` headless/headed BIOS+UEFI boot, `qemu:///session` paired MillenniumOS VMs & visual capture |
 | **`lean` / `lake` / `z3` / `julia`** | `Lean 4.11.0`, `Lake 5.0.0`, `Z3 4.13.3`, `Julia 1.13.4` | Formal proofs (`Bereshit/`, `cpisiModel/`), SMT checks & `lean-beam-mcp` |
 | **`tree-sitter` / `cppcheck` / `sqlite3`** | `tree-sitter 0.25.9`, `Cppcheck 2.19.0`, `sqlite3` / `sqldiff` `3.46.1` | Grammar/AST parsing, C23 static analysis & Scripture/DB diffs |
 | **`dot` / `rdflib` / `networkx` / `rapper`** | `Graphviz 14.1.2`, `rdflib 7.4.0`, `networkx 3.2.1`, `rapper 2.0.16` | Ontology graphs, RDF/Turtle validation & Track dependency maps |
@@ -308,7 +308,7 @@ Block 5 turns the measured facts in Blocks 1–4 into concrete day-to-day action
 - **Choosing a Local AI Tier:** Use **`0.5b`** for sub-second syntax/inline hooks, default to **`1.5b`** (`8,192` ctx, `28` GPU layers, `0 MiB` RAM spill) for everyday local coding, step up to **`3b`** when richer cross-file synthesis justifies `857.8 MiB` RAM spill, and reserve **`7b`** for intentional deep offline reasoning when heavy builds or VMs are idle.
 
 - **Parallel Builds Without Desktop Freeze:** Cap `cargo`, `cmake --build --parallel`, and `gcc` jobs around **`-j8`** when GNOME, Wayland video, or an `ollama` session is active (keep `2` P-threads + `2` E-threads breathing room), reserving full `-j12` for clean terminal-only builds.
-- **QEMU & Kernel Development (`Track 0`):** Always launch `qemu-system-x86_64` with `-enable-kvm -cpu host` so `VT-x` hardware virtualization carries the load cleanly instead of hammering single-threaded TCG emulation.
+- **QEMU & Paired VM Development (`Track 0`):** Always launch `qemu-system-x86_64` with `-enable-kvm -cpu host` and `-nic none` (protecting `wlp3s0`+`ap0`), keeping guest RAM bounded (`64 MiB` `Min` floppy/terminal tier; `256 MiB` `Ideal` UEFI GOP tier), and pair persistent growth-tracking domains via `virsh --connect qemu:///session` / `virt-manager --connect qemu:///session`.
 - **FaithNet Live Field Discipline (`Track 4`):** Never cycle `NetworkManager` blindly or assign mismatched channels across `wlp3s0` and `ap0`; keep `powersave` off and follow the Zero-Brick host rules before testing packet recovery.
 
 ### 2. Outward System Seams (`PROJECT`: Where This Telemetry Feeds)
@@ -327,7 +327,7 @@ Block 5 turns the measured facts in Blocks 1–4 into concrete day-to-day action
 
 ### 4. Reconciliation Back to Block 1 & Portable Anchors (`COMMIT`)
 
-All four Block 1 invariants stand reconciled against verified `2026-11-25` baseline and `2026-12-03` post-tune-up host telemetry (`Wayland` verified non-ceiling, `q8_0` KV cache & `>= 350 MiB` custom Modelfiles verified, `0` NVENC + `renderD129` Intel Quick Sync live, `0` non-portable `../../` links escaping `.agents/`, and full Block 5 operational handoff active):
+All four Block 1 invariants stand reconciled against verified `2026-11-25` baseline, `2026-12-03` post-tune-up, and `2026-12-05` `kdump` `+512 MiB` reclaim (`15,672 MiB` live RAM, `0 MiB` `crashkernel` reserved) host telemetry (`Wayland` verified non-ceiling, `q8_0` KV cache & `>= 350 MiB` custom Modelfiles verified, `0` NVENC + `renderD129` Intel Quick Sync live, `0` non-portable `../../` links escaping `.agents/`, and full Block 5 operational handoff active):
 
 - [`hardware_calibration.json`](./hardware_calibration.json) — Machine-readable multi-platform calibration SSOT (`linux: true`, `windows`/`macos`/`millenniumos: false`)
 - [`host_environments_overview.md`](./host_environments_overview.md) — Cross-platform OS architecture guide (**Linux**, **Windows**, **macOS**, **MillenniumOS**)

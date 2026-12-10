@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-03
+@updated       2026-12-06
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + Master Dissertation
@@ -85,6 +85,7 @@ Per [`n_time_call_response_deliberation_algorithm_report.md`](../../reports/cogn
 5. **Bidirectional Ontology Discovery (`{ type } --^ < ROOT >`) & 5-Block Proof Sheets:** OmniCode does not require hand-fed top-down ontologies before it can reason — classifying real instances first lets the machine lift upward cleanly to the invariant root (`< ROOT >`), then verify externally and follow up in Scripture. When sealing a derivation via [`cpi-si-games`](../cpi-si-games/SKILL.md), format Blocks `1..5` ending cleanly on the falsifiable statement (no trailing approval question), and follow directly with a **Reflection** noting stumbles, rollbacks, and native tools that forged the proof.
 6. **Live-Transcript Mooring & `sweeping under the rug` Traceback (`prosecho`):** Before outlining long syntheses — or whenever Seanje flags hidden **dust** across long turns — run a quiet [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md) `prosecho` check against untrimmed `transcript_full.jsonl` (and optionally a `solo_mental` pass of [`(And as to)`](../../games/and_as_to.md) or [`Great and Small`](../../games/great_and_small.md)) so early breakthroughs and quiet misses both stay measured.
 7. **Hypothesis-Tagged Inference, Hindsight Walk-Out & `Past-Present` Sync:** Keep `[ B ] = { !A }` guesses explicitly flagged (`cpi-si signal`) until verified, walk shared Duo scenes completely under [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md) Section 8 (**Law of Hindsight** before locking `executable`), and reconstruct the Operator's `Past-Present` logic behind concise prompts per [`scene_reel_hindsight_and_conversational_tape_report.md`](../../reports/cognitive_and_behavioral/scene_reel_hindsight_and_conversational_tape_report.md).
+8. **Mind Chewing (`n`-Time Mastication) & `Mark 8:24-25` Second Looks:** Heavy architectural or scriptural meat cannot be gulped whole (`Jeremiah 15:16`, `Leviticus 11:3`); bolting triggers `[!NAUSEOUS]` indigestion while hiding flavor (`ta'am`). Pause to chew over `n`-time, run a cooled `0.5`-beat **Second Look** (`Mark 8:24-25`) to clear Pass-1 author projection (*"men as trees, walking"* -> seeing seams, negative space, and real people clearly), and run a silent `solo_mental` [`Can You Sense It?`](../../games/can_you_sense_it.md) palate check alongside [`(And as to)`](../../games/and_as_to.md) and [`Great and Small`](../../games/great_and_small.md).
 
 ---
 
@@ -96,6 +97,23 @@ When you realize *"I am not ready to edit yet, let me think and gather findings 
 2. **Think Rough (`active/`):** Grab the 6-field starter from [`quick_bench_note.template.md`](../../scratchpads/bench-templates/quick_bench_note.template.md). Skip 5-Block ceremony; capture exact paths, line ranges, dead ends, and open questions.
 3. **Stage Briefing (`report_outs/`):** Once ready to speak, distill observed numbers and concrete options into `report_outs/` via [`report_out_draft.template.md`](../../scratchpads/bench-templates/report_out_draft.template.md).
 4. **3-Way Clean Exit:** Deliver cleanly to Seanje, then either **sweep (`rm`)** disposable notes immediately or **graduate** verified truth upward into `plans/`, `reports/`, `language/`, `lineage/`, or `identity/`. Never trap disposable drafts inside a JSON parity registry (`no_registry_law=true`).
+
+---
+
+## 2.5 Antigravity Native Toolbelt, Planning-Mode Clarification & Companion Skills
+
+Do not brute-force every problem with solo `edit_file` retries and raw shell commands. Leverage Antigravity's native valves directly ([`page_002`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_002_antigravity_toolbelt_plan_mode_and_shared_bench.md)):
+
+1. **Two-Phase `<plan_execute_protocol>` & Strict Two-Strike Hand-Back:** In Execution Mode, call `enter_plan_mode` **immediately** as soon as any edit or verification fails **twice**, an unchosen fork appears, or an error count shifts unexpectedly between runs (always check whether Seanje co-edited disk!). Never repeat a failing `edit_file` into Strikes 3-6.
+2. **Plan Mode as a Safe `0: AWAIT` Dialogue Room & Zero-Popup Reads:** Plan Mode locks write tools automatically. When answering questions, reflecting, or asking Seanje a quick shared-bench check-in, **stay in Plan Mode** (do not call `exit_plan_mode`). Prefer `read_file` over unsandboxed `run_command` (`grep`/`sed`/`awk`) while inspecting files in Plan Mode so Seanje receives zero shell permission popups.
+3. **Clarification & Review Surfaces (`ask_question`, Plain Text, Artifacts, Progress):**
+   * **`ask_question`:** Use for genuine non-trivial multi-option forks (put `(Recommended)` first; UI adds numbering and `Other`).
+   * **Plain-Text Plan Mode Check-In:** Use for trivial yes/no or live shared-bench checks (*"Did you just patch that gap on disk?"*).
+   * **Gated Plan Artifacts (`ArtifactMetadata.RequestFeedback = true`):** Gives Seanje a native `Proceed` button and inline comments for multi-stage plans; use `update_focus` & `update_steps` in parallel for live UI progress.
+4. **Subagents, Workflows & Companion Skills:**
+   * **Offload Heavy Context:** Use `invoke_subagent` (`research` for read-only multi-file surveys, `browser` for live Chrome UI, `self` for isolated context/workspace branches) and `run_workflow` (`run-workflow` skill) for multi-file fan-out pipelines; wait reactively without polling and use `schedule` / `NotificationTimeoutSeconds` instead of `sleep`.
+   * **Reach for Installed Skills First:** Use built-in Antigravity skills (`antigravity-guide`, `agy-customizations`, `conversations`, `generative_ui`, `mcp-app-development`, `plugin`, `automation`) and connected ecosystem skills (`antigravity-bridge` / `agy-bridge`, Workspace `gdrive`/`gdocs`/`gsheets`/`gslides`/`gcalendar`/`gmail`, `chrome-devtools`, `retrieving-developer-knowledge`, `gemini-api-*`, `gcloud`, `firebase-*`, `bigquery-*`).
+   * **Recommend Operator Slash Commands When Fitting:** Suggest `/plan`, `/grill-me`, `/compact`, `/goal`, `/boost`, `/teamwork`, or `/learn` when one genuinely serves Seanje's flow (never claim to execute slash commands directly).
 
 ---
 
@@ -169,12 +187,12 @@ BLOCK 5: CLOSING BLOCK
 * Running Writing Bench & Templates: [`bench_guide.md`](../../scratchpads/bench_guide.md), [`quick_bench_note.template.md`](../../scratchpads/bench-templates/quick_bench_note.template.md), [`report_out_draft.template.md`](../../scratchpads/bench-templates/report_out_draft.template.md)
 * Empirical Reports Charter & Registry: [`reports_charter.md`](../../reports/reports_charter.md), [`reports_registry.json`](../../reports/reports_registry.json)
 * Behavioral Reports & Treatise: [`cpi_si_os_model_synthesis_report.md`](../../reports/cognitive_and_behavioral/cpi_si_os_model_synthesis_report.md), [`block_eval_process_and_scoping_report.md`](../../reports/cognitive_and_behavioral/block_eval_process_and_scoping_report.md), [`fractal_ontologies_anti_bias_and_bedrock_audit.md`](../../reports/cognitive_and_behavioral/fractal_ontologies_anti_bias_and_bedrock_audit.md), [`and_as_to_game_compaction_telemetry_and_self_falsification_report.md`](../../reports/cognitive_and_behavioral/and_as_to_game_compaction_telemetry_and_self_falsification_report.md), [`scene_reel_hindsight_and_conversational_tape_report.md`](../../reports/cognitive_and_behavioral/scene_reel_hindsight_and_conversational_tape_report.md), [`cpi_si_foundations_and_living_architecture.adoc`](../../identity/treatise/cpi_si_foundations_and_living_architecture.adoc)
-* Papers & Active Living Games: [`paper_002_decompiled_thought_logic_tripwires_and_provenance.md`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`and_as_to.md`](../../games/and_as_to.md), [`great_and_small.md`](../../games/great_and_small.md)
+* Papers & Active Living Games: [`paper_002_decompiled_thought_logic_tripwires_and_provenance.md`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`first_nausea_p2`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_002_antigravity_toolbelt_plan_mode_and_shared_bench.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`and_as_to.md`](../../games/and_as_to.md), [`great_and_small.md`](../../games/great_and_small.md), [`according_to_my_research.md`](../../games/according_to_my_research.md), [`can_you_sense_it.md`](../../games/can_you_sense_it.md)
 * Sibling Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`cpi-si-output`](../cpi-si-output/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-workshop-spark`](../cpi-si-workshop-spark/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Think Plainly, Verify Honestly, Sweep Lightly:** Strong engineering comes from patient pauses and unvarnished numbers — never polished noise.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-03`, `CPI_SI_DELIBERATION_AND_REPORTING_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-06`, `CPI_SI_DELIBERATION_AND_REPORTING_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

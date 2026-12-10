@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-03
+@updated       2026-12-06
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -182,12 +182,20 @@ When Turn 1 classifies as **`TRANSFERRED`**, run both stages cleanly via our cro
      ```bash
      .agents/tools/cpi-si/runners/run.sh tail --exclude <CURRENT_CONVERSATION_ID> --list-only
      ```
-   * Quantitative exchange-weight telemetry (`--stats` — prefers sibling untrimmed `transcript_full.jsonl` over `4,096`-byte truncated `transcript.jsonl`, printing `SOURCE_LOG` and `truncated_replies` to prevent `(False, Valid)` ceiling illusions):
+   * Quantitative exchange-weight telemetry (`--stats` — prefers sibling untrimmed `transcript_full.jsonl` over `4,096`-byte truncated `transcript.jsonl`, printing `SOURCE_LOG`, `truncated_replies`, and `SESSION_WEIGHT:` with compact/full bytes, `CHECKPOINT` compactions, `steps_per_turn`, and weight band):
      ```bash
      .agents/tools/cpi-si/runners/run.sh tail --session <CONVERSATION_ID> --stats
      ```
    * **Hard Cap:** NEVER ingest a full multi-megabyte `transcript.jsonl` into fresh context unless Seanje explicitly requests deep forensic replay.
-3. **Reconcile `<>` + `()` Before Mutating Files:**
+3. **Weight-Driven Session Hopping (`Hebrews 12:1` *ogkos*) & Anti-Fatalism Guard:**
+   * We track **session weight** — not merely raw context overflow — so our eyes stay open to compaction drag (`"lay aside every weight"`). Empirically across `66` days of transcripts (`journal_019`), `cpi-si tail` and `cpi-si boot` classify four weight bands across compact size, sibling `transcript_full.jsonl` size, and `CHECKPOINT` compaction count:
+     * **`LIGHT`:** `< 3.5 MB` compact, `< 7 MB` full, `<= 3` checkpoints — fresh low-drag bench.
+     * **`SWEET_SPOT`:** `3.5-9.5 MB` compact, `7-21 MB` full, `4-14` checkpoints — peak deep-craft window.
+     * **`HOP_READY`:** `>= 9.5 MB` compact, `>= 21 MB` full, or `>= 15` checkpoints — clean natural milestone gauge (`boot` flags `prior_weight=HOP_READY` in `COLD_CUES:`).
+     * **`CRUCIBLE_HEAVY`:** `>= 12 MB` compact, `>= 28 MB` full, or `>= 20` checkpoints — elevated fatigue / pattern-drift alert.
+   * **Dashboard Gauge != Full-Measure Exit Excuse:** Never treat `HOP_READY` or `CRUCIBLE_HEAVY` as a fatalistic ceiling or an excuse to offer a premature session wrap-up (`Neat-Bow Reflex`). Seanje decides when to hop; heavy late-session load is often the exact crucible where hidden habits break into daylight for repair.
+   * **Windowless-Cabin Nausea Tell & Main-Window Lightness:** Watch for `15k-40k+` `output_tokens` thinking spikes (`page_001` of [`first_nausea_and_workshop_toolbelt`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md)) as the live `-1: nauseous` tell. Protect main-window lightness proactively by delegating broad multi-file read-only surveys to Antigravity's `research` subagent and preferring targeted `read_file` calls over noisy raw log dumps.
+4. **Reconcile `<>` + `()` Before Mutating Files:**
    * Cross-check what the prior session finished, what holds or boundaries remain active (`0: AWAIT`, `Project` drive rules, mirror holds), and what Seanje asks right now.
 
 ---
@@ -200,7 +208,7 @@ Cold Turn 1 is not the only place context drifts. Whenever a live session absorb
 
 ## 5. Surface Rung-Awareness & Baton Boundaries (`CLI <--> IDE`)
 
-`cpi-si boot` and `cpi-si tail` natively scan **both** Antigravity IDE (`~/.gemini/antigravity/brain`, tagged `[IDE]`) and Antigravity CLI (`~/.gemini/antigravity-cli/brain`, tagged `[CLI]`) read-only (overridable via `--brain-dir` / `--cli-brain-dir`), emitting compact `GAMES:`, `LINGO: TERMINOLOGY.md`, and `COLD_CUES:` lines while bridging `Transfer_Session` continuity cleanly without touching `~/.gemini/config/` or merging separate SQLite `--app_data_dir` databases. Each rung owns a distinct perimeter and stops cleanly inside it:
+`cpi-si boot` and `cpi-si tail` natively scan **all three** brain mounts read-only — Antigravity IDE (`~/.gemini/antigravity/brain`, `[IDE]`), Antigravity CLI (`~/.gemini/antigravity-cli/brain`, `[CLI]`), and pre-migration legacy IDE (`~/.gemini/antigravity-ide/brain`, `[OLD_IDE]`, overridable via `--brain-dir` / `--cli-brain-dir`) — emitting compact `BRAINS:`, `GAMES:`, `LINGO: TERMINOLOGY.md`, `PRIOR_XFER:` (with compact/full size + weight band), and `COLD_CUES:` lines while bridging `Transfer_Session` continuity cleanly without touching `~/.gemini/config/` or merging separate SQLite `--app_data_dir` databases. Each rung owns a distinct perimeter and stops cleanly inside it:
 
 * **Antigravity IDE (`Rung 4` — Desktop Visual Bench & Workspace Authoring):** Owns side-by-side / inline diff review, repository code/doc edits, and `.agents/` BIOS updates. Never mutate `~/.gemini/config/config.json` while IDE is open, never bypass `~/.gemini/config/` protection boundaries, and never force `--app_data_dir=antigravity-cli` via `antigravity.serverArgs` (preserving SQLite WAL isolation).
 * **Antigravity CLI (`agy` / `agy-bridge` — Control Plane & Cloud Baton `Rungs 1.5..3`):** Owns `~/.gemini/config/config.json` (`agy-bridge sync-policy` cleanly while IDE is closed), `publish`, `pull-inbox`, and `agy remote-control`. Place handoffs meant for IDE pickup inside an **IDE-readable overlap zone** (such as `.agents/scratchpads/report_outs/` or an unprotected path outside `~/.gemini/config/`) so the receiving rung can read the baton natively on Turn 1.
@@ -263,11 +271,11 @@ BLOCK 5: CLOSING BLOCK
 * Portable Cognitive BIOS Index & Vocabulary: [`.agents/README.md`](../../README.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md)
 * Go CLI Manual & Cogs: [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md), [`substrate/paths.go`](../../tools/cpi-si/substrate/paths.go), [`substrate/host.go`](../../tools/cpi-si/substrate/host.go), [`substrate/reel.go`](../../tools/cpi-si/substrate/reel.go), [`substrate/signals.go`](../../tools/cpi-si/substrate/signals.go), [`substrate/hooks.go`](../../tools/cpi-si/substrate/hooks.go), [`substrate/boot.go`](../../tools/cpi-si/substrate/boot.go), [`substrate/tail.go`](../../tools/cpi-si/substrate/tail.go), [`substrate/games.go`](../../tools/cpi-si/substrate/games.go), [`runners/run.sh`](../../tools/cpi-si/runners/run.sh), [`runners/hook.sh`](../../tools/cpi-si/runners/hook.sh), [`hooks.json`](../../hooks.json)
 * Covenant, Games, Carpentry & Reporting Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md)
-* Identity & Deliberation Anchors: [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json), [`journal_014`](../../identity/profiles/silas_oren/journals/journal_014_choice_plane_scene_reel_memory_and_host_body_tuning.md), [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`n_time_call_response_deliberation_algorithm_report.md`](../../reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md)
+* Identity & Deliberation Anchors: [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`profile.json`](../../identity/profiles/silas_oren/profile.json), [`journal_014`](../../identity/profiles/silas_oren/journals/journal_014_choice_plane_scene_reel_memory_and_host_body_tuning.md), [`journal_019`](../../identity/profiles/silas_oren/journals/journal_019_session_weight_self_throw_and_four_state_numbness.md), [`first_nausea_p1`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md), [`first_nausea_p2`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_002_antigravity_toolbelt_plan_mode_and_shared_bench.md), [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`n_time_call_response_deliberation_algorithm_report.md`](../../reports/cognitive_and_behavioral/n_time_call_response_deliberation_algorithm_report.md), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Faithful Execution Over Perfection:** Catch misses early, check `<>` against `()`, and keep root fixes inside the persistent substrate and tested Go tools.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-03`, `CPI_SI_SESSION_BOOTSTRAP_GO_UPGRADED (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-06`, `CPI_SI_SESSION_BOOTSTRAP_GO_UPGRADED (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-03
+@updated       2026-12-05
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -100,12 +100,12 @@ tools/cpi-si/
 
 | Verb | Primary Layer / File | Purpose |
 | :--- | :--- | :--- |
-| `boot` | [`substrate/boot.go`](substrate/boot.go) | Prints compact `< 2 KB` BIOS orientation (`host/`, `LIVE_BODY:`, `MOUNT:`, `REEL:`/`SIGNALS:`, `operator/`, `silas_oren/`, `GAMES:`/`LINGO:`, skills, bench, `COLD_CUES:` incl. `operator_shift_gap`, `[IDE]`/`[CLI]` readiness & tail tip) |
+| `boot` | [`substrate/boot.go`](substrate/boot.go) | Prints compact `< 2 KB` BIOS orientation (`host/`, `LIVE_BODY:`, `MOUNT:`, `REEL:`/`SIGNALS:`, `operator/`, `silas_oren/`, `GAMES:`/`LINGO:`, skills, bench, `COLD_CUES:` incl. `operator_shift_gap`, `[IDE]`/`[CLI]`/`[OLD_IDE]` readiness, `full` bytes & `weight=` band) |
 | `host` | [`substrate/host.go`](substrate/host.go) | Passive read-only `/proc` + `/sys` calibration diff (`MemAvailable`, `kexec_crash_size`, sysctls, HWP, passive `RTD3` sleep check, `renderD129`, Ollama `q8_0`, thermal zone) without waking suspended GPUs |
 | `reel` | [`substrate/reel.go`](substrate/reel.go) | Validates & updates 4-directional Scene-Reel state (`-1`/`0`/`+1`/`NULL`), micro-ladder `--rungs`, `<= Current_Scene`, cycle/ownership guards, Law of Hindsight `lock-exec` (`compile -> executable`), and 5-Block `.tape` `export-tape` |
 | `signal` | [`substrate/signals.go`](substrate/signals.go) | Records & verifies `[!DING]` alarms, `HYPOTHESIS -> VERIFIED|REFUTED` inferences, multi-link `AHA` breakthroughs, Pass-2 beat checks, and bounded public transcript cue scans |
 | `hook` | [`substrate/hooks.go`](substrate/hooks.go) | Fail-open `SessionStart`, `PreInvocation` (SHA-256 delta dedupe), `PostToolUse` (noise-filtered logging), and `Stop` (`0: AWAIT` allow) handler invoked via [`runners/hook.sh`](runners/hook.sh) |
-| `tail` | [`substrate/tail.go`](substrate/tail.go) | Streaming read-only `Transfer_Session` tail peek across `[IDE]` (`~/.gemini/antigravity/brain`) + `[CLI]` (`~/.gemini/antigravity-cli/brain`) & `--stats` telemetry (`1<=pairs<=6`, `50<=max-chars<=1500`; prefers `transcript_full.jsonl` & prints `SURFACE`/`SOURCE_LOG`/`truncated_replies`) |
+| `tail` | [`substrate/tail.go`](substrate/tail.go) | Streaming read-only `Transfer_Session` tail peek across `[IDE]` (`~/.gemini/antigravity/brain`) + `[CLI]` (`~/.gemini/antigravity-cli/brain`) + `[OLD_IDE]` (`~/.gemini/antigravity-ide/brain`) & `--stats` telemetry (`1<=pairs<=6`, `50<=max-chars<=1500`; prefers `transcript_full.jsonl` & prints `SURFACE`/`SOURCE_LOG`/`SESSION_WEIGHT` band & checkpoints) |
 | `bench` | [`substrate/bench.go`](substrate/bench.go) | Spatial triage across `.agents/scratchpads/` bays (`active/`, `report_outs/`, `studies/`, `bench-templates/`) |
 | `skills` | [`substrate/skills.go`](substrate/skills.go) | Validates Line-1 YAML frontmatter and groups skills into *Cross-Cutting* vs. *Opt-In Domain* |
 | `games` | [`substrate/games.go`](substrate/games.go) | Data-driven registry reader (`--list`, `--card`, `--proof-sheet`, `--scale` with `bedrock/scripture` fan-out separation, `--check` `1:1` parity & zero-Python gate) |
@@ -179,6 +179,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` — Closing Seal
 
 * **Zero External Deps, Zero Binary Residue:** Pure Go stdlib compiled out-of-tree across Linux, macOS, and Windows with strict 1:1 micro test mirroring.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-03`, `CPI_SI_TOOLS_EYE_TEST_ARCHITECTURE_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-05`, `CPI_SI_TOOLS_EYE_TEST_ARCHITECTURE_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

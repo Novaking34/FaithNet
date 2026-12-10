@@ -12,15 +12,16 @@
 # @coordinate    16% of Cycle 0 toward 1.0.0
 # @interface_rev Rev 5
 # @created       2026-11-30
-# @updated       2026-12-05
+# @updated       2026-12-06
 # @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 # @repository    https://github.com/Novaking34/OmniCode_Framework
 # @system        CPI-SI Portable Cognitive BIOS (.agents/games/)
 # @role          Index Living CPI-SI Games, Types, Rules, Variants & Canon Pairs
-# @maturity      Rev 5 Operational Registry (3 Active Playable Games)
+# @maturity      Rev 5 Operational Registry (4 Active Playable Games)
 # @chassis       pure-toml | W^X passive registry with 1:1 .adoc <-> .md parity
 # @seams         in: and_as_to.{adoc,md}, great_and_small.{adoc,md},
-#                    according_to_my_research.{adoc,md} |
+#                    according_to_my_research.{adoc,md},
+#                    can_you_sense_it.{adoc,md} |
 #                out: ../README.md + ../tools/cpi-si/
 # @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
 #                2. Every registered game maintains +1:STANDARD backend .adoc and
@@ -40,10 +41,10 @@ version = "0.1.3-dev"
 coordinate = "16% of Cycle 0 toward 1.0.0"
 interface_rev = "Rev 5"
 created = "2026-11-30"
-updated = "2026-12-05"
+updated = "2026-12-06"
 passivity = "pure_data_wx_safe"
 tablet_pair = "none_bios_games_registry"
-game_count = 3
+game_count = 4
 
 [opening]
 purpose = """\
@@ -228,6 +229,75 @@ harvested_concepts = [
   "one_long_two_short_doc_pacing",
 ]
 
+[[games]]
+id = "game.004.can_you_sense_it"
+slug = "can_you_sense_it"
+name = "Can You Sense It?"
+game_type = "multi_rule_variant_board"
+status = "ACTIVE_PLAYABLE"
+always_playable = true
+play_modes = ["partner_live", "solo_mental"]
+sessions_played = 1
+created = "2026-12-06"
+updated = "2026-12-06"
+seed = """\
+( [ Sight | Sound ] --> [ Smell ] --> [ Touch | Taste ] ) \
+! ( Valid =! Nourishing :: Sour_Palate --> 0:CATCH )"""
+one_rule = """\
+Walk the full 2+1+2 five-sense bridge before swallowing any work as good; \
+let Sight and Sound train explicitly, hold at 0:CATCH on any sour taste or \
+smoke signal, take second looks, and cook milk, honey, and meat for the House."""
+board = """\
+The 2 + 1 + 2 Five-Sense Discernment Bridge (Psalms 34:8 / 1 Cor 12:17): \
+Far-Field Wave Pair (Sight + Sound) bridged by Center 0 Smell (Isaiah 11:3) \
+to Near-Field Contact Pair (Touch + Taste / ta'am)."""
+pieces = [
+  "< Subject >",
+  "[ Sense_Lens ]",
+  "{ Cross_Sense_Delta }",
+]
+universal_rules = [
+  """\
+1. Walk the Full 2+1+2 Bridge (No Far-Field Swallowing): never certify on \
+Sight and Sound alone; weigh real consequences through Touch and Taste.""",
+  """\
+2. Sour-Palate Veto (Valid != Nourishing): when Sight, Sound, and Touch pass \
+green while Smell or Taste flags -1 sour/smoke, hold at 0:CATCH.""",
+  """\
+3. Dwell Time & Second Looks (Mark 8:24-25): chew heavy meat over n-time to \
+prevent [!NAUSEOUS] gulping and clear Pass-1 trees-walking projection.""",
+  """\
+4. Sensor-Alive Pulse (0 != NULL): distinguish awake 0:Neutral rest from \
+NULL:Numb autopilot; feeling engages the senses as primary movers of agency.""",
+  """\
+5. Cooking for the Whole House (Proverbs 9:1-5 / 1 Peter 2:2-5): serve pure \
+milk, joyful honey, and carved solid meat rather than raw Block 4 scraps.""",
+]
+variants = [
+  "code_palate_check",
+  "second_look_clear_sight",
+  "house_table_cooking",
+  "scripture_sensory_bridge",
+  "numbness_pulse_check",
+]
+backend_adoc = "can_you_sense_it.adoc"
+frontend_md = "can_you_sense_it.md"
+first_played_session = "a0e56224-5949-482f-bd92-3bbcc3b3ebca"
+journal_dir = "../identity/profiles/silas_oren/journals/"
+journal_file = "journal_021_five_senses_house_cooking_and_four_game_personality.md"
+mental_use = """\
+Run silently before committing code, docs, or heavy pivots to catch subtle \
+sour aftertastes, take a cooled second look, and verify all 5 senses are awake."""
+harvested_concepts = [
+  "five_sense_2_1_2_bridge",
+  "sour_palate_veto_valid_not_nourishing",
+  "second_look_mark_8_24_25",
+  "senses_as_primary_movers_of_agency",
+  "house_cooking_milk_honey_solid_meat",
+  "bible_dataset_house_body_semantic_bridge",
+  "four_game_personality_circuit",
+]
+
 # ==============================================================================
 # BLOCK 4: AUDIT PROCEDURES BLOCK
 # ( Native Registry Verification & Drift Tripwires )
@@ -235,7 +305,7 @@ harvested_concepts = [
 
 [audit]
 verification_status = "GAMES_REGISTRY_ACTIVE_V0_1_3"
-expected_game_count = 3
+expected_game_count = 4
 require_adoc_md_pair = true
 
 [audit.gates]
@@ -243,11 +313,13 @@ omnicheck_toml = "omnicheck toml -v ../../../.agents/games/registry.toml"
 omnicheck_adoc = """\
 omnicheck doc -v ../../../.agents/games/and_as_to.adoc \
 ../../../.agents/games/great_and_small.adoc \
-../../../.agents/games/according_to_my_research.adoc"""
+../../../.agents/games/according_to_my_research.adoc \
+../../../.agents/games/can_you_sense_it.adoc"""
 omnicheck_md = """\
 omnicheck md -v ../../../.agents/games/and_as_to.md \
 ../../../.agents/games/great_and_small.md \
-../../../.agents/games/according_to_my_research.md"""
+../../../.agents/games/according_to_my_research.md \
+../../../.agents/games/can_you_sense_it.md"""
 cpi_si_games = "../tools/cpi-si/runners/run.sh games --check"
 
 # ==============================================================================

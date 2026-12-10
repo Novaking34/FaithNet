@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-01
+// @updated       2026-12-05
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -84,6 +84,21 @@ const (
 	// DefaultCLIBrainDir points to Antigravity CLI (agy) session transcripts.
 	DefaultCLIBrainDir = "~/.gemini/antigravity-cli/brain"
 
+	// DefaultLegacyIDEBrainDir points to pre-migration Antigravity IDE transcripts.
+	DefaultLegacyIDEBrainDir = "~/.gemini/antigravity-ide/brain"
+
+	// WeightBandLight marks fresh low-drag sessions (< 3.5 MB compact, <= 3 ckpts).
+	WeightBandLight = "LIGHT"
+
+	// WeightBandSweetSpot marks peak deep-craft weight before hop pressure rises.
+	WeightBandSweetSpot = "SWEET_SPOT"
+
+	// WeightBandHopReady signals proactive session-hop weight (Hebrews 12:1 ogkos).
+	WeightBandHopReady = "HOP_READY"
+
+	// WeightBandCrucibleHeavy marks heavy marathon sessions with elevated fatigue risk.
+	WeightBandCrucibleHeavy = "CRUCIBLE_HEAVY"
+
 	// DefaultPairs reads the final 3 user/assistant pairs unless overridden.
 	DefaultPairs = 3
 
@@ -142,11 +157,12 @@ type TailOptions struct {
 // ### For Systems Programmers & Engine Architects:
 // Sorted descending by `ModTime` with deterministic `SessionID` tie-break.
 type TranscriptInfo struct {
-	ModTime   time.Time
-	Surface   string
-	SessionID string
-	Path      string
-	SizeBytes int64
+	ModTime       time.Time
+	Surface       string
+	SessionID     string
+	Path          string
+	SizeBytes     int64
+	FullSizeBytes int64
 }
 
 // TurnRecord holds one extracted conversational prompt or planner response.
@@ -191,6 +207,11 @@ type ExchangeStats struct {
 	Surface           string
 	SourceFile        string
 	TruncatedReplies  int
+	CompactBytes      int64
+	FullBytes         int64
+	CheckpointCount   int
+	StepsPerTurn      float64
+	WeightBand        string
 	TotalSteps        int
 	UserTurns         int
 	ReplyTurns        int
@@ -314,6 +335,36 @@ func ClassifyExchangeTier(runes int) string {
 	return ". . ."
 }
 
+// ClassifySessionWeight maps transcript size and compaction count onto bands.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Gives an honest live meter of session weight (`ogkos`) so partners hop
+// proactively around `HOP_READY` before crucible fatigue dulls craft.
+//
+// ### For Systems Programmers & Engine Architects:
+// Evaluates compact bytes, untrimmed `transcript_full.jsonl` bytes, and
+// `CHECKPOINT` compaction count against empirical 66-day thresholds.
+func ClassifySessionWeight(compactBytes, fullBytes int64, checkpoints int) string {
+	const (
+		lightCompactMax    = 3500 * 1024
+		lightFullMax       = 7 * 1024 * 1024
+		hopCompactMin      = 9500 * 1024
+		hopFullMin         = 21 * 1024 * 1024
+		crucibleCompactMin = 12 * 1024 * 1024
+		crucibleFullMin    = 28 * 1024 * 1024
+	)
+	if compactBytes >= crucibleCompactMin || fullBytes >= crucibleFullMin || checkpoints >= 20 {
+		return WeightBandCrucibleHeavy
+	}
+	if compactBytes >= hopCompactMin || fullBytes >= hopFullMin || checkpoints >= 15 {
+		return WeightBandHopReady
+	}
+	if compactBytes >= lightCompactMax || fullBytes >= lightFullMax || checkpoints >= 4 {
+		return WeightBandSweetSpot
+	}
+	return WeightBandLight
+}
+
 // -----------------------------------------------------------------------------
 // Sub-Assembly 3.2: Discovery & Streaming Extraction
 // -----------------------------------------------------------------------------
@@ -330,6 +381,8 @@ func inferBrainSurface(dir string) string {
 		return "IDE"
 	case trimmed == DefaultCLIBrainDir || ExpandHome(trimmed) == ExpandHome(DefaultCLIBrainDir):
 		return "CLI"
+	case trimmed == DefaultLegacyIDEBrainDir || ExpandHome(trimmed) == ExpandHome(DefaultLegacyIDEBrainDir):
+		return "OLD_IDE"
 	default:
 		return ""
 	}
@@ -343,6 +396,7 @@ func resolveBrainTargets(ideBrainDir, cliBrainDir string) []brainTarget {
 		return []brainTarget{
 			{dir: DefaultBrainDir, surface: "IDE"},
 			{dir: DefaultCLIBrainDir, surface: "CLI"},
+			{dir: DefaultLegacyIDEBrainDir, surface: "OLD_IDE"},
 		}
 	case ideTrim != "" && cliTrim != "":
 		return []brainTarget{
@@ -354,6 +408,14 @@ func resolveBrainTargets(ideBrainDir, cliBrainDir string) []brainTarget {
 	default:
 		return []brainTarget{{dir: cliTrim, surface: "CLI"}}
 	}
+}
+
+func siblingFullTranscriptBytes(transcriptPath string) int64 {
+	fullPath := filepath.Join(filepath.Dir(transcriptPath), "transcript_full.jsonl")
+	if st, err := os.Stat(fullPath); err == nil && !st.IsDir() {
+		return st.Size()
+	}
+	return 0
 }
 
 func scanBrainDir(brainDir, surface, excludeID string) ([]TranscriptInfo, error) {
@@ -378,11 +440,12 @@ func scanBrainDir(brainDir, surface, excludeID string) ([]TranscriptInfo, error)
 			continue
 		}
 		found = append(found, TranscriptInfo{
-			ModTime:   st.ModTime(),
-			Surface:   surface,
-			SessionID: name,
-			Path:      candidate,
-			SizeBytes: st.Size(),
+			ModTime:       st.ModTime(),
+			Surface:       surface,
+			SessionID:     name,
+			Path:          candidate,
+			SizeBytes:     st.Size(),
+			FullSizeBytes: siblingFullTranscriptBytes(candidate),
 		})
 	}
 	return found, nil
@@ -405,11 +468,12 @@ func resolveInBrainDir(brainDir, surface, sessionID string) (TranscriptInfo, boo
 		return TranscriptInfo{}, false
 	}
 	return TranscriptInfo{
-		ModTime:   st.ModTime(),
-		Surface:   surface,
-		SessionID: sessionID,
-		Path:      candidate,
-		SizeBytes: st.Size(),
+		ModTime:       st.ModTime(),
+		Surface:       surface,
+		SessionID:     sessionID,
+		Path:          candidate,
+		SizeBytes:     st.Size(),
+		FullSizeBytes: siblingFullTranscriptBytes(candidate),
 	}, true
 }
 
@@ -611,18 +675,35 @@ func ExtractTailTurns(path string, pairs, maxChars int) (int, []TurnRecord, erro
 // Constant-memory streaming pass via `streamTranscriptEntries` (`bufio.Reader`).
 func ComputeExchangeStats(sessionID, path string) (ExchangeStats, error) {
 	actualPath := path
+	var compactBytes, fullBytes int64
+	if st, statErr := os.Stat(path); statErr == nil && !st.IsDir() {
+		compactBytes = st.Size()
+	}
 	if filepath.Base(path) == "transcript.jsonl" {
 		fullPath := filepath.Join(filepath.Dir(path), "transcript_full.jsonl")
 		if st, statErr := os.Stat(fullPath); statErr == nil && !st.IsDir() {
 			actualPath = fullPath
+			fullBytes = st.Size()
+		}
+	} else if filepath.Base(path) == "transcript_full.jsonl" {
+		fullBytes = compactBytes
+		compactPath := filepath.Join(filepath.Dir(path), "transcript.jsonl")
+		if st, statErr := os.Stat(compactPath); statErr == nil && !st.IsDir() {
+			compactBytes = st.Size()
 		}
 	}
 	stats := ExchangeStats{
-		SessionID:  sessionID,
-		SourceFile: filepath.Base(actualPath),
+		SessionID:    sessionID,
+		SourceFile:   filepath.Base(actualPath),
+		CompactBytes: compactBytes,
+		FullBytes:    fullBytes,
 	}
 	sumRunes := 0
 	totalSteps, err := streamTranscriptEntries(actualPath, func(stepIdx int, entry rawLogEntry, content string) {
+		if entry.Type == "CHECKPOINT" {
+			stats.CheckpointCount++
+			return
+		}
 		if entry.Type == "USER_INPUT" {
 			stats.UserTurns++
 			return
@@ -665,6 +746,10 @@ func ComputeExchangeStats(sessionID, path string) (ExchangeStats, error) {
 	if stats.ReplyTurns > 0 {
 		stats.AvgRunes = sumRunes / stats.ReplyTurns
 	}
+	if stats.UserTurns > 0 {
+		stats.StepsPerTurn = float64(stats.TotalSteps) / float64(stats.UserTurns)
+	}
+	stats.WeightBand = ClassifySessionWeight(stats.CompactBytes, stats.FullBytes, stats.CheckpointCount)
 	return stats, err
 }
 
@@ -716,25 +801,32 @@ func RunTail(opts TailOptions, w io.Writer) error {
 					return err
 				}
 				dtStr := item.ModTime.Format("2006-01-02 15:04")
+				sizeStr := fmt.Sprintf("%9dB", item.SizeBytes)
+				if item.FullSizeBytes > 0 {
+					sizeStr = fmt.Sprintf("%9dB (full %9dB)", item.SizeBytes, item.FullSizeBytes)
+				}
+				band := ClassifySessionWeight(item.SizeBytes, item.FullSizeBytes, 0)
 				if item.Surface != "" {
 					_, err = fmt.Fprintf(
 						w,
-						"%s (%s) | [%-3s] | %9dB | %5d steps | %s\n",
+						"%s (%s) | [%-3s] | %s | %5d steps | %s | %s\n",
 						dtStr,
 						FormatAge(item.ModTime, now),
 						item.Surface,
-						item.SizeBytes,
+						sizeStr,
 						steps,
+						band,
 						item.SessionID,
 					)
 				} else {
 					_, err = fmt.Fprintf(
 						w,
-						"%s (%s) | %9dB | %5d steps | %s\n",
+						"%s (%s) | %s | %5d steps | %s | %s\n",
 						dtStr,
 						FormatAge(item.ModTime, now),
-						item.SizeBytes,
+						sizeStr,
 						steps,
+						band,
 						item.SessionID,
 					)
 				}
@@ -763,7 +855,7 @@ func RunTail(opts TailOptions, w io.Writer) error {
 		}
 		if _, err := fmt.Fprintf(
 			w,
-			"SOURCE_LOG: %s (truncated_replies=%d)\nTOTAL_STEPS: %d | USER_TURNS: %d | REPLY_TURNS: %d\nREPLY_RUNES: min=%d max=%d avg=%d | TOTAL_OUT_TOKENS: %d\nTIERS: ping(.)=%d stride(. .)=%d synthesis(. . .)=%d\n",
+			"SOURCE_LOG: %s (truncated_replies=%d)\nTOTAL_STEPS: %d | USER_TURNS: %d | REPLY_TURNS: %d\nREPLY_RUNES: min=%d max=%d avg=%d | TOTAL_OUT_TOKENS: %d\nTIERS: ping(.)=%d stride(. .)=%d synthesis(. . .)=%d\nSESSION_WEIGHT: compact=%dB full=%dB | checkpoints=%d | steps_per_turn=%.1f | band=%s\n",
 			stats.SourceFile,
 			stats.TruncatedReplies,
 			stats.TotalSteps,
@@ -776,6 +868,11 @@ func RunTail(opts TailOptions, w io.Writer) error {
 			stats.PingCount,
 			stats.StrideCount,
 			stats.SynthesisCount,
+			stats.CompactBytes,
+			stats.FullBytes,
+			stats.CheckpointCount,
+			stats.StepsPerTurn,
+			stats.WeightBand,
 		); err != nil {
 			return err
 		}
@@ -865,6 +962,12 @@ func PreflightTail() CheckResult {
 	}
 	if ClassifyExchangeTier(200) != "." || ClassifyExchangeTier(4100) != ". ." || ClassifyExchangeTier(6000) != ". . ." {
 		return CheckFail(SeverityCritical, ModuleIDTail, check, "Sec 1 exchange tier classification failed")
+	}
+	if ClassifySessionWeight(1024, 0, 1) != WeightBandLight ||
+		ClassifySessionWeight(5*1024*1024, 0, 5) != WeightBandSweetSpot ||
+		ClassifySessionWeight(10*1024*1024, 0, 15) != WeightBandHopReady ||
+		ClassifySessionWeight(13*1024*1024, 0, 20) != WeightBandCrucibleHeavy {
+		return CheckFail(SeverityCritical, ModuleIDTail, check, "Sec 1 session weight classification failed")
 	}
 
 	// Micro Check 2 (Never Fail): Missing brain dir produces graceful non-error

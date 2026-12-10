@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-03
+// @updated       2026-12-05
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -306,11 +306,13 @@ func RunBoot(agentsDir string, opts BootOptions, w io.Writer) error {
 		if strings.TrimSpace(opts.BrainDir) == "" && strings.TrimSpace(opts.CLIBrainDir) == "" {
 			ideOK := DirExists(ExpandHome(DefaultBrainDir))
 			cliOK := DirExists(ExpandHome(DefaultCLIBrainDir))
+			oldIDEOK := DirExists(ExpandHome(DefaultLegacyIDEBrainDir))
 			if _, err := fmt.Fprintf(
 				w,
-				"BRAINS:      ide=%v cli=%v (dual-brain read-only; app-data DBs isolated)\n",
+				"BRAINS:      ide=%v cli=%v old_ide=%v (tri-brain read-only; DBs isolated)\n",
 				ideOK,
 				cliOK,
+				oldIDEOK,
 			); err != nil {
 				return err
 			}
@@ -319,6 +321,7 @@ func RunBoot(agentsDir string, opts BootOptions, w io.Writer) error {
 		if err == nil && len(prior) > 0 {
 			now := time.Now()
 			latest := prior[0]
+			wBand := ClassifySessionWeight(latest.SizeBytes, latest.FullSizeBytes, 0)
 			var cues []string
 			if now.Sub(latest.ModTime) >= 4*time.Hour {
 				cues = append(cues, fmt.Sprintf("temporal_gap(%s)", FormatAge(latest.ModTime, now)))
@@ -329,6 +332,9 @@ func RunBoot(agentsDir string, opts BootOptions, w io.Writer) error {
 			if latest.Surface == "CLI" {
 				cues = append(cues, "cross_surface_cli_newer=true")
 			}
+			if wBand == WeightBandHopReady || wBand == WeightBandCrucibleHeavy {
+				cues = append(cues, fmt.Sprintf("prior_weight=%s", wBand))
+			}
 			cueSummary := "none (<4h)"
 			if len(cues) > 0 {
 				cueSummary = strings.Join(cues, ", ")
@@ -337,24 +343,28 @@ func RunBoot(agentsDir string, opts BootOptions, w io.Writer) error {
 			if ex := strings.TrimSpace(opts.ExcludeID); ex != "" {
 				tailCmd = fmt.Sprintf("cpi-si tail --exclude %s", ex)
 			}
+			sizeSummary := fmt.Sprintf("%d bytes, weight=%s", latest.SizeBytes, wBand)
+			if latest.FullSizeBytes > 0 {
+				sizeSummary = fmt.Sprintf("%d bytes, full %dB, weight=%s", latest.SizeBytes, latest.FullSizeBytes, wBand)
+			}
 			if latest.Surface != "" {
 				_, err = fmt.Fprintf(
 					w,
-					"PRIOR_XFER:  [%s] %s (%s, %d bytes) -> run '%s'\nCOLD_CUES:   %s\n",
+					"PRIOR_XFER:  [%s] %s (%s, %s) -> run '%s'\nCOLD_CUES:   %s\n",
 					latest.Surface,
 					latest.SessionID,
 					FormatAge(latest.ModTime, now),
-					latest.SizeBytes,
+					sizeSummary,
 					tailCmd,
 					cueSummary,
 				)
 			} else {
 				_, err = fmt.Fprintf(
 					w,
-					"PRIOR_XFER:  %s (%s, %d bytes) -> run '%s'\nCOLD_CUES:   %s\n",
+					"PRIOR_XFER:  %s (%s, %s) -> run '%s'\nCOLD_CUES:   %s\n",
 					latest.SessionID,
 					FormatAge(latest.ModTime, now),
-					latest.SizeBytes,
+					sizeSummary,
 					tailCmd,
 					cueSummary,
 				)
