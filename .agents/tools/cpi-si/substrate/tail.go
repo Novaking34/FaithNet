@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-05
+// @updated       2026-12-12
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -113,6 +113,12 @@ const (
 
 	// MinCharsFloor preserves readable snippet context above 50 runes.
 	MinCharsFloor = 50
+
+	// DefaultStepsLimit bounds `--steps` transcript summaries to the last 20 steps.
+	DefaultStepsLimit = 20
+
+	// MaxStepsLimit caps `--steps` extraction cleanly at 50 steps.
+	MaxStepsLimit = 50
 )
 
 // -----------------------------------------------------------------------------
@@ -146,6 +152,8 @@ type TailOptions struct {
 	MaxChars    int
 	ListOnly    bool
 	StatsOnly   bool
+	StepsOnly   bool
+	StepsLimit  int
 }
 
 // TranscriptInfo summarizes one discovered conversation log on disk.
@@ -173,6 +181,21 @@ type TranscriptInfo struct {
 // ### For Systems Programmers & Engine Architects:
 // Extracted in streaming O(N) pass and truncated cleanly on rune boundaries.
 type TurnRecord struct {
+	StepIndex int
+	EventType string
+	CreatedAt string
+	Snippet   string
+}
+
+// StepSummary holds one compact transcript step line for `--steps` inspection.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Lets Silas or Seanje inspect recent session or subagent step activity cleanly
+// without ad-hoc Python scripts.
+//
+// ### For Systems Programmers & Engine Architects:
+// Retained in an O(limit) ring buffer over a single `bufio.Reader` pass.
+type StepSummary struct {
 	StepIndex int
 	EventType string
 	CreatedAt string
@@ -665,6 +688,46 @@ func ExtractTailTurns(path string, pairs, maxChars int) (int, []TurnRecord, erro
 	return totalSteps, turns, err
 }
 
+// ExtractTailSteps streams JSONL once and returns the last `limit` step rows.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Summarizes recent steps across any conversation or subagent log read-only
+// without pulling raw multi-megabyte transcripts into the context window.
+//
+// ### For Systems Programmers & Engine Architects:
+// Clamps `limit` to `[1, MaxStepsLimit]` and `maxChars` to `[MinCharsFloor, 240]`.
+func ExtractTailSteps(path string, limit, maxChars int) (int, []StepSummary, error) {
+	if limit <= 0 {
+		limit = DefaultStepsLimit
+	}
+	if limit > MaxStepsLimit {
+		limit = MaxStepsLimit
+	}
+	if maxChars <= 0 {
+		maxChars = 140
+	}
+	if maxChars < MinCharsFloor {
+		maxChars = MinCharsFloor
+	}
+	if maxChars > 240 {
+		maxChars = 240
+	}
+	steps := make([]StepSummary, 0, limit+1)
+	totalSteps, err := streamTranscriptEntries(path, func(stepIdx int, entry rawLogEntry, content string) {
+		flat := strings.Join(strings.Fields(content), " ")
+		steps = append(steps, StepSummary{
+			StepIndex: stepIdx,
+			EventType: entry.Type,
+			CreatedAt: entry.CreatedAt,
+			Snippet:   TruncateRunes(flat, maxChars),
+		})
+		if len(steps) > limit {
+			steps = steps[1:]
+		}
+	})
+	return totalSteps, steps, err
+}
+
 // ComputeExchangeStats streams JSONL once and computes weight-of-exchange metrics.
 //
 // ### For Architects, Operators & Non-Programmers:
@@ -889,6 +952,34 @@ func RunTail(opts TailOptions, w io.Writer) error {
 				rep.OutputTokens,
 				rep.Tier,
 			); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+
+	if opts.StepsOnly {
+		totalSteps, steps, err := ExtractTailSteps(latest.Path, opts.StepsLimit, opts.MaxChars)
+		if err != nil {
+			return err
+		}
+		if _, err := fmt.Fprintf(w, "=== TRANSCRIPT STEPS TAIL ===\nSESSION_ID: %s\n", latest.SessionID); err != nil {
+			return err
+		}
+		if latest.Surface != "" {
+			if _, err := fmt.Fprintf(w, "SURFACE: %s\n", latest.Surface); err != nil {
+				return err
+			}
+		}
+		if _, err := fmt.Fprintf(w, "TOTAL_STEPS: %d | SHOWN: %d\n", totalSteps, len(steps)); err != nil {
+			return err
+		}
+		for _, st := range steps {
+			ev := st.EventType
+			if ev == "" {
+				ev = "UNKNOWN"
+			}
+			if _, err := fmt.Fprintf(w, "  step %4d | %-20s | %s | %s\n", st.StepIndex, ev, st.CreatedAt, st.Snippet); err != nil {
 				return err
 			}
 		}

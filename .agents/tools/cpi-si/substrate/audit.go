@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-03
+// @updated       2026-12-12
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -114,6 +114,7 @@ type AuditReport struct {
 	PlansParity   int
 	ReportsParity int
 	GamesParity   int
+	LangParity    int
 	Failures      []string
 }
 
@@ -166,7 +167,7 @@ func RunAudit(agentsDir string, w io.Writer) (*AuditReport, error) {
 	}
 	_, _ = fmt.Fprintf(
 		w,
-		"CPI_SI_SUBSTRATE_AUDIT_OK: md=%d adoc=%d json=%d skills=%d plans_parity=%d reports_parity=%d games_parity=%d failures=0\n",
+		"CPI_SI_SUBSTRATE_AUDIT_OK: md=%d adoc=%d json=%d skills=%d plans_parity=%d reports_parity=%d games_parity=%d lang_parity=%d failures=0\n",
 		rep.MarkdownCount,
 		rep.AdocCount,
 		rep.JSONCount,
@@ -174,6 +175,7 @@ func RunAudit(agentsDir string, w io.Writer) (*AuditReport, error) {
 		rep.PlansParity,
 		rep.ReportsParity,
 		rep.GamesParity,
+		rep.LangParity,
 	)
 	return rep, nil
 }
@@ -283,6 +285,9 @@ func AuditSubstrate(agentsDir string) (*AuditReport, error) {
 		gCnt, gFails := AuditGamesRegistry(absRoot)
 		rep.GamesParity = gCnt
 		rep.Failures = append(rep.Failures, gFails...)
+	}
+	if DirExists(filepath.Join(absRoot, "language")) {
+		rep.LangParity = auditLanguageSubstrate(absRoot, &rep.Failures)
 	}
 	if DirExists(filepath.Join(absRoot, "scratchpads")) {
 		auditScratchpadsLayout(absRoot, &rep.Failures)
@@ -536,6 +541,181 @@ func auditHostCalibration(absRoot string, failures *[]string) {
 	if activeCount != 1 {
 		*failures = append(*failures, fmt.Sprintf("%s: expected exactly 1 platform with is_current_platform=true, got %d", prefix, activeCount))
 	}
+}
+
+func auditLanguageSubstrate(absRoot string, failures *[]string) int {
+	langDir := filepath.Join(absRoot, "language")
+	regPath := filepath.Join(langDir, "language_registry.json")
+	parityCount := 0
+
+	if FileExists(regPath) {
+		raw, err := os.ReadFile(regPath)
+		if err != nil {
+			*failures = append(*failures, fmt.Sprintf("language/language_registry.json: read error: %v", err))
+		} else {
+			var reg struct {
+				Block3 struct {
+					Tier1 struct {
+						KeywordGroups struct {
+							AuditBreakers []string `json:"audit_breakers"`
+						} `json:"keyword_groups"`
+						RegisterPronounsAndAliases []struct {
+							Index   int    `json:"index"`
+							Tribble string `json:"tribble"`
+							Pronoun string `json:"pronoun"`
+							Alias   string `json:"alias"`
+						} `json:"register_pronouns_and_aliases"`
+					} `json:"tier_1_working"`
+					Tier2 struct {
+						SpatialShapesDoc string `json:"spatial_shapes_and_styles_doc"`
+					} `json:"tier_2_quarantine"`
+					Retired []struct {
+						Symbol string `json:"symbol"`
+					} `json:"retired_artifacts"`
+				} `json:"block_3_body"`
+			}
+			if err := json.Unmarshal(raw, &reg); err != nil {
+				*failures = append(*failures, fmt.Sprintf("language/language_registry.json: schema decode error: %v", err))
+			} else {
+				const regPrefix = "language/language_registry.json"
+				breakers := make(map[string]bool, len(reg.Block3.Tier1.KeywordGroups.AuditBreakers))
+				for _, b := range reg.Block3.Tier1.KeywordGroups.AuditBreakers {
+					breakers[b] = true
+				}
+				for _, req := range []string{"CLEAR", "CATCH", "THROW", "TRIPWIRE"} {
+					if !breakers[req] {
+						*failures = append(*failures, fmt.Sprintf("%s: tier_1_working.keyword_groups.audit_breakers missing %q", regPrefix, req))
+					}
+				}
+
+				regs := reg.Block3.Tier1.RegisterPronounsAndAliases
+				if len(regs) != 27 {
+					*failures = append(*failures, fmt.Sprintf("%s: tier_1_working.register_pronouns_and_aliases expected 27 slots, got %d", regPrefix, len(regs)))
+				} else {
+					seenTokens := make(map[string]bool, 54)
+					for _, r := range regs {
+						p := strings.TrimSpace(r.Pronoun)
+						a := strings.TrimSpace(r.Alias)
+						if p == "" || a == "" {
+							*failures = append(*failures, fmt.Sprintf("%s: slot %d has empty pronoun or alias", regPrefix, r.Index))
+							continue
+						}
+						if p == a {
+							*failures = append(*failures, fmt.Sprintf("%s: slot %d pronoun %q collides with its own alias", regPrefix, r.Index, p))
+						}
+						if seenTokens[p] {
+							*failures = append(*failures, fmt.Sprintf("%s: duplicate register token %q", regPrefix, p))
+						}
+						seenTokens[p] = true
+						if seenTokens[a] {
+							*failures = append(*failures, fmt.Sprintf("%s: duplicate register token %q", regPrefix, a))
+						}
+						seenTokens[a] = true
+					}
+					parityCount = len(regs)
+				}
+
+				hasExtRetired := false
+				for _, ret := range reg.Block3.Retired {
+					if strings.Contains(ret.Symbol, "ext1..ext5") {
+						hasExtRetired = true
+						break
+					}
+				}
+				if !hasExtRetired {
+					*failures = append(*failures, fmt.Sprintf("%s: retired_artifacts missing \"ext1..ext5\" retirement record", regPrefix))
+				}
+
+				docRel := strings.TrimSpace(reg.Block3.Tier2.SpatialShapesDoc)
+				if docRel != "" && DirExists(filepath.Join(absRoot, "..", "docs")) {
+					resolvedDoc := filepath.Join(absRoot, "..", filepath.FromSlash(docRel))
+					if !FileExists(resolvedDoc) {
+						*failures = append(*failures, fmt.Sprintf("%s: spatial_shapes_and_styles_doc missing on disk: %s", regPrefix, docRel))
+					}
+				}
+			}
+		}
+	}
+
+	// Forbid executable python3 -c / python -c fences inside language/ markdown files.
+	_ = filepath.WalkDir(langDir, func(path string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasSuffix(strings.ToLower(d.Name()), ".md") {
+			return nil
+		}
+		rel, rErr := filepath.Rel(absRoot, path)
+		if rErr != nil {
+			return nil
+		}
+		relSlash := filepath.ToSlash(rel)
+		raw, rErr := os.ReadFile(path)
+		if rErr != nil {
+			return nil
+		}
+		inFence := false
+		for idx, ln := range strings.Split(strings.ReplaceAll(string(raw), "\r\n", "\n"), "\n") {
+			tr := strings.TrimSpace(ln)
+			if strings.HasPrefix(tr, "```") {
+				inFence = !inFence
+				continue
+			}
+			if inFence && (strings.Contains(tr, "python3 -c") || strings.Contains(tr, "python -c")) {
+				*failures = append(*failures, fmt.Sprintf("%s:%d: forbidden python -c snippet inside language fence (use native Go cpi-si)", relSlash, idx+1))
+			}
+		}
+		return nil
+	})
+
+	// Check paired outer root docs/{SYNTAX,KEYWORD}.md sync when running inside omnicode/.agents.
+	outerDocsDir := filepath.Join(absRoot, "..", "..", "docs")
+	if DirExists(outerDocsDir) {
+		for _, baseName := range []string{"SYNTAX.md", "KEYWORD.md"} {
+			innerPath := filepath.Join(langDir, "reference", baseName)
+			outerPath := filepath.Join(outerDocsDir, baseName)
+			if !FileExists(innerPath) || !FileExists(outerPath) {
+				continue
+			}
+			inUpdated, inHeads := extractMDUpdatedAndHeadings(innerPath)
+			outUpdated, outHeads := extractMDUpdatedAndHeadings(outerPath)
+			if inUpdated != outUpdated {
+				*failures = append(*failures, fmt.Sprintf("language/reference/%s: @updated (%s) drifted from outer docs/%s (%s)", baseName, inUpdated, baseName, outUpdated))
+			}
+			if strings.Join(inHeads, "\n") != strings.Join(outHeads, "\n") {
+				*failures = append(*failures, fmt.Sprintf("language/reference/%s: H2 heading structure drifted from outer docs/%s", baseName, baseName))
+			}
+		}
+	}
+
+	return parityCount
+}
+
+func extractMDUpdatedAndHeadings(path string) (string, []string) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return "", nil
+	}
+	updated := ""
+	var heads []string
+	inFence := false
+	for _, ln := range strings.Split(strings.ReplaceAll(string(raw), "\r\n", "\n"), "\n") {
+		tr := strings.TrimSpace(ln)
+		if strings.HasPrefix(tr, "```") {
+			inFence = !inFence
+			continue
+		}
+		if inFence {
+			continue
+		}
+		if updated == "" && strings.HasPrefix(tr, "@updated") {
+			fields := strings.Fields(tr)
+			if len(fields) >= 2 {
+				updated = fields[1]
+			}
+		}
+		if strings.HasPrefix(tr, "## ") {
+			heads = append(heads, tr)
+		}
+	}
+	return updated, heads
 }
 
 func auditHooksManifest(absRoot string, raw []byte, failures *[]string) {

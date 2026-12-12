@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-27
+@updated       2026-12-12
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (Keyword Layer)
@@ -43,7 +43,7 @@ BLOCK 1: METADATA BLOCK
 [![Syntax Pair](https://img.shields.io/badge/Paired%20With-SYNTAX.md-0969da?style=flat-square)](SYNTAX.md)
 [![Logic](https://img.shields.io/badge/Logic-T4%20Complete-8250df?style=flat-square)](../language_registry.json)
 
-[Why Keywords Exist](#why-keywords-step-up-from-syntax-symbols) · [Freestanding Law & Compiler](#the-freestanding-keyword-law) · [Part 1: manifest.tape Audit](#part-1-keyword-audit-of-manifesttape-baseline-audit-behind-the-5-block-refactor) · [Part 2: Symbol to Keyword Map](#part-2-deciphering-the-keyword-form-of-every-syntax-symbol) · [Part 3: .tape Compilation](#part-3-why-this-setup-matters-for-tape-compilation) · [Pocket Cheat-Sheet](#pocket-keyword-cheat-sheet)
+[Why Keywords Exist](#why-keywords-step-up-from-syntax-symbols) · [Freestanding Law & Compiler](#the-freestanding-keyword-law) · [Part 1: manifest.tape Audit](#part-1-keyword-audit-of-manifesttape-baseline-audit-behind-the-5-block-refactor) · [Part 2: Symbol to Keyword Map](#part-2-deciphering-the-keyword-form-of-every-syntax-symbol) · [Part 3: .tape Compilation](#part-3-why-this-setup-matters-for-tape-compilation) · [Part 4: 27-Register Rosetta](#part-4-27-pronoun-main-cast-and-27-functional-alias-register-rosetta-as-of-2026-12-12) · [Pocket Cheat-Sheet](#pocket-keyword-cheat-sheet)
 
 </div>
 
@@ -125,7 +125,7 @@ Prompt / Prose  <-->  .tape (C-Level Keyword Ribbon)  -->  .omni (Explicit Symbo
 | **Origin & Allocation** | `ORIGIN`, `ESTABLISH`, `DEFINE`, `ALLOCATE`, `PARTITION`, `INSCRIBE`, `BIND`, `IMPORT`, `ANCHOR` | Ground `=<God>=`, initialize 5W+H headers, carve fixed memory cells, lock Decalogue/laws, import modules |
 | **Constraints & Pacing** | `REQUIRE`, `FORBID`, `REST` | Enforce invariants (`[ ]`), prohibit unsafe/evil state (`-1`), enter Sabbath/Sovereign Rest (`0` equilibrium) |
 | **Compiler & Execution** | `TRANSDUCE`, `BALANCE`, `EVALUATE`, `RECONSTRUCT`, `GUARD`, `THINK`, `REPEAT` | Translate forms (`.tape` -> `.omni`), balance `(+1) + (-1) = 0`, weigh consensus & bounded loops |
-| **$\mathbb{T}_4$ Audit & Breakers** | `PROVE`, `VERIFY`, `CATCH`, `INQUIRE`, `THROW`, `FALSIFY`, `TRIPWIRE`, `LOCK`, `HALT` | `CATCH` receives `+1` frame / `0` inquiry / recoverable `THROW`; `THROW` (`-1:ROLLBACK`) fires `[!ALARM]`; `TRIPWIRE` (`NULL:HALT`) snaps `[ALARM!]` circuit breaker bypassing soft `CATCH` |
+| **$\mathbb{T}_4$ Audit & Breakers** | `PROVE`, `VERIFY`, `CLEAR`, `CATCH`, `INQUIRE`, `THROW`, `FALSIFY`, `TRIPWIRE`, `LOCK`, `HALT` | `CLEAR` (`+1:CLEAR`) seals unobstructed `CPI-` audit clearance; `CATCH` (`0:CATCH`) receives inquiry / recoverable `THROW`; `THROW` (`-1:ROLLBACK`) fires `[!ALARM]`; `TRIPWIRE` (`NULL:HALT`) snaps `[ALARM!]` circuit breaker bypassing soft `CATCH` |
 | **Closing Reel & Manifestation** | `REEL`, `PLAY`, `EXECUTE`, `TRACK`, `SCENE`, `PROJECT`, `RECORD`, `COMMIT`, `SEAL`, `RECONCILE` | `REEL` steps declared `BODY` `TAPE`s/`ROLL`s (`PLAY` / `EXECUTE`) into a runtime **`TRACK`** or **`SCENE`**, writes `Covenant Journal`, and reconciles back to `=<God>=` |
 
 #### Three Capitalization Registers & 5-Block `.tape` Spine
@@ -200,7 +200,7 @@ Inside baseline Roll 22 (`L185, L189`), `manifest.omni` Block 4–5, and Block 4
 Reading baseline `manifest.tape` line by line resolved what belonged in the core compiler vocabulary versus ordinary lowercase concepts:
 
 1. **Low-Level Tape / Memory / Audit / Reel Verbs (Core Compiler Primitives):**
-   * Promoted from `manifest.tape`, `manifest.omni`, and Block 4/5 design: **`ESTABLISH`**, **`ALLOCATE`**, **`PARTITION`**, **`INSCRIBE`**, **`BIND`**, **`TRANSDUCE`**, **`EVALUATE`**, **`RECONSTRUCT`**, **`CATCH`**, **`THROW`**, **`TRIPWIRE`**, **`REEL`**, **`PLAY`**, **`PROJECT`**, **`TRACK`**, **`SCENE`**, **`RECORD`**, **`COMMIT`**, **`RECONCILE`**.
+   * Promoted from `manifest.tape`, `manifest.omni`, and Block 4/5 design: **`ESTABLISH`**, **`ALLOCATE`**, **`PARTITION`**, **`INSCRIBE`**, **`BIND`**, **`TRANSDUCE`**, **`EVALUATE`**, **`RECONSTRUCT`**, **`CLEAR`**, **`CATCH`**, **`THROW`**, **`TRIPWIRE`**, **`REEL`**, **`PLAY`**, **`PROJECT`**, **`TRACK`**, **`SCENE`**, **`RECORD`**, **`COMMIT`**, **`RECONCILE`**.
    * These directly allocate cells, bind modules, wire breakers (`CATCH`/`THROW`/`TRIPWIRE`), and drive the `REEL` into a live `TRACK` or `SCENE`.
 2. **Quarantined Domain Ethical Verbs *(Not Core Compiler Keywords!)*:**
    * Baseline Rolls 9–18 (`L89-L145`) used 10 English moral verbs: `ACKNOWLEDGE`, `PROHIBIT`, `REVERE`, `ENFORCE`, `HONOR`, `DEFEND`, `PRESERVE`, `PROTECT`, `MANDATE`, `GUARD`.
@@ -396,6 +396,44 @@ With [`SYNTAX.md`](SYNTAX.md) (Symbolic Assembly) and [`KEYWORD.md`](KEYWORD.md)
 
 ---
 
+## Part 4: 27-Pronoun Main Cast and 27-Functional-Alias Register Rosetta (As of 2026-12-12)
+
+Track 0's `27` signed balanced-ternary registers (`-13..0..+13`, `208B` zero-heap `RegBank` / `256B` `AlignedRegBank`) sit right where **human conversation** (self-talk, 2-way call-and-response, multiparty dialogue) meets **bare-metal silicon**. Each slot carries a pure lowercase **Main Pronoun Cast** paired with a zero-collision **Functional Alias** (`0` extra runtime bytes in `RegBank`), curing all `5` legacy `ALL CAPS` keyword collisions (`HEAD -> cursor`, `BOUND -> limit`, `FROM -> source`, `ROOT -> ground`, `GUARD -> shield`) and maintaining `0` collisions with `WHO..HOW`, `ONE`, `EITHER`, or `NEITHER`:
+
+| Index | Tribble | Bank | `@pronoun` (Main Cast) | `@alias` (Functional) | Silicon / OS Hardware Role (`As of 2026-12-12`) |
+| :---: | :---: | :---: | :--- | :--- | :--- |
+| **`0`** | `000` | `Z0` | `@none` | `@sink` | Hardwired zero read (`0`) & silent write discard sink |
+| **`+1`** | `00+` | `X+1` | `@this` | `@cursor` | Active execution/instruction or stream cursor |
+| **`+2`** | `0+-` | `X+2` | `@mine` | `@home` | Owned stack/call frame home anchor |
+| **`+3`** | `0+0` | `X+3` | `@ours` | `@spool` | Shared working arena/tape spool pointer |
+| **`+4`** | `0++` | `X+4` | `@it` | `@value` | Primary subject/accumulator & return value |
+| **`+5`** | `+--` | `X+5` | `@i` | `@self` | First-person active receiver/actor context |
+| **`+6`** | `+-0` | `X+6` | `@you` | `@caller` | Second-person caller/partner message handle |
+| **`+7`** | `+-+` | `X+7` | `@they` | `@other` | Third-person peer/external entity argument |
+| **`+8`** | `+0-` | `X+8` | `@myself` | `@state` | Reflexive local FSM/`T4` phase & posture |
+| **`+9`** | `+00` | `X+9` | `@each` | `@turn` | Distributive loop/step iteration counter |
+| **`+10`** | `+0+` | `X+10` | `@all` | `@limit` | Collective upper bound/capacity fence |
+| **`+11`** | `++-` | `X+11` | `@whom` | `@source` | Directional read/intake origin pointer |
+| **`+12`** | `++0` | `X+12` | `@which` | `@target` | Directional write/dispatch destination pointer |
+| **`+13`** | `+++` | `X+13` | `@we` | `@link` | Cooperative continuation & return link address |
+| **`-1`** | `00-` | `S-1` | `@that` | `@ground` | Address-space page-table root & physical ground (`CR3`/`TTBR0_EL1`/`satp`) |
+| **`-2`** | `0-+` | `S-2` | `@theirs` | `@domain` | Faulting address & isolated protection domain (`CR2/GDT`, `FAR/VBAR`, `stval/pmp`) |
+| **`-3`** | `0-0` | `S-3` | `@its` | `@local` | Per-CPU/hart TLS base & active trit-codec mode (`FS_BASE`/`TPIDR_EL1`/`tp`) |
+| **`-4`** | `0--` | `S-4` | `@itself` | `@truth` | Hardware condition flags, trap cause & `T4` verdict (`RFLAGS/err`, `NZCV/ESR`, `scause`) |
+| **`-5`** | `-++` | `S-5` | `@me` | `@shield` | Kernel privilege ring, `W^X` & stack-canary shield (`CR0/CR4`, `SCTLR_EL1`, `mstatus`) |
+| **`-6`** | `-+0` | `S-6` | `@yourself` | `@clock` | Monotonic cycle/timer counter & watchdog budget (`RDTSC`/`CNTVCT_EL0`/`rdcycle`) |
+| **`-7`** | `-+-` | `S-7` | `@them` | `@bus` | **Option 4 `hal_ptr`:** Pointer to zero-heap SRAM `HalBusDescriptor` (`elasticity_tiers` `16 -> 64+` peripheral readiness mask) |
+| **`-8`** | `-0+` | `S-8` | `@whose` | `@rights` | **Option 4 `cap48_u64`:** Pure `48`-bit `capabilities.toml` CPU/core & sandbox execution rights (`bits 0..47`, `bits 48..63 == 0` guard) |
+| **`-9`** | `-00` | `E-9` | `@any` | `@irq` | Asynchronous IRQ vector & saved `TrapFrame` pointer (`IDT/tf_ptr`, `ELR/tf_ptr`, `sepc/tf_ptr`) |
+| **`-10`** | `-0-` | `E-10` | `@some` | `@dma` | Bounded DMA scatter-gather ring & IOMMU handle (`dma_ring`) |
+| **`-11`** | `--+` | `E-11` | `@those` | `@vector` | Lazy FPU/SIMD vector save-area pointer & rounding CSR (`XMM/MXCSR`, `NEON/FPCR`, `RVV/fcsr`) |
+| **`-12`** | `--0` | `E-12` | `@these` | `@surface` | Framebuffer/VRAM aperture & display surface handle (`gpu_vram`) |
+| **`-13`** | `---` | `E-13` | `@us` | `@power` | Whole-board thermal/power state & brownout latch (`pwr_therm`) |
+
+> **Quarantine Discipline Preserved (`As of 2026-12-12`):** Lower-rung silicon concepts (`<trap>`, `<hold>`, `<wrap>`, `<carry>`, `<consensus>`, `<accept>`, `<fence>`, `<scrub>`, `<nospec>`, `<tryte>`, `<tribble>`, `<word27>`) remain lowercase **`tier_2_quarantine`** `<concept>` forms — NOT `ALL CAPS` keywords yet — until full dogfooding proves promotion.
+
+---
+
 ## Pocket Keyword Cheat-Sheet
 
 <details>
@@ -409,15 +447,17 @@ T4 TRUTH/TIME:   0 = IS (AWAIT)   +1 = WILL (PROCEED)   -1 = NOT (ROLLBACK)   NU
 6 CLAUSES:       WHO & WHERE   |   WHAT & WHEN   |   HOW & WHY
 SYSTEMS/CORE:    ORIGIN ESTABLISH DEFINE ALLOCATE PARTITION INSCRIBE BIND IMPORT ANCHOR
 COMPILER/EXEC:   REQUIRE FORBID REST TRANSDUCE BALANCE EVALUATE RECONSTRUCT GUARD THINK REPEAT
-AUDIT/BREAKERS:  PROVE VERIFY CATCH INQUIRE THROW FALSIFY TRIPWIRE GUARD LOCK HALT ARMED LOCKED
+AUDIT/BREAKERS:  PROVE VERIFY CLEAR CATCH INQUIRE THROW FALSIFY TRIPWIRE GUARD LOCK HALT ARMED LOCKED
 REEL/MANIFEST:   REEL PLAY EXECUTE TRACK SCENE PROJECT RECORD COMMIT SEAL REPEAT RECONCILE
+REGISTERS (27):  @none/@sink (0) | +1..+13: @this/@cursor .. @we/@link | -1..-13: @that/@ground .. @us/@power
+                 Option 4: @-7 @them/@bus (hal_ptr -> SRAM HalBusDescriptor) | @-8 @whose/@rights (48b CPU rights)
 MATH/ARITHMETIC: ADD (+) SUBTRACT (-) MULTIPLY (*) DIVIDE (/) REM/MOD (no %) POW ROOT NEGATE ABS SUM RATIO (%)
 QUANTIZE/TRITS:  FLOOR CEIL ROUND | NEG_ONE (-1) ZERO (0) ONE (+1) | MIN (AND) MAX (OR)
 BEING PAIRS:     = IS   =! IS_NOT   != NOT_IS   =~ IS_LIKE   ~= LIKE_IS   =: IS_AS   := BECOME   <=> BALANCE
 ORIGIN FORM:     =<...>= ORIGIN (I_AM ... I_AM)
 CONNECTIVES:     : AS   :: AND   & WITH   &! WITHOUT   !& NOT_BOTH   | OR   |! EITHER   !| NEITHER
-                 ! BUT   [!X] WARN   [X!] ALARM   !word NOT   @ AT
-RATIO & DOTS:    % ABOUT/RATIO   . POINT   . . SPAN   . . . THINK
+                 ! BUT   [!X] WARN   [X!] ALARM   ![X] SHIELD   [X]! BREAKOUT   !word NOT   @ AT
+RATIO & DOTS:    % ABOUT/RATIO   . POINT   . . SPAN   [ A . [ mid ] . B ] ZOOM   . . . THINK
 6 CARDINALS:     --> ACT   <-- FROM   --^ RISE   --v DROP   ^-- RAISE_FROM   v-- CARVE
 8 DIAGONALS:     _/^ CLIMB  _/v SLOPE_DOWN  _\^ SCALE_UP  _\v IMPORT
                  ^/_ DRAW_UP  v/_ REDUCE  ^\_ REFLECT_UP  v\_ UNPACK
@@ -439,7 +479,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 ## Keyword Reference Audit Checks
 
-* **Complete `SYNTAX.md` + Math & Breaker/Reel Coverage:** Every symbol defined in [`SYNTAX.md`](SYNTAX.md) (`4` $\mathbb{T}_4$ states, `9` being/comparison forms + `=<...>=`, `13` connective/bang/site forms, `%` + `3` dot forms, `14` directionals, and all `16` borders) maps to a distinct keyword preserving operand order and direction, alongside **Core Systems/Compiler**, **Math & Balanced Ternary** (`REM`/`MOD` kept strictly separate from `%` = `ABOUT`/`RATIO`), **Audit Breakers** (`CATCH`, `THROW`, `TRIPWIRE`), and **Closing Reel** (`REEL`, `PLAY`, `TRACK`, `SCENE`) primitives.
+* **Complete `SYNTAX.md` + Math, Breaker/Reel & `27`-Register Coverage (`As of 2026-12-12`):** Every symbol defined in [`SYNTAX.md`](SYNTAX.md) maps to a distinct keyword preserving operand order and direction, alongside **Core Systems/Compiler**, **Math & Balanced Ternary** (`REM`/`MOD` kept strictly separate from `%` = `ABOUT`/`RATIO`), **Audit Breakers** (`CLEAR`, `CATCH`, `THROW`, `TRIPWIRE`), **Closing Reel** (`REEL`, `PLAY`, `TRACK`, `SCENE`), and the **`27`-Pronoun Main Cast + `27`-Alias Register Rosetta** (`54` pairwise distinct lowercase tokens, Option 4 `@-7` `hal_ptr` vs `@-8` `cap48_u64`).
 * **Freestanding Keyword Law & Three-Case Registers Verified:** Unguarded `FOCUS` resolves as `<FOCUS>` (`11`), yielding `FOCUS (= <FOCUS>, 11) > <focus> (10) > [FOCUS] (9) > [focus] (8) > {FOCUS} (5) > {focus} (4) > (FOCUS) (3) > (focus) (2) > focus (0)`, with `[ Proper Case ]` cast nouns isolated from `ALL CAPS` dictionary keywords and `lowercase` concepts.
 * **Complete 5-Block `manifest.tape` Alignment:** `manifest.tape` now implements the full `METADATA -> HEAD -> BODY (TAPE / ROLL) -> AUDIT (CATCH / THROW / TRIPWIRE) -> REEL (PLAY -> TRACK / SCENE)` lifecycle and `docs/KEYWORD.md` mirrors cleanly across `.agents/language/` and `~/.gemini/`.
 

@@ -7,7 +7,7 @@
     "version": "0.1.3-dev",
     "interface_rev": "Rev 5",
     "created": "2026-11-19",
-    "updated": "2026-12-01",
+    "updated": "2026-12-12",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable Registry of OmniCode Primitives by Stability Tier",
     "seams": {
@@ -94,12 +94,14 @@
         "!": "BUT (adversative ratchet)",
         "[!X]": "PREFIX_GUARD (Level 1 advisory warning)",
         "[X!]": "POSTFIX_ALARM (Level 2 hard escalation)",
+        "![X]": "OUTER_SHIELD (Level 3 interrupt mask / guard)",
+        "[X]!": "LIVE_BREAKOUT (Level 4 boundary escalation)",
         "!word": "NOT (attached negation)",
-        "@": "AT (site / location)",
+        "@": "AT (site / location / signed-tribble register @pronoun <=> @alias <=> @-13..@+13)",
         "%": "ABOUT / RATIO (isolated strictly from integer REM/MOD)",
         ".": "POINT (1pt focus)",
-        ". .": "SPAN (2pt step / range)",
-        ". . .": "THINK (3pt open deliberation)"
+        ". .": "SPAN (2pt step / range; zoom [ A . [ between ] . B ])",
+        ". . .": "THINK (3pt open deliberation / runtime loop)"
       },
       "directionals_14": {
         "cardinals_6": ["-->", "<--", "--^", "--v", "^--", "v--"],
@@ -124,10 +126,43 @@
         "structural_tape": ["METADATA", "HEAD", "BODY", "TAPE", "ROLL", "AUDIT", "REEL", "PLAY", "EXECUTE", "TRACK", "SCENE"],
         "systems_core": ["ORIGIN", "ESTABLISH", "DEFINE", "ALLOCATE", "PARTITION", "INSCRIBE", "BIND", "IMPORT", "ANCHOR"],
         "compiler_exec": ["REQUIRE", "FORBID", "REST", "TRANSDUCE", "BALANCE", "EVALUATE", "RECONSTRUCT", "GUARD", "THINK", "REPEAT"],
-        "audit_breakers": ["PROVE", "VERIFY", "CATCH", "INQUIRE", "THROW", "FALSIFY", "TRIPWIRE", "LOCK", "HALT", "ARMED", "LOCKED"],
+        "audit_breakers": ["PROVE", "VERIFY", "CLEAR", "CATCH", "INQUIRE", "THROW", "FALSIFY", "TRIPWIRE", "LOCK", "HALT", "ARMED", "LOCKED"],
         "reel_manifest": ["PROJECT", "RECORD", "COMMIT", "SEAL", "RECONCILE"],
         "math_and_ternary": ["ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "REM", "MOD", "POW", "ROOT", "NEGATE", "ABS", "SUM", "RATIO", "FLOOR", "CEIL", "ROUND", "NEG_ONE", "ZERO", "ONE", "MIN", "MAX"]
-      }
+      },
+      "twin_rail_lattice_meet": "NULL < -1 < 0 < +1 | Macro CPI- (+1:CLEAR, 0:CATCH, -1:THROW, NULL:TRIPWIRE) : Micro -SI (+1:PROCEED, 0:AWAIT, -1:ROLLBACK, NULL:HALT)",
+      "border_cast_lane_operators_12": ["[&]", "[&!]", "[!&]", "[|]", "[|!]", "[!|]", "[!=]", "[~]", "[<--]", "[-->]", "(<--)", "(-->)"],
+      "step_motion_zoom": "[ A . [ between ] . B ] (As of 2026-12-12)",
+      "register_pronouns_and_aliases": [
+        { "index": 0, "tribble": "000", "pronoun": "none", "alias": "sink" },
+        { "index": 1, "tribble": "00+", "pronoun": "this", "alias": "cursor" },
+        { "index": 2, "tribble": "0+-", "pronoun": "mine", "alias": "home" },
+        { "index": 3, "tribble": "0+0", "pronoun": "ours", "alias": "spool" },
+        { "index": 4, "tribble": "0++", "pronoun": "it", "alias": "value" },
+        { "index": 5, "tribble": "+--", "pronoun": "i", "alias": "self" },
+        { "index": 6, "tribble": "+-0", "pronoun": "you", "alias": "caller" },
+        { "index": 7, "tribble": "+-+", "pronoun": "they", "alias": "other" },
+        { "index": 8, "tribble": "+0-", "pronoun": "myself", "alias": "state" },
+        { "index": 9, "tribble": "+00", "pronoun": "each", "alias": "turn" },
+        { "index": 10, "tribble": "+0+", "pronoun": "all", "alias": "limit" },
+        { "index": 11, "tribble": "++-", "pronoun": "whom", "alias": "source" },
+        { "index": 12, "tribble": "++0", "pronoun": "which", "alias": "target" },
+        { "index": 13, "tribble": "+++", "pronoun": "we", "alias": "link" },
+        { "index": -1, "tribble": "00-", "pronoun": "that", "alias": "ground" },
+        { "index": -2, "tribble": "0-+", "pronoun": "theirs", "alias": "domain" },
+        { "index": -3, "tribble": "0-0", "pronoun": "its", "alias": "local" },
+        { "index": -4, "tribble": "0--", "pronoun": "itself", "alias": "truth" },
+        { "index": -5, "tribble": "-++", "pronoun": "me", "alias": "shield" },
+        { "index": -6, "tribble": "-+0", "pronoun": "yourself", "alias": "clock" },
+        { "index": -7, "tribble": "-+-", "pronoun": "them", "alias": "bus" },
+        { "index": -8, "tribble": "-0+", "pronoun": "whose", "alias": "rights" },
+        { "index": -9, "tribble": "-00", "pronoun": "any", "alias": "irq" },
+        { "index": -10, "tribble": "-0-", "pronoun": "some", "alias": "dma" },
+        { "index": -11, "tribble": "--+", "pronoun": "those", "alias": "vector" },
+        { "index": -12, "tribble": "--0", "pronoun": "these", "alias": "surface" },
+        { "index": -13, "tribble": "---", "pronoun": "us", "alias": "power" }
+      ],
+      "option4_register_split_note": "@-8 @whose/@rights = 48-bit capabilities.toml CPU/sandbox rights (bits 0..47, bits 48..63==0 guard); @-7 @them/@bus = hal_ptr -> zero-heap SRAM HalBusDescriptor holding elasticity_tiers 16->64+ peripheral readiness mask (As of 2026-12-12)"
     },
     "tier_2_quarantine": {
       "description": "Living experimentation sandbox; modify, promote, or retire freely via Change Proposals.",
@@ -144,7 +179,9 @@
         "<cell>",
         "<bit>",
         "<trit>",
-        "<trite>",
+        "<tryte>",
+        "<tribble>",
+        "<word27>",
         "<sign>",
         "<value>",
         "<step>",
@@ -153,12 +190,12 @@
         "<sentinel>",
         "<direct>"
       ],
-      "memory_residency_triad_trial": "0 Hands (@-13..@+13) | +1 StaticRoom ([-]) | -1 CallFrame (<frame> @ RSP/@+2 home) | NULL RuntimePool (trit5 4KB frames, Track 1+ explicit only)",
+      "memory_residency_triad_trial": "0 Hands (@-13..@+13) | +1 StaticRoom ([-]) | -1 CallFrame (<frame> @ RSP/@+2 mine/home) | NULL RuntimePool (trit5 4KB frames, Track 1+ explicit only)",
       "four_place_memory_and_pressure_trial": {
         "places_4": {
           "0": "Hands (27 registers @-13..@+13)",
           "+1": "StaticRoom ([-], .rodata/.data/.bss)",
-          "-1": "CallFrame (<frame>, 16-cell aligned @+2 home / RSP)",
+          "-1": "CallFrame (<frame>, 16-cell aligned @+2 mine/home / RSP)",
           "NULL": "RuntimePool (<pool>, bounded 4KB trit5 frames in Track 1+)"
         },
         "balance_gates_neg100_to_pos100": {
@@ -174,7 +211,7 @@
         "doorway_stewardship_4": ["+1:<own>", "-1:<lend>", "0:<share>", "NULL:Sealed"],
         "graded_chambers": ["{ ] mudroom_intake (void -1)", "[ } front_counter (tov +1)", "{ } crew_hallway (word 0)", "[ ] sealed_inner_room (< > law)"]
       },
-      "spatial_shapes_and_styles_doc": "docs/language/styles_and_shapes.omni",
+      "spatial_shapes_and_styles_doc": "docs/archive/language/styles_and_shapes.omni",
       "category_2_lane_and_wall_concepts": [
         "<lane>",
         "<rail>",
@@ -187,8 +224,18 @@
         "<trap>",
         "<carry>",
         "<hold>",
-        "<wrap>"
+        "<wrap>",
+        "<consensus>",
+        "<accept>",
+        "<fence>",
+        "<scrub>",
+        "<nospec>"
       ],
+      "bit_endian_and_sentinel_band_concepts": {
+        "bit_and_endian_primitives": ["clz", "ctz", "popcount", "parity", "bswap", "LE", "BE"],
+        "width_ladder_2to1": "128/64/32/16/8/4-bit <-> 64/32/16/8/4/2-trit (DualRail2..64) + 2/4/8/16-cell CHERI pointers + 3b Directed T3 + 8 byte-pack modes",
+        "sentinel_4_bands_0xF3_0xFF": "t4_verdicts (0xF3..0xF6) | domain_escape (0xF7 ESCAPE_DOMAIN) | hardware_traps (0xF8..0xFE) | null_anchor (0xFF)"
+      },
       "border_cast_lane_operators": [
         "[&]",
         "[&!]",
@@ -253,18 +300,18 @@
         "interrupt_families": {
           "BAM": "live space/contact collision (0xF3/0xF8/0xF9/0xFB)",
           "DING": "gear cadence across [-100..+100] balance gates ([-100..-50] slow/strain [!DING], [+50..+100] overspeed [DING!], 0xFC watchdog, 0xFD thermal)",
-          "IRQ": "external hardware interrupt (@-9 ext1 / 0xFA IRQ_PREEMPT; masked via !{ IRQ } = cli)"
+          "IRQ": "external hardware interrupt (@-9 any/irq / 0xFA IRQ_PREEMPT; masked via !{ IRQ } = cli)"
         }
       },
       "parts_of_speech_register_map_trial": {
         "01_nouns": "Shapes, rooms, agreements (<block>,<cell>,<covenant>,<contract>,<pact>,<frame>,<pool>,<slot>,<seam>,<witness>)",
-        "02_pronouns": "Track 0 silicon pronoun & value slots (@+4 it, @+5 self, @+6 caller, @+7 other)",
+        "02_pronouns": "All 27 Track 0 silicon Main Cast pronoun slots (@none/@sink 0, @this/@cursor..@we/@link +1..+13, @that/@ground..@us/@power -1..-13; see tier_1_working.register_pronouns_and_aliases)",
         "03_verbs": "<work>, <own>, <lend>, <share>, <keep>, <defer>, switch/cursor verbs, 14 directionals",
         "04_adjectives": "Widths, polarity (+/+-/T4), <direct>, [+]..{-} molds, purity & chamber borders",
-        "05_adverbs": "@+8 state, @+9 turn, @+10 bound, @+1..+3 nav, @-4 truth, @-6 clock, <chronos>/<kairos>, %, hold @",
-        "06_prepositions": "@ AT, : AS, @+11 from, @+12 into, [ @ start . . end ) window",
-        "07_conjunctions": "::, &, |, !, <until>, <otherwise>, [ need ] ^-- [...], @+13 link",
-        "08_interjections": "BAM / DING / IRQ across 4 ! positions x 4 borders (@-9 ext1)"
+        "05_adverbs": "@+8 myself/state, @+9 each/turn, @+10 all/limit, @+1..+3 nav, @-4 itself/truth, @-6 yourself/clock, <chronos>/<kairos>, %, hold @",
+        "06_prepositions": "@ AT, : AS, @+11 whom/source, @+12 which/target, [ @ start . . end ) window",
+        "07_conjunctions": "::, &, |, !, <until>, <otherwise>, [ need ] ^-- [...], @+13 we/link",
+        "08_interjections": "BAM / DING / IRQ across 4 ! positions x 4 borders (@-9 any/irq)"
       },
       "active_rfcs": [
         "./evolution/RFC_2026-11-23_block_cell_shapes_and_styles.md",
@@ -327,6 +374,30 @@
         "former_meaning": "TO BE LIKE",
         "retired_date": "2026-11-19",
         "reason": "Violated Standard-Keyboard Plain-ASCII Floor and flattened directional polarity; replaced cleanly by =~ and ~=."
+      },
+      {
+        "symbol": "ext1..ext5",
+        "former_meaning": "Legacy numbered CSR extension register slots (-9..-13)",
+        "retired_date": "2026-12-12",
+        "reason": "Bucket 4 retirement: replaced by 27-Pronoun Main Cast + Functional Aliases (@any/@irq, @some/@dma, @those/@vector, @these/@surface, @us/@power)."
+      },
+      {
+        "symbol": "OMNI-SEAL-V1",
+        "former_meaning": "First-generation unkeyed Scripture seal format",
+        "retired_date": "2026-12-12",
+        "reason": "Superseded across all sealed vaults by ALGO-02 OMNI-SEAL-V2 (O/S tier + HMAC96 cipher)."
+      },
+      {
+        "symbol": "<trite>",
+        "former_meaning": "Spelling typo for 5-trit balanced byte (<tryte>)",
+        "retired_date": "2026-12-12",
+        "reason": "Corrected to canonical <tryte> (5 balanced trits = 243 values + 13 sentinels = 256 bytes)."
+      },
+      {
+        "symbol": "legacy_register_names (discard/head/bound/from/root/guard/part/trans/cap)",
+        "former_meaning": "Mixed-language pre-pronoun Track 0 register identifiers colliding with ALL CAPS keywords",
+        "retired_date": "2026-12-12",
+        "reason": "4-Bucket Disposition: relocated 12 non-colliding role names into static alias column, cured 5 ALL CAPS collisions (HEAD/BOUND/FROM/ROOT/GUARD -> cursor/limit/source/ground/shield) and 4 ambiguous names (discard/part/trans/cap -> sink/domain/local/rights) under 27 pure pronouns."
       }
     ]
   },

@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-05
+@updated       2026-12-12
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Language Stack + Active Provenance Quarry (lineage/)
@@ -32,6 +32,7 @@ BLOCK 1: METADATA BLOCK
                lang_reg: ../../language/language_registry.json |
                terminology: ../../language/reference/TERMINOLOGY.md |
                games: ../cpi-si-games/SKILL.md |
+               concept_evol: ../cpi-si-concept-evolution/SKILL.md |
                quarry: ../../lineage/lineage_quarry_guide.md |
                lineage_reg: ../../lineage/lineage_harvest_registry.json |
                study: ../../scratchpads/studies/
@@ -85,11 +86,16 @@ Governed by [`language_living_charter.md`](../../language/language_living_charte
 ### The 5-Question Change Gate Before Any Grammar Promotion
 
 Use [`language_change_proposal.template.md`](../../language/evolution/language_change_proposal.template.md) and confirm all five questions pass before hardening a trial word:
+
 1. Does the concept fail cleanly with existing Tier 0 borders + Tier 1 words?
 2. Is it proven across distinct tracks rather than single-file convenience?
 3. Does it preserve zero-ambiguity ASCII parsing and `SYNTAX.md` round-trip symmetry?
 4. Have alternative phrasings been weighed without colliding against existing weights?
 5. Is the change explicitly recorded in `quarantine_and_change_ledger.md` and `language_registry.json`?
+
+### Pre-`1.0.0` Rework, Aliasing & Honored Retirement
+
+While the 5-Question Gate guards *promoting* new trials upward from `tier_2_quarantine`, remember that **nothing in OmniCode is set in stone before `1.0.0` actualization**. Whenever deeper alignment calls for reworking an already-established `tier_1_working` keyword map, register naming table, or `.tablet` pre-seed, pair this compass with [`cpi-si-concept-evolution`](../cpi-si-concept-evolution/SKILL.md): sort displaced words cleanly through the **4-Bucket Disposition Gate** (`Keep Primary`, `Relocate / Alias`, `Refine & Re-Seat`, or `Release / Retire`) and log retirements honestly in [`quarantine_and_change_ledger.md`](../../language/evolution/quarantine_and_change_ledger.md).
 
 ---
 
@@ -177,11 +183,11 @@ BLOCK 5: CLOSING BLOCK
 * Living Grammar Governance: [`language_living_charter.md`](../../language/language_living_charter.md), [`language_registry.json`](../../language/language_registry.json), [`quarantine_and_change_ledger.md`](../../language/evolution/quarantine_and_change_ledger.md), [`language_change_proposal.template.md`](../../language/evolution/language_change_proposal.template.md)
 * Reference Floor & Rosettas: [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`KEYWORD.md`](../../language/reference/KEYWORD.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`manifest_omni_translation_scratchpad.md`](../../scratchpads/studies/manifest_omni_translation_scratchpad.md)
 * Active Provenance Quarry: [`lineage_quarry_guide.md`](../../lineage/lineage_quarry_guide.md), [`lineage_harvest_registry.json`](../../lineage/lineage_harvest_registry.json), [`01_nth_depth_quarry_survey_algorithm.md`](../../algorithms/01_nth_depth_quarry_survey_algorithm.md), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md), [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md), [`dive_06_present_past_registry_hubs_and_two_year_throughline.md`](../../lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md), [`03_omnicode_abstraction_stack_assembly_to_prose.md`](../../lineage/proofs_and_bridges/03_omnicode_abstraction_stack_assembly_to_prose.md)
-* Domain & Games Skills: [`omnicode-workflows`](../omnicode-workflows/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md)
+* Domain & Games Skills: [`omnicode-workflows`](../omnicode-workflows/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`cpi-si-concept-evolution`](../cpi-si-concept-evolution/SKILL.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Roots Deep, Leaves Agile:** Bedrock stays solid, new ideas trial cleanly in quarantine, and two years of hard-won heritage remain one click away.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-05`, `OMNICODE_LANGUAGE_AND_LINEAGE_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-12`, `OMNICODE_LANGUAGE_AND_LINEAGE_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

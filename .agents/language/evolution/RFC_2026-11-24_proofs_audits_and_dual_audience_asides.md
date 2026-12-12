@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-24
-@updated       2026-11-24
+@updated       2026-12-12
 @author        Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Living Grammar (Tier 2 Quarantine Trial)
@@ -48,7 +48,7 @@ BLOCK 1: METADATA BLOCK
 
 > **Status:** `0: AWAIT` (Active Tier-2 Quarantine Trial -- Zero `tier_0_bedrock` or `tier_1_working` mutations)
 > **Predecessor Anchors:** [`RFC 1`](./RFC_2026-11-23_block_cell_shapes_and_styles.md) | [`RFC 2`](./RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md) | [`RFC 3`](./RFC_2026-11-23_time_realms_scheduler_and_body_probing.md) | [`RFC 4`](./RFC_2026-11-23_cursor_actor_motion_and_state_turns.md) | [`RFC 5`](./RFC_2026-11-24_routines_covenants_chambers_and_interjections.md) | [`RFC 6`](./RFC_2026-11-24_spatial_vault_geometry_and_twin_parity.md)
-> **Companion Living Catalog:** `omnicode/docs/language/styles_and_shapes.omni` (Families `21..22`)
+> **Companion Living Catalog:** `omnicode/docs/archive/language/styles_and_shapes.omni` (Families `21..22`)
 
 **Quick Navigation:**
 [Opening (Problem & Intent)](#block-2-opening-what-friction-triggered-this-proposal) |
@@ -145,7 +145,7 @@ Just as Categories 1-6 lifted core concepts to `< >` archetypes, Category 7 comp
 
 ## 3. Layer 3: Cryptographic Ledger (`ALGO-02`) & Block 5 Output Switch (`C.0..C.4`)
 
-* **Inward Seed (`Block 1`) -> Outward Light (`Block 5`):** `ALGO-02` (`scripture.rs`) hashes unique `(KJV Anchor 0, WEB Light +1)` pairs + `file_id` + `@principle` via zero-dep FIPS 180-4 SHA-256 CTR+MAC into `78`-char **`OMNI-SEAL-V1`**, plots verses across `243`-stride `CubeCoord` (`low = (ord - 1) % 243`, `high = (ord - 1) / 243`), appends each entry to an unforgeable Merkle `chain_hash = SHA256(prev_chain || "|" || pair_hash)` inside `<ledger>` (`scripture_hash_ledger.toml`), and unlocks **Block 5's `@scripture_web_echo` (`+1`)** only after Block 4 passes!
+* **Inward Seed (`Block 1`) -> Outward Light (`Block 5`) (`As of 2026-12-12`):** `ALGO-02` (`scripture.rs`) hashes unique `(KJV Anchor 0, WEB Light +1)` pairs + `file_id` + `@principle` + tier (`O`/`S`) via zero-dep FIPS 180-4 SHA-256 `HMAC96` into **`OMNI-SEAL-V2`** (superseding retired `OMNI-SEAL-V1`), plots verses across `243`-stride `CubeCoord`, records verified entries inside `<ledger>` (`scripture_hash_ledger.toml`), and pairs Block 4's Twin-Rail `Macro CPI- (+1:CLEAR / 0:CATCH / -1:THROW / NULL:TRIPWIRE) : Micro -SI (+1:PROCEED / 0:AWAIT / -1:ROLLBACK / NULL:HALT)` lattice meet with Block 5's **`@scripture_third_key`**!
 * **Block 5 Four-Position Operational Switch (`C.2`):** Instead of opaque `main()` scripts, Block 5 declares exact pre/in/post-flight triggers across all four `T4` switch positions (`proceed_pos1`, `await_0`, `rollback_neg1`, `halt_null`), a `60`-col diagnostic dump card (`_execute_dump_card`), release profiles, and explicit `baton_consumers`.
 
 ---
@@ -242,7 +242,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 Run from `/home/professorseanex/OmniCode/omnicode`:
 
 ```bash
-./target/release/omnicheck omni docs/language/styles_and_shapes.omni && \
+./target/release/omnicheck omni docs/archive/language/styles_and_shapes.omni && \
 ./target/release/omnicheck tablet "<TRACK 0> : {Silicon, Boot & Hardware Probes}"/data/*/*.tablet && \
 ./.agents/tools/cpi-si/runners/run.sh audit
 ```
@@ -271,7 +271,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### 2. Outward Seams (`PROJECT`)
 
-* `omnicode/docs/language/styles_and_shapes.omni` (`Families 1..22`) -- Living `.omni` catalog uniting all `7` Categories across `4` spatial styles.
+* `omnicode/docs/archive/language/styles_and_shapes.omni` (`Families 1..22`) -- Living `.omni` catalog uniting all `7` Categories across `4` spatial styles.
 * [`RFC 1`](./RFC_2026-11-23_block_cell_shapes_and_styles.md) .. [`RFC 6`](./RFC_2026-11-24_spatial_vault_geometry_and_twin_parity.md) -- Categories `1..6` companion RFCs.
 * [`quarantine_and_change_ledger.md`](./quarantine_and_change_ledger.md) & [`language_registry.json`](../language_registry.json) -- Chronological ledger and machine-readable JSON SSOT (`82` concepts, `7` RFCs).
 

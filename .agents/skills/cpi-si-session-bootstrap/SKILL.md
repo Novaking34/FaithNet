@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-06
+@updated       2026-12-12
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -162,8 +162,9 @@ When Turn 1 classifies as **`TRANSFERRED`**, run both stages cleanly via our cro
      ```bash
      # Inside direct repo root use .agents/... ; at monorepo root use omnicode/.agents/...
      omnicode/.agents/tools/cpi-si/runners/run.sh boot \
-       --exclude <CURRENT_CONVERSATION_ID> && git -C omnicode status --short
+       --exclude <CURRENT_CONVERSATION_ID> && git status --short && make status
      ```
+   * **Master `Makefile` Awareness:** At the OmniCode monorepo root (`Makefile`) or inside `omnicode/` (`omnicode/Makefile`), `make status` (backed by 0-dep Go `target/release/omni`) surfaces active tools, colon-free `target/.aliases/` symlinks, and Track 0 CMake cache warmth in one word — prefer `make help` / `make <verb>` over manual multi-line shell pipelines during the session.
    * **Respond to What `boot` Surfaces:**
      * If `LIVE_BODY:` reports `drift > 0`, inspect [`substrate/host.go`](../../tools/cpi-si/substrate/host.go) via `cpi-si host` (read-only/passive; keeps dGPU `suspended`).
      * If `REEL:` or `SIGNALS:` is active on the bench, inspect [`substrate/reel.go`](../../tools/cpi-si/substrate/reel.go) (`cpi-si reel`) and [`substrate/signals.go`](../../tools/cpi-si/substrate/signals.go) (`cpi-si signal`) so sunk scenes, open `[!DING]`s, or unverified hypotheses never drop across compaction.

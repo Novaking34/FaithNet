@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-23
-@updated       2026-11-24
+@updated       2026-12-12
 @author        Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Living Grammar (Tier 2 Quarantine Trial)
@@ -43,8 +43,9 @@ BLOCK 1: METADATA BLOCK
 # Language Change Proposal (`RFC-2026-11-23-D: Cursor Actor, 360-Deg Face, State Turns & Markup Assembly`)
 
 > **Status:** `0: AWAIT` (Active Tier-2 Quarantine Trial -- Zero `tier_0_bedrock` or `tier_1_working` mutations)
+> **Living Alignment Note (`As of 2026-12-12`):** Active console/terminal viewports (`80 / 100 / 121 / 143` cols in `chassis/probe.h`) remain intentionally distinct from fixed `143 + 1 LF = 144 B` (`12^2`) Option A vault walls (`scan/vault.h`), and register cursor/state bindings now address Track 0 via `@this/@cursor` (`+1`), `@each/@turn` (`+9`), `@all/@limit` (`+10`), and `@myself/@state` (`+8`).
 > **Predecessor Anchors:** [`RFC_2026-11-23_block_cell_shapes_and_styles.md`](./RFC_2026-11-23_block_cell_shapes_and_styles.md) | [`RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md`](./RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md) | [`RFC_2026-11-23_time_realms_scheduler_and_body_probing.md`](./RFC_2026-11-23_time_realms_scheduler_and_body_probing.md)
-> **Companion Living Catalog:** `omnicode/docs/language/styles_and_shapes.omni` (Families `12..14`)
+> **Companion Living Catalog:** `omnicode/docs/archive/language/styles_and_shapes.omni` (Families `12..14`)
 
 **Quick Navigation:**
 [Opening (Problem & Intent)](#block-2-opening-what-friction-triggered-this-proposal) |
@@ -302,7 +303,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 ## Block 4 (Audit): Falsification & Registry Parity Checks
 
 ```bash
-./target/release/omnicheck omni docs/language/styles_and_shapes.omni && \
+./target/release/omnicheck omni docs/archive/language/styles_and_shapes.omni && \
 ./.agents/tools/cpi-si/runners/run.sh audit
 ```
 
@@ -330,7 +331,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### 2. Outward Seams (`PROJECT`)
 
-* `omnicode/docs/language/styles_and_shapes.omni` (Families `12..14`) -- Big House `<cursor>` actors, `360`-deg `<face>` vs. `<turn>` state machine, zero-copy `trim_ascii`, and Markup-Assembly Resource Weight Ladder.
+* `omnicode/docs/archive/language/styles_and_shapes.omni` (Families `12..14`) -- Big House `<cursor>` actors, `360`-deg `<face>` vs. `<turn>` state machine, zero-copy `trim_ascii`, and Markup-Assembly Resource Weight Ladder.
 * [`RFC_2026-11-23_block_cell_shapes_and_styles.md`](./RFC_2026-11-23_block_cell_shapes_and_styles.md), [`RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md`](./RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md), [`RFC_2026-11-23_time_realms_scheduler_and_body_probing.md`](./RFC_2026-11-23_time_realms_scheduler_and_body_probing.md), & [`RFC_2026-11-24_routines_covenants_chambers_and_interjections.md`](./RFC_2026-11-24_routines_covenants_chambers_and_interjections.md) -- Categories `1..3` & `5` companions.
 * [`quarantine_and_change_ledger.md`](./quarantine_and_change_ledger.md) & [`language_registry.json`](../language_registry.json) -- Tier-2 quarantine record and JSON SSOT.
 

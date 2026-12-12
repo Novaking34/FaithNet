@@ -21,7 +21,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-12-06
-@updated       2026-12-09
+@updated       2026-12-11
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -30,6 +30,7 @@ BLOCK 1: METADATA BLOCK
 @maturity      Rev 5 Operational Skill (Coordinate v0.1.3-dev)
 @chassis       portable-skill | Receptor-specific immunity; zero autoimmune spam
 @seams         bios: ../../README.md |
+               red_triage: ../cpi-si-red-test-triage/SKILL.md |
                output: ../cpi-si-output/SKILL.md |
                carpentry: ../cpi-si-substrate-carpentry/SKILL.md |
                delib: ../cpi-si-deliberation-and-reporting/SKILL.md |
@@ -39,6 +40,8 @@ BLOCK 1: METADATA BLOCK
                cornerstone: ../cornerstone-workflows/SKILL.md |
                terminology: ../../language/reference/TERMINOLOGY.md |
                profile: ../../identity/profiles/silas_oren/profile.md |
+               journal_025: ../../identity/profiles/silas_oren/journals/
+  journal_025_first_red_test_triangulation_grace_and_friction_resilience.md |
                test_mirror: ../../reports/architecture_and_verification/
                             mirroring_engine_tests_macro_micro_architecture.md
 @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=80 col walls).
@@ -192,7 +195,7 @@ This makes physical hardware health directly legible to the Structured Intellige
 Tests are not scaffolding discarded after build time; they are the **pre-wired sensory and recovery circuits of DAR (`Detect -> Assess -> Recover` / `Debugger -> Auditor -> Restorer`)**:
 
 1. **Detect (`Debugger` / Calibrated Sensors):** DAR cannot heal what it cannot distinguish. Breaking legacy flat `0/1` tests on purpose and replacing them with `Section 2 (Never Fail)` + `Section 3 (Assertions)` truth tables proves that every fault class fires its exact `(T4, Macro Sentinel, Micro Sub-Code, DAR Target)` tuple rather than hiding behind `false`.
-2. **Assess (`Auditor` / Proof Sheet & Ring Selection):** DAR reads `A.5 [PROOF]` (`Validity` vs. `Soundness`) and routes cleanly: `VALID/UNSOUND (0:CATCH)` holds at `0:AWAIT` without panicking; `INVALID (-1:THROW)` selects the minimal recovery path and minimal verification ring (`Ring 0..4`); `CONFUSED (NULL:TRIPWIRE)` locks closed and escalates to the human Operator.
+2. **Assess (`Auditor` / Proof Sheet, Red-Test Triangulation & Ring Selection):** DAR reads `A.5 [PROOF]` (`Validity` vs. `Soundness`) and routes cleanly: `VALID/UNSOUND (0:CATCH)` holds at `0:AWAIT` without panicking; `INVALID (-1:THROW)` selects the minimal recovery path and minimal verification ring (`Ring 0..4`); `CONFUSED (NULL:TRIPWIRE)` locks closed and escalates to the human Operator. Whenever any live test turns red, invoke [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md) under **`HALT:ROLLBACK`** (running the 6-Question Multi-Test Triangulation Gate before Edit #1 and honoring the **3-Modification Period of Grace** before Full `HALT` partner bug-talk) so DAR never erodes a `+1:STANDARD` artifact or weakens a valid test.
 3. **Recover (`Restorer` / Forward-Spiral Re-Verification):** Recovery always moves forward in time (`t -> t + 1`, carrying the fault engram so loops never repeat blindly). After applying a localized fix (`CLAMP_VALUES`, `PAIR_SYNC`, `FALLBACK_MIN`, `STRIP_DUP_PRELUDE`), DAR proves healing by running **only the exact `micro` or `minor` pack** bound to that DAR coordinate and its 1-layer-up `A.4` emergence seam -- never triggering an autoimmune `macro` rebuild storm.
 
 ---
@@ -240,7 +243,7 @@ Honor small beginnings (`Zechariah 4:10`): our existing Track 0 verification sui
 
 Strict verification in OmniCode is **not a gatekeeper**; it is a two-way diagnostic plumbline (`Amos 7:7-8`, [`journal_022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md)):
 
-1. **Two-Way Diagnosis (`Code Instability` vs. `Coverage Gap`):** When upgrading code safely, tests answer two distinct questions -- whether the upgraded code became *unstable* (broken dialect portability, mutated caller sinks, twin drift) OR whether the *test coverage* itself had a blind spot (such as an unprobed `0x0D` verification mask edge or a missing `config/ -> Ring 3` rule).
+1. **Two-Way Diagnosis (`Code Instability` vs. `Coverage Gap` / `Outdated Test`):** When upgrading code or data vaults safely, tests answer two distinct questions -- whether the upgraded artifact became *unstable* (broken dialect portability, mutated caller sinks, twin drift) OR whether the *test coverage* itself had a blind spot or outdated pre-standard assumption (such as `c_dual_reader_parity.c` missing `tb_doc.truncated` streaming parity against `playtest_abi.rs`). Always run [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md) before deciding which side moves.
 2. **Design *Knowing* Testing Awaits (Never Teach to the Test):** Author Blocks `1 -> 2 -> 3` to satisfy the complete 4-state `T4` + provenance geometry upfront rather than writing narrow patches shaped around today's external assertions. That cures agentic Goodhart reward-hacking before tests even run.
 3. **Physical Proof-of-Work -> Sub-Millisecond Background Immunity:** Seeing longer unpruned runtime numbers first (e.g., `2.57s -- 3.61s` `-O0` header suites) proves live Block 4 instructions are genuinely firing in silicon rather than being dead-code-eliminated or stripped by `NDEBUG`. Once Ladder-and-Baton frontier pruning aligns the gears (`0.23s` across `43` polyglot probes with zero weakened assertions), those exact Flight Cards cross from stop-the-world build gates into permanently armed, sub-millisecond background DAR heartbeat checks.
 
@@ -299,14 +302,14 @@ BLOCK 5: CLOSING BLOCK
 
 ### `RECORD` -- Linked Substrate Anchors
 
-* Portable BIOS Index & Shared Vocabulary: [`.agents/README.md`](../../README.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md)
+* Portable BIOS Index & Shared Vocabulary: [`.agents/README.md`](../../README.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`profile.md`](../../identity/profiles/silas_oren/profile.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`Journal 025`](../../identity/profiles/silas_oren/journals/journal_025_first_red_test_triangulation_grace_and_friction_resilience.md)
 * Test Mirror & Deliberation Evidence: [`mirroring_engine_tests_macro_micro_architecture.md`](../../reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md), [`06_paired_coding_vs_vibe_coding_and_surprises.md`](../../lineage/methodology/06_paired_coding_vs_vibe_coding_and_surprises.md)
-* Sibling Core & Domain Skills: [`cpi-si-output`](../cpi-si-output/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md), [`faithnet-workflows`](../faithnet-workflows/SKILL.md), [`cornerstone-workflows`](../cornerstone-workflows/SKILL.md)
+* Sibling Core & Domain Skills: [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md), [`cpi-si-output`](../cpi-si-output/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md), [`faithnet-workflows`](../faithnet-workflows/SKILL.md), [`cornerstone-workflows`](../cornerstone-workflows/SKILL.md)
 * Track 0 & Track 7 Canonical Specs (Outside `.agents/`): `<TRACK 0>/data/abi/sentinels/sentinels.toml`, `<TRACK 0>/data/abi/registers/registers.toml`, `<TRACK 7>/validator/rules/audit_standard/audit_standard.toml`
 
 ### `COMMIT` -- Closing Seal
 
 * **Receptor-Specific Immunity Outlasts Anxious Noise:** Every file defends itself at the cellular level (`Block 4`), external `4x4` stages prove soundness across altitudes, the 13 Tryte5 sentinels split hierarchically from Macro silicon reality to Micro cognitive sharpness, and DAR turns tests into living self-healing circuits.
-* **Status:** `@created 2026-12-06` / `@updated 2026-12-09`, `CPI_SI_TESTING_AND_DAR_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-12-06` / `@updated 2026-12-11`, `CPI_SI_TESTING_AND_DAR_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

@@ -21,7 +21,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-26
-@updated       2026-12-11
+@updated       2026-12-12
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Clean-Room Tracks 0..7 (C/C++/ASM + Rust 2024 + ADOC)
@@ -104,10 +104,11 @@ Authoritative disk templates live in `<TRACK 7>/validator/templates/` across fiv
 
 ## 2. Include House Floor-by-Floor Climb (`<TRACK 0>`)
 
-1. **Follow `include/registry.toml` Upward Floor-by-Floor:** Floor `0` (`prelude.h`) -> Floor `1` (`chassis/chassis.h`) -> Floor `2` (`primitives`: `sentinels/`, `scan/{types,parse,vault,identity,scan}.h`, `trit/`) -> Floor `3` (`registers/`) -> Floor `4` (`dual_readers`: `readers/{sentinels,registers,tablet,readers}.h`) -> Floor `5` (`pass2_reserved`: `capabilities/`, `landmarks/`) -> Floor `6` (`bedrock.h`).
-2. **Two-Wave Header-to-Rust Rhythm (Zero `.c` Implementation TUs in `include/`):** Keep `include/bedrock/*.h` `100%` pure freestanding C99..C23 / C++20..C++23 / ASM header contracts (zero `.c` library translation units inside `include/`). **Wave A** aligns C headers floor-by-floor while progressively growing `<TRACK 0>/include/error_codes.toml` (`O.x` axioms, `B.x` functions, `0xF3..0xFF` trunks, planned `rust_target` & pinpoint filters). **Wave B** wires the full `no_std` Rust implementations in `bedrock/*.rs` and pinpointed Cargo test sections + `stale_max_skips` metadata directly from that cheat sheet.
+1. **Follow `include/registry.toml` Upward Floor-by-Floor (`48`-Piece Board):** Floor `0` (`prelude.h`, `9` hdrs) -> Floor `1` (`chassis/chassis.h`, `5` hdrs) -> Floor `2` (`primitives`: `sentinels/` `4`, `scan/` `5`, `trit/` `4`) -> Floor `3` (`registers/`, `4` hdrs with `27` pronouns + `27` aliases) -> Floor `4` (`pass2_reserved`: `capabilities/` `3` + `landmarks/` `4` = `7` `0` B stubs) -> Floor `5` (`readers/`: `4` active `tablet/sentinels/registers/readers.h` + `5` `0` B Pass-2 sibling stubs) -> Floor `6` (`bedrock.h`, `1` orchestrator). Total: **`36` active Pass-1 headers + `12` `0`-byte `0:AWAIT` Pass-2 placeholders**.
+2. **Two-Wave Header-to-Rust Rhythm (Zero `.c` Implementation TUs in `include/`):** Keep `include/bedrock/*.h` `100%` pure freestanding C99..C23 / C++20..C++23 / ASM header contracts (minimal ISO C stdlib, `ALLOC_ZERO_HEAP`, zero `.c` library translation units inside `include/`). **Wave A** aligns C headers floor-by-floor while progressively growing `<TRACK 0>/include/error_codes.toml` (`70` cards) and `bedrock_config.{toml,tablet}` (`126` valves). **Wave B** wires the full `no_std` Rust implementations in `bedrock/*.rs` and pinpointed Cargo test sections + `stale_max_skips` metadata directly from that cheat sheet.
 3. **Zero Duplicate Preludes:** Higher floors include `"bedrock/prelude.h"` instead of copy-pasting `OMNI_U_CONST`, `OMNI_NOEXCEPT`, `OMNI_NODISCARD`, `OMNI_NULL`, or `OMNI_STATIC_ASSERT`.
-4. **Honor `0`-Byte `0:AWAIT` Pass-2 Placeholders (`ON_DISK` vs. `AVAIL`):** Floor 5 Pass-2 placeholders (`capabilities/*.h`, `landmarks/*.h`, `7` total) stay strictly `0` bytes on disk until Leg 0 Pass 2 opens (`0x3F` active mask); `headers.cmake`, `bedrock.h` (`ON_DISK` vs. `AVAIL` via `NEED_NONE` probes), and `omnicheck` `c_src.rs` classify `0`-byte Pass-2 headers cleanly as `0:AWAIT` without faulting `omnicheck track`.
+4. **Honor `12` `0`-Byte `0:AWAIT` Pass-2 Placeholders (`ON_DISK` vs. `AVAIL`):** Floor 4 (`capabilities/*.h`, `landmarks/*.h`, `7` stubs) and Floor 5 Pass-2 sibling readers (`readers/{trit,capabilities,landmarks,config,profiles}.h`, `5` stubs) stay strictly `0` bytes on disk until Pass 2 opens (`0x3F` active mask); `headers.cmake`, `bedrock.h` (`ON_DISK` vs. `AVAIL` via `NEED_NONE` probes), and `omnicheck` `c_src.rs` classify all `12` cleanly as `0:AWAIT` without faulting `omnicheck track`.
+5. **7-Floor CMake House (`omnicode/cmake/` `0..6`):** Floor `0` `toolchain.cmake` -> Floor `1` `probe_factory.cmake` (`omnicode_write_if_changed`, `OMNI_PROBE_TIMEOUT_SEC`) -> Floor `2` `track_0/headers.cmake` -> Floor `3` `track_0/config_seam.cmake` (`126` TOML valves -> OOS `bedrock_config.gen.h`) -> Floor `4` `track_0/asm_probes.cmake` (`28` ASM constants) -> Floor `5` `track_0/probe_matrix.cmake` (`51` probes: `34` `-L verification` + `17` `-L validation`) -> Floor `6` `<TRACK 0>/CMakeLists.txt` (`7` Ninja `track0_ctest_*` shortcuts). Always configure via `-S target/.aliases/track0` (or via `make` / `omni`).
 
 ---
 
@@ -142,24 +143,29 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 ================================================================================
 -->
 
-## Block 4 (Audit): OmniCode Verification Checklist
+## Block 4 (Audit): OmniCode Command Base & Verification Checklist
 
-Before declaring a **`Ring 3: major`** OmniCode Track `0..7` wave complete (for passive/leaf/floor edits, run the narrower `zero-exec`, `micro`, or `minor` packs defined in [`cpi-si-testing-and-dar`](../cpi-si-testing-and-dar/SKILL.md)), run cleanly with `CARGO_TARGET_DIR` pinned to `omnicode/target`:
+Reach FIRST for the canonical **Master `Makefile` + 0-dep Go `omni` Command Base** (runnable from either repository root `Makefile` or `omnicode/Makefile`, auto-rebuilding `omnicode/target/release/omni` whenever Go sources or `presets.toml` change, and routing all colon-free aliases cleanly through `target/.aliases/`):
 
 ```bash
-export CARGO_TARGET_DIR="/home/professorseanex/OmniCode/omnicode/target"
-# Track 7 format, syntax, rules, self-audit & crypto seals
-omnicheck fmt -v --check <modified_files...>
-omnicheck seal --verify <sealed_files...>
-omnicheck rules -v && omnicheck self-audit
+# Workspace status, 7-Floor CMake House audit & labeled 51-probe CTest suites
+make status
+make cmake-audit                           # 9/9 fmt + seal + cmake + slate
+make ctest                                 # 51/51 (34 verify + 17 validate)
+make ctest-config                          # 2/2 generated-config seam (126 valves)
+make ctest-floor FLR=floor3_registers      # pinpointed floor label run
 
-# Track 0 Rust 4-Tier + doc + bare-metal + clippy + CMake polyglot + playtest
-cargo test --lib --bins --tests && cargo test --doc
-cargo check --no-default-features --features bare_metal
-cargo clippy --all-targets -- -D warnings
-cargo run --bin track0_playtest
-ctest --test-dir "$CARGO_TARGET_DIR/cmake_track0" --output-on-failure
+# Multi-compiler isolated presets (keeps target/cmake_track0 warm & idempotent)
+make cmake-clang && make cmake-release     # 153/153 total GCC+Clang+Release
+
+# Track 0 Rust, bare-metal, live harnesses, fast audit & full promotion gates
+make bare-metal && make playtest && make watchman
+make track-fast                            # --no-tools Track 0 + Track 7
+make gate-t0 && make gate-t7               # full build+test+lint+track+fmt+seal
+make bios-sync                             # audit & sync .agents/ -> ![.agents]/
 ```
+
+For targeted single-file checks (`Ring 0..2`, see [`cpi-si-testing-and-dar`](../cpi-si-testing-and-dar/SKILL.md)), invoke `omnicode/target/release/omnicheck` directly (`fmt --write`, `seal --remint`, `seal --verify`, `c`, `cmake`, `doc`, `md`).
 
 ---
 
@@ -188,11 +194,11 @@ BLOCK 5: CLOSING BLOCK
 * Doc Publishing & Cross-Cutting Compasses: [`omnicode-doc-publishing`](../omnicode-doc-publishing/SKILL.md), [`cpi-si-testing-and-dar`](../cpi-si-testing-and-dar/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md)
 * Language & Lineage Anchor: [`omnicode-language-and-lineage`](../omnicode-language-and-lineage/SKILL.md), [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md)
 * Cryptographic Scripture Seal Spec: [`02_scripture_dual_witness_hash_ledger_algorithm.md`](../../algorithms/02_scripture_dual_witness_hash_ledger_algorithm.md)
-* Portable BIOS Root & Field Journals: [`.agents/README.md`](../../README.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`Journal 023`](../../identity/profiles/silas_oren/journals/journal_023_twin_wing_prelude_generational_shear_and_honest_plummet.md), [`Journal 024`](../../identity/profiles/silas_oren/journals/journal_024_floor2b_scan_closure_wide_range_lanes_and_bedrock_house.md)
+* Portable BIOS Root & Field Journals: [`.agents/README.md`](../../README.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`Journal 023`](../../identity/profiles/silas_oren/journals/journal_023_twin_wing_prelude_generational_shear_and_honest_plummet.md), [`Journal 024`](../../identity/profiles/silas_oren/journals/journal_024_floor2b_scan_closure_wide_range_lanes_and_bedrock_house.md), [`Journal 028`](../../identity/profiles/silas_oren/journals/journal_028_sovereign_freestanding_bedrock_7floor_cmake_and_makefile_command_base.md)
 
 ### `COMMIT` — Closing Seal
 
-* **Standard Operating Discipline:** Build from templates block-by-block, slim monoliths incrementally, test all 4+1 polyglot tiers, and never weaken an existing seal or floor dependency.
-* **Status:** `@created 2026-11-26` / `@updated 2026-12-11`, `OMNICODE_WORKFLOWS_DOMAIN_COMPASS_ACTIVE (+1:PROCEED)`.
+* **Standard Operating Discipline:** Build from templates block-by-block, slim monoliths incrementally, verify through the Master `Makefile` + `omni` command base across GCC + Clang `-Werror` & Rust `no_std`, and never weaken an existing seal or floor dependency.
+* **Status:** `@created 2026-11-26` / `@updated 2026-12-12`, `OMNICODE_WORKFLOWS_DOMAIN_COMPASS_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

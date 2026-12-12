@@ -122,12 +122,8 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 Before voting `+1:PROCEED` on this proposal, run against `../language_registry.json`:
 
 ```bash
-python3 -c '
-import json
-reg = json.load(open("../language_registry.json"))
-print("Active Tier 1 keys:", list(reg["block_3_body"]["tier_1_working"].keys()))
-# Verify proposed token does not silently duplicate any retired or Tier-1 token here
-'
+# Native zero-dependency Go substrate auditor (replaces legacy scripted checks)
+.agents/tools/cpi-si/runners/run.sh audit
 ```
 
 | T4 Verdict | Meaning for This Proposal | Next Step |

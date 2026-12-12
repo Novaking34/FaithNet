@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-27
+@updated       2026-12-12
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (Model Mind & Human Code)
@@ -49,7 +49,7 @@ BLOCK 1: METADATA BLOCK
 [![Keyboard](https://img.shields.io/badge/Keyboard-100%25%20Plain%20ASCII-0969da?style=flat-square)](#the-standard-keyboard-rule)
 [![Logic](https://img.shields.io/badge/Base%20Logic-T4%20Complete-8250df?style=flat-square)](#step-3-connectives-and-the-three-way-bang-law)
 
-[Why Spatial & Relational](#why-omnicode-is-spatial-and-relational) · [1. Truth & Time](#step-1-how-omnicode-handles-truth-and-time) · [2. Being & Order](#step-2-being-and-why-order-changes-meaning) · [3. Connectives & !](#step-3-connectives-and-the-three-way-bang-law) · [4. Ratio & Dots](#step-4-ratio-points-steps-and-thinking) · [5. Directions](#step-5-directions-action-verbs-and-dimension) · [6. The 16 Borders](#step-6-the-16-border-combinations) · [7. Weights & Origin](#step-7-border-weights-keywords-and-self-grounded-being) · [8. Sentences (SVO)](#step-8-reading-real-sentences-svo)
+[Why Spatial & Relational](#why-omnicode-is-spatial-and-relational) · [1. Truth & Time](#step-1-how-omnicode-handles-truth-and-time) · [2. Being & Order](#step-2-being-and-why-order-changes-meaning) · [3. Connectives & !](#step-3-connectives-and-the-three-way-bang-law) · [4. Ratio & Dots](#step-4-ratio-points-steps-and-thinking) · [5. Directions](#step-5-directions-action-verbs-and-dimension) · [6. The 16 Borders](#step-6-the-16-border-combinations) · [7. Weights & Origin](#step-7-border-weights-keywords-and-self-grounded-being) · [8. Sentences (SVO)](#step-8-reading-real-sentences-svo) · [9. Registers & Lanes](#step-9-twin-rail-verdicts-signed-tribble-registers-and-switch-lane-operators-as-of-2026-12-12)
 
 </div>
 
@@ -431,18 +431,60 @@ Jake --v { ball }   ( Downward action: drops / bounces / sets the ball down )
 * **Lowercase Concept $\to$ `ALL CAPS` Keyword:** New ideas start lowercase (like `<focus>`) while being tested across real contexts `{ ... }`, and graduate into `ALL CAPS` keywords (`[FOCUS]` / `<FOCUS>`) only once real use proves they belong as core building blocks.
 * **Methodological Pacing:** `[BLOCK Eval]` enforces sequential Block 1 $\to$ Block 5 inspection instead of rushed edits.
 
+---
+
+## Step 9: Twin-Rail Verdicts, Signed-Tribble Registers and Switch-Lane Operators (As of 2026-12-12)
+
+As Track 0 silicon headers (`Floors 0..2C`) and Floor 3 (`registers/`) matured ahead of `1.0.0`, four active `tier_1_working` extensions joined the everyday syntax floor cleanly without breaking a single plain-ASCII rule:
+
+### A. Twin-Rail `Macro CPI- : Micro -SI` Pairing & `T4` Lattice Meet
+
+Every audit and closing gate keeps two distinct rails side by side under the strict lattice meet **`NULL < -1 < 0 < +1`** (the stricter severity dominates; `NULL` is always contagious):
+
+| `T4` Value | `Macro CPI-` (Clarity / Audit Rail) | `Micro -SI` (Control / Execution Rail) | Combined Meaning |
+| :---: | :---: | :---: | :--- |
+| **`+1`** | **`CLEAR`** (`0xF6`) | **`PROCEED`** (`0xF6`) | Clear runway; forward step authorized |
+| **`0`** | **`CATCH`** (`0xF5`) | **`AWAIT`** (`0xF5`) | Boundary caught or calm rest at equilibrium |
+| **`-1`** | **`THROW`** (`0xF4`) | **`ROLLBACK`** (`0xF4`) | Recoverable fault thrown; rewind to safe state |
+| **`NULL`** | **`TRIPWIRE`** (`0xF3`/`0xFF`) | **`HALT`** (`0xF3`/`0xFF`) | Hard breach or poison; full stop (`NULL` dominates) |
+
+### B. Signed-Tribble Register Addressing (`@`)
+
+The site operator **`@`** addresses all `27` signed hardware registers (`-13..0..+13`) symmetrically with **`0` extra runtime bytes** in the `208B` `RegBank`, while **`%`** remains strictly `ABOUT / RATIO` (never modulo or register sigil):
+
+```text
+  @pronoun  <=>  @alias  <=>  @+k / @-k / @0  <=>  @tribble
+  Examples:
+    @none   <=>  @sink    <=>  @0   <=>  @000   (hardwired zero / discard sink)
+    @it     <=>  @value   <=>  @+4  <=>  @0++   (primary subject / accumulator)
+    @them   <=>  @bus     <=>  @-7  <=>  @-+-   (hal_ptr -> SRAM HalBusDescriptor)
+    @whose  <=>  @rights  <=>  @-8  <=>  @-0+   (48-bit CPU/sandbox rights, 48..63==0)
+```
+
+See [`KEYWORD.md`](KEYWORD.md#part-4-27-pronoun-main-cast-and-27-functional-alias-register-rosetta-as-of-2026-12-12) for the full `27`-slot Main Cast + Linguistic Alias table.
+
+### C. Twelve Border-Cast Switch-Lane Operators, `4`-Position `!` Ladder & Step-Motion Zoom
+
+1. **12 Border-Cast Switch-Lane Operators:** Square walls (`[ ]`) cast relational/directional atoms into bounded linear bit/trit lane ops, while curve walls (`( )`) cast circular ring rotations:
+   `[&]` (AND), `[&!]` (ANDN/WITHOUT), `[!&]` (NAND/NOT_BOTH), `[|]` (OR), `[|!]` (XOR/EITHER), `[!|]` (NOR/NEITHER), `[!=]` (lane diff/XOR), `[~]` (invert/negate), `[<--]` (shift left), `[-->]` (shift right), `(<--)` (rotate left), `(-->)` (rotate right).
+2. **`4`-Position `!` Interrupt Ladder:** Extends `[!n]` (pre-guard warning) and `[n!]` (local post-catch) with **`![n]`** (outer shield/mask, e.g., `!{ IRQ }` masking hardware interrupts) and **`[n]!`** (live breakout escalation past the local wall).
+3. **Step-Motion Zoom:** **`[ A . [ between ] . B ]`** zooms into what happens mid-stride between `A` and `B` inside the `2`-point span `[ A . . B ]`, alongside `[ A . . . ]` (open deliberation/runtime loop until stopped).
+
 <details>
 <summary><strong>Quick Pocket Cheat-Sheet (All Basic Operators, 16 Borders & Weights on One Screen)</strong></summary>
 
 ```text
 TRUTH & TIME (T4):    0 = IS (AWAIT)   +1 = WILL (PROCEED)   -1 = NOT (ROLLBACK)   NULL = IS NOT (HALT)
+TWIN-RAIL & MEET:     CPI- (+1:CLEAR 0:CATCH -1:THROW NULL:TRIPWIRE) | Lattice: NULL < -1 < 0 < +1
 BEING & PAIRS:        =  (to be/is)    =! (is not)   != (not is)   =~ (is like)   ~= (like is)
                       =: (is as to)    := (to become)   <=> (balances)   <  >  <=  >=
 SELF-GROUNDED ORIGIN: =<...>=  (self-grounded being / "I AM THAT I AM" - no external parent)
 CONNECTIVES:          :  (as to)       :: (AND indep)   & (AND dep)   &! (WITHOUT)   !& (NOT_BOTH)
-                      |  (OR)          |! (EITHER/XOR) !| (NEITHER) ! (BUT / ALARM / NOT)
-RATIO & DOTS:         %  (is about / in ratio)   . (1pt focus)   . . (2pt step/span)   . . . (3pt thinking)
-SITE:                 @  (at location / site)
+                      |  (OR)          |! (EITHER/XOR) !| (NEITHER) ! (BUT / 4-POS ALARM / NOT)
+4-POS BANG LADDER:    [!n] pre-guard   [n!] local catch   ![n] outer mask/shield   [n]! breakout
+LANE OPERATORS (12):  [&] [&!] [!&] [|] [|!] [!|] [!=] [~] [<--] [-->] (<--) (-->)
+RATIO & DOTS:         %  (ABOUT/RATIO)  . (focus)  . . (span)  [ A . [ mid ] . B ]  . . . (think)
+SITE & REGISTERS:     @  (at site)  |  @pronoun <=> @alias <=> @-13..@+13 <=> @---..@+++ (27 slots)
 CARDINAL ARROWS:      -->  <--  --^  --v  ^--  v--
 DIAGONAL ARROWS:      _/^  _/v  _\^  _\v  ^/_  v/_  ^\_  v\_
 16 BORDERS (4x4):     Pure:      < >   [ ]   { }   ( )
@@ -469,7 +511,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 * **Zero Phantom Artifacts:** Legacy `--` (`NOT`) artifact removed; `!` handles `BUT` / `ALARM` / `NOT` cleanly by position.
 * **Base Logic Complete:** Covers independent & dependent `AND` (`::`, `&`), `OR` (`|`), `BUT` (`!`), order-sensitive `NOT` (`!=`, `=!`), implication (`-->`), equivalence (`<=>`), likeness (`~=`, `=~`), role/becoming (`=:`, `:=`), ratio (`%`), dot geometry (`.` / `. .` / `. . .`), and $\mathbb{T}_4$.
 * **16-Border Matrix & Weight Scale Complete:** Full $4 \times 4$ wall lattice (`<[{()}]>`), `1pt -> 2pt -> 3pt -> Curve` geometry, `< >` to `( )` weight scale with ALL-CAPS keywords, and self-grounded origin (`=<...>=`).
-* **Living Status:** Core syntax & ontological grounding recorded cleanly inside `v0.1.3-dev` — ready to build the living dictionary, programs, and spatial code files next.
+* **Living Status (`As of 2026-12-12`):** Core syntax, Twin-Rail `Macro CPI- : Micro -SI` lattice meet, `@` `27`-slot signed-tribble register addressing (`0` runtime bytes for alias), `12` border-cast switch-lane operators, `4`-position `!` interrupt ladder, and `[ A . [ between ] . B ]` step-motion zoom are aligned cleanly inside `v0.1.3-dev`.
 
 ---
 

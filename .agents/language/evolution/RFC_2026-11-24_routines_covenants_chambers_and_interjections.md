@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-24
-@updated       2026-11-24
+@updated       2026-12-12
 @author        Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Living Grammar (Tier 2 Quarantine Trial)
@@ -43,8 +43,9 @@ BLOCK 1: METADATA BLOCK
 # Language Change Proposal (`RFC-2026-11-24: Routines, Covenants, Chambers & Interjections`)
 
 > **Status:** `0: AWAIT` (Active Tier-2 Quarantine Trial -- Zero `tier_0_bedrock` or `tier_1_working` mutations)
+> **Living Alignment Note (`As of 2026-12-12`):** Promoted the `4`-position `!` interrupt ladder (`[!n]`, `[n!]`, `![n]`, `[n]!`) and the **`27`-Pronoun Main Cast + `27`-Functional-Alias Register Rosetta** to `tier_1_working` (`SYNTAX.md`, `KEYWORD.md`, `registers.{toml,tablet}`): retiring `ext1..ext5` cleanly in favor of `@any/@irq` (`-9`), `@some/@dma` (`-10`), `@those/@vector` (`-11`), `@these/@surface` (`-12`), and `@us/@power` (`-13`), and locking **Option 4** (`@-8 @whose/@rights` = pure `48`-bit `capabilities.toml` CPU/sandbox rights with `bits 48..63 == 0` guard; `@-7 @them/@bus` = `hal_ptr` -> expandable SRAM `HalBusDescriptor` holding `elasticity_tiers` peripheral readiness flags). Also updated `0xF7 ESCAPE_DOMAIN` inside the `4`-band `0xF3..0xFF` sentinel partition.
 > **Predecessor Anchors:** [`RFC 1`](./RFC_2026-11-23_block_cell_shapes_and_styles.md) | [`RFC 2`](./RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md) | [`RFC 3`](./RFC_2026-11-23_time_realms_scheduler_and_body_probing.md) | [`RFC 4`](./RFC_2026-11-23_cursor_actor_motion_and_state_turns.md)
-> **Companion Living Catalog:** `omnicode/docs/language/styles_and_shapes.omni` (Families `15..17`)
+> **Companion Living Catalog:** `omnicode/docs/archive/language/styles_and_shapes.omni` (Families `15..17`)
 
 **Quick Navigation:**
 [Opening (Describe -> Render)](#block-2-opening-what-friction-triggered-this-proposal) |
@@ -105,7 +106,7 @@ By the time a modern OS paints a desktop cursor, ten hardware mechanisms have al
 | 6 | Calling agreement (`ABI`) | Exact register slots + preserved `@+2`/`R12..R15` + `16`-cell align | Standard shipping manifest at the bay | `<COVENANT>`, `[contract]`, `<seam>`, `<keep>` |
 | 7 | Plug-in dispatch socket | Fixed C-ABI function-pointer table (`CALL [table + off]`) | Game cartridge / PCI card socket (`O(1)`) | `<slot>` (`cornerstone_cartridge_v1`) |
 | 8 | Graded rooms & doors | Caller entry check, crew hallway, sealed core law | Mudroom intake, counter, locked vault | `{ ]`, `[ }`, `{ }`, `[ ]`, `< >` |
-| 9 | Hardware & cadence interrupts | Traps (`0xF3..0xFF`), IRQ vector `@-9 ext1`, watchdog timer | Live impact **`BAM`**, fast/slow **`DING`**, **`IRQ`** | `[!n]`, `[n!]`, `![n]`, `[n]!` |
+| 9 | Hardware & cadence interrupts | Traps (`0xF3..0xFF`), IRQ vector `@-9 any/irq`, watchdog timer | Live impact **`BAM`**, fast/slow **`DING`**, **`IRQ`** | `[!n]`, `[n!]`, `![n]`, `[n]!` |
 | 10 | Guaranteed cleanup on leave | Inline epilogue cleanup (`zero .eh_frame` unwind tables) | Broom & lock-up vow kept every exit | `<defer>` & `[ -1 ] defer` |
 
 ---
@@ -130,7 +131,7 @@ Instead of inventing `const`, `pure`, `mut`, `unsafe`, `pub use`, and `dyn Trait
 1. **Purity via `tier_0` Borders (*Leviticus 10:10* -- distinguish holy/pure from common/live):**
    * **`< work >` (Pure Scratch-Paper Math):** Zero writes to outside memory or live hardware (`const fn` / pure inline). Safe in `[ start . . end ]` pre-check and `[ start . . . ]` live run.
    * **`[ work ]` (Bench-Local Work):** Mutates only caller-supplied `[ @ window ]` or its own `<frame>` (`no <direct>` silicon touch).
-   * **`{ work }` (Live World-Touching Work):** Touches `<direct>` hardware surfaces (`{-}`), IRQs (`@-9 ext1`), or shared state `{ }` and emits explicit hardware memory ordering fences.
+   * **`{ work }` (Live World-Touching Work):** Touches `<direct>` hardware surfaces (`{-}`), IRQs (`@-9 any/irq`), or shared state `{ }` and emits explicit hardware memory ordering fences.
 2. **Shape-Bound Work (`&self` = `@+5 self` / `RDI`):** Attaching work directly to a shape uses `:` (`[ FixedStr ] : [ len }`) so `@+5 self` arrives automatically in `RDI` / `X0` / `a0` on silicon.
 3. **Zero-Code Lobby Re-Exports:** Exposing an inner shape at a front counter compiles zero machine instructions (`[ Item } <-- _\v { InnerRoom }`).
 4. **Dependency Backbone Reused (`Cat 3`):** Module initialization and limb dependencies stay on Category 3's `[ once ]` and `[ need ] ^-- [...]` (`Ephesians 4:16`) -- no duplicate `import`/`mod` keyword invented here.
@@ -166,7 +167,7 @@ Crossing between OmniCode and C/Rust/OS/assembly hardware (`--c`, `--rs`, `--go`
 | **`+12` / `X+12`** | **`@+12 into`** | `flow` | Destination vessel / sink descriptor (`Preposition`) | `R11` / `X9` / `s11` | Receiving vessel binding (`[ into ] <-- [ from ]`) |
 | **`+13` / `X+13`** | **`@+13 link`** | `link` | Return cursor; host scratch stays spill-free in `R14/R15` | `R13` / `X30/LR` / `ra/x1` | Native return address / `LR` (`Conjunction` link) |
 | **`-1..-8` / `S-1..-8`** | **`root`, `part`, `trans`, `truth`, `guard`, `clock`, `bus`, `cap`** | `csr` | Immutable `{ ]` CSR mirrors: page root (`-1`), partition (`-2`), codec (`-3`), last fault/flags (`-4 truth`), watchdog/fence (`-5 guard`), monotonic ticks (`-6 clock`), HAL `<slot>` bus (`-7 bus`), probed caps (`-8 cap`) | `CR3..RDTSC` / `TTBR0..CNTVCT` / `satp..rdcycle` | Read-only system anchors bridging Category 3 `probe` + Category 5 traps/buses |
-| **`-9..-13` / `E-9..-13`** | **`ext1`..`ext5`** | `ext` | Reserved hardware telemetry & preemption lanes: **`@-9 ext1`** = IRQ vector (`0xFA`), `@-10 ext2` = DMA ring, `@-11 ext3` = SIMD/vector, `@-12 ext4` = GPU VRAM cap, `@-13 ext5` = battery/thermal (`0xFD`) | `XMM..pwr_csr` / `NEON..pwr_csr` / `RVV..pwr_csr` | Hardware interrupt & cadence lanes driving **`IRQ`** / **`DING`** directly |
+| **`-9..-13` / `E-9..-13`** | **`any`/`some`/`those`/`these`/`us`** (aliases: **`irq`/`dma`/`vector`/`surface`/`power`**; retired `ext1..ext5`) | `ext` | Dedicated hardware telemetry & preemption lanes (`As of 2026-12-12`): **`@-9 any/irq`** = IRQ vector & `TrapFrame` ptr (`0xFA`), `@-10 some/dma` = DMA ring, `@-11 those/vector` = SIMD/FPU save ptr, `@-12 these/surface` = GPU VRAM aperture, `@-13 us/power` = board thermal/power latch (`0xFD`) | `IDT/tf_ptr..pwr_therm` / `ELR/tf_ptr..pwr_therm` / `sepc/tf_ptr..pwr_therm` | Hardware interrupt & cadence lanes driving **`IRQ`** / **`DING`** directly |
 
 > **Zero ABI Guessing:** Because `@+5..+10` map straight to SysV 6-arg registers (`RDI, RSI, RDX, RCX, R8, R9`), `@+4` to return `RAX`, and `@+1..+3` + `R14..R15` to callee-saved `<keep>` lanes (`16`-cell stack align via `@+2 home`), OmniCode routines do not invent a fantasy VM -- they name the actual hardware lanes already carrying data!
 
@@ -237,7 +238,7 @@ Human speech has **Part of Speech #8: Interjections** -- sudden bursts (`"BAM!"`
 
 1. **`BAM` (Space / Live Contact / Collision Interrupt):** Fires immediately at live impact -- bad ASCII cell (`0xF3`), bounds overrun (`0xF9`), bus ack fault (`0xF8`), CRC mismatch (`0xFB`), or game collider hit.
 2. **`DING` (Time / Cadence / Gear-Speed Interrupt):** Fires when **the machine's gears move across the `[-100 .. +100]` balance bounds** -- slipping too slow/tight into `[-100 .. -50]` (memory strain, missed `16.6 ms` frame, `0xFD` thermal throttle, or approaching `0xFC` watchdog `[!DING]`), or spinning too fast into `[+50 .. +100]` overspeed (`@+9 turn` rushing `@+10 bound` `[DING!]`/`{DING}!`).
-3. **`IRQ` (External Silicon Interrupt):** Fires asymmetrically from hardware (`@-9 ext1` / `0xFA TRAP_IRQ_PREEMPT`), pausing `@+1 head` cleanly onto an interrupt `<frame>`, servicing the device, and resuming.
+3. **`IRQ` (External Silicon Interrupt):** Fires asymmetrically from hardware (`@-9 any/irq` / `0xFA TRAP_IRQ_PREEMPT`), pausing `@+1 head` cleanly onto an interrupt `<frame>`, servicing the device, and resuming.
 
 Elevating `SYNTAX.md`'s earlier prefix/postfix `!` into the complete **`4`-Position `!` Ladder across all `4` Pure Borders (`< >`, `[ ]`, `{ }`, `( )`)** makes every guard, catch, mask, and breakout lexically unambiguous:
 
@@ -259,11 +260,11 @@ Inspecting `<TRACK 2>/lexicon/` (`01_nouns` through `08_interjections`) alongsid
 | **1** | **`01_nouns`** | Memory vessels, data shapes, agreements & rooms | `<block>`, `<cell>`, `<covenant>`, `<contract>`, `<pact>`, `<frame>`, `<pool>`, `<slot>`, `<seam>`, `<witness>`; `[ Proper Case ]` nouns; `< >`/`[ ]`/`{ }` container weight walls. |
 | **2** | **`02_pronouns`** | Fixed `64`-bit register handles replacing redundant pointer names | Literally etched into Track 0's silicon ABI: **`@+4 it`** (`RAX`), **`@+5 self`** (`RDI` / `:` receiver), **`@+6 caller`** (`RSI`), **`@+7 other`** (`RDX`), plus `WHO` identity inside `<cursor>`. |
 | **3** | **`03_verbs`** | Directional transitions, switch ops, cursor motion & stewardship | `<work>`, `<own>`, `<lend>`, `<share>`, `<keep>`, `<defer>`, `<peek>`, `<seek>`, `<skip>`, `<mark>`, `<split>`, `<both>`, `<join>`, `<toggle>`, `<flip>`, `<slide>`, `<spin>`, `CARVE`, `TRANSDUCE`, `PROVE`, and the `14` directionals (`-->`, `<--`, `--^`, `--v`, etc.). |
-| **4** | **`04_adjectives`** | Width, polarity, purity, time-realm & border-cast qualities | `bit`/`trit`/`trite`/`cell`/`pad`/`step`, `+`/`+-`/`T4`, `<direct>`, `[+]`..`{-}` casting molds, `[ once ]`, graded chamber shapes (`{ ]`, `[ }`, `{ }`, `[ ]`), purity borders `< >`/`[ ]`/`{ }`. |
+| **4** | **`04_adjectives`** | Width, polarity, purity, time-realm & border-cast qualities | `bit`/`trit`/`tryte`/`cell`/`pad`/`step`, `+`/`+-`/`T4`, `<direct>`, `[+]`..`{-}` casting molds, `[ once ]`, graded chamber shapes (`{ ]`, `[ }`, `{ }`, `[ ]`), purity borders `< >`/`[ ]`/`{ }`. |
 | **5** | **`05_adverbs`** | How, when, how fast, and within what ceiling a verb runs | `@+8 state` (`T4` posture), `@+9 turn`, `@+10 bound`, `@+1 head`, `@+2 home`, `@+3 spool`, `@-4 truth`, `@-6 clock`, `<chronos>`, `<kairos>`, `<still>`/`REST`/`AWAIT`, `%` ratio, `hold @`, `. [ between ] .` mid-step zoom. |
 | **6** | **`06_prepositions`** | Exact `@` address, span, origin & destination wiring | **`@`** (`AT`), **`:`** (`AS`/`OF`), **`@+11 from`** (origin stream), **`@+12 into`** (sink stream), `[ @ start . . end )` window, `@-1 root`..`@-8 cap` hardware anchors. |
 | **7** | **`07_conjunctions`** | Independent/bound joints, branching, exhaustion & return links | `::` (`AND`), `&` (`WITH`), `\|` (`OR`), `!` (`BUT`), `<until>`, `<otherwise>`, `[ need ] ^-- [...]` (`Eph 4:16`), and **`@+13 link`** (`R13`/`LR`/`ra` linking caller back to callee). |
-| **8** | **`08_interjections`** | **Hardware & cadence interrupts breaking live control flow** | **`BAM`** (live contact `0xF3..0xFB`), **`DING`** (gear speed too fast/slow `0xFC`/`0xFD`/pressure), **`IRQ`** (`@-9 ext1` / `0xFA`), across the `4`-position `!` ladder (`[!n]`, `[n!]`, `![n]`, `[n]!`) x `4` borders! |
+| **8** | **`08_interjections`** | **Hardware & cadence interrupts breaking live control flow** | **`BAM`** (live contact `0xF3..0xFB`), **`DING`** (gear speed too fast/slow `0xFC`/`0xFD`/pressure), **`IRQ`** (`@-9 any/irq` / `0xFA`), across the `4`-position `!` ladder (`[!n]`, `[n!]`, `![n]`, `[n]!`) x `4` borders! |
 
 ### Three Concrete Design Clarifications Yielded by This Check
 1. **Why Pronouns Stayed Out of Keyword Bloat:** We don't need awkward `this_ptr` or `'self` syntax tricks when `@+4 it`, `@+5 self`, `@+6 caller`, and `@+7 other` ARE physical CPU registers wired to `:` (`[ Shape ] : [ work ]`).
@@ -276,7 +277,7 @@ Inspecting `<TRACK 2>/lexicon/` (`01_nouns` through `08_interjections`) alongsid
 
 ### 6.1 One Living Body (`1 Corinthians 12:12-26`) -- Healing the Bottom/Top Split
 
-Hardware registers (`@0..@-13..@+13`), `13` sentinels (`0xF3..0xFF`), C-ABI `<slot>` drivers, and MillenniumOS/CPI-SI cognitive oversight are not opposing worlds where low-level silicon gets dismissed as "mere plumbing" or high-level intent gets dismissed as "abstract fluff". Per *1 Corinthians 12:12,14,26*, the eye (`CPI-SI` `<kairos>` & `<COVENANT>`), the hand (`<cursor>` & `27` registers), and the foot (`[ once ]` silicon floor) belong to **one living Body**: when `@-9 ext1` fires `{IRQ}!` or a foot catches `[BAM!]`, the whole room honors its Watchman `<witness>` in real time.
+Hardware registers (`@0..@-13..@+13`), `13` sentinels (`0xF3..0xFF`), C-ABI `<slot>` drivers, and MillenniumOS/CPI-SI cognitive oversight are not opposing worlds where low-level silicon gets dismissed as "mere plumbing" or high-level intent gets dismissed as "abstract fluff". Per *1 Corinthians 12:12,14,26*, the eye (`CPI-SI` `<kairos>` & `<COVENANT>`), the hand (`<cursor>` & `27` registers), and the foot (`[ once ]` silicon floor) belong to **one living Body**: when `@-9 any/irq` fires `{IRQ}!` or a foot catches `[BAM!]`, the whole room honors its Watchman `<witness>` in real time.
 
 ### 6.2 Complete Category 5 Specification (`14` Lowercase `tier_2_quarantine` Trial Concepts)
 
@@ -331,7 +332,7 @@ Hardware registers (`@0..@-13..@+13`), `13` sentinels (`0xF3..0xFF`), C-ABI `<sl
 | **2. Standard-Keyboard Floor** | `Pass` | `100%` 7-bit printable ASCII across all `4` `!` positions, `27` registers, chambers, and boxes. |
 | **3. Zero Semantic Collision** | `Pass` | Zero overlap with Categories `1..4` (`60` distinct lowercase words total); `[!n]`, `[n!]`, `![n]`, `[n]!` partition cleanly across `4` borders; `<share>` complements `( ... } SHARE` cleanly. |
 | **4. Compiler & Readability Payoff** | `Pass` | Maps routines straight onto System V / AAPCS64 / RISC-V & Track 0's `27` named registers (`@+1..+13`, `@0`, `@-1..-13`), eliminates `.eh_frame` via inline `<defer>`, and unifies hardware interrupts & Parts of Speech cleanly. |
-| **5. Reversibility & Quarantine** | `Pass` | Held strictly inside `tier_2_quarantine` alongside `omnicode/docs/language/styles_and_shapes.omni` at `0:AWAIT`; zero `tier_0` or `tier_1` lock-in. |
+| **5. Reversibility & Quarantine** | `Pass` | Held strictly inside `tier_2_quarantine` alongside `omnicode/docs/archive/language/styles_and_shapes.omni` at `0:AWAIT`; zero `tier_0` or `tier_1` lock-in. |
 
 ---
 
@@ -347,7 +348,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 Run from `/home/professorseanex/OmniCode/omnicode`:
 
 ```bash
-./target/release/omnicheck omni docs/language/styles_and_shapes.omni && \
+./target/release/omnicheck omni docs/archive/language/styles_and_shapes.omni && \
 ./.agents/tools/cpi-si/runners/run.sh audit
 ```
 
@@ -375,7 +376,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### 2. Outward Seams (`PROJECT`)
 
-* `omnicode/docs/language/styles_and_shapes.omni` (Families `15..17`) -- `<COVENANT>`/`<work>`/`<slot>`/`<defer>`/`<seam>` + `27` named registers, `[-100 .. +100]` balance gates + `NULL` voltage, doorway rules, graded chambers, `4`-position `!` interjections, and the `8` Parts of Speech Rosetta.
+* `omnicode/docs/archive/language/styles_and_shapes.omni` (Families `15..17`) -- `<COVENANT>`/`<work>`/`<slot>`/`<defer>`/`<seam>` + `27` named registers, `[-100 .. +100]` balance gates + `NULL` voltage, doorway rules, graded chambers, `4`-position `!` interjections, and the `8` Parts of Speech Rosetta.
 * [`RFC 1`](./RFC_2026-11-23_block_cell_shapes_and_styles.md), [`RFC 2`](./RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md), [`RFC 3`](./RFC_2026-11-23_time_realms_scheduler_and_body_probing.md), [`RFC 4`](./RFC_2026-11-23_cursor_actor_motion_and_state_turns.md), & [`RFC 6`](./RFC_2026-11-24_spatial_vault_geometry_and_twin_parity.md) -- Aligned Categories `1..4` & `6` (`<FRAME>`) companions.
 * [`quarantine_and_change_ledger.md`](./quarantine_and_change_ledger.md) & [`language_registry.json`](../language_registry.json) -- Tier-2 quarantine record and JSON SSOT.
 

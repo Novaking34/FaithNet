@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-23
-@updated       2026-11-24
+@updated       2026-12-12
 @author        Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Living Grammar (Tier 2 Quarantine Trial)
@@ -41,8 +41,9 @@ BLOCK 1: METADATA BLOCK
 # Language Change Proposal (`RFC-2026-11-23-C: Time Realms, Scheduler & Body Probing`)
 
 > **Status:** `0: AWAIT` (Active Tier-2 Quarantine Trial -- Zero `tier_0_bedrock` or `tier_1_working` mutations)
+> **Living Alignment Note (`As of 2026-12-12`):** Promoted `[ A . [ between ] . B ]` step-motion zoom to `tier_1_working` in `SYNTAX.md`; aligned Floor 1 `chassis/target.h` & `probe.h` (`ARCH 0..6`: `x86_64/arm64/riscv64/x86_32/arm32/riscv32` + `RV32E`, `ptr_bits_min = 32` OS chassis floor) and clarified Option 4 runtime probing: `@-8 @whose/@rights` (`cap48_u64` CPU/sandbox rights) vs. `@-7 @them/@bus` (`hal_ptr` -> zero-heap SRAM `HalBusDescriptor` holding `elasticity_tiers` live `16 -> 64+` peripheral readiness mask).
 > **Predecessor Anchors:** [`RFC_2026-11-23_block_cell_shapes_and_styles.md`](./RFC_2026-11-23_block_cell_shapes_and_styles.md) | [`RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md`](./RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md)
-> **Companion Living Catalog:** `omnicode/docs/language/styles_and_shapes.omni` (Families `9..11`)
+> **Companion Living Catalog:** `omnicode/docs/archive/language/styles_and_shapes.omni` (Families `9..11`)
 
 **Quick Navigation:**
 [Opening (Problem & Intent)](#block-2-opening-what-friction-triggered-this-proposal) |
@@ -264,7 +265,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 ## Block 4 (Audit): Falsification & Registry Parity Checks
 
 ```bash
-./target/release/omnicheck omni docs/language/styles_and_shapes.omni && \
+./target/release/omnicheck omni docs/archive/language/styles_and_shapes.omni && \
 ./.agents/tools/cpi-si/runners/run.sh audit
 ```
 
@@ -292,7 +293,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### 2. Outward Seams (`PROJECT`)
 
-* `omnicode/docs/language/styles_and_shapes.omni` (Families `9..11`) -- 3 Realms, `9` Lenses + Horizon Ladder, `. [ between ] .` step expansion, and Track 0 Workshop Breaker Box.
+* `omnicode/docs/archive/language/styles_and_shapes.omni` (Families `9..11`) -- 3 Realms, `9` Lenses + Horizon Ladder, `. [ between ] .` step expansion, and Track 0 Workshop Breaker Box.
 * [`RFC_2026-11-23_block_cell_shapes_and_styles.md`](./RFC_2026-11-23_block_cell_shapes_and_styles.md), [`RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md`](./RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md), [`RFC_2026-11-23_cursor_actor_motion_and_state_turns.md`](./RFC_2026-11-23_cursor_actor_motion_and_state_turns.md), & [`RFC_2026-11-24_routines_covenants_chambers_and_interjections.md`](./RFC_2026-11-24_routines_covenants_chambers_and_interjections.md) -- Categories `1`, `2`, `4`, & `5` linked RFCs (`probe { Host }` -> markup resource weights & `DING` cadence).
 * [`quarantine_and_change_ledger.md`](./quarantine_and_change_ledger.md) & [`language_registry.json`](../language_registry.json) -- Tier-2 quarantine record and JSON SSOT.
 

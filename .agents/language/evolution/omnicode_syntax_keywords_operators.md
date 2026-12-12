@@ -201,13 +201,8 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 Run inside `.agents/language/` to verify that historical entries preserved here remain cleanly tagged apart from active `v0.1.3` specs:
 
 ```bash
-python3 -c '
-import json
-reg = json.load(open("language_registry.json"))["block_3_body"]
-assert len(reg["tier_2_quarantine"]["boundary_casting_molds"]) == 6
-assert any(r["symbol"] == "--" for r in reg["retired_artifacts"])
-print("GENESIS_ARCHIVE_TRACEABILITY_OK")
-'
+# Native zero-dependency Go substrate auditor (verifies chronology & language registry parity)
+.agents/tools/cpi-si/runners/run.sh audit
 ```
 
 | T4 State | Observed Historical Condition | Action Required |

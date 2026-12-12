@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-23
-@updated       2026-11-24
+@updated       2026-12-12
 @author        Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Living Grammar (Tier 2 Quarantine Trial)
@@ -26,7 +26,8 @@ BLOCK 1: METADATA BLOCK
         ./RFC_2026-11-24_routines_covenants_chambers_and_interjections.md |
                cat6_rfc:
         ./RFC_2026-11-24_spatial_vault_geometry_and_twin_parity.md |
-               catalog: omnicode/docs/language/styles_and_shapes.omni (repo) |
+               catalog: omnicode/docs/archive/language/
+                 styles_and_shapes.omni (repo) |
                index: ../../README.md
 @invariants    1. Universal 5-Block Protocol (Rev 5, <=80 col headers).
                2. Zero mutations to tier_0_bedrock or tier_1_working; all new
@@ -40,7 +41,8 @@ BLOCK 1: METADATA BLOCK
 # Language Change Proposal (`RFC-2026-11-23: Block, Cell, Data Shapes & Spatial Styles`)
 
 > **Status:** `0: AWAIT` (Active Tier-2 Quarantine Trial -- Zero `tier_0_bedrock` or `tier_1_working` mutations)
-> **Companion Living Catalog:** `omnicode/docs/language/styles_and_shapes.omni`
+> **Living Alignment Note (`As of 2026-12-12`):** Corrected `<trite>` typo to `<tryte>` (`5` balanced trits = `243` values + `13` sentinels across `4` bands: `0xF3..0xF6` T4 verdicts, `0xF7 ESCAPE_DOMAIN`, `0xF8..0xFE` hardware traps, `0xFF` NULL anchor), added companion `<tribble>` (`3` trits, `-13..+13`) and `<word27>` concepts, extended the width ladder to `128/64/32/16/8/4`-bit `<->` `64/32/16/8/4/2`-trit (`DualRail2..64`) + `2/4/8/16`-cell CHERI pointers + `3`-bit Directed `T3` + `8` canonical byte-pack modes (`trit/codec.h`).
+> **Companion Living Catalog:** `omnicode/docs/archive/language/styles_and_shapes.omni`
 
 **Quick Navigation:**
 [Opening (Problem & Intent)](#block-2-opening-what-friction-triggered-this-proposal) |
@@ -66,11 +68,11 @@ BLOCK 2: OPENING BLOCK
 
 * **Proposal Action:** `ADD (Tier 2 Quarantine Trial -- Zero Tier 0/1 Mutations)`
 * **Target Stability Tier:** `tier_2_quarantine` (trial bench)
-* **Origin Evidence (`Track` / `.tape` / `.omni` file):** Track 0 Bedrock upgrade (`include/bedrock/{bedrock,scan}.h`, `bedrock/{lib,scan}.rs`, `data/{abi,profiles}/*`), Building Block Method (`anchor(0) + sum(build_up) + sum(break_down) = distilled`), and companion `omnicode/docs/language/styles_and_shapes.omni`.
+* **Origin Evidence (`Track` / `.tape` / `.omni` file):** Track 0 Bedrock upgrade (`include/bedrock/{bedrock,scan}.h`, `bedrock/{lib,scan}.rs`, `data/{abi,profiles}/*`), Building Block Method (`anchor(0) + sum(build_up) + sum(break_down) = distilled`), and companion `omnicode/docs/archive/language/styles_and_shapes.omni`.
 
 > [!NOTE]
 > **Core Thesis ("Describe -> Render" Over Load-Bearing Constraints):**
-> Reaching into Track 0's `bedrock` and `scan` layers initially tempted importing programmer labels (`u8`, `abi`, `repr_c`, `copyable`, `zero_heap`, `borrowed`). Stepping back proved that OmniCode works on **"Describe -> Render"**: using plain human terms and **load-bearing constraints** (*Genesis 1* *Badal* separation -- walls create form, safety, and motion rather than bureaucratic cages) to describe **what is physically happening on the computer as it happens**, then letting the machine render atomic `1`-bit/`2`-bit switches, `8`-bit `byte = trite` cells, exact `@` addresses, `<pad>` spacers, read-only spans, `4` memory places, and `13` trap stops cleanly.
+> Reaching into Track 0's `bedrock` and `scan` layers initially tempted importing programmer labels (`u8`, `abi`, `repr_c`, `copyable`, `zero_heap`, `borrowed`). Stepping back proved that OmniCode works on **"Describe -> Render"**: using plain human terms and **load-bearing constraints** (*Genesis 1* *Badal* separation -- walls create form, safety, and motion rather than bureaucratic cages) to describe **what is physically happening on the computer as it happens**, then letting the machine render atomic `1`-bit/`2`-bit switches, `8`-bit `byte = tryte` cells, exact `@` addresses, `<pad>` spacers, read-only spans, `4` memory places, and `13` trap stops cleanly.
 
 ---
 
@@ -106,13 +108,13 @@ When `1` bit holds `sign` (`0` = `+`, `1` = `-`) and the remaining `k` bits hold
 | **`5`** | `1 + 4` | `+- 15` (`+ NULL`) | **`3` trits** (`3^3 = 27`) | **`-13 .. +13`** (`13 <= 15`) | `1` Triad / complete `3D` cube (`27` states + `5` spare) |
 | *`6`* | *`1 + 5`* | *`+- 31`* | *fails 4 trits (`40 > 31`)* | *dead gap* | **Skipped** (`58%` waste on `3` trits; too tight for `4`) |
 | **`7`** | `1 + 6` | `+- 63` (`+ NULL`) | **`4` trits** (`3^4 = 81`) | **`-40 .. +40`** (`40 <= 63`) | Minimum signed fit for `4` trits; `7` value lanes of a byte |
-| **`8`** | `1 + 7` | **`+- 127`** (`-128..+127`) | **`5` trits** (`3^5 = 243`) | **`-121 .. +121`** (`121 <= 127`) | **`1 cell` = `1 byte` = `1 trite`**: `243` states + `13` sentinels |
+| **`8`** | `1 + 7` | **`+- 127`** (`-128..+127`) | **`5` trits** (`3^5 = 243`) | **`-121 .. +121`** (`121 <= 127`) | **`1 cell` = `1 byte` = `1 tryte`**: `243` states + `13` sentinels |
 
 > **Fibonacci Reconciling Stack Bridge (`01_FIBONACCI_LAYERS.adoc`):** Notice how the hardware bit-width ladder (`2 -> 3 -> 5 -> 8`) matches the first four Fibonacci logic steps verbatim (`2` Nucleus -> `3` Envelope -> `5` Limb -> `8` Word / Shalem Byte), skipping `6` (`4`-trit gap) and opening cleanly into Category 5's `13`-bit Soul (`RECONCILE`) and `16`-bit Action (`MANIFEST`).
 
-### 1.3 Four Equivalent Views of `1` Physical `cell` (`8 bits = 1 byte = 1 trite`)
+### 1.3 Four Equivalent Views of `1` Physical `cell` (`8 bits = 1 byte = 1 tryte`)
 
-1. **Packed `trite` view:** `5` packed balanced trits (`-121 .. +121` = `243` states) + `13` spare trap/sentinel codes (`0xF3 .. 0xFF`, `243 .. 255`) = `256` states (`5%` waste).
+1. **Packed `tryte` view:** `5` packed balanced trits (`-121 .. +121` = `243` states) + `13` spare trap/sentinel codes (`0xF3 .. 0xFF`, `243 .. 255`) = `256` states (`5%` waste).
 2. **Signed-magnitude / ASCII view:** `1` sign bit (`bit 7`) + `7` value bits (`bits 0..6`): positive `+0..+121` leaves `122..127` (`6` spare); negative `-1..-121` leaves `-122..-128` (`7` spare, totaling `13`). With `sign = 0`, `32..126` carries printable 7-bit ASCII.
 3. **Direct `T4` view:** `4` unpacked `2`-bit `T4` trits (`4 * 2 = 8` bits).
 4. **Shared-sign polarity view:** `1` shared sign bit (`+` or `-`) governing `7` value lanes across the remaining bits.
@@ -138,7 +140,7 @@ Moving upward (`[ ... >`) lifts concrete instances to verify universal law (`<BL
 
 * **`<block>` (Construction & Transfer):** The structural unit you **build up (`+1`)** from smaller bricks and **break down (`-1`)** into reusable parts. It emphasizes outer walls, field ordering, alignment steps, and composition.
 * **`<cell>` (Containment & Addressing `@`):** The spatial slot that **holds** state inside its walls (`0` resting/empty, `+1`/`-1` active, `NULL` out-of-band). It emphasizes address `@`, capacity, and live content.
-* **Where They Meet:** The exact `8`-bit floor (`1 byte = 1 trite`) is `1 <block>` looking downward (packed out of `8 bits` or `5 trits`) and `1 <cell>` looking upward (the atomic addressable slot in RAM/tape).
+* **Where They Meet:** The exact `8`-bit floor (`1 byte = 1 tryte`) is `1 <block>` looking downward (packed out of `8 bits` or `5 trits`) and `1 <cell>` looking upward (the atomic addressable slot in RAM/tape).
 
 ### 2.3 Building Block Method Grounding
 
@@ -170,7 +172,7 @@ Per `Building Block Method` (`anchor(0) + sum(build_up) + sum(break_down) = dist
 * **Reused `tier_1_working` Keywords (Zero New `ALL CAPS` Lock-In):**
   `ALLOCATE`, `PARTITION`, `CARVE`, `DEFINE`, `BIND`, `ANCHOR`, `INSCRIBE`, `ESTABLISH`, `BALANCE`, `TRANSDUCE`, `REQUIRE`, `FORBID`, `GUARD`, `LOCK`, `SEAL`, `THROW`, `HALT`, `MIN`, `MAX`, `ZERO`, `ONE`, `NEG_ONE`, `AT` (`@`), `AS` (`:`), `WITH` (`&`), `OR` (`|`), `FROM`, `IS` (`=`), `NOT` (`!`).
 * **12 Lowercase `tier_2_quarantine` Trial Concepts:**
-  1. Floor units (`5`): `<block>`, `<cell>`, `<bit>`, `<trit>`, `<trite>`
+  1. Floor units (`5`): `<block>`, `<cell>`, `<bit>`, `<trit>`, `<tryte>`
   2. Physical machine actions/roles (`7`):
      * `<sign>`: polarity bit / positive-or-negative rail
      * `<value>`: magnitude bits / payload rail
@@ -198,7 +200,7 @@ Per `Building Block Method` (`anchor(0) + sum(build_up) + sum(break_down) = dist
 | Need | Exact Pattern (`100%` Plain ASCII) | Physical Effect |
 | :--- | :--- | :--- |
 | Machine legend | `{ Machine : 2 } --> < block > =: [ bit ]` | Binds atomic `<block>` to active silicon base |
-| Cell bridge | `<-> [ cell ] <=> [ 8 : bit ] <=> [ 5 : trit :: 13 : sentinel @ 0xF3 . . 0xFF ]` | Pins `1 byte = 1 trite` equivalence |
+| Cell bridge | `<-> [ cell ] <=> [ 8 : bit ] <=> [ 5 : trit :: 13 : sentinel @ 0xF3 . . 0xFF ]` | Pins `1 byte = 1 tryte` equivalence |
 | Width & polarity | `[ 1 : cell : + ]`, `[ 2 : cell : +- ]`, `[ 1 : cell : T4 ]`, `[ host : cell : + ]` | Exact cell width + polarity (`+`, `+-`, `T4`) |
 | Blueprint -> Vessel | `[+] [ Buffer : N ]` then `[-] [ IdBuffer ] < Buffer : 64 ]` | Sized pattern instantiated into physical cells |
 | Physical placement | `@ 0`, `@ 5 : [ pad : 1 : cell ]`, `@ 6 . . 7 : [ 2 : cell : + ]` | Exact unmovable cell addresses & spacers |
@@ -206,7 +208,7 @@ Per `Building Block Method` (`anchor(0) + sum(build_up) + sum(break_down) = dist
 | Writable out-slot | `[ target ] <-- [ source ]` (requires exclusive target) | Writes into distinct non-overlapping cells |
 | Direct silicon | `{-} [ RegBank @ 0 . . 207 ]` | Live physical register surface |
 
-### 4.4 The Four Spatial Styles (`docs/language/styles_and_shapes.omni`)
+### 4.4 The Four Spatial Styles (`docs/archive/language/styles_and_shapes.omni`)
 
 1. **Style 1 -- Linear Process Ribbon (`.tape`, `80`-col friendly):** Plain English verb cadence (`CARVE`, `AT`, `WITH`) for narrow rescue TTYs and linear reading.
 2. **Style 2 -- Symbolic Assembly Lines (`.omni`, `100`-col compact):** Concise borders, casting molds, `@` sites, and directional flow operators (`-->`, `<=>`, `:=`).
@@ -230,7 +232,7 @@ Per `Building Block Method` (`anchor(0) + sum(build_up) + sum(break_down) = dist
 | # | Sub-Category | How OmniCode Physical Floor Expresses It |
 | :-: | :--- | :--- |
 | 1 | Scale & width units | `bit` (`1b`), `trit` (`2b T4`), `triad` (`5b`), `cell` (`8b`), `host` (`4`/`8` cells) |
-| 2 | Encoding & polarity | `+` (unsigned), `+-` (signed), `T4` / `trite` (ternary), `sign = 0 & 32..126` (7-bit ASCII) |
+| 2 | Encoding & polarity | `+` (unsigned), `+-` (signed), `T4` / `tryte` (ternary), `sign = 0 & 32..126` (7-bit ASCII) |
 | 3 | Data shapes | Scalar cell, fixed inline run (`N * cell`), ordered strip (`@ 0..11`), closed state set, state + payload |
 | 4 | Physical layout | Unmovable `@ offset`, `<step>` strides (`2`/`4`/`8`), explicit `<pad>` spacers, byte order |
 | 5 | Residency & windowing | `4`-place `T4` map (`0` Hands `@-13..@+13`, `+1` `StaticRoom`, `-1` `<frame>`, `NULL` Track 1+ `trit5` `<pool>` + `[-100..+100]` `7`-gate balance & `NULL` voltage), `@ start..count` `<window>`, and doorway rules (`Cat 5`) |
@@ -246,11 +248,11 @@ Per `Building Block Method` (`anchor(0) + sum(build_up) + sum(break_down) = dist
 
 | Gate Question | Status | Evidence & Reasoning |
 | :--- | :---: | :--- |
-| **1. Irreducibility (Gall's Law)** | `Pass` | Dropped `u8..u64`, `abi`, `repr_c`, `borrowed`, etc.; kept only the 12 irreducible physical concepts (`block`, `cell`, `bit`, `trit`, `trite`, `sign`, `value`, `step`, `pad`, `window`, `sentinel`, `direct`). |
+| **1. Irreducibility (Gall's Law)** | `Pass` | Dropped `u8..u64`, `abi`, `repr_c`, `borrowed`, etc.; kept only the 12 irreducible physical concepts (`block`, `cell`, `bit`, `trit`, `tryte`, `sign`, `value`, `step`, `pad`, `window`, `sentinel`, `direct`). |
 | **2. Standard-Keyboard Floor** | `Pass` | 100% 7-bit printable ASCII across all equations, molds, and 2D ASCII strip boxes. |
 | **3. Zero Semantic Collision** | `Pass` | Reuses existing `SYNTAX.md` borders (`<[{()}]>`) and 6 Casting Molds (`[+]`..`{-}`) without touching `%`, `--`, or `ALL CAPS` Tier-1 keywords. |
 | **4. Compiler & Readability Payoff** | `Pass` | Lets a human see exact byte layout and zero-copy slicing on screen while giving Track 1's transpiler deterministic `--c` (`struct` + `OMNI_STATIC_ASSERT`), `--rs` (`#[repr(C)]`), and `--asm` offsets. |
-| **5. Reversibility & Quarantine** | `Pass` | All 12 terms remain strictly lowercase in `tier_2_quarantine` alongside `omnicode/docs/language/styles_and_shapes.omni`; can be tuned or pruned cleanly before Track 0->1 promotion. |
+| **5. Reversibility & Quarantine** | `Pass` | All 12 terms remain strictly lowercase in `tier_2_quarantine` alongside `omnicode/docs/archive/language/styles_and_shapes.omni`; can be tuned or pruned cleanly before Track 0->1 promotion. |
 
 ---
 
@@ -294,7 +296,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 Run from `/home/professorseanex/OmniCode/omnicode`:
 
 ```bash
-./target/release/omnicheck omni docs/language/styles_and_shapes.omni && \
+./target/release/omnicheck omni docs/archive/language/styles_and_shapes.omni && \
 ./.agents/tools/cpi-si/runners/run.sh audit
 ```
 
@@ -303,7 +305,7 @@ Run from `/home/professorseanex/OmniCode/omnicode`:
 | **`+1:PROCEED`** | `omnicheck omni` + `cpi-si audit` green, Category 1 applied cleanly across `bedrock/omni/*.omni` | Advance trial concepts toward Track 1 parser & `tier_1` review |
 | **`0:AWAIT`** | Current active quarantine state; Category 1 documented while advancing to Category 2..7 | Hold `0: AWAIT` on promotion while walking Category 2 (*Bit-Level & Bounded Arithmetic*) |
 | **`-1:ROLLBACK`** | Jargon attribute or unguarded `ALL CAPS` token leaks into Category 1 specs | Strip jargon immediately and describe the physical machine event instead |
-| **`NULL:HALT`** | `1 byte = 1 trite` balance broken, or non-ASCII symbols enter `.omni` bedrock | Hard stop and reconcile against `SYNTAX.md` and `language_registry.json` |
+| **`NULL:HALT`** | `1 byte = 1 tryte` balance broken, or non-ASCII symbols enter `.omni` bedrock | Hard stop and reconcile against `SYNTAX.md` and `language_registry.json` |
 
 ---
 
@@ -319,11 +321,11 @@ BLOCK 5: CLOSING BLOCK
 ### 1. Immediate Playbook (`PLAY`)
 
 * Keep all Category 1 terms lowercase in `tier_2_quarantine` while walking Categories 2 through 7 across Track 0 (`bedrock`, `scan`, `sentinels`, `registers`).
-* Use `docs/language/styles_and_shapes.omni` as the live spatial reference when updating `bedrock/omni/{bedrock,scan,tablet_reader}.{omni,tape}`.
+* Use `docs/archive/language/styles_and_shapes.omni` as the live spatial reference when updating `bedrock/omni/{bedrock,scan,tablet_reader}.{omni,tape}`.
 
 ### 2. Outward Seams (`PROJECT`)
 
-* `omnicode/docs/language/styles_and_shapes.omni` -- Living `.omni` catalog of spatial styles, bit-strips, and physical memory boxes.
+* `omnicode/docs/archive/language/styles_and_shapes.omni` -- Living `.omni` catalog of spatial styles, bit-strips, and physical memory boxes.
 * [`RFC_2026-11-24_routines_covenants_chambers_and_interjections.md`](./RFC_2026-11-24_routines_covenants_chambers_and_interjections.md) -- Category 5 companion detailing `4`-place memory balance, doorways, routines, and interjections.
 * [`RFC_2026-11-24_spatial_vault_geometry_and_twin_parity.md`](./RFC_2026-11-24_spatial_vault_geometry_and_twin_parity.md) -- Category 6 companion elevating `140`-col Style 4, transistor funnel, and `2^4 * 3^2` harmonic stride math.
 * [`quarantine_and_change_ledger.md`](./quarantine_and_change_ledger.md) & [`language_registry.json`](../language_registry.json) -- Tier-2 quarantine record and JSON SSOT.

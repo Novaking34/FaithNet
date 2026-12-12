@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-19
+@updated       2026-12-12
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (v0.1.3 Living Floor)
@@ -21,6 +21,7 @@ BLOCK 1: METADATA BLOCK
 @seams         registry: ./language_registry.json |
                syntax: ./reference/SYNTAX.md |
                keyword: ./reference/KEYWORD.md |
+               terminology: ./reference/TERMINOLOGY.md |
                ledger: ./evolution/quarantine_and_change_ledger.md |
                index: ../README.md
 @invariants    1. Universal 5-Block Protocol (Rev 5, <=80 col headers).
@@ -62,8 +63,8 @@ Think of building a language like building a house you actually plan to live in 
 * **You *do* adjust interior shelving, door hardware, and workbenches** (`Tier 1 Working` and `Tier 2 Quarantine`) as building real programs like `manifest.tape`, `.omni` kernels, and *Cornerstone* teaches you what fits cleanly and what gets in the way.
 
 > [!NOTE]
-> **Fighting Temporal Flattening (`@created` vs `@updated`):**
-> Because LLMs read every file in a folder simultaneously into one timeless *"now"*, missing dates make older exploration docs (like `Nov 15–17` `Live_OmniCode` crossover specs) look like contradictions beside `Nov 19` specs—and raw filesystem modification times (`mtime`) invert true order whenever a folder moves. Carrying explicit **`@created`** (birth) alongside **`@updated`** (latest verified polish) lets agents read evolution honestly instead of hallucinating conflict.
+> **Fighting Temporal Flattening (`@created` vs `@updated` + `"As of YYYY-MM-DD"`):**
+> Because LLMs read every file in a folder simultaneously into one timeless *"now"*, missing dates make older exploration docs (like `Nov 15–17` `Live_OmniCode` crossover specs) look like contradictions beside `Nov 19` specs—and raw filesystem modification times (`mtime`) invert true order whenever a folder moves. Carrying explicit **`@created`** (birth) alongside **`@updated`** (latest verified polish) and stamping living tables/RFC refinements inline with **`As of YYYY-MM-DD`** lets agents read evolution honestly instead of hallucinating conflict.
 
 ---
 
@@ -135,17 +136,8 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 Run inside `.agents/language/` to verify `language_registry.json`, `tier_0_bedrock`, `tier_1_working`, `tier_2_quarantine`, and `retired_artifacts` agree cleanly:
 
 ```bash
-python3 -c '
-import json
-d = json.load(open("language_registry.json"))
-b3 = d["block_3_body"]
-assert d["block_1_metadata"]["created"] == "2026-11-19"
-assert len(b3["tier_1_working"]["borders_16"]["all"]) == 16
-assert len(b3["tier_1_working"]["directionals_14"]["all"]) == 14
-assert any(r["symbol"] == "--" for r in b3["retired_artifacts"])
-assert d["block_4_audit"]["ascii_only_symbols"] is True
-print("LANGUAGE_REGISTRY_PARITY_OK")
-'
+# Native zero-dependency Go substrate auditor (verifies registry, Tier 0/1/2 & outer docs sync)
+.agents/tools/cpi-si/runners/run.sh audit
 ```
 
 | T4 State | Observed Grammar Condition | Required Response |
@@ -193,6 +185,7 @@ All Block 1 invariants reconcile cleanly (`<= 80` col headers, explicit `@create
 * [`language_registry.json`](./language_registry.json) — Compact machine-readable grammar SSOT
 * [`SYNTAX.md`](./reference/SYNTAX.md) — Portable Plain-ASCII Symbolic Assembly Floor (`@created 2026-11-19`)
 * [`KEYWORD.md`](./reference/KEYWORD.md) — Portable Keyword Rosetta & `.tape -> .omni` Reference (`@created 2026-11-19`)
+* [`TERMINOLOGY.md`](./reference/TERMINOLOGY.md) — Shared Workshop Vocabulary & Concept Boundaries
 * [`quarantine_and_change_ledger.md`](./evolution/quarantine_and_change_ledger.md) — Living Quarantine, Experiment & Retirement Ledger
 * [`omnicode_syntax_keywords_operators.md`](./evolution/omnicode_syntax_keywords_operators.md) — Preserved `Live_OmniCode` Genesis Archive (`@created 2026-11-15`)
 * [`.agents/README.md`](../README.md) — Portable Cognitive BIOS root index

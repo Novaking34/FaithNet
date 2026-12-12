@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-24
-@updated       2026-11-24
+@updated       2026-12-12
 @author        Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Living Grammar (Tier 2 Quarantine Trial)
@@ -48,7 +48,7 @@ BLOCK 1: METADATA BLOCK
 
 > **Status:** `0: AWAIT` (Active Tier-2 Quarantine Trial -- Zero `tier_0_bedrock` or `tier_1_working` mutations)
 > **Predecessor Anchors:** [`RFC 1`](./RFC_2026-11-23_block_cell_shapes_and_styles.md) | [`RFC 2`](./RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md) | [`RFC 3`](./RFC_2026-11-23_time_realms_scheduler_and_body_probing.md) | [`RFC 4`](./RFC_2026-11-23_cursor_actor_motion_and_state_turns.md) | [`RFC 5`](./RFC_2026-11-24_routines_covenants_chambers_and_interjections.md)
-> **Companion Living Catalog:** `omnicode/docs/language/styles_and_shapes.omni` (Families `18..20`)
+> **Companion Living Catalog:** `omnicode/docs/archive/language/styles_and_shapes.omni` (Families `18..20`)
 
 **Quick Navigation:**
 [Opening (Problem & Intent)](#block-2-opening-what-friction-triggered-this-proposal) |
@@ -98,7 +98,7 @@ In flat languages, words compete for one surface slot, forcing arbitrary suffixe
 * **`<FRAME>` (`< >` Essence):** Any load-bearing enclosing skeleton or bounded slice that holds shape and separates inside from outside.
 * **Concrete Facets Nested Cleanly Inside `<FRAME>`:**
   * **`[ call : frame ]`** *(Cat 5)* -- `16`-cell unwinding CPU call frame (`@+2 home` / `RSP`)
-  * **`[ irq : frame ]`** *(Cat 5)* -- hardware interrupt snapshot frame triggered by `{IRQ}!` (`@-9 ext1`)
+  * **`[ irq : frame ]`** *(Cat 5)* -- hardware interrupt snapshot frame triggered by `{IRQ}!` (`@-9 any/irq`)
   * **`[ page : frame ]`** *(Cat 5)* -- bounded `4 KB` `MosPageFrame` (`trit5`) warehouse page
   * **`[ tick : frame ]`** *(Cat 3-5)* -- `16.6 ms` (`60 FPS`) simulation/display beat window
   * **`[ track : frame ]`** *(Cat 6)* -- architectural workspace timber frame (`track.frame` layer DAG)
@@ -197,7 +197,7 @@ Every computer file in RAM stores `visible_cols + 1 LF` bytes per row. Asking *"
 
 * **Zero Silent Overwrites (*Deut 19:15*, *Prov 20:10*):** Any payload or `[schema]` drift between paired twins triggers **`-1: ROLLBACK` (`[BAM!]` + `0xFB TRAP_PARITY_CRC`)** immediately until explicitly reconciled.
 * **Declared Authority Direction:** Rank 0 `.tablet` (`<stone>`) is Sealed Law paired `1:1` `<=>` with Open `.toml`, compiling downward into `.trit`; `.frame`/`.slate` stand as equal dual witnesses with `track.toml`/`Cargo.toml` under `omnicheck track`; `.tape` lowers deterministically to `.omni` checked via `<mirror>`.
-* **Cryptography Inside `<vessel>`:** Block 1's **Inward `OMNI-SEAL-V1`** hashes `@scripture_kjv` (`0`) + `@scripture_web` (`+1`) + `file_id` + `@principle` sequentially into `scripture_hash_ledger.toml` via pure SHA-256 (`ALGO-02`), while Block 5's **Outward `@scripture_web_echo`** unseals the closing contract -- handing cleanly into Category 7's full audit & proof model!
+* **Cryptography Inside `<vessel>` (`As of 2026-12-12`):** Block 1's **Inward `OMNI-SEAL-V2`** (superseding retired `OMNI-SEAL-V1`) hashes `@scripture_kjv` (`0`) + `@scripture_web` (`+1`) + `file_id` + `@principle` + tier (`O`/`S`) via pure `ALGO-02` `HMAC96` cipher into `scripture_hash_ledger.toml`, while Block 5's **Outward `@scripture_third_key`** unseals the closing contract. Active runtime console viewports (`80 / 100 / 121 / 143` cols in `chassis/probe.h`) remain cleanly distinct from fixed `143 + 1 LF = 144 B` Option A disk vault walls!
 
 ---
 
@@ -217,7 +217,7 @@ Every computer file in RAM stores `visible_cols + 1 LF` bytes per row. Asking *"
 * **`12` New Lowercase `tier_2_quarantine` Trial Concepts (`0` collision across Cat `1..5`):**
   1. **`<vault>`** -- Sovereign closed `2`-channel ASCII container (`Inner Court` + `Pillar` + `Gutter`)
   2. **`<room>`** -- named sub-chamber (`ROOM X.Y:` / `B.1..B.K`) inside a vault at `Z = 0` or `Z = -1`
-  3. **`<pillar>`** -- vertical dividing spine (`||` at cols `120..121` / `122..123` on `144 B`) separating code from the Control `<gutter>`
+  3. **`<pillar>`** -- vertical dividing spine (`||` at `1`-indexed `cols 123..124`, i.e., `0`-indexed bytes `122..123`, on Option A `143+LF=144 B` vaults; `As of 2026-12-12`) separating code from the Control `<gutter>`
   4. **`<gutter>`** -- `O(1)` right-hand control lane (`cols 122..138` / `124..141`) scanned cleanly without parsing code
   5. **`<plane>`** -- `Z`-axis relief elevation (`+1` outer pop, `0` chamber surface, `-1` recessed sanctuary, `NULL` unframed fracture)
   6. **`<vessel>`** -- protective sealed twin-deed container (*Jeremiah 32:14*) housing matching sealed & open twins
@@ -230,7 +230,7 @@ Every computer file in RAM stores `visible_cols + 1 LF` bytes per row. Asking *"
 
 ### 5.3 Two-Stage Co-Evolution Seam (`80`/`100` -> `140` -> Harmonic `144 B`)
 
-* **Stage A (This RFC + Cat `1..6` Foundation):** Establish `<FRAME>`/`<PASSIVE>` ontology, canonize **`140`-col Sovereign Vellum (`120+20`)** as the unified ceiling while retiring `80`/`100` cleanly via `0:PASSED_OUTDATED`, and lock the **`144 B` (`143 + LF = 2^4 * 3^2`)** & **`128 B` (`127 + LF = 2^7`)** stride math in `tier_2_quarantine`. Keep `docs/language/styles_and_shapes.omni` at `<= 100` cols until Stage B so `omnicheck omni` remains green today.
+* **Stage A (This RFC + Cat `1..6` Foundation):** Establish `<FRAME>`/`<PASSIVE>` ontology, canonize **`140`-col Sovereign Vellum (`120+20`)** as the unified ceiling while retiring `80`/`100` cleanly via `0:PASSED_OUTDATED`, and lock the **`144 B` (`143 + LF = 2^4 * 3^2`)** & **`128 B` (`127 + LF = 2^7`)** stride math in `tier_2_quarantine`. Keep `docs/archive/language/styles_and_shapes.omni` at `<= 100` cols until Stage B so `omnicheck omni` remains green today.
 * **Stage B (Track 7 Validator + Substrate Lockstep Pass):** Co-evolve `language_policies.toml`, `structural_rulers.tablet`, `omni_tape.rs`, `.agents/tools/cpi-si/` HTML banner rules, legacy `2026-11-21` formatting `.adoc` docs, and `styles_and_shapes.omni` together cleanly to the Sovereign ceiling (`140` / evaluated `144 B` stride).
 
 ---
@@ -267,7 +267,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 Run from `/home/professorseanex/OmniCode/omnicode`:
 
 ```bash
-./target/release/omnicheck omni docs/language/styles_and_shapes.omni && \
+./target/release/omnicheck omni docs/archive/language/styles_and_shapes.omni && \
 ./target/release/omnicheck tablet "<TRACK 0> : {Silicon, Boot & Hardware Probes}"/data/*/*.tablet && \
 ./.agents/tools/cpi-si/runners/run.sh audit
 ```
@@ -296,7 +296,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### 2. Outward Seams (`PROJECT`)
 
-* `omnicode/docs/language/styles_and_shapes.omni` (Families `18..20`) -- `<FRAME>`/`<PASSIVE>` facets, `140` Vellum & `144 B` stride math, Intel 7 transistor funnel, and twin parity.
+* `omnicode/docs/archive/language/styles_and_shapes.omni` (Families `18..20`) -- `<FRAME>`/`<PASSIVE>` facets, `140` Vellum & `144 B` stride math, Intel 7 transistor funnel, and twin parity.
 * [`RFC 1`](./RFC_2026-11-23_block_cell_shapes_and_styles.md), [`RFC 5`](./RFC_2026-11-24_routines_covenants_chambers_and_interjections.md), & [`RFC 7`](./RFC_2026-11-24_proofs_audits_and_dual_audience_asides.md) -- Aligned `140`/`143` Option A Style 4, `<FRAME>`, and Category 7 companions.
 * [`quarantine_and_change_ledger.md`](./quarantine_and_change_ledger.md) & [`language_registry.json`](../language_registry.json) -- Tier-2 quarantine record and JSON SSOT (`82` concepts across Cat `1..7`).
 

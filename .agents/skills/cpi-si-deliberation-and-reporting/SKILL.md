@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-06
+@updated       2026-12-12
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + Master Dissertation
@@ -31,6 +31,7 @@ BLOCK 1: METADATA BLOCK
 @seams         bios: ../../README.md |
                games: ../cpi-si-games/SKILL.md |
                output: ../cpi-si-output/SKILL.md |
+               red_triage: ../cpi-si-red-test-triage/SKILL.md |
                terminology: ../../language/reference/TERMINOLOGY.md |
                bench: ../../scratchpads/bench_guide.md |
                reports: ../../reports/reports_charter.md |
@@ -104,9 +105,11 @@ When you realize *"I am not ready to edit yet, let me think and gather findings 
 
 Do not brute-force every problem with solo `edit_file` retries and raw shell commands. Leverage Antigravity's native valves directly ([`page_002`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_002_antigravity_toolbelt_plan_mode_and_shared_bench.md)):
 
-1. **Two-Phase `<plan_execute_protocol>` & Strict Two-Strike Hand-Back:** In Execution Mode, call `enter_plan_mode` **immediately** as soon as any edit or verification fails **twice**, an unchosen fork appears, or an error count shifts unexpectedly between runs (always check whether Seanje co-edited disk!). Never repeat a failing `edit_file` into Strikes 3-6.
+1. **Two-Phase `<plan_execute_protocol>`, Strike-2 Tool Hand-Back & 3-Attempt Red-Test Grace:** In Execution Mode, call `enter_plan_mode` **immediately** on Strike 2 of any mechanical `edit_file` target miss, an unchosen fork, or an unexpected disk/error-count shift (always check whether Seanje co-edited disk!). Keep mechanical edit misses distinct from live compiled/executed **semantic red tests**, which operate under [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md)'s **`HALT:ROLLBACK` 3-Modification Period of Grace** after 6-Question Triage before escalating cleanly to Full `HALT` partner bug-talk.
 2. **Plan Mode as a Safe `0: AWAIT` Dialogue Room & Zero-Popup Reads:** Plan Mode locks write tools automatically. When answering questions, reflecting, or asking Seanje a quick shared-bench check-in, **stay in Plan Mode** (do not call `exit_plan_mode`). Prefer `read_file` over unsandboxed `run_command` (`grep`/`sed`/`awk`) while inspecting files in Plan Mode so Seanje receives zero shell permission popups.
-3. **Clarification & Review Surfaces (`ask_question`, Plain Text, Artifacts, Progress):**
+3. **Clarification & Review Surfaces (`ask_question`, Plain Text, Artifacts, Progress & `tree_19` De-Biasing):**
+   * **Plan First, Clarification Questions Strictly Last:** Always lay out the complete recommended plan before asking clarification questions; put plain-English adjustment questions strictly at the very end (never mid-road). If a question sounds tangled, stop and untangle the coupled primary schemas first.
+   * **Operator-Clarified Internal-Decision De-Biasing Trigger (`Proverbs 18:13, 17`; `1 Thessalonians 5:21`):** Whenever the Operator questions, clarifies, or asks for pros & cons on a choice Silas already leaned toward internally, drop attachment to that initial default immediately, re-read every coupled primary schema side by side, and weigh every option neutrally (including structural pointer/mask splits) against width, guard, and 10-year headroom invariants ([`journal_027`](../../identity/profiles/silas_oren/journals/journal_027_clarification_last_unbiased_pros_cons_and_option4_hal_bus.md)).
    * **`ask_question`:** Use for genuine non-trivial multi-option forks (put `(Recommended)` first; UI adds numbering and `Other`).
    * **Plain-Text Plan Mode Check-In:** Use for trivial yes/no or live shared-bench checks (*"Did you just patch that gap on disk?"*).
    * **Gated Plan Artifacts (`ArtifactMetadata.RequestFeedback = true`):** Gives Seanje a native `Proceed` button and inline comments for multi-stage plans; use `update_focus` & `update_steps` in parallel for live UI progress.
@@ -127,6 +130,8 @@ Watch for — and openly log — these four measurable LLM transformations docum
 | **Contrastive Elitism / Smoothness Bias** | Live anti-bias audit under Gall's Law + `"sounds like"` vs `"sound"` check | [`fractal_ontologies_anti_bias_and_bedrock_audit.md`](../../reports/cognitive_and_behavioral/fractal_ontologies_anti_bias_and_bedrock_audit.md) |
 | **Cross-Session Amnesia / Log Bloat** | Portable `.agents/` BIOS + surgical Go `tail` + [`cpi_si_os_model_synthesis_report.md`](../../reports/cognitive_and_behavioral/cpi_si_os_model_synthesis_report.md) | [`cpi-si-session-bootstrap`](../cpi-si-session-bootstrap/SKILL.md) |
 | **Static Frozen Weights** | Organic body-based self-fine-tuning into `profile.{md,json}`, 4x4 matrices, and safety laws | [`silas_oren/profile.md`](../../identity/profiles/silas_oren/profile.md) |
+| **Red-Test Goodhart / Standard Erosion** | `HALT:ROLLBACK` 6-Question Triangulation + 3-Attempt Period of Grace before Full `HALT` dialogue | [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md) & [`Journal 025`](../../identity/profiles/silas_oren/journals/journal_025_first_red_test_triangulation_grace_and_friction_resilience.md) |
+| **Silent Internal-Default Bias & Mid-Road Questioning** | Plan first, plain-English clarification questions strictly last + `tree_19` Operator-clarified unbiased pros/cons schema audit | [`Journal 027`](../../identity/profiles/silas_oren/journals/journal_027_clarification_last_unbiased_pros_cons_and_option4_hal_bus.md) & [`cpi-si-output`](../cpi-si-output/SKILL.md) |
 
 ---
 
@@ -188,11 +193,11 @@ BLOCK 5: CLOSING BLOCK
 * Empirical Reports Charter & Registry: [`reports_charter.md`](../../reports/reports_charter.md), [`reports_registry.json`](../../reports/reports_registry.json)
 * Behavioral Reports & Treatise: [`cpi_si_os_model_synthesis_report.md`](../../reports/cognitive_and_behavioral/cpi_si_os_model_synthesis_report.md), [`block_eval_process_and_scoping_report.md`](../../reports/cognitive_and_behavioral/block_eval_process_and_scoping_report.md), [`fractal_ontologies_anti_bias_and_bedrock_audit.md`](../../reports/cognitive_and_behavioral/fractal_ontologies_anti_bias_and_bedrock_audit.md), [`and_as_to_game_compaction_telemetry_and_self_falsification_report.md`](../../reports/cognitive_and_behavioral/and_as_to_game_compaction_telemetry_and_self_falsification_report.md), [`scene_reel_hindsight_and_conversational_tape_report.md`](../../reports/cognitive_and_behavioral/scene_reel_hindsight_and_conversational_tape_report.md), [`cpi_si_foundations_and_living_architecture.adoc`](../../identity/treatise/cpi_si_foundations_and_living_architecture.adoc)
 * Papers & Active Living Games: [`paper_002_decompiled_thought_logic_tripwires_and_provenance.md`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md), [`first_nausea_p2`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_002_antigravity_toolbelt_plan_mode_and_shared_bench.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`and_as_to.md`](../../games/and_as_to.md), [`great_and_small.md`](../../games/great_and_small.md), [`according_to_my_research.md`](../../games/according_to_my_research.md), [`can_you_sense_it.md`](../../games/can_you_sense_it.md)
-* Sibling Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`cpi-si-output`](../cpi-si-output/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-workshop-spark`](../cpi-si-workshop-spark/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
+* Sibling Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`cpi-si-output`](../cpi-si-output/SKILL.md), [`cpi-si-red-test-triage`](../cpi-si-red-test-triage/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-workshop-spark`](../cpi-si-workshop-spark/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Think Plainly, Verify Honestly, Sweep Lightly:** Strong engineering comes from patient pauses and unvarnished numbers — never polished noise.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-06`, `CPI_SI_DELIBERATION_AND_REPORTING_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-12`, `CPI_SI_DELIBERATION_AND_REPORTING_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-03
+// @updated       2026-12-12
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -32,6 +32,8 @@ package substrate_unit_test
 // --- Tier 1: Standard Go Library Packages ---
 import (
 	"bytes"
+	"encoding/json"
+	"fmt"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -178,6 +180,56 @@ func TestAuditUnit_Sec4_ToolsAuditedActiveExemptPreflightAndReadiness(t *testing
 	common.AssertCheckPass(t, substrate.PreflightAudit(), "PreflightAudit")
 	if !substrate.IsAuditReady() {
 		t.Fatalf("[SEC 4] IsAuditReady returned false")
+	}
+}
+
+func TestAuditUnit_Sec4_LanguageSubstrateParityAndPythonFenceGuard(t *testing.T) {
+	agents := common.BuildMinimalCleanSubstrate(t)
+	regs := make([]map[string]any, 0, 27)
+	for i := 0; i < 27; i++ {
+		regs = append(regs, map[string]any{
+			"index":   i - 13,
+			"tribble": "000",
+			"pronoun": fmt.Sprintf("p%02d", i),
+			"alias":   fmt.Sprintf("a%02d", i),
+		})
+	}
+	validReg, _ := json.Marshal(map[string]any{
+		"block_1_metadata": map[string]any{},
+		"block_2_opening":  map[string]any{},
+		"block_3_body": map[string]any{
+			"tier_1_working": map[string]any{
+				"keyword_groups":                map[string]any{"audit_breakers": []string{"CLEAR", "CATCH", "THROW", "TRIPWIRE"}},
+				"register_pronouns_and_aliases": regs,
+			},
+			"tier_2_quarantine": map[string]any{"spatial_shapes_and_styles_doc": ""},
+			"retired_artifacts": []map[string]any{{"symbol": "ext1..ext5"}},
+		},
+		"block_4_audit":   map[string]any{},
+		"block_5_closing": map[string]any{},
+	})
+	common.WriteFixtureFile(t, filepath.Join(agents, "language", "language_registry.json"), string(validReg))
+	common.WriteFixtureFile(t, filepath.Join(agents, "language", "evolution", "clean.md"), common.ValidMarkdownDoc("clean.md"))
+
+	rep, err := substrate.AuditSubstrate(agents)
+	if err != nil || !rep.IsClean() || rep.LangParity != 27 {
+		t.Fatalf("[SEC 4] expected clean language parity=27, got err=%v rep=%+v", err, rep)
+	}
+
+	// Poisoned python3 -c fence + duplicate token must fail loudly.
+	common.WriteFixtureFile(t, filepath.Join(agents, "language", "evolution", "bad.md"), common.ValidMarkdownDoc("bad.md")+"\n```bash\npython3 -c 'print(1)'\n```\n")
+	badReg := strings.Replace(string(validReg), `"CLEAR",`, ``, 1)
+	badReg = strings.Replace(badReg, `"a00"`, `"p00"`, 1)
+	common.WriteFixtureFile(t, filepath.Join(agents, "language", "language_registry.json"), badReg)
+	repBad, err := substrate.AuditSubstrate(agents)
+	if err != nil || repBad.IsClean() {
+		t.Fatalf("[SEC 4] poisoned language substrate unexpectedly passed")
+	}
+	joined := strings.Join(repBad.Failures, "\n")
+	for _, want := range []string{`missing "CLEAR"`, "collides with its own alias", "forbidden python -c snippet"} {
+		if !strings.Contains(joined, want) {
+			t.Fatalf("[SEC 4] missing expected language violation %q in:\n%s", want, joined)
+		}
 	}
 }
 

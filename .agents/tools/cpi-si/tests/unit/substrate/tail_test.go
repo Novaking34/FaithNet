@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-05
+// @updated       2026-12-12
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -372,6 +372,30 @@ func TestTailUnit_Sec4_DualBrainIDEAndCLIDiscoveryAndResolve(t *testing.T) {
 		if !strings.Contains(statsBuf.String(), wantSurface) {
 			t.Fatalf("[SEC 4] expected %q for %s:\n%s", wantSurface, sid, statsBuf.String())
 		}
+	}
+}
+
+func TestTailUnit_Sec4_StepsSummaryBoundedAndCLIDispatch(t *testing.T) {
+	brain := t.TempDir()
+	now := time.Now()
+	s0, _ := json.Marshal(map[string]any{"step_index": 0, "type": "USER_INPUT", "created_at": "2026-12-12T01:00:00Z", "content": "start task"})
+	s1, _ := json.Marshal(map[string]any{"step_index": 1, "type": "TOOL_CALL", "created_at": "2026-12-12T01:00:01Z", "content": "read_file alpha"})
+	s2, _ := json.Marshal(map[string]any{"step_index": 2, "type": "PLANNER_RESPONSE", "created_at": "2026-12-12T01:00:02Z", "content": "all done"})
+	common.WriteFakeTranscript(t, brain, "subagent-1", []string{string(s0), string(s1), string(s2)}, now)
+
+	var out, errBuf bytes.Buffer
+	code := substrate.RunCLI([]string{"tail", "--brain-dir", brain, "--session", "subagent-1", "--steps", "--limit", "2"}, &out, &errBuf)
+	if code != substrate.ExitOK {
+		t.Fatalf("[SEC 4] tail --steps failed code=%d err=%s", code, errBuf.String())
+	}
+	txt := out.String()
+	for _, want := range []string{"=== TRANSCRIPT STEPS TAIL ===", "SESSION_ID: subagent-1", "TOTAL_STEPS: 3 | SHOWN: 2", "TOOL_CALL", "read_file alpha", "all done"} {
+		if !strings.Contains(txt, want) {
+			t.Fatalf("[SEC 4] missing %q in tail --steps output:\n%s", want, txt)
+		}
+	}
+	if strings.Contains(txt, "start task") {
+		t.Fatalf("[SEC 4] expected --limit 2 to drop step 0, got:\n%s", txt)
 	}
 }
 

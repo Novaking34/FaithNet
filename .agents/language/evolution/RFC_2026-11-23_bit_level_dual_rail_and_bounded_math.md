@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-23
-@updated       2026-11-24
+@updated       2026-12-12
 @author        Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Living Grammar (Tier 2 Quarantine Trial)
@@ -40,8 +40,9 @@ BLOCK 1: METADATA BLOCK
 # Language Change Proposal (`RFC-2026-11-23-B: Dual-Rail, Switch Lanes & Bounded Math`)
 
 > **Status:** `0: AWAIT` (Active Tier-2 Quarantine Trial -- Zero `tier_0_bedrock` or `tier_1_working` mutations)
+> **Living Alignment Note (`As of 2026-12-12`):** Promoted all `12` border-cast switch-lane operators (`[&]`, `[&!]`, `[!&]`, `[|]`, `[|!]`, `[!|]`, `[!=]`, `[~]`, `[<--]`, `[-->]`, `(<--)`, `(-->)`) to `tier_1_working` in `SYNTAX.md`; expanded workbench coverage to **`128/64/32/16/8/4`-bit `<->` `64/32/16/8/4/2`-trit** (`DualRail2..64` in `trit/types.h` & `trit/arith.h`) + `3`-bit Directed `T3` + `8` byte-pack modes; intentionally kept `<trap>`, `<hold>`, `<wrap>`, `<carry>` as lowercase `tier_2_quarantine` `<concept>` forms alongside newly added `<consensus>`, `<accept>`, `<fence>`, `<scrub>`, `<nospec>`, and bit/endian primitives (`clz`, `ctz`, `popcount`, `parity`, `bswap`, `LE`/`BE`).
 > **Predecessor Anchor:** [`RFC_2026-11-23_block_cell_shapes_and_styles.md`](./RFC_2026-11-23_block_cell_shapes_and_styles.md)
-> **Companion Living Catalog:** `omnicode/docs/language/styles_and_shapes.omni` (Families `6..8`)
+> **Companion Living Catalog:** `omnicode/docs/archive/language/styles_and_shapes.omni` (Families `6..8`)
 
 **Quick Navigation:**
 [Opening (Problem & Intent)](#block-2-opening-what-friction-triggered-this-proposal) |
@@ -154,7 +155,7 @@ Standard binary leaves `0%` out-of-band bit patterns (`0x00..0xFF` are all valid
   * **Square-Walled (Linear Bounded Lanes):** `[&]` (lane AND), `[|]` (lane OR), `[!=]` (lane XOR / disagree), `[~]` (lane flip/invert, avoiding `[!X]`/`[X!]` alarm collision), `[<--]` (slide left toward high weight), `[-->]` (slide right toward low weight)
   * **Curve-Walled (Circular Ring Rotation):** `(<--)` (spin left around ring), `(-->)` (spin right around ring; `(-->) 32` swaps the two `32`-bit halves of a `64`-bit dual-rail register!)
 
-### 4.2 Track 0 Live Examples & 2D Box Styles (`docs/language/styles_and_shapes.omni` Families `6..8`)
+### 4.2 Track 0 Live Examples & 2D Box Styles (`docs/archive/language/styles_and_shapes.omni` Families `6..8`)
 
 ```text
 # 1. Dual-Rail 64-bit Workbench (32 live T4 trits @ lanes 31 .. 0):
@@ -224,7 +225,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 ## Block 4 (Audit): Falsification & Registry Parity Checks
 
 ```bash
-./target/release/omnicheck omni docs/language/styles_and_shapes.omni && \
+./target/release/omnicheck omni docs/archive/language/styles_and_shapes.omni && \
 ./.agents/tools/cpi-si/runners/run.sh audit
 ```
 
@@ -252,7 +253,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### 2. Outward Seams (`PROJECT`)
 
-* `omnicode/docs/language/styles_and_shapes.omni` (Families `6..8`) -- Dual-rail workbench, mask DAG, hex/decimal headroom, and ASCII digit band shapes.
+* `omnicode/docs/archive/language/styles_and_shapes.omni` (Families `6..8`) -- Dual-rail workbench, mask DAG, hex/decimal headroom, and ASCII digit band shapes.
 * [`RFC_2026-11-23_block_cell_shapes_and_styles.md`](./RFC_2026-11-23_block_cell_shapes_and_styles.md) -- Category 1 companion floor RFC.
 * [`RFC_2026-11-23_time_realms_scheduler_and_body_probing.md`](./RFC_2026-11-23_time_realms_scheduler_and_body_probing.md) -- Category 3 settled successor RFC (`<TIME>`, `chronos`/`kairos`, `[ . . ]` vs `[ . . . ]`).
 * [`RFC_2026-11-24_routines_covenants_chambers_and_interjections.md`](./RFC_2026-11-24_routines_covenants_chambers_and_interjections.md) -- Category 5 companion linking `1`-cycle `NULL -> 13` sentinels to live `BAM` interjections.

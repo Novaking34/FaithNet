@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-03
+// @updated       2026-12-12
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -182,7 +182,7 @@ func PrintUsage(w io.Writer) {
 	_, _ = fmt.Fprintln(w, "  cpi-si reel      [--agents-dir PATH] [--file PATH] [--init|--check|--status|--pop ID|--sink ID|--seal ID|--pull BATON|--push BATON|rungs|lock-exec|export-tape]")
 	_, _ = fmt.Fprintln(w, "  cpi-si signal    [--agents-dir PATH] [--file PATH] [--init|--check|--status|--ding|--resolve-ding ID|--inference|--verify-inference ID|--aha|--scan-session ID|--scan-latest]")
 	_, _ = fmt.Fprintln(w, "  cpi-si hook      [--event session-start|pre-invocation|post-tool|stop] [--agents-dir PATH] [--state-dir PATH]")
-	_, _ = fmt.Fprintln(w, "  cpi-si tail      [--brain-dir PATH] [--cli-brain-dir PATH] [--exclude ID] [--session ID] [--pairs 3] [--max-chars 700] [--list-only] [--stats]")
+	_, _ = fmt.Fprintln(w, "  cpi-si tail      [--brain-dir PATH] [--cli-brain-dir PATH] [--exclude ID] [--session ID] [--pairs 3] [--max-chars 700] [--list-only] [--stats] [--steps] [--limit 20]")
 	_, _ = fmt.Fprintln(w, "  cpi-si bench     [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si skills    [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si games     [--agents-dir PATH] [--list] [--card SLUG] [--proof-sheet SLUG] [--scale DIR] [--check]")
@@ -207,6 +207,8 @@ func runTailCmd(args []string, stdout, stderr io.Writer) int {
 	maxChars := fs.Int("max-chars", DefaultMaxChars, "Max runes per snippet (clamped 50..1500)")
 	listOnly := fs.Bool("list-only", false, "List top 5 most recent prior transcripts without turn bodies")
 	statsOnly := fs.Bool("stats", false, "Print weight-of-exchange reply rune/token telemetry")
+	stepsOnly := fs.Bool("steps", false, "Print bounded recent step/tool summary lines read-only")
+	stepsLimit := fs.Int("limit", DefaultStepsLimit, "Max recent steps for --steps (clamped 1..50)")
 	if err := fs.Parse(args); err != nil {
 		return ExitUsageError
 	}
@@ -219,6 +221,8 @@ func runTailCmd(args []string, stdout, stderr io.Writer) int {
 		MaxChars:    *maxChars,
 		ListOnly:    *listOnly,
 		StatsOnly:   *statsOnly,
+		StepsOnly:   *stepsOnly,
+		StepsLimit:  *stepsLimit,
 	}, stdout)
 	if err != nil {
 		_, _ = fmt.Fprintf(stderr, "tail error: %v\n", err)

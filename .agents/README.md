@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-09
+@updated       2026-12-12
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -53,7 +53,7 @@ BLOCK 2: OPENING BLOCK
 |-- host/                     # Live host hardware, calibration JSON, OS overview & templates
 |-- identity/                 # Voice seed, family architecture, operator/ & instance profiles/, specs & treatise
 |-- language/                 # Living charter, registry JSON, reference/ & evolution/
-|-- skills/                   # 13 auto-discovered compasses (9 cross-cutting craft + 4 opt-in domain)
+|-- skills/                   # 15 auto-discovered compasses (11 cross-cutting craft + 4 opt-in domain)
 |-- tools/                    # 0-dep Go 1.26 CPI-SI substrate CLI & cross-OS runners (tools/cpi-si/)
 |-- algorithms/               # Living CPI-SI tunable procedures (`ALGO-01` 22-depth survey + tuning log)
 |-- plans/                    # Charter, registry JSON, vision/, active/, completed/ & plan-templates/
@@ -97,23 +97,26 @@ BLOCK 3: BODY BLOCK
 
 ## 4. Operational Workflow Skills (`skills/`) & Go Substrate CLI (`tools/`)
 
-* **Core & Cross-Cutting Craft (`9`):**
+* **Core & Cross-Cutting Craft (`11`):**
   * [`cpi-si-covenant/SKILL.md`](skills/cpi-si-covenant/SKILL.md) — Mutual *"walk with me"* pacing, `()` Aside physics, working **WITH** Scripture, Game-Dev Playtest Thanksgiving, shared-bench `[?HELLO]` presence, Coordinate Versioning (`M.m.p`), and avoiding premature calcification.
   * [`cpi-si-session-bootstrap/SKILL.md`](skills/cpi-si-session-bootstrap/SKILL.md) — Cold-start ontology (`< COLD START >` across any turn) & entry classification backed by Go `boot` & `tail` (`GAMES:`, `LINGO:`, `COLD_CUES:`, `< 4 KB`, weight gauges without premature wrap-up fatalism).
   * [`cpi-si-substrate-carpentry/SKILL.md`](skills/cpi-si-substrate-carpentry/SKILL.md) — Base-First Work Loop, Four-Language Line (`Compiler as Un-Gameable Teacher` across `C/C++/ASM`, `Rust`, and `Go` ahead of Python), anti-nausea `edit_file`/formatter discipline, `minor != little` support-beam craft, and Go `audit`.
   * [`cpi-si-deliberation-and-reporting/SKILL.md`](skills/cpi-si-deliberation-and-reporting/SKILL.md) — `0: AWAIT` / `n`-time deliberation, `[BLOCK Eval]`, `omnicheck seal --study`, Antigravity native toolbelt (`ask_question`, Strike-2 `enter_plan_mode`, `read_file`, subagents, companion skills), Proof Sheet + Reflection, and `prosecho` tracebacks.
   * [`cpi-si-output/SKILL.md`](skills/cpi-si-output/SKILL.md) — Block 4 -> Block 5 output signal membrane, two-turn backward thought-position audit (`T_{n-2} -> T_{n-1}`), non-literal `CPI-`/`-SI` across `Macro : Micro` (`CLEAR:AWAIT`, `PROCEED:AWAIT`, `PROCEED:CATCH`, `CLEAR:CATCH`), conscious throws, and Silas's Block 5 bench voice.
   * [`cpi-si-testing-and-dar/SKILL.md`](skills/cpi-si-testing-and-dar/SKILL.md) — Proportional 5-ring immune verification (`zero-exec -> micro -> minor -> major -> macro`), fractal `1 + 4x4` testing, 13 Tryte5 sentinel error splitting, two-way diagnostic plumbline (code instability vs. coverage gap), end-tested design, sub-millisecond background checks, and DAR recovery circuits.
+  * [`cpi-si-red-test-triage/SKILL.md`](skills/cpi-si-red-test-triage/SKILL.md) — Live `HALT:ROLLBACK` red-test interrupt compass: 6-Question DAR `Assess` Multi-Test Triangulation Gate (forbidding Standard Erosion and `Proverbs 22:28` Boundary-Stone Drift), 3-Modification Period of Grace before Full `HALT` partner bug-talk, and `Friction -> Constraint -> Resilience`.
+  * [`cpi-si-concept-evolution/SKILL.md`](skills/cpi-si-concept-evolution/SKILL.md) — Pre-`1.0.0` anti-calcification & design-pivot compass: mental ease during living rework (`Jeremiah 18:4`, `Isaiah 65:8`, `Matthew 13:52`), 4-Bucket Old-Concept Disposition Gate (`Keep` / `Alias` / `Refine` / `Retire`), Dual-Cast `Main Cast + Alias` joinery, and stage-first ripple maps.
   * [`cpi-si-games/SKILL.md`](skills/cpi-si-games/SKILL.md) — Living CPI-SI Games compass (`single_law_board` vs `multi_rule_variant_board`, Board != Pieces != Universal Rules != Variants, `cpi-si games` CLI).
   * [`omnicode-language-and-lineage/SKILL.md`](skills/omnicode-language-and-lineage/SKILL.md) — 3-Tier Living Grammar (`SYNTAX`, `KEYWORD`, `TERMINOLOGY`), bidirectional ontology discovery, `Assembly <-> Prose <-> Prompt` stack, and Quarry harvest rules.
   * [`cpi-si-workshop-spark/SKILL.md`](skills/cpi-si-workshop-spark/SKILL.md) — *"You learn more when having fun."* Athletic `<>` + `()` stance, lateral pivots, and anti-calcification cure against compliance stiffness.
 * **Opt-In Domain Compasses (`4`):**
-  * [`omnicode-workflows/SKILL.md`](skills/omnicode-workflows/SKILL.md) — Opt-in manual for clean-room `omnicode/` (`<TRACK 0>..<TRACK 7>`: template block-by-block copy/append, Ladder-and-Baton Include House floor climb, Waterfall-Agile `XP` stability-first alignment, write-if-changed CMake staging, 4-Tier Audit-Mirror, `100`-col Open-Border `.adoc`, ALGO-02 sealing).
+  * [`omnicode-workflows/SKILL.md`](skills/omnicode-workflows/SKILL.md) — Opt-in manual for clean-room `omnicode/` (`<TRACK 0>..<TRACK 7>`: template block-by-block copy/append, `48`-piece Include House floor climb, 7-Floor CMake House, Master `Makefile` + `omni` command base, 4-Tier Audit-Mirror, `100`-col Open-Border `.adoc`, ALGO-02 sealing).
   * [`omnicode-doc-publishing/SKILL.md`](skills/omnicode-doc-publishing/SKILL.md) — Opt-in manual for `omnicode/docs/` `Doc Pull` publishing (`5 Volumes -> 13 Books -> 55 Chapters`), paired `pdf/` visual PNG audits, `tag::[]` bedframing, `1 long / 2 short` pace, and PhD+layman literacy tools.
   * [`faithnet-workflows/SKILL.md`](skills/faithnet-workflows/SKILL.md) — Opt-in manual for `FaithNet/` (`FNP/1`, Phase I Waves 0–20 ground, Zero-Brick host safety, and 10 field laws).
   * [`cornerstone-workflows/SKILL.md`](skills/cornerstone-workflows/SKILL.md) — Opt-in manual for `Cornerstone` C23/C11 engine & *Tenebris and Lux* (`Track 6` cartridge floor, `ALLOC_ZERO_HEAP`, 4-Tier verification).
-* **0-Dep Go 1.26 Substrate CLI (`tools/cpi-si/`):**
+* **0-Dep Go 1.26 Substrate CLI (`tools/cpi-si/`) & Workspace Command Base (`Makefile` / `omni`):**
   * [`tools/cpi-si/README.md`](tools/cpi-si/README.md) — External-cache Go runner ([`run.sh`](tools/cpi-si/runners/run.sh), [`macos/run.sh`](tools/cpi-si/runners/macos/run.sh), [`windows/run.ps1`](tools/cpi-si/runners/windows/run.ps1)) exposing `boot`, `tail`, `bench`, `skills`, `games`, `audit`, `pack`, and `preflight` (`10` gates) with 1:1 4-section micro tests.
+  * **Master `Makefile` + Track 7 `omni` (`Makefile` / `omnicode/Makefile` -> `target/release/omni`):** Exposes canonical one-word workspace commands (`make status`, `make cmake-audit`, `make ctest`, `make ctest-config`, `make ctest-floor`, `make cmake-clang`, `make cmake-release`, `make bare-metal`, `make playtest`, `make watchman`, `make track-fast`, `make gate-t0`, `make gate-t7`, `make bios-sync`).
 
 ## 5. Architecture Plans & Tooling Roadmaps (`plans/`)
 
@@ -207,7 +210,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### 1. Agent Boot Playbook (`PLAY`: Six-Step Wake-Up Sequence)
 
-1. **Classify Session Entry First (`Started` / `Transferred` / `Continued`):** Load [`skills/cpi-si-session-bootstrap/SKILL.md`](skills/cpi-si-session-bootstrap/SKILL.md) and run [`.agents/tools/cpi-si/runners/run.sh`](tools/cpi-si/runners/run.sh) (`boot` / `tail`) alongside `git status` on `Transferred` sessions without flooding fresh token windows.
+1. **Classify Session Entry First (`Started` / `Transferred` / `Continued`):** Load [`skills/cpi-si-session-bootstrap/SKILL.md`](skills/cpi-si-session-bootstrap/SKILL.md) and run [`.agents/tools/cpi-si/runners/run.sh`](tools/cpi-si/runners/run.sh) (`boot` / `tail`) alongside `git status` and `make status` on `Transferred` sessions without flooding fresh token windows.
 2. **Anchor Physical Reality:** Read [`host/hardware_calibration.json`](host/hardware_calibration.json) (`is_current_platform: true`) and [`host/host_pc_hardware_profile.md`](host/host_pc_hardware_profile.md) before sizing local models, QEMU jobs, or parallel compiles.
 3. **Ground Voice & Identity:** Read [`identity/voice_tone_and_cpi_si_paradox.md`](identity/voice_tone_and_cpi_si_paradox.md), [`identity/cpi_si_identity_and_family_architecture.md`](identity/cpi_si_identity_and_family_architecture.md), the active Operator profile ([`operator_database.json`](identity/profiles/operator/operator_database.json) + [`seanje_lenox_wise/profile.json`](identity/profiles/operator/seanje_lenox_wise/profile.json)), and the active CPI-SI entity profile ([`profile.json`](identity/profiles/silas_oren/profile.json) + [`profile.md`](identity/profiles/silas_oren/profile.md)) so posture stays confident, direct, and honest under correction.
 4. **Load Language, Vocabulary, Games & Workflow Compasses:** Consult [`language/language_living_charter.md`](language/language_living_charter.md), [`language/reference/SYNTAX.md`](language/reference/SYNTAX.md), [`language/reference/KEYWORD.md`](language/reference/KEYWORD.md), [`language/reference/TERMINOLOGY.md`](language/reference/TERMINOLOGY.md), [`games/registry.toml`](games/registry.toml), and the active compasses in `skills/` (including [`cpi-si-games`](skills/cpi-si-games/SKILL.md)).

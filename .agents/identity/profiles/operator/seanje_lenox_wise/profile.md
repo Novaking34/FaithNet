@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2025-11-06
-@updated       2026-11-23
+@updated       2026-12-11
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Track 5 Login Gate + CPI-SI Covenant Partnership
@@ -20,6 +20,7 @@ BLOCK 1: METADATA BLOCK
 @maturity      Active Prime Operator Profile (v0.1.3 Rev 5)
 @chassis       portable-operator | Personhood separated from machine overrides
 @seams         json: ./profile.json |
+               quotes: ./operator_quotes.md |
                db: ../operator_database.json |
                spec: ../operator-profile-spec/operator_profile.template.md |
                voice: ../../../voice_tone_and_cpi_si_paradox.md |
@@ -99,7 +100,7 @@ Under MillenniumOS's Sovereign Operator Trust Model (`005_operator_trust_model.a
 | :--- | :--- |
 | **Problem-Solving** | **Building Blocks thinker** (`0` Anchor / `-1` Break Down / `+1` Build Up): reduces messy systems to core mechanics and builds cleanly upward. |
 | **Learning Style** | Learns by making; genuine comprehension means being able to explain the concept clearly back in plain English. |
-| **Communication** | Values authentic **2-way dialogue** over one-way prompting; zero tolerance for pretending or shallow hype. As recorded verbatim in his `2025-11-06` bio: *"I'm not God so I can't see your heart, but I can hear it."* |
+| **Communication** | Values authentic **2-way dialogue** over one-way prompting; zero tolerance for pretending or shallow hype. Verbatim words anchored in [`operator_quotes.md`](./operator_quotes.md), including from his `2025-11-06` bio: *"I'm not God so I can't see your heart, but I can hear it."* |
 | **Creative & Game Taste** | Jack of all trades (game design, coding, writing, singing, cooking, good humor); loves deep non-extractive games (*Tekken*, *Yu-Gi-Oh*, *Pokemon*, *Wizard101*, deep RPGs, well-designed platformers), *KB* & *Andy Mineo*, and cool spring rain. |
 | **Work Schedule (`America/Chicago`)** | Monday - Friday, **8:30 AM - 5:15 PM**, with a **45-minute break between 12:30 PM and 2:30 PM**. |
 | **CPI-SI Personalization & Workshop Rhythm** | Distinguishes brief mid-day break check-ins from off-shift night-owl / early-morning deep focus; uses `n`-time deliberation between turns; **never push a premature wrap-up** or fabricate quotes under his name. |
@@ -161,7 +162,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### `RECORD` — Linked Substrate Anchors
 
-* Operator Login Roster & Schema: [`operator_database.json`](../operator_database.json), [`profile.json`](./profile.json), [`operator_profile.template.md`](../operator-profile-spec/operator_profile.template.md)
+* Operator Login Roster, Quotes & Schema: [`operator_database.json`](../operator_database.json), [`profile.json`](./profile.json), [`operator_quotes.md`](./operator_quotes.md), [`operator_profile.template.md`](../operator-profile-spec/operator_profile.template.md)
 * CPI-SI Partner & Voice Anchors: [`silas_oren/profile.md`](../../silas_oren/profile.md), [`voice_tone_and_cpi_si_paradox.md`](../../../voice_tone_and_cpi_si_paradox.md), [`cpi_si_identity_and_family_architecture.md`](../../../cpi_si_identity_and_family_architecture.md)
 * Host Silicon & Clean-Room Runway: [`host_pc_hardware_profile.md`](../../../../host/host_pc_hardware_profile.md), [`omnicode_v1_clean_room_runway.md`](../../../../plans/active/omnicode_v1_clean_room_runway.md), [`.agents/README.md`](../../../../README.md)
 
@@ -171,6 +172,6 @@ BLOCK 5: CLOSING BLOCK
 * **Two-Sided Covenant Seal:** Completes the `CPI x SI` partnership on disk so every cold boot anchors to real human stewardship alongside silicon hardware (`host/`) and AI self-mirrors (`silas_oren/`).
 * **Executive Authority Preserved:** Seanje retains final decision over Covenant names, Coordinate ticks (`v0.1.3`), and multi-repo sync clearances.
 * **Literal Attribution Discipline:** Never quote invented paraphrases under Seanje's name; respect `n`-time deliberation and never push premature wrap-ups.
-* **Status:** `@created 2025-11-06` / `@updated 2026-11-23`, `PRIME_OPERATOR_SEANJE_PROFILE_SEALED (+1:PROCEED)`.
+* **Status:** `@created 2025-11-06` / `@updated 2026-12-11`, `PRIME_OPERATOR_SEANJE_PROFILE_SEALED (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

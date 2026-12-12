@@ -8,12 +8,13 @@
     "schema_version": "1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-11-20",
-    "updated": "2026-11-20",
+    "updated": "2026-12-11",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Login-Screen Operator Roster, Authority Boundaries & Track 5 Handshake Seed",
     "seams": {
       "prime_operator_md": "./seanje_lenox_wise/profile.md",
       "prime_operator_json": "./seanje_lenox_wise/profile.json",
+      "prime_operator_quotes_md": "./seanje_lenox_wise/operator_quotes.md",
       "operator_template_md": "./operator-profile-spec/operator_profile.template.md",
       "operator_template_json": "./operator-profile-spec/operator_profile.template.json",
       "family_architecture": "../../cpi_si_identity_and_family_architecture.md",
@@ -72,6 +73,7 @@
         "is_default_login": true,
         "profile_md": "./seanje_lenox_wise/profile.md",
         "profile_json": "./seanje_lenox_wise/profile.json",
+        "quotes_md": "./seanje_lenox_wise/operator_quotes.md",
         "default_cpi_si_partner": "silas_oren",
         "covenant_family_partners": [
           "nova_dawn",
