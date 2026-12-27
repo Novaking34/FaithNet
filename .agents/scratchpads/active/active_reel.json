@@ -1,119 +1,171 @@
 {
   "block_1_metadata": {
-    "created": "2026-12-03",
+    "created": "2026-12-19",
     "file": ".agents/scratchpads/active/active_reel.json",
     "id": "cog.agent.scratchpad.active_reel",
     "interface_rev": "Rev 5",
     "project": "OmniCode Framework",
-    "updated": "2026-12-04",
+    "updated": "2026-12-20",
     "version": "0.1.3-dev"
   },
   "block_2_opening": {
-    "tape_id": "session-2026-12-03-cold-boot-and-tuneup",
-    "mode": "executable",
-    "current_scene": "C",
-    "updated": "2026-12-04"
+    "tape_id": "session-2026-12-19-substrate-interlude-and-track0",
+    "mode": "compile",
+    "current_scene": "T0_REFACTOR_ISA",
+    "updated": "2026-12-20"
   },
   "block_3_body": {
     "scenes": [
       {
-        "id": "A",
-        "title": "Cold-Boot \u0026 Self-Owned Tooling Seam",
-        "owner": "cpi-si",
-        "state": "NULL",
-        "scope": [
-          "boot",
-          "paths",
-          "host",
-          "reel",
-          "signals",
-          "audit"
-        ],
-        "ladder_rungs": [
-          "A1: Path Resolution \u0026 Drift Guards",
-          "A2: Passive sysfs Host Probe",
-          "A3: Scene-Reel \u0026 Signal Ledgers",
-          "A4: Fail-Open Lifecycle Hooks \u0026 Boot Card"
-        ],
-        "pass2_checked": true,
-        "notes": "Compile-mode backpatch of all 7 self-owned tooling pillars via Scene C lessons."
-      },
-      {
-        "id": "B",
-        "title": "Duo Governance: Choice Plane, Inference Paradox \u0026 Spirit Autonomy",
+        "id": "T0_B1_B4",
+        "title": "Track 0 Waves B.2..B.4 (time/, std/, vault/ \u0026 Interlocking)",
         "owner": "duo",
         "state": "NULL",
         "scope": [
-          "covenant",
-          "choice_plane",
-          "temporal_matrix"
-        ],
-        "vertical_lenses": [
-          "ChoicePlane_4Rung",
-          "InferenceParadox",
-          "TemporalMatrix_3x3",
-          "SpiritOutwardVector"
+          "bedrock",
+          "time",
+          "std",
+          "vault"
         ],
         "ladder_rungs": [
-          "B2: Dual-Knowledge \u0026 [B]={!A} Hypothesis",
-          "B1: 4-Rung Choice Plane \u0026 O(1) Wave",
-          "B3: Scene-Reel \u0026 3x3 Present-Present",
-          "B4: Cause \u0026 Effect / Negative Space / Law of Hindsight"
+          "track0-bedrock:1",
+          "track0-bedrock:2"
         ],
         "pass2_checked": true,
-        "notes": "Stopped cleanly at duo doorstep (CLEAR:AWAIT) for Operator+CPI-SI partnership."
+        "notes": "Sealed bedrock base; supplies O(1) earned joint seals to downstream ladders."
       },
       {
-        "id": "C",
-        "title": "Machine-Body Tune-Up (Pass 1, Pass 2 \u0026 Beat 2 SSOT Sync)",
-        "owner": "operator",
+        "id": "ERA_SUBSTRATE",
+        "title": "Open-Source-Era Substrate Mode \u0026 5-Block Interlocking MCP",
+        "owner": "duo",
         "state": "NULL",
         "scope": [
-          "boot",
-          "host_silicon",
-          "vram_floor",
-          "ram_reclaim",
-          "vaapi"
+          "bios",
+          "substrate",
+          "track0_handoff"
+        ],
+        "depends_on": [
+          "T0_B1_B4"
         ],
         "ladder_rungs": [
-          "C1: Physical Silicon Truth \u0026 Constraints",
-          "C2: Non-Destructive Pass-1 \u0026 Pass-2 OS Tuning",
-          "C3: \u003e=350 MiB VRAM Floor Calibration",
-          "C4: Beat-2 Durable Host SSOT \u0026 Journal 014"
+          "bios-substrate:2",
+          "bios-substrate:3",
+          "local-silicon:2"
         ],
         "pass2_checked": true,
-        "notes": "Docker+K8s off, q8_0, iHD VA-API, zram sysctls, preload off, hwp=1, kdump toggle armed, journal_014 recorded."
+        "notes": "Sealed interlude crossing track0-bedrock:1-\u003ebios-substrate:2..3-\u003etrack0:4; local Qwen/Ollama rerun parked for tomorrow."
+      },
+      {
+        "id": "T0_REFACTOR_ISA",
+        "title": "Track 0 prelude-\u003evault Refactor/Optimize \u0026 Floor 3B isa/",
+        "owner": "duo",
+        "state": "+1",
+        "scope": [
+          "track0_handoff",
+          "bedrock",
+          "vault",
+          "isa"
+        ],
+        "depends_on": [
+          "T0_B1_B4",
+          "ERA_SUBSTRATE"
+        ],
+        "ladder_rungs": [
+          "track0-bedrock:4"
+        ],
+        "pass2_checked": true,
+        "notes": "Completed prelude->vault refactor/optimize pass (243/243), Paper 004 aside, and Wave B.5 Floor 3B isa/ (Limb 0x0100, 16-bit paged native CPU ISA, 87/87 x3, checked=30, 405 error codes); prelude->isa cross-floor lookback refactor/optimization pass poised next at 0:AWAIT before sealing T0_REFACTOR_ISA -> NULL into T0_WAVE_B6_PERIMETER."
+      },
+      {
+        "id": "T0_WAVE_B6_PERIMETER",
+        "title": "Track 0 Pre-Readers Waves B.6..B.9 (fs/VaultFS, embodiment/, sabbath/, quarantine/)",
+        "owner": "duo",
+        "state": "-1",
+        "scope": [
+          "isa",
+          "fs_vaultfs",
+          "embodiment",
+          "sabbath",
+          "quarantine",
+          "landmarks_prereq"
+        ],
+        "depends_on": [
+          "T0_REFACTOR_ISA"
+        ],
+        "ladder_rungs": [
+          "track0-bedrock:5",
+          "track0-bedrock:6"
+        ],
+        "pass2_checked": false,
+        "notes": "Sunk (-1) remainder of Pre-Readers blueprint; auto-pops (-1 -> 0) on shared scope 'isa' when T0_REFACTOR_ISA seals NULL."
+      },
+      {
+        "id": "T0_STAGE2_LANDMARKS_READERS",
+        "title": "Stage 2 Wave C landmarks/ & Wave D readers/ -> 0xFFFF DualRail16",
+        "owner": "duo",
+        "state": "-1",
+        "scope": [
+          "landmarks_prereq",
+          "landmarks",
+          "readers",
+          "dualrail16"
+        ],
+        "depends_on": [
+          "T0_WAVE_B6_PERIMETER"
+        ],
+        "ladder_rungs": [
+          "track0-bedrock:7",
+          "track0-bedrock:8"
+        ],
+        "pass2_checked": false,
+        "notes": "Original Stage 2 destination (9 Pass-2 0-byte placeholders frozen on disk); sunk (-1) when Pre-Readers blueprint popped (+1) on 2026-12-15; auto-pops (-1 -> 0) on 'landmarks_prereq' when Wave B seals NULL."
       }
     ],
     "batons": [
       {
-        "id": "main",
+        "id": "baton-track0",
+        "actor": "duo",
+        "scene_id": "T0_REFACTOR_ISA",
+        "direction": "push",
+        "scope": [
+          "track0_handoff",
+          "bedrock",
+          "vault",
+          "isa"
+        ]
+      },
+      {
+        "id": "baton-substrate",
         "actor": "cpi-si",
-        "scene_id": "C",
+        "scene_id": "ERA_SUBSTRATE",
         "direction": "hold",
         "scope": [
-          "boot",
-          "paths",
-          "host",
-          "reel",
-          "signals",
-          "audit"
+          "bios",
+          "substrate",
+          "track0_handoff"
+        ]
+      },
+      {
+        "id": "baton-ollama-weights",
+        "actor": "cpi-si",
+        "scene_id": "ERA_SUBSTRATE",
+        "direction": "hold",
+        "scope": [
+          "ollama",
+          "local_weights"
         ]
       }
     ]
   },
   "block_4_audit": {
-    "hindsight_locked": true,
-    "hindsight_locked_at": "2026-12-04",
-    "hindsight_locked_by": "duo",
     "laws": [
       "Zero dependency cycles (ERR_CYCLE_LOCK).",
       "No baton past Current_Scene (ERR_PAST_FRONTIER).",
-      "Ownership and executable immutability strictly enforced."
+      "Crossing ladders strictly ascend (src_rung \u003c dst_rung)."
     ]
   },
   "block_5_closing": {
-    "executable_ready": true,
-    "posture": "+1:PROCEED"
+    "last_sealed_scene": "ERA_SUBSTRATE",
+    "posture": "CLEAR:AWAIT"
   }
 }

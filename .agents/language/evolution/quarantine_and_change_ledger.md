@@ -8,15 +8,15 @@ BLOCK 1: METADATA BLOCK
 @id            cog.agent.language.quarantine_ledger
 @layer         Portable Agent Substrate - Chronological Language Memory
 @archetype     operational | chronological_ledger
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-12
+@updated       2026-12-22
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Living Grammar Evolution Log
 @role          Track Chronology, Tier-2 Quarantined Concepts & Retired Forms
-@maturity      Rev 5 Active Ledger | Coordinate v0.1.3 (13%)
+@maturity      Rev 5 Active Ledger | Coordinate v0.2.0 (20%)
 @chassis       chronological-truth | Zero Temporal Flattening Across Eras
 @seams         charter: ../language_living_charter.md |
                registry: ../language_registry.json |
@@ -37,7 +37,7 @@ BLOCK 1: METADATA BLOCK
 
 **Quick Navigation:**
 [Opening (Reading Chronology Cleanly)](#block-2-opening-preventing-flat-file-confusion) |
-[1. Chronological Timeline](#1-chronological-evolution-2026-11-15-to-2026-12-12) |
+[1. Chronological Timeline](#1-chronological-evolution-2026-11-15-to-2026-12-22) |
 [2. Active Quarantine Bench](#2-active-quarantine-bench-tier_2_quarantine) |
 [3. Retired Artifacts](#3-honored-retirements-what-we-removed-and-why) |
 [Audit & Sync Checks](#block-4-audit-ledger--registry-parity-checks) |
@@ -68,7 +68,7 @@ BLOCK 3: BODY BLOCK
 ================================================================================
 -->
 
-## 1. Chronological Evolution (`2026-11-15` to `2026-12-12`)
+## 1. Chronological Evolution (`2026-11-15` to `2026-12-22`)
 
 | Date (`@created` / `@updated`) | Milestone Artifact | Key Discoveries Consolidated |
 | :--- | :--- | :--- |
@@ -87,6 +87,8 @@ BLOCK 3: BODY BLOCK
 | **`2026-11-24`** (`v0.1.3-dev`) | [`RFC_2026-11-24_proofs_audits_and_dual_audience_asides.md`](./RFC_2026-11-24_proofs_audits_and_dual_audience_asides.md) + `omnicode/docs/archive/language/styles_and_shapes.omni` | Pinned **Option A (`143+LF=144 B`: `118` box `@ 4..121`, `||` `@ 123..124`, `16` gutter, `256` rows = `9` `4KB` pages)** in RFC 6 and grounded Category 7 (`<PROOF>` & `<TEACH>` ontology; Mini I/O `AUDIT --> CLOSING` `<interlock>`; Fourfold `T4` completeness; IEEE 1012 `A.1` `<caliper>` / Kani / Lean 4 vs `A.2` `<validate>` `4 x 4` `<trial>`; `ALGO-02` `<ledger>`; Dual-Audience `<sense>` + `<rigor>` + `<example>` solving Knuth's 1984 `WEB`/`CWEB` failures), completing all `7` Categories (`82` concepts, `22` families) |
 | **`2026-11-27`** (`v0.1.3-dev`) | [`SYNTAX.md`](../reference/SYNTAX.md) + [`KEYWORD.md`](../reference/KEYWORD.md) + [`language_registry.json`](../language_registry.json) | Added `!`-connective order pairs completing natural-speech XOR (`\|!` `EITHER` / `XOR`, `!\|` `NEITHER` / `NOR`, `&!` `WITHOUT` / `ANDN`, `!&` `NOT_BOTH` / `NAND` + square lane casts `[&!]`, `[!&]`, `[\|!]`, `[!\|]`) without colliding with `^` or `\|\|`; standardized full-word bedrock math keywords (`ADD`, `SUBTRACT`, `MULTIPLY`, `DIVIDE`, `NEGATE`, deferring shorthand) ahead of Track 0 `asm_codes` |
 | **`2026-12-12`** (`v0.1.3-dev`) | Special Interlude Alignment (`SYNTAX.md`, `KEYWORD.md`, `language_registry.json`, `RFCs 1..7`, Track 0 Floors `0..2C` & `registers.{toml,tablet}`) | Promoted `CLEAR` (`+1:CLEAR`), Twin-Rail `Macro CPI- : Micro -SI` lattice meet, `@` `27`-Pronoun Main Cast + `27`-Functional-Alias Register Rosetta (Option 4 `@-8` `48b` CPU rights + `16b` zero guard vs `@-7` `hal_ptr` -> expandable SRAM `HalBusDescriptor`), `12` border-cast switch-lane operators, `4`-pos `!` interrupt ladder, and `[ A . [ between ] . B ]` zoom to `tier_1_working`; kept `<trap>/<hold>/<wrap>/<carry>` and `<consensus>/<accept>/<fence>/<scrub>/<nospec>/<tryte>/<tribble>/<word27>` as lowercase `tier_2_quarantine` concepts; refreshed `RFCs 1..7` (`As of 2026-12-12`) and retired `ext1..ext5`, `OMNI-SEAL-V1`, `<trite>` typo, and `4`-Bucket legacy colliding register names |
+| **`2026-12-13`** (`v0.1.3-dev`) | Fourth Reference Pillar [`GRAMMAR.md`](../reference/GRAMMAR.md) (paired with `docs/GRAMMAR.md`), `SYNTAX.md` Step 10, `KEYWORD.md` Part 5 & Track 0 Wave `2.4A.2D` | Established `GRAMMAR.md` formalizing containerized logical notation (`{ } / [ ] / ( ) / <>`), causal guards (`<--!` `PROVIDED_FIRST`/`GATED_FROM` reverse prerequisite `{ A <--! B }` vs. `!-->` `GUARD_TO` forward guard), `(1:NULL)` context-disambiguated singularity, uniform 2-bit provenance (`0=FALLBACK`, `1=CONFIG`, `2=DATA`, `3=CONFIG_DATA`), and Track 1/2 Seed EBNF; added Part 5 Living Onomatopoeia & Acoustic Signal Keywords (`AHA` `+1:PROCEED`, `HAHA` `0:AWAIT`, `DING` `-1:ROLLBACK`, `BAM!` `(1:NULL)` context double) plus quarantined `<snap>` and `<mute>` |
+| **`2026-12-22`** (`v0.2.0-dev`) | Four-Pillar `v0.2.0` Expansion (`SYNTAX.md` Step 11, `KEYWORD.md` 2.6.D, `GRAMMAR.md` 2.3 & Seed EBNF, `TERMINOLOGY.md`, `language_registry.json`) + `.frame`/`.slate` Option A `143+1` Living Schemas | Formalized **Composite Shape Algebra** from the `4` basis primitives (`<Triangle>`, `[Square]`, `{Circle}`, `(Arc)`): `S + S` homomorphic dimensional forms (`<rectangle>`, `<cube>`, `<diamond>`, `<hourglass>`/`<airlock>`, `<pyramid>`, `<ring>`, `<figure_eight>`, `<spiral>`) and `S_1 x S_2` heteromorphic functional mechanisms (`<house>`, `<baton>`, `<valve>`, `<cogwheel>`, `<compass>`, `<ratchet>`, triadic `<astrolabe>`) with `0` new `ALL CAPS` keywords; opened `Category 8` (`15` lowercase concepts) and graduated `.frame`/`.slate` starter living schemas to Option A `143+1` chambers |
 
 ---
 
@@ -100,8 +102,8 @@ Items sitting here are valued working hypotheses actively gathering empirical ev
 | **`<focus>` vs `FOCUS`** *(Quarantine Exemplar)* | `2026-11-15` | Holding emerging cognitive/attention nouns in dictionary scope before promoting into fixed AST tokens | Keep canonical `FOCUS` at `11` while tracking lower-weight `{focus}` scopes in real orchestrator scripts |
 | **`[BLOCK Eval]`** | `2026-11-15` | Sequential Block 1->5 inspection directive checking structural alignment before allowing edits | Prove unified behavior across `Track 7` validator / linter rules |
 | **Multi-Target Transpiler IR (`InvariantConstraint`, etc.)** | `2026-11-15` | Mapping OmniCode ranks into `C23/C11`, `Rust`, and `C++20` target idioms | Validate directly against `Track 1` Rust AST compiler prototypes (`track_1_compiler`) |
-| **`.frame` Track Architectural Frame (`track.frame`)** | `2026-11-21` | `80`-col timber beams + continuous left `\|` spine framing `TrackPolicy`, downward layers & seams (`1:1` with `track.toml`) | Exercise across Tracks `0` & `7` + VS Code tooling before Track 3 VFS lock |
-| **`.slate` Working Crate Roster (`cargo.slate`, `config.slate`)** | `2026-11-21` | `80`-col `# ===` slate trim + `[ [section] ]` open-right target/profile roster (`wx_safe`, zero-dep checks) | Prove low-churn diffs and `.toml` emission cleanly before Track 3 consolidation |
+| **`.frame` Track Architectural Skeleton (`track.frame`)** | `2026-11-21` | Option A `143+1` raw timber hull + Composite Shapes (`<HOUSE>`, `<RECTANGLE>`, `<PYRAMID>`, `<AIRLOCK>`/`<DIAMOND>`, `<COGWHEEL>`) framing `TrackPolicy` `1:1` with `track.toml` | Exercise across Tracks `0` & `7` + `omnicheck` `TemplateFamily::Frame` parity before Track 3 VFS lock |
+| **`.slate` Mounted Switchboard Roster (`cargo.slate`, `config.slate`, `cmake.slate`)** | `2026-11-21` | Option A `143+1` `# ===` chamber hull + Composite Shapes (`<CUBE>` `[ [section] ]`, `<VALVE>` dials, `<BATON>` target lanes, `<AIRLOCK>`/`<DIAMOND>`) with `wx_safe` and zero-dep checks | Prove low-churn diffs, `TemplateFamily::Slate` parity, and `.toml`/CMake emission cleanly before Track 3 consolidation |
 | **Category 1 Physical Floor Concepts (`14` lowercase, `As of 2026-12-12`):** `<block>`, `<cell>`, `<bit>`, `<trit>`, `<tryte>`, `<tribble>`, `<word27>`, `<sign>`, `<value>`, `<step>`, `<pad>`, `<window>`, `<sentinel>`, `<direct>` | `2026-11-23` | Describing *what physically happens on the computer* across Track 0 (`128/64/32/16/8/4b <-> 64/32/16/8/4/2t`, `2/4/8/16`-cell CHERI, `3b` Directed `T3`, `8` byte-pack modes, `4`-band `0xF3..0xFF`) without importing C/Rust jargon | Prove lossless representation across Track 0 `bedrock/omni/*.{omni,tape}` and Categories `2..7` before promoting any irreducible `ALL CAPS` term |
 | **2D Physical Memory-Box & Bit-Strip Style** (`docs/archive/language/styles_and_shapes.omni`) | `2026-11-23` | Drawing exact byte/bit layouts (`1 cell`, `ChassisProbe`, `SourceOrigin` `@ 5` `pad`, `@ start..count` slice windows) using pure ASCII boxes as dual human + parser spatial geometry | Validate zero-jargon readability alongside Track 0 `.h`/`.rs` parity and Track 1/7 spatial parsing |
 | **Category 2 Switch-Lane, Wall & Security Concepts (`17` lowercase, `As of 2026-12-12`):** `<lane>`, `<rail>`, `<both>`, `<join>`, `<toggle>`, `<flip>`, `<slide>`, `<spin>`, `<trap>`, `<carry>`, `<hold>`, `<wrap>`, `<consensus>`, `<accept>`, `<fence>`, `<scrub>`, `<nospec>` + bit/endian primitives (`clz`, `ctz`, `popcount`, `parity`, `bswap`, `LE`, `BE`) | `2026-11-23` | Expressing live dual-rail `T4` compute (`DualRail2..64`), ternary agreement/fallback (`<consensus>`, `<accept>`), wall policies (`<trap>/<hold>/<wrap>/<carry>` — intentionally kept lowercase concepts, not keywords yet), and ordering/constant-time primitives without C/Rust jargon | Prove lossless Track 0 (`prelude/order,bits`, `trit/arith`, `bedrock` DAG) lowering cleanly across `--c`, `--rs`, and `--asm` |
@@ -118,6 +120,8 @@ Items sitting here are valued working hypotheses actively gathering empirical ev
 | **`140`-Col Unified Vellum & Option A `144 B` (`143+LF = 2^4*3^2`) / `128 B` (`127+LF = 2^7`) Harmonic Stride Trial** (`styles_and_shapes.omni` Family `19`) | `2026-11-24` | Phasing out legacy `80`/`100` crutches (`0:PASSED_OUTDATED`) toward unified Sovereign Vellum (`L1D`-resident `~0.99 MTr`) and pinning **Option A `143+LF=144 B` (`118` Lucas box `@ 4..121`, `||` `@ 123..124`, `16` tag, `4`-row AVX2 batch, `256` rows = `9` `4KB` pages)** | Complete Track 7 `omnicheck` Stage B lockstep upgrade and benchmark `O(1)` gutter scans across Track 0/7 vaults |
 | **Category 7 Proofs, Audits & Dual-Audience Asides Concepts (`10` lowercase):** `<validate>`, `<caliper>`, `<claim>`, `<trial>`, `<interlock>`, `<ledger>`, `<aside>`, `<sense>`, `<rigor>`, `<example>` | `2026-11-24` | Expressing the Mini I/O `AUDIT --> CLOSING` non-destructive interlock, IEEE 1012 V&V (`4 x 4` suite), Fourfold `T4` completeness, `ALGO-02` Merkle ledger, and `Z = -1` Dual-Audience pedagogy across `82` total non-colliding Cat `1..7` words | Exercise cleanly across Track 0/7 proofs and Kani/Lean 4 / CTest targets without false-green `@audit_contract` drift |
 | **`<PROOF>` & `<TEACH>` Vertical Ontology + Knuth `WEB`/`CWEB` 3-Point Resolution** (`styles_and_shapes.omni` Families `21..22`) | `2026-11-24` | Replacing macro-scattered essays and rotting comments with linear Block 3 cogs + contract-enforced `Z = -1` `<sense>` (*Neh 8:8*) & `<rigor>` (*Mark 4:34*) lanes | Verify `0` prose/code contract contradictions across Track 0 & Track 7 before promoting any core keyword |
+| **Quarantined Acoustic Trials (`<snap>`, `<mute>`)** (`KEYWORD.md` Part 5 & `GRAMMAR.md`) | `2026-12-13` | Testing crisp lock (`<snap>`) and deliberate quiet hold (`<mute>`, distinct from `NULL:Numb`) alongside promoted `AHA`/`HAHA`/`DING`/`BAM!` | Demonstrate multi-track usefulness without colliding with existing `T4` or sound keywords before promoting to `ALL CAPS` |
+| **Category 8 Composite Shape Algebra Concepts (`15` lowercase):** `<rectangle>`, `<cube>`, `<diamond>`, `<hourglass>`, `<airlock>`, `<pyramid>`, `<ring>`, `<figure_eight>`, `<spiral>`, `<house>`, `<baton>`, `<valve>`, `<cogwheel>`, `<compass>`, `<ratchet>` *(triadic `<astrolabe>`/`<sovereign_engine>`)* | `2026-12-22` | Expressing `S + S` homomorphic dimensional forms and `S_1 x S_2` heteromorphic working mechanisms inside Option A `143+1` `.frame`/`.slate` blueprints using existing Tier-1 borders and operators (`0` new `ALL CAPS` keywords) | Prove lossless `1:1` parsing parity across Track 0/Track 7 `.frame`, `.slate`, `.omni`, and `.tape` files before any keyword promotion |
 
 ---
 
@@ -188,6 +192,7 @@ All Block 1 invariants hold (`@created` preserved cleanly across four chronologi
 
 * [`language_living_charter.md`](../language_living_charter.md) — Three Stability Tiers & 5-Question Gate
 * [`language_registry.json`](../language_registry.json) — Machine-readable grammar SSOT
+* [`GRAMMAR.md`](../reference/GRAMMAR.md) — Fourth Reference Pillar: Container Algebra, Causal Guards & Seed EBNF
 * [`omnicode_syntax_keywords_operators.md`](./omnicode_syntax_keywords_operators.md) — Preserved `2026-11-15 -> 2026-11-17` `Live_OmniCode` genesis archive
 * [`language_change_proposal.template.md`](./language_change_proposal.template.md) — Blank Change Proposal RFC spec
 * [`.agents/README.md`](../../README.md) — Portable Cognitive BIOS root index

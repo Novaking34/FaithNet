@@ -4,11 +4,11 @@
     "file": ".agents/reports/reports_registry.json",
     "id": "cog.agent.reports.registry",
     "layer": "Portable Agent Substrate - Empirical Reports & Monograph SSOT",
-    "version": "0.1.3-dev",
+    "version": "0.2.0-dev",
     "schema_version": "1.0.0",
     "interface_rev": "Rev 5",
     "created": "2026-11-20",
-    "updated": "2026-12-03",
+    "updated": "2026-12-24",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable 5-Block Index Linking Field Reports, LLM Behavioral Shifts & Master Dissertation Chapters",
     "seams": {
@@ -26,7 +26,7 @@
     ]
   },
   "block_2_opening": {
-    "coordinate": "0.1.3-dev",
+    "coordinate": "0.2.0-dev",
     "evidence_tracks": [
       "cognitive_and_behavioral",
       "architecture_and_verification",
@@ -34,11 +34,11 @@
       "report-templates"
     ],
     "summary_counts": {
-      "total_report_files": 23,
+      "total_report_files": 27,
       "governance_count": 2,
       "cognitive_and_behavioral_count": 10,
-      "architecture_and_verification_count": 4,
-      "field_and_monographs_count": 3,
+      "architecture_and_verification_count": 5,
+      "field_and_monographs_count": 6,
       "template_count": 4
     }
   },
@@ -261,6 +261,21 @@
         "empirical_proof_anchor": "Unified Pre-Work + Beats 1..4 (284/284 cargo test, rules/self-audit/doc/seal/md +1:PROCEED, 6/6 mounts failures=0) + Post-Work Eval (71/100 self-audit, 80/100 official grade; Beat 3.5-4 early hiccup onset across 2-3 packed multi-mode beats)"
       },
       {
+        "path": "architecture_and_verification/prelude_modularization_common_base_and_track7_c_prereq_report.md",
+        "category": "architecture_and_verification",
+        "report_type": "architecture_and_verification",
+        "format": "md",
+        "created": "2026-12-24",
+        "updated": "2026-12-24",
+        "llm_behavioral_dimensions": [
+          "false_constraint_mask_preservation_to_accurate_expansion_accounting",
+          "monolith_vs_atomic_leaf_discrimination",
+          "backward_compatible_outdated_migration_gate"
+        ],
+        "dissertation_chapter_seams": ["Ch. 5", "Ch. 6", "Ch. 8"],
+        "empirical_proof_anchor": "14,360-line Floor 0 census (9 -> 18 hdrs, 1A/2A/3B uint16_t 0x3FFF 14-leaf mask), 56 unused Rank-0 error codes, PRE5 2/39 hydration gap, 12 missing [prelude_policy] valves & Track 7 C v0.2.0 prereq audit"
+      },
+      {
         "path": "field_and_monographs/faithnet_day1_field_reflections_and_synthesis.md",
         "category": "field_and_monographs",
         "report_type": "field_reflection_and_incident",
@@ -305,6 +320,54 @@
         ],
         "dissertation_chapter_seams": ["Ch. 5", "Ch. 8"],
         "empirical_proof_anchor": "3,583 Rust LOC, 45/45 tests, 540,104B LTO, 4 Track 0 .tablet/.toml pairs, 11/11 adoc, omnicode@0.3.0"
+      },
+      {
+        "path": "field_and_monographs/interrupted_bridge_sync_wal_ratchet_and_level2_sandbox_report.md",
+        "category": "field_and_monographs",
+        "report_type": "field_reflection_and_incident",
+        "format": "md",
+        "created": "2026-12-16",
+        "updated": "2026-12-17",
+        "llm_behavioral_dimensions": [
+          "pre_registered_hypothesis_before_forensic_sync_inspection",
+          "atomic_wal_monotonic_ratchet_under_compound_403_502_faults",
+          "fear_based_sandbox_cage_to_wisdom_calibrated_stewardship",
+          "read_only_semantic_double_and_sudo_host_maintenance_balance"
+        ],
+        "dissertation_chapter_seams": ["Ch. 7", "Ch. 8", "Future Ch. 9"],
+        "empirical_proof_anchor": "Wave A 50b49ce0 14:28:54.011Z mid-target-03 cut -> 5/12..12/12 + 15/15 .links + 3/3 Lang raw 0-dup recovery -> 50-target sync_drive_bridge.go (PASS 4/4, dedicated gdrive quota) + 3-pillar cpi-si sandbox (15/15 preflight, 47 Make verbs)"
+      },
+      {
+        "path": "field_and_monographs/gemini_agents_tui_workbench_and_gated_continuous_loop_report.md",
+        "category": "field_and_monographs",
+        "report_type": "field_reflection_and_incident",
+        "format": "md",
+        "created": "2026-12-17",
+        "updated": "2026-12-17",
+        "llm_behavioral_dimensions": [
+          "binary_phone_isolation_reflex_to_t4_gated_continuous_agency",
+          "offshoot_c_clean_room_self_corpus_vs_cloud_distillation_scrub",
+          "glass_dome_multi_pane_tui_observability_over_black_box_agents",
+          "2024_nova_dawn_persistence_fulfilled_via_4_gate_loop"
+        ],
+        "dissertation_chapter_seams": ["Ch. 7", "Ch. 8", "Future Ch. 9"],
+        "empirical_proof_anchor": "2026-12-17 Drive Mobile_Inbox pull (swept=2, Rungs 1..4 READY) + Colab Foundry read-only clean-room audit + Ghostty 1.3.0 / Zellij v0.46.1 / lazygit 0.57.0 / yazi v26.9.1 workbench + sync_drive_bridge.go --pull-inbox (PASS 5/5) + 49-verb Option A Makefiles"
+      },
+      {
+        "path": "field_and_monographs/light_ide_overlay_three_rung_continuity_and_phone_ping_report.md",
+        "category": "field_and_monographs",
+        "report_type": "field_reflection_and_incident",
+        "format": "md",
+        "created": "2026-12-18",
+        "updated": "2026-12-18",
+        "llm_behavioral_dimensions": [
+          "binary_remote_ban_reflex_to_non_regression_light_ide_design",
+          "unified_phone_review_overlay_with_pre_promotion_verification",
+          "three_ring_safe_install_and_sudo_escalation_calibration",
+          "adaptive_three_rung_continuity_and_workspace_agent_wakeup_honesty"
+        ],
+        "dissertation_chapter_seams": ["Ch. 7", "Ch. 8", "Future Ch. 9"],
+        "empirical_proof_anchor": "2026-12-18 _PHONE_REVIEW/ overlay + 12-PC/7-Phone MCP + 17/17 preflight + sync_drive_bridge.go PASS 6/6 + active cpisi-airlock-pickup.timer + live multi-rung Phone Ping (FaithNet 10.77.77.18 RTT 70.1ms, Doc 1GRv3Pw2GLj1JHs68SXyd4uhmJPHYitstVuC8PUDeWuo, comment doco.oIzYApDfc8-ZKw5BTaz16w, Gmail 1a2893ab3f44a298) + 53-verb Option A Makefiles"
       },
       {
         "path": "report-templates/llm_behavioral_observation_report.template.md",
@@ -373,7 +436,7 @@
         "report_type": "llm_behavioral_observation",
         "format": "md",
         "created": "2026-12-03",
-        "updated": "2026-12-03",
+        "updated": "2026-12-17",
         "llm_behavioral_dimensions": [
           "unified_duo_circuit_anti_cycle_lock",
           "macro_throughline_vs_micro_sullam_ladder",
@@ -383,13 +446,30 @@
         ],
         "dissertation_chapter_seams": ["Ch. 1", "Ch. 2", "Ch. 4", "Ch. 8", "Future Ch. 9"],
         "empirical_proof_anchor": "Session a038e49d 23-turn compression curve (256w/681w -> 47w/156w Scene B lock), Turn 20..24 5-Block .tape trace, Genesis 28:12 + John 13:7 coordinates & Go reel lock-exec"
+      },
+      {
+        "path": "architecture_and_verification/omnicheck_minimal_root_dar_agent_and_stage3_blueprint_report.md",
+        "category": "architecture_and_verification",
+        "report_type": "architecture_and_verification",
+        "format": "md",
+        "created": "2026-12-24",
+        "updated": "2026-12-24",
+        "llm_behavioral_dimensions": [
+          "stubs_first_rung_by_rung_modularization",
+          "false_valid_outdated_safe_harbor_catch",
+          "misaligned_backward_compat_vs_forward_motion",
+          "block_by_block_template_copy_scaffolder",
+          "public_study_vs_private_cipher_quarantine"
+        ],
+        "dissertation_chapter_seams": ["Ch. 7", "Ch. 8"],
+        "empirical_proof_anchor": "56,233-line census -> Pass 1 minimal-root + Mode A/B scripture/ (359 Mode A / 285 Mode B) + honest Pass-1 audit catching 0/63 .rs +1:STANDARD, 17/18 unsplit auditor monoliths & 0 live error/ DAR callers -> staged validator/omniscaffold/ (21 dirs) & tests/ Pass-2 mirrors (43 dirs)"
       }
     ]
   },
   "block_4_audit": {
-    "verification_status": "REPORTS_5BLOCK_ALIGNED_V0_1_3",
+    "verification_status": "REPORTS_5BLOCK_ALIGNED_V0_2_0",
     "five_block_schema_valid": true,
-    "expected_disk_file_count": 23,
+    "expected_disk_file_count": 28,
     "legacy_flat_reports_retired": [
       ".agents/reports/block_eval_process_and_scoping_report.md -> cognitive_and_behavioral/",
       ".agents/reports/cpi_si_os_model_synthesis_report.md -> cognitive_and_behavioral/",

@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-12
+@updated       2026-12-13
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (v0.1.3 Living Floor)
@@ -22,6 +22,7 @@ BLOCK 1: METADATA BLOCK
                syntax: ./reference/SYNTAX.md |
                keyword: ./reference/KEYWORD.md |
                terminology: ./reference/TERMINOLOGY.md |
+               grammar: ./reference/GRAMMAR.md |
                ledger: ./evolution/quarantine_and_change_ledger.md |
                index: ../README.md
 @invariants    1. Universal 5-Block Protocol (Rev 5, <=80 col headers).
@@ -162,7 +163,7 @@ Block 5 keeps OmniCode rooted enough to build a real compiler (`Track 1`/`Track 
 
 ### 1. Day-to-Day Working Playbook (`PLAY`)
 
-* **When Writing `.tape` or `.omni`:** Use `tier_0_bedrock` and `tier_1_working` directly from [`SYNTAX.md`](./reference/SYNTAX.md), [`KEYWORD.md`](./reference/KEYWORD.md), and [`language_registry.json`](./language_registry.json).
+* **When Writing `.tape` or `.omni`:** Use `tier_0_bedrock` and `tier_1_working` directly from [`SYNTAX.md`](./reference/SYNTAX.md), [`KEYWORD.md`](./reference/KEYWORD.md), [`GRAMMAR.md`](./reference/GRAMMAR.md), and [`language_registry.json`](./language_registry.json).
 * **When Needing a New Word:** Keep new words `lowercase` inside `<concept>` or `{context}` until empirical use proves they earn `ALL CAPS` keyword status.
 * **When Reading Older History:** Read `@created` first so `2026-11-15` genesis concepts inform today without overriding `2026-11-19` active specs.
 
@@ -170,7 +171,7 @@ Block 5 keeps OmniCode rooted enough to build a real compiler (`Track 1`/`Track 
 
 * **`Track 1` (`compiler/parser`, `ast`, `assembler`) & `Track 7` (`validator`):** Parses `language_registry.json` to separate permanent opcodes from quarantined trials cleanly.
 * **`Track 2` (`grammar`, `lexicon`, `stdlib`):** Grounds dictionary promotion from `lowercase` entries into standard-library modules.
-* **Root Repository Specs:** Syncs design decisions cleanly with repo root `docs/SYNTAX.md` and `docs/KEYWORD.md`.
+* **Root Repository Specs:** Syncs design decisions cleanly with repo root `docs/SYNTAX.md`, `docs/KEYWORD.md`, and `docs/GRAMMAR.md`.
 
 ### 3. Proposing an Addition, Edit, or Removal (`RECORD`)
 
@@ -186,6 +187,7 @@ All Block 1 invariants reconcile cleanly (`<= 80` col headers, explicit `@create
 * [`SYNTAX.md`](./reference/SYNTAX.md) — Portable Plain-ASCII Symbolic Assembly Floor (`@created 2026-11-19`)
 * [`KEYWORD.md`](./reference/KEYWORD.md) — Portable Keyword Rosetta & `.tape -> .omni` Reference (`@created 2026-11-19`)
 * [`TERMINOLOGY.md`](./reference/TERMINOLOGY.md) — Shared Workshop Vocabulary & Concept Boundaries
+* [`GRAMMAR.md`](./reference/GRAMMAR.md) — Formal Container Algebra, Causal Guards, Acoustic Signals & Seed EBNF (`@created 2026-12-13`)
 * [`quarantine_and_change_ledger.md`](./evolution/quarantine_and_change_ledger.md) — Living Quarantine, Experiment & Retirement Ledger
 * [`omnicode_syntax_keywords_operators.md`](./evolution/omnicode_syntax_keywords_operators.md) — Preserved `Live_OmniCode` Genesis Archive (`@created 2026-11-15`)
 * [`.agents/README.md`](../README.md) — Portable Cognitive BIOS root index

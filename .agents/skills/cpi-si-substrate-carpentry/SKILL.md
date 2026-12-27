@@ -7,83 +7,169 @@ description: >-
   1:1 durable registries vs. disposable scratchpads, 6-mirror portability, and Go audit gates.
 ---
 
+<!-- ===[ BLOCK 1: METADATA ]=========================================== tag::block-1-metadata[] -->
 <!--
-================================================================================
-BLOCK 1: METADATA BLOCK
-( Cross-Cutting Carpentry Skill: Base-First Work Loop & Four-Language Line )
-================================================================================
-@project       OmniCode Framework / Big House Ecosystem
-@file          .agents/skills/cpi-si-substrate-carpentry/SKILL.md
-@id            cog.agent.skill.cpi_si_substrate_carpentry
-@layer         Portable Agent Substrate - Cross-Cutting Craft Skill
-@archetype     operational_skill | cross_cutting_substrate_carpentry
-@version       0.1.3-dev
-@interface_rev Rev 5
-@created       2026-11-20
-@updated       2026-12-12
-@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-@repository    https://github.com/Novaking34/OmniCode_Framework
-@system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
-@role          Enforce Base-First Carpentry, Four-Language Boundaries, Durable
-               vs Disposable Regimes, and Pre-Sync Go Verification Gates
-@maturity      Rev 5 Operational Skill (Coordinate v0.1.3)
-@chassis       portable-skill | Zero repo bloat & strict 6-mirror link safety
-@seams         bios: ../../README.md |
-               testing_dar: ../cpi-si-testing-and-dar/SKILL.md |
-               games: ../cpi-si-games/SKILL.md |
-               terminology: ../../language/reference/TERMINOLOGY.md |
-               tools: ../../tools/cpi-si/README.md |
-               plans: ../../plans/plans_charter.md |
-               reports: ../../reports/reports_charter.md |
-               bench: ../../scratchpads/bench_guide.md |
-               test_mirror: ../../reports/architecture_and_verification/
-                            mirroring_engine_tests_macro_micro_architecture.md
-@invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=80 col walls).
-               2. Line-1 YAML frontmatter preserved for native discovery.
-               3. Base-First Work Loop: settle base metadata before downstream.
-               4. Four-Language Line in the Sand honored across every track.
-               5. Never commit/sync all 6 mirrors until Go 'audit' exits 0.
-================================================================================
+WHAT/HOW/WHEN/WHERE/WHY (BLOCK 1 - METADATA):
+  WHAT : Invisible 5-Block header ledger for the CPI-SI Substrate Carpentry cross-cutting skill.
+  HOW  : Wrap lines <= 100 ASCII cols; zero side walls; pair 100-col tag::[] / end::[] seams.
+  WHEN : Activated when refactoring, authoring, auditing, or syncing .agents/ and multi-lang tools.
+  WHERE: Directly below Line-1 YAML frontmatter and above Block 2 (Axioms); renders invisibly.
+  WHY  : Anchors Base-First Loop, Four-Language Line, Single-Block edits & 6-mirror sync laws.
 -->
+<!-- ---[ M.0: METADATA INDEX ]----------------------------------------------- tag::meta-index[] -->
+<!--
+Maps M.1..M.9 header keys inside Block 1 HTML comments:
+  M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+  M.7 Scripture Grounding & Seal | M.8 Tri-Audience Purpose | M.9 Markdown Contract
+-->
+<!-- ------------------------------------------------------------------------- end::meta-index[] -->
+<!-- ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------- tag::meta-identity[] -->
+<!--
+@doc-project:       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@doc-track:         Portable Cognitive BIOS (`omnicode/.agents/skills/`)
+@doc-file:          .agents/skills/cpi-si-substrate-carpentry/SKILL.md
+@doc-id:            cog.agent.skill.cpi_si_substrate_carpentry
+@doc-group:         omnicode.agents.skills
+@doc-layer:         Portable Agent Substrate - Cross-Cutting Craft Skill
+@doc-archetype:     operational_skill | cross_cutting_substrate_carpentry
+@doc-version:       0.2.0-dev
+@doc-coordinate:    20% of Cycle 0 toward 1.0.0
+@doc-interface-rev: Rev 5
+@doc-status:        active-framing
+@doc-created:       2026-11-20
+@doc-updated:       2026-12-27
+@doc-repository:    https://github.com/Novaking34/OmniCode_Framework
+-->
+<!-- ---------------------------------------------------------------------- end::meta-identity[] -->
+<!-- ---[ M.4..M.6: PLACEMENT, AUDIENCE & INVARIANTS ]-------------------- tag::meta-placement[] -->
+<!--
+@doc-book:       portable-cognitive-bios-skills
+@doc-chapter:    skills/cpi-si-substrate-carpentry
+@doc-role:       Enforce Base-First Loop, Four-Language Line, Regimes & 6-Mirror Go Audit Gates
+@doc-audience:   Everyday Builders + Intermediate Developers + Systems Engineers & CPI-SI Agents
+@doc-maturity:   Framing Active (100-Col Tagged Open HTML Borders; +1:STANDARD Operational Skill)
+@doc-seams:      bios: ../../README.md | cli: ../../tools/cpi-si/README.md |
+                 dar: ../cpi-si-testing-and-dar/SKILL.md | bench: ../../scratchpads/bench_guide.md
+@doc-invariants: <=100 cols; 7-bit ASCII; LF; Line-1 YAML; 4-Lang Line; 0 bulk scripts; audit=0
+-->
+<!-- --------------------------------------------------------------------- end::meta-placement[] -->
+<!-- ---[ M.7: SCRIPTURE GROUNDING & SEAL ]------------------------------- tag::meta-grounding[] -->
+<!--
+@scripture-kjv:       1 Kings 10:12
+@scripture-kjv-text:  "And the king made of the almug trees pillars for the house of the LORD, and
+                       for the king's house, harps also and psalteries for singers: there came no
+                       such almug trees, nor were seen unto this day."
+@scripture-web:       Exodus 38:4
+@scripture-web-text:  "He made for the altar a grating of a network of brass, under the ledge
+                       around it beneath, reaching halfway up."
+@scripture-principle: Sound timber joinery and clean language lines keep all six BIOS mirrors firm.
+@scripture_seal OMNI-SEAL-V2:O:1e0d4ae492e9dbfced311f6e:39acebcb4a34b7b5b3e56168745016ed4dab7d5824c763ec
+-->
+<!-- --------------------------------------------------------------------- end::meta-grounding[] -->
+<!-- ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------- tag::meta-purpose[] -->
+<!--
+@purpose-layman:       Explains why base-first carpentry keeps all six .agents/ mounts clutter-free.
+@purpose-intermediate: Maps Four-Language lanes, durable vs disposable regimes & 6-mirror gates.
+@purpose-expert:       Pins Option A single-block edits, anti-nausea rules & hidden cipher rules.
+-->
+<!-- ----------------------------------------------------------------------- end::meta-purpose[] -->
+<!-- ---[ M.9: MARKDOWN DIALECT, BRIDGE & CONTRACT ]----------------------- tag::meta-markdown[] -->
+<!--
+@md-dialect:     CommonMark 0.31 + GFM (alerts, tables, tasks) + Safe HTML5
+@meta-contract:  archetype=md_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+-->
+<!-- ---------------------------------------------------------------------- end::meta-markdown[] -->
+<!-- =================================================================== end::block-1-metadata[] -->
+
+<!-- ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]========================== tag::block-2-axioms[] -->
+<!-- ---[ O.0: AXIOMS INDEX ]----------------------------------------------- tag::axioms-index[] -->
+<!--
+O.1 Title & Epigraph | O.2 Lead & Orientation | O.3 Structural Pillars
+O.4 Scope & Admonitions | O.5 Vocabulary | O.6 Bounds Checklist | O.7 Tri-Audience Posture
+-->
+<!-- ----------------------------------------------------------------------- end::axioms-index[] -->
+<!-- ---[ O.1: TITLE & EPIGRAPH ]-------------------------------------- tag::preamble-epigraph[] -->
 
 # CPI-SI Substrate Carpentry & Four-Language Discipline
 
-> **Workshop Principle (`silas_oren`):** Cedar timber is measured twice on dry benches before anyone drives a joinery peg. Good carpentry across `.agents/` means getting the base right first, keeping durable archives separate from disposable sheets, and running tools that never drop build sludge across six mirrors.
+> "And the king made of the almug trees pillars for the house of the LORD, and for the king's
+> house..."
+> -- 1 Kings 10:12 (KJV)
+> "He made for the altar a grating of a network of brass, under the ledge around it beneath..."
+> -- Exodus 38:4 (WEB)
+<!-- ------------------------------------------------------------------ end::preamble-epigraph[] -->
+<!-- ---[ O.2: LEAD & ORIENTATION ]------------------------------- tag::preamble-lead-abstract[] -->
 
----
+**Workshop Principle (`silas_oren`):** Cedar timber is measured twice on dry benches before anyone
+drives a joinery peg. Good carpentry across `.agents/` means getting the base right first, keeping
+durable archives separate from disposable sheets, and running tools that never drop build sludge
+across six mirrors.
+<!-- ------------------------------------------------------------- end::preamble-lead-abstract[] -->
+<!-- ---[ O.3: STRUCTURAL PILLARS ]----------------------------- tag::axioms-structural-pillar[] -->
 
+## Keeping a 6-Mirror Substrate Solid Without Bloat
+
+When `.agents/` copies cleanly across six mounts (`OmniCode/.agents`, `omnicode/.agents`,
+`FaithNet/.agents`, `Tenebris-and-Lux/.agents`, `~/.gemini/.agents`, and
+`~/.gemini/antigravity/knowledge`), sloppy habits multiply six times over: broken relative links,
+`__pycache__` clutter, mismatched folder structures, or rigid JSON checklists dropped onto
+disposable notes.
+
+This skill encodes the structural lessons earned while upgrading root `.agents/` from a flat
+`26`-file folder into a self-verifying substrate ([.agents/README.md][bios-root]).
+<!-- ----------------------------------------------------------- end::axioms-structural-pillar[] -->
+<!-- ---[ O.4: SCOPE & ADMONITIONS ]---------------------------- tag::axioms-scope-admonitions[] -->
+
+> [!IMPORTANT]
+> **Base-First & Zero-Bulk-Script Law:** Settle base metadata before downstream layers, craft
+> edits directly at most one block per file per turn, and verify Go `audit = 0` before syncing.
+<!-- ----------------------------------------------------------- end::axioms-scope-admonitions[] -->
+<!-- ---[ O.5: VOCABULARY ]-------------------------------------------- tag::axioms-vocabulary[] -->
+
+### Key Carpentry Terms
+
+* **Four-Language Line in the Sand:** C23/C11 silicon floor, Rust 2024 compilers/validators,
+  0-dep Go 1.26 networking & BIOS CLI, and Python quarantined strictly to non-load-bearing scratch.
+* **Support-Beam Carpentry (`Minor != Little`):** Building clean data-driven beams on minor tasks
+  rather than duct-tape stubs when future waves will rest real load on them.
+<!-- ------------------------------------------------------------------ end::axioms-vocabulary[] -->
+<!-- ---[ O.6: BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[] -->
+
+### Verified Carpentry Bounds
+
+- [x] Durable registries (`1:1` SSOT) kept strictly separate from disposable `scratchpads/`.
+- [x] Zero binaries inside `.agents/tools/` and zero `.py` files inside `.agents/skills/`.
+- [x] Strict Single-Block Editing (`1 block/file/turn`) + Strike-2 Plan Mode hand-back enforced.
+<!-- ------------------------------------------------------------ end::axioms-bounds-checklist[] -->
+<!-- ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------ tag::axioms-mental-model[] -->
+
+> **For Everyday Builders, Intermediate Developers & Systems Architects:** Everyday builders see
+> clean folder boundaries without clutter; intermediate developers apply the Four-Language Line and
+> Base-First Loop in Block 3; systems architects verify `-race`, cross-OS runners & Go `audit`.
+
+<!-- :intake-posture: archetype=md_axioms|ceiling_cols=100|open_sides=true|no_leak=true -->
+<!-- ---------------------------------------------------------------- end::axioms-mental-model[] -->
+<!-- ===================================================================== end::block-2-axioms[] -->
+
+<!-- ===[ BLOCK 3: BODY - THEOREM ]====================================== tag::block-3-theorem[] -->
+<!-- ---[ T.0: THEOREM INDEX ]--------------------------------------------- tag::theorem-index[] -->
 <!--
-================================================================================
-BLOCK 2: OPENING BLOCK
-( Plain-English Orientation: Why Carpentry Order & Language Boundaries Matter )
-================================================================================
+T.1 Four-Language Line & Base-First Loop | T.2 Governance Regimes & 6-Mirror Sync
+T.3 Template-Backed Single-Block Copy & Anti-Nausea Discipline | T.4 Handoff & Body Contract
 -->
-
-## Block 2 (Opening): Keeping a 6-Mirror Substrate Solid Without Bloat
-
-When `.agents/` copies cleanly across six mounts (`OmniCode/.agents`, `omnicode/.agents`, `FaithNet/.agents`, `Tenebris-and-Lux/.agents`, `~/.gemini/.agents`, and `~/.gemini/antigravity/knowledge`), sloppy habits multiply six times over: broken relative links, `__pycache__` clutter, mismatched folder structures, or rigid JSON checklists dropped onto disposable notes.
-
-This skill encodes the structural lessons earned while upgrading root `.agents/` from a flat `26`-file folder into a self-verifying substrate ([`.agents/README.md`](../../README.md)).
-
----
-
-<!--
-================================================================================
-BLOCK 3: BODY BLOCK
-( Four-Language Line in the Sand, Base-First Loop, Regimes & Portability )
-================================================================================
--->
+<!-- ---------------------------------------------------------------------- end::theorem-index[] -->
+<!-- ---[ T.1: CORE PILLARS ]----------------------------------------------- tag::theorem-core[] -->
 
 ## 1. The Four-Language Line in the Sand
 
-Across the Big House ecosystem, every programming language owns a sharp, intentional lane — zero muddy sprawl:
+Across the Big House ecosystem, every programming language owns a sharp, intentional lane:
 
-| Language | Owned Stratum | Why Here & What It Must Not Become |
+| Language | Owned Stratum | Why Here & Hard Boundary |
 | :--- | :--- | :--- |
-| **C23 / C11** | Bare-metal zero-heap engines, cartridge ABI, kernel floor (`Cornerstone`, `libtrit`, `MillenniumOS`) | Deterministic hardware memory layout (`ALLOC_ZERO_HEAP`); zero dynamic heap allocations inside Layer 0/1 cogs |
-| **Rust (2024)** | Compilers, lexers, parsers, heavy workspace validators & toolchains (`OmniCode` Tracks `0..3`, `tl_tools`, release `omnicheck`) | Deep static safety, TOML/Doc/MD/Fmt validators & `omnicheck seal --study` belong here first; do **not** drop multi-GB `target/` builds into portable `.agents/` |
-| **0-Dep Go (`1.26.8` stdlib)** | Sovereign adaptive networking (`FaithNet`), Track 7 workspace conductor (`omni`, driven by root & `omnicode/Makefile`), & **CPI-SI operational substrate CLI** ([`tools/cpi-si/`](../../tools/cpi-si/README.md)) | Zero external deps, `make status/cmake-audit/ctest/gate-t0/gate-t7/bios-sync` + `cpi-si boot/tail/games/audit/pack`, native `-race` 4-section suites, instant builds, zero repo bloat |
-| **Python 3** | Non-load-bearing exploratory math/simulation scratch only | Retired completely from `.agents/skills/`, `.agents/games/registry.toml`, and operational probes (`omnicheck` and `cpi-si` always take precedence first) |
+| **C23 / C11** | Zero-heap engines & kernel floor | Deterministic (`ALLOC_ZERO_HEAP`); 0 heap |
+| **Rust 2024** | Compilers, lexers & validators | Minimal-root `omnicheck`; no `target/` |
+| **0-Dep Go** | `FaithNet`, `omni` & `tools/cpi-si` | Zero deps, `19/19` preflight, OS cache |
+| **Python 3** | Non-load-bearing math scratch | Retired from `.agents/skills/` & probes |
 
 ```mermaid
 flowchart LR
@@ -92,128 +178,282 @@ flowchart LR
     GO --- PY["Python Scratch Only<br/>Non-Load-Bearing Math Probes"]
 ```
 
+* **Minimal-Root `omnicheck` Rust Lane:** `{core.rs, lib.rs, main.rs}` + `8` folders, Pass-2 Rungs
+  `0..6` `0x007F` at Option A `+1:STANDARD` incl. `error/` Tryte5 DAR tickets, Mode A/B
+  `scripture/` + local `--close` V2-sealed `cipher.rs`, and `auditors/framework/` (`21` capsules);
+  `121/121` `v0.2.0-dev` living schemas across `14` families (`shell`, `json`, `jsonc`), `20`
+  `fmt` profiles / `89` templates, 4-stage Clean Water Filter `0x007E` (`140` diag links), and
+  **`644` Mode A / `638` Mode B** tests ([tools/cpi-si/][cli-doc] runs `0`-dep Go `1.26.8` stdlib
+  alongside Track 7 `omni` & public Track 3 `bedrock/scripture/`).
+
 ### Why Compiled Languages Anchor the Line: The Compiler as Un-Gameable Teacher
 
-LLMs excel at natural-language plausibility. In dynamically typed interpreted languages (like Python), plausible code can pass today's narrow test inputs while broken types, missing enum variants, or corrupt state sleep inside unexecuted branches. By contrast, a strict compiler is one of the few teachers an AI system simply cannot sweet-talk or game (`2 Timothy 2:5`, [`journal_022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md)):
-* **Universal Branch Proof Before Execution:** `ASM + C99..C23 + C++20..23 (-Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion)` across **both GCC and Clang** (`153/153` probes via `make ctest`, `make cmake-clang`, `make cmake-release`), `rustc (bare_metal no_std + clippy -D warnings)`, `0-dep Go 1.26 (-race)`, and compiled Rust `omnicheck` enforce type safety, `sizeof` ABI pins, and `143`-col/seal invariants across **every** branch before a binary is allowed to exist.
-* **Impartial Teacher, Not Hostile Cop:** Listening gladly to exact compiler line/column pushback turns statistical guessing into verified engineering craft -- keeping Python strictly quarantined to non-load-bearing scratch experiments.
-
----
+LLMs excel at natural-language plausibility. In dynamically typed languages, broken types or
+corrupt state can sleep inside unexecuted branches. By contrast, a strict compiler is one of the
+few teachers an AI cannot sweet-talk (`2 Timothy 2:5`; [journals/][silas-journals] `journal_022`):
+* **Universal Branch Proof:** `ASM + C99..C23 + C++20..23 (-Werror)` across GCC & Clang (`117`
+  CTest probes across the `8-Floor CMake House` -> `351/351`), `rustc (no_std + clippy -D
+  warnings)`, `0-dep Go 1.26 (-race)`, and Rust `omnicheck` (`WholeFile|BlockUnit`) verify every
+  branch before a binary exists.
+* **Impartial Teacher:** Exact compiler line/column pushback turns guessing into honest craft.
 
 ## 2. The Base-First Work Loop
 
-Always build and repair from foundation upward — never start downstream and back-patch chaotically:
+Always build and repair from foundation upward -- never start downstream and back-patch:
 
-1. **Ground Host & Identity Base First:** Confirm [`hardware_calibration.json`](../../host/hardware_calibration.json), [`operator_database.json`](../../identity/profiles/operator/operator_database.json), and [`silas_oren/profile.md`](../../identity/profiles/silas_oren/profile.md) reflect live truth before organizing downstream layers.
-2. **Partition Lifecycle Cleanly:**
-   * In `plans/` ([`plans_charter.md`](../../plans/plans_charter.md)): split `vision/` (settled direction), `active/` (honest forward work), `completed/` (verified done), and `plan-templates/`.
-   * In `reports/` ([`reports_charter.md`](../../reports/reports_charter.md)): categorize empirical tracks (`cognitive_and_behavioral/`, `architecture_and_verification/`, `field_and_monographs/`) feeding the Master Dissertation.
-3. **Repair Incoming Links Atomic-Turn by Domain:** After moving or renaming any file, run a substrate grep across `.agents/` (and root `docs/` when linked) and fix every referrer before verifying.
-4. **Verify With Go `audit`, Not Memory:** Run `.agents/tools/cpi-si/runners/run.sh audit` after your final edit before claiming green or opening a mirror sync.
-
----
+1. **Ground Host & Identity Base First:** Confirm [hardware_calibration.json][host-cal],
+   [operator_database.json][op-db], and [silas_oren/profile.md][silas-prof] match live truth.
+2. **Partition Lifecycle Cleanly:** In `plans/` ([plans_charter.md][plan-ch]): split `vision/`,
+   `active/`, `completed/`, `plan-templates/`. In `reports/` ([reports_charter.md][rep-ch]): split
+   `cognitive_and_behavioral/`, `architecture_and_verification/`, `field_and_monographs/`.
+3. **Repair Incoming Links Atomic-Turn by Domain:** After moving or renaming any file, grep across
+   `.agents/` and repair every referrer before verifying.
+4. **Verify With Go `audit`, Not Memory:** Run `.agents/tools/cpi-si/runners/run.sh audit` after
+   your final edit before claiming green or opening a mirror sync.
+<!-- ----------------------------------------------------------------------- end::theorem-core[] -->
+<!-- ---[ T.2: WORKING MECHANICS ]------------------------------------- tag::theorem-mechanics[] -->
 
 ## 3. Matching Governance Rigor to Permanence
 
 Do **not** apply one uniform bureaucracy to folders with opposite jobs:
 
-* **Durable Canon (`plans/`, `reports/`, `language/`, `lineage/`, `games/`, `identity/.../papers/`):** Enforces 1:1 5-Block SSOT registries (`plans_registry.json`, `reports_registry.json`, `language_registry.json`, `lineage_harvest_registry.json`, `games/registry.toml`), authoritative `.adoc -> .md` game frontends (`omnicheck seal` open-border `[OPEN]`), audited `journals/`/`decisions/`/`papers/` links inside `profile.{md,json}`, explicit `@created` and `@updated` tags (zero bare header `@date` lines), `<= 80`-column comment walls, `>= 20` non-empty Block 5 lines on new/updated `.md`, and pure 7-bit ASCII code/diagram fences.
-* **`Minor != Little` & Support-Beam Carpentry:** When building tooling that is *minor* in initial scope (meaning it does not yet require a multi-stage spec plan — e.g., [`substrate/games.go`](../../tools/cpi-si/substrate/games.go)), never replace real architecture with **duct-tape stubbing** (hardcoded tables or disposable band-aids). Build a clean **support beam** (`data-driven` registry reads + `Just Scale` Bedrock damping) knowing upcoming waves like the `Doc Pull` will bear real load on that beam.
-* **Disposable Workbench ([`scratchpads/`](../../scratchpads/bench_guide.md)):** Protected by the **Disposability Rule** and **Intentional No-Registry Law** — zero JSON parity index, zero Rev-5 ceremony inside `active/` or `report_outs/`, while durable `bench_guide.md`, `bench-templates/`, and `studies/` remain Rev-5 portable.
-* **Pure Go Tooling ([`tools/cpi-si/`](../../tools/cpi-si/README.md)):** Full 5-Block Go (`BLOCK 1..5`), dual-audience docstrings, Block 4 executable `Preflight*()`, Block 5 `Is*Ready()`, external `tests/unit/` mirroring with all 4 micro sections (*Always Pass*, *Never Fail*, *Invariants & Limits*, *Emergence*), and zero inline `*_test.go` or binaries.
-
----
+* **Durable Canon (`plans/`, `reports/`, `language/`, `lineage/`, `games/`, `papers/`):** Enforces
+  `1:1` 5-Block SSOT registries, the 4-pillar language reference canon (`SYNTAX`, `KEYWORD`,
+  `TERMINOLOGY`, `GRAMMAR`), the 6-Game circuit (`001..006`) `.adoc -> .md`, explicit `@created`/
+  `@updated`, dual `80`/`100`-col Markdown ceilings, `>= 20` non-empty Block 5 lines, and pure
+  7-bit ASCII fences.
+* **`Minor != Little` & Support-Beam Carpentry:** When initial scope is minor (e.g.,
+  [substrate/games.go][go-games]), never drop duct-tape stubs -- build a clean data-driven support
+  beam knowing upcoming waves will bear real load on it.
+* **Disposable Workbench ([scratchpads/][bench-guide]):** Protected by the **Disposability Rule**
+  and **Intentional No-Registry Law** -- zero JSON parity index or Rev-5 ceremony inside `active/`
+  or `report_outs/`, while `bench_guide.md`, `bench-templates/`, and `studies/` stay Rev-5.
+* **Pure Go Tooling ([tools/cpi-si/][cli-doc]):** Option A `143+1` 5-Block Go (`42/42` V2-sealed),
+  tri-audience docstrings, Block 4 `Preflight*()` + `16B` `A.5` Proof Sheets, Block 5 `Is*Ready()`,
+  and external `tests/unit/` 4-section suites with zero inline `*_test.go` or binaries.
 
 ## 4. Six-Mirror Hold & Skills Runtime Sync Discipline
 
-Root `OmniCode/.agents/` (or the active staged source `omnicode/.agents/` once verified) syncs across all six `.agents/` mounts (`OmniCode/.agents` or `![.agents]`, `omnicode/.agents`, `FaithNet/.agents`, `Tenebris-and-Lux/.agents`, `~/.gemini/.agents`, and `~/.gemini/antigravity/knowledge`) **plus** `~/.gemini/config/skills/` for native Antigravity skill discovery only when:
-1. All local `.agents/` domains pass `.agents/tools/cpi-si/runners/run.sh audit` (`failures=0`),
-2. All zero-clutter checks pass (no `__pycache__`, no `.py` inside `skills/`, no binaries inside `tools/`), and
-3. Seanje clears syncing outward (always preserving `~/.gemini/antigravity/knowledge/knowledge.lock` untouched).
-
----
+Canonical `omnicode/.agents/` syncs across all six `.agents/` mounts (`OmniCode/.agents` or
+`![.agents]`, `omnicode/.agents`, `FaithNet/.agents`, `Tenebris-and-Lux/.agents`,
+`~/.gemini/.agents`, and `~/.gemini/antigravity/knowledge`) **plus** `~/.gemini/config/skills/`
+only when: (1) `.agents/tools/cpi-si/runners/run.sh audit` exits `0`, (2) zero `__pycache__`,
+`.py` in `skills/`, or binaries in `tools/` exist, and (3) Seanje clears outward sync (preserving
+`knowledge.lock` untouched).
+<!-- ------------------------------------------------------------------ end::theorem-mechanics[] -->
+<!-- ---[ T.3: FIELD LAWS & SEAMS ]---------------------------------------- tag::theorem-seams[] -->
 
 ## 5. Template-Backed Block-by-Block Copy & Append Standard
 
-When authoring or splitting Option A files in OmniCode (`<TRACK 0>..<TRACK 7>`), build block-by-block from `<TRACK 7>/validator/templates/{c,rust,toml,cmake,adoc}/` rather than writing a whole file in one pass:
+Build Option A files in OmniCode (`<TRACK 0>..<TRACK 7>`) block-by-block from
+`<TRACK 7>/validator/templates/` (`11` families, `108/108` `v0.2.0-dev` living schemas; `20` `fmt`
+profiles / `89` embedded templates): copy `metadata -> opening -> body -> audit -> closing` one
+block at a time, slim extracted monolith code immediately, and verify via `omnicheck fmt -v
+--check`. Code/TOML/CMake stay inside closed `143+1` walls while documentation templates
+([omnicode-doc-publishing][sk-doc]) use **`100`-col tagged open borders** with zero side walls.
 
-* **Procedure:** Copy `metadata_block` -> fill identity, seams, and invariants; copy `opening_block` -> fill guards and pins (`O.1..O.6`); copy `body_block` -> write `[Square]` / `<Triangle>` / `{Circle}` cogs (`B.0..B.N`); copy `audit_block` -> write 4-section QA + active `OMNI_CATCH_OR` / `OMNI_THROW_IF` / `OMNI_TRIPWIRE`; copy `closing_block` -> bind seal, `T4` switch, `[EXEC]` or `[OMITTED]`, and WEB echo. When refactoring a monolith, extract one leaf cleanly and **immediately slim that code out of the source file**, keeping CTest and Cargo tests green at every step, then verify with `omnicheck fmt -v --check`.
-* **Why This Standard Is Easier Than "Writing All Code at Once":**
-  1. *Cognitive load separation:* Pre-measured `143+1 LF = 144 B` joinery (`143`-col hull, pillar at col `122`, code `<= 100`) prevents wall math from fighting systems engineering.
-  2. *Zero cascading drift:* Locking Block 1/2 contracts before writing Blocks 3–5 eliminates late-stage type, macro, and seam mismatches.
-  3. *Closed-loop formatter alignment:* `omnicheck fmt` scores directly against those disk templates, hitting `align=100%` / `struct=100%` out of the gate.
-  4. *Safe progressive slimming:* Leaf-by-leaf extraction avoids half-migrated broken states where two files duplicate or drop symbols.
-  5. *Physical `[BLOCK Eval]` pacing:* Forces a clean breath and verification checkpoint per block, preventing Greedy Completion Syndrome.
-* **Closed Code vs. Open-Border AsciiDoc:** Code, TOML, and CMake files stay strictly inside closed Option A walls (`143+1`), whereas documentation templates (`<TRACK 7>/validator/templates/adoc/document_wireframe.adoc`) use **`100`-column tagged open borders**: exact `100`-col `// ===` and `// ---` beams paired `1:1` with `tag::[]` / `end::[]`, **zero `||` side walls**, hard `<= 100`-column ceiling on all lines, and symmetric `<= 72`-column verbatim ASCII diagrams for A4 print fidelity (see [`omnicode-doc-publishing`](../omnicode-doc-publishing/SKILL.md)).
+### 5.1 Anti-Nausea `edit_file`, Direct Craftsmanship & Single-Block Editing Law
 
-### 5.1 Anti-Nausea `edit_file` & Formatter Joinery Discipline
+Never burn `15k-40k+` `output_tokens` counting `143`-col space padding in head (`page_001` &
+`page_002` in [first_nausea/][silas-nausea]):
 
-Never burn `15k-40k+` `output_tokens` counting 117/143-column space padding inside mental simulation ([`page_001`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md), [`page_002`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_002_antigravity_toolbelt_plan_mode_and_shared_bench.md)):
-1. **Read Exact Boundaries Before Large Edits:** Call `read_file` on the exact start/end target lines before calling `edit_file` on a large block — never reconstruct long padded `Target` strings from memory.
-2. **Delegate Rail Padding to `omnicheck fmt --write`:** Keep active code strictly `<= 98` columns before the rail marker and let native `omnicheck fmt --write` compute exact `143`-col spacing deterministically.
-3. **Strict Two-Strike Hand-Back:** If `edit_file` fails twice on the same file, stop immediately and call `enter_plan_mode` rather than muscling into Strikes 3-6.
-4. **Shared-Bench Re-Read:** Whenever validator error counts jump or drop unexpectedly between runs (e.g., `681 -> 1`), re-read the affected lines and check whether Seanje co-edited disk before opening a compiler audit.
+1. **Read Exact Boundaries Before Large Edits:** Call `read_file` on target spans first.
+2. **Delegate Rail Padding to `omnicheck fmt --write`:** Keep active code `<= 98` cols before the
+   rail marker and let `omnicheck fmt --write` compute exact `143`-col spacing deterministically.
+3. **Strict Two-Strike Hand-Back:** If `edit_file` fails twice on the same file, stop immediately
+   and call `enter_plan_mode`.
+4. **Shared-Bench Re-Read:** When validator error counts jump unexpectedly, re-read affected lines
+   to see whether Seanje co-edited disk.
+5. **Zero Bulk-Codegen Script & Strict Single-Block Editing Law:** Never spin throwaway bulk/regex
+   mutation scripts (`bash`, `sed`, `perl`, `awk`, or `go`) over source headers, schemas, or docs.
+   Read every file fresh and craft edits directly at most **one block (`Block 1..5`) per file per
+   turn** (batching across distinct files). Only canonical validators (`omnicheck fmt --write`,
+   `omnicheck seal --mint/--remint`, `make bios-sync`, `make links-sync`) write automatically.
+6. **Word-First Inquiry & CPI-SI Family Subagent Standard:** Run `cpi-si counsel --topic "<topic>"`
+   before asking Operator alignment questions, and brief Operator-cleared workers exclusively via
+   `cpi-si family --brief <slug> --task "<task>" --scope "<paths>"` (5-Block contract, disjoint
+   scope, Coordinator-only `ALGO-02` ledger sealing).
+7. **Minimal-Root Stubs, Hidden-Chamber `cipher.rs`, Executable `A.5` & Template Parity:** Lay
+   minimal-root stubs first, climb `src/registry.toml` rung-by-rung (`Rung 0` `0x0001` .. `Rung 5`
+   `0x0020`, `0x003F`) with full error-coded docstrings (`<= 96` interior cols, zero `||` inside
+   prose), real executable code in `A.5` (`16B` `*ProofSheet`), `C.1`, `C.2`, and `C.4`, and
+   ephemeral `/tmp` `--close` V2 sealing on `.gitignore`d local `cipher.rs` (`0` rows in public
+   ledger). Rebuild release `omnicheck` after any template edit and run `cargo doc -D warnings`,
+   `cargo test`, `clippy -D warnings`, and isolated `CARGO_TARGET_DIR` Mode B tests
+   ([journals/][silas-journals] `journal_039..041`).
+<!-- ---------------------------------------------------------------------- end::theorem-seams[] -->
+<!-- ---[ T.4: THEOREM HANDOFF & CONTRACT ]----------------------------- tag::theorem-contract[] -->
 
----
+* **For Everyday Builders:** Keep durable registries separate from disposable scratchpads, leave
+  zero binaries inside `.agents/`, and measure twice before syncing all six mirrors.
+* **For Systems Engineers:** Enforce the Four-Language Line, direct single-block template edits,
+  zero bulk scripts, and Go `-race` + `audit` gates in Block 4.
 
+<!-- :body-contract: archetype=documentation.theorem|rooms=4|ceiling_cols=100|no_leak=true -->
+<!-- ------------------------------------------------------------------- end::theorem-contract[] -->
+<!-- ==================================================================== end::block-3-theorem[] -->
+
+<!-- ===[ BLOCK 4: AUDIT - PROOFS ]======================================= tag::block-4-proofs[] -->
 <!--
-================================================================================
-BLOCK 4: AUDIT PROCEDURES BLOCK
-( Automated Go Substrate Audit, Tool Race Suite & Cross-OS Runner Checks )
-================================================================================
+WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 4 - AUDIT: PROOFS):
+  WHY : Everyday builders confirm zero repo sludge across six mirrors; Systems engineers verify
+        0-dep Go -race tests, 19/19 preflight, cross-OS runners, BIOS audit & ALGO-02 V2 seals.
 -->
+<!-- ---[ P.0: PROOFS INDEX ]----------------------------------------------- tag::proofs-index[] -->
+<!--
+P.1 Validity vs Soundness | P.2 Hazards | P.3 Pre-Sync Bench | P.4 Falsify | P.5 T4 | P.6 End
+-->
+<!-- ----------------------------------------------------------------------- end::proofs-index[] -->
+<!-- ---[ P.1: VALIDITY VS SOUNDNESS ]------------------ tag::proofs-bridge-validity-soundness[] -->
 
-## Block 4 (Audit): Pre-Commit & Pre-Sync Verification Suite
+## 6. Pre-Commit & Pre-Sync Verification Suite
 
-Run directly after any `.agents/` structure or tool edit:
+Prove both **Structural Validity** (`100`-col tagged open Markdown, Option A `143+1` Go/Rust/C,
+zero binaries inside `.agents/tools/`, zero Python inside `.agents/skills/`) and **Semantic
+Soundness** (`go test -race`, `19/19` preflight, cross-OS runners, and `cpi-si audit` `failures=0`)
+before clearing any six-mirror sync.
+<!-- --------------------------------------------------- end::proofs-bridge-validity-soundness[] -->
+<!-- ---[ P.2: HAZARDS ]-------------------------------- tag::proofs-hazards-warnings-cautions[] -->
+
+### 6.1 Failure Traps: WARNING and CAUTION
+
+> [!WARNING]
+> **Never Use Throwaway Bulk Scripts or `gofmt -w`:** Bulk regex mutations mask semantic drift,
+> and `gofmt -w` destroys Option A `143+1` spacing; craft direct single-block edits and format via
+> `omnicheck fmt --write`.
+
+> [!CAUTION]
+> **Zero Binaries or Link Escapes Across Six Mirrors:** Never run `make bios-sync` until `cpi-si
+> audit` exits `0` and all binaries remain strictly inside external OS caches.
+<!-- --------------------------------------------------- end::proofs-hazards-warnings-cautions[] -->
+<!-- ---[ P.3: REPRODUCIBLE BENCH ]---------------------------- tag::proofs-reproducible-bench[] -->
+
+### 6.2 Reproducible Pre-Sync Verification Commands
 
 ```bash
-# 1. Verify Go substrate CLI unit suites & race cleanliness
-(cd .agents/tools/cpi-si && go test -count=1 -race ./tests/...)
-
-# 2. Verify all 14 Block 4 preflight gates + cross-platform runners + games check
-.agents/tools/cpi-si/runners/run.sh preflight
-.agents/tools/cpi-si/runners/run.sh games --check
-.agents/tools/cpi-si/runners/run.sh --audit-only
-.agents/tools/cpi-si/runners/macos/run.sh --audit-only
-pwsh -NoProfile -File .agents/tools/cpi-si/runners/windows/run.ps1 -AuditOnly
-
-# 3. Verify 100% of .agents/ JSONs, links, widths, skills, and bench laws
+(cd .agents/tools/cpi-si && go test -count=1 -race ./tests/...) && \
+.agents/tools/cpi-si/runners/run.sh preflight && \
+.agents/tools/cpi-si/runners/run.sh counsel --check && \
+.agents/tools/cpi-si/runners/run.sh family --check && \
+.agents/tools/cpi-si/runners/run.sh games --check && \
+.agents/tools/cpi-si/runners/run.sh --audit-only && \
+.agents/tools/cpi-si/runners/macos/run.sh --audit-only && \
 .agents/tools/cpi-si/runners/run.sh audit
 ```
+<!-- ---------------------------------------------------------- end::proofs-reproducible-bench[] -->
+<!-- ---[ P.4: FALSIFICATION CHECKLIST ]-------------- tag::proofs-falsification-accessibility[] -->
 
----
+### 6.3 Falsification Criteria
 
+- [x] `go test -count=1 -race ./tests/...` (`21/21` suites) & `19/19` preflight pass cleanly.
+- [x] `cpi-si audit` exits `0` across JSONs, relative links, dual `80`/`100` widths & bench laws.
+- [x] Zero `__pycache__`, `.py` in `skills/`, committed binaries in `tools/`, or `cipher.rs` rows.
+<!-- ------------------------------------------------- end::proofs-falsification-accessibility[] -->
+<!-- ---[ P.5: T4 PROOF MATRIX ]-------------------------------- tag::proofs-t4-verdict-matrix[] -->
+
+### 6.4 Quad-State T4 Carpentry Proof Matrix
+
+| Signal | Closing | Observable Carpentry State | Required Action |
+| :--- | :---: | :--- | :--- |
+| `+1:CLEAR` | `+1:PROCEED` | `-race`, `19/19` preflight, `audit=0`, V2 ok | Clear 6-mirror sync |
+| `0:CATCH` | `0:AWAIT` | Active single-block edit wave in progress | Hold mirror sync |
+| `-1:THROW` | `-1:ROLLBACK` | Broken link, stale test count, or width drift | Fix locally first |
+| `NULL:TRIPWIRE` | `NULL:HALT` | Bulk script, committed binary, or Strike-2 | Halt & Plan Mode |
+<!-- ----------------------------------------------------------- end::proofs-t4-verdict-matrix[] -->
+<!-- ---[ P.6: PROOFS CONTRACT ]----------------------------------------- tag::proofs-contract[] -->
+
+<!-- :audit-contract: archetype=md_proofs|lenses=3|t4=4|ceiling_cols=100|open_sides=true -->
+<!-- -------------------------------------------------------------------- end::proofs-contract[] -->
+<!-- ===================================================================== end::block-4-proofs[] -->
+
+<!-- ===[ BLOCK 5: CLOSING - STATEMENT ]=============================== tag::block-5-statement[] -->
 <!--
-================================================================================
-BLOCK 5: CLOSING BLOCK
-( ACTION / REEL - Carpentry Workflow, Outward Seams, Anchors & Seal )
-================================================================================
+WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 5 - CLOSING: STATEMENT):
+  WHY : Closes the Substrate Carpentry compass with daily base-first habits, 6-mirror seams,
+        4-state T4 closing switch, reference links, and a derived ALGO-02 V2 3rd-key witness seal.
 -->
+<!-- ---[ C.0: STATEMENT INDEX ]----------------------------------------- tag::statement-index[] -->
+<!--
+C.1 Play, Project & Anchors | C.2 Active T4 Closing Switch | C.3 Refs | C.4 3rd Key Seal
+-->
+<!-- -------------------------------------------------------------------- end::statement-index[] -->
+<!-- ---[ C.1: PREMISE VERDICTS ]------------------------------ tag::statement-premise-verdict[] -->
 
-## Block 5 (Closing): Operational Reel & Closing Seal
+## 7. Operational Reel & Closing Seal
 
-### `PLAY` — Applying Substrate Carpentry Day to Day
+### 7.1 `PLAY` -- Applying Substrate Carpentry Day to Day
 
-1. **Check Base First:** Read [`hardware_calibration.json`](../../host/hardware_calibration.json) and active plans before spawning new tooling or templates.
-2. **Never Leave Residues:** Keep binaries in external OS caches, keep Python out of operational skills, and strip stale flat files cleanly once migrated.
-3. **Pass the Eye Test:** Any new `.go` cog inside `tools/` gets 5-Block framing, dual-audience docs, `Preflight*()`, and a 1:1 paired `tests/unit/` 4-section suite before wiring it into skills.
+1. **Check Base First:** Read [hardware_calibration.json][host-cal] and active plans before
+   spawning new tooling or templates.
+2. **Never Leave Residues:** Keep binaries in external OS caches, keep Python out of operational
+   skills, and strip stale flat files cleanly once migrated.
+3. **Pass the Eye Test:** Every `.go` cog inside `tools/` gets Option A 5-Block framing,
+   tri-audience docs, `Preflight*()`, and a `1:1` paired `tests/unit/` 4-section suite.
 
-### `PROJECT` — Outward Ecosystem Seams
+### 7.2 `PROJECT` & `RECORD` -- Outward Seams & Linked Anchors
 
-1. **Protects All 6 Mirrors:** Relative links inside `.agents/` stay strictly closed inside `.agents/` so downstream clones never break root resolution.
-2. **Prepares Wave A Clean-Room Exit:** Ensures [`omnicode_v1_clean_room_runway.md`](../../plans/active/omnicode_v1_clean_room_runway.md) advances to Wave B with clean governance and verified tooling.
+* **Protects All 6 Mirrors:** Relative links stay closed inside `.agents/` so downstream clones
+  never break, advancing [omnicode_v1_clean_room_runway.md][plan-runway] cleanly.
+* **Linked Anchors:** [.agents/README.md][bios-root] | [SYNTAX.md][ref-syn] |
+  [KEYWORD.md][ref-kw] | [TERMINOLOGY.md][ref-term] | [GRAMMAR.md][ref-gram] |
+  [tools/cpi-si/README.md][cli-doc] | [plans_charter.md][plan-ch] |
+  [reports_charter.md][rep-ch] | [bench_guide.md][bench-guide] |
+  [language_living_charter.md][lang-ch] | [great_and_small.md][g-gs] |
+  [arch reports][rep-arch] | [journals/][silas-journals] (`journal_022`, `028`, `039..041`) |
+  [first_nausea/][silas-nausea] (`page_001..002`) | [cpi-si-covenant][sk-cov] |
+  [cpi-si-session-bootstrap][sk-boot] | [cpi-si-deliberation-and-reporting][sk-delib] |
+  [cpi-si-testing-and-dar][sk-dar] | [cpi-si-games][sk-games] | [omnicode-workflows][sk-omni]
+<!-- ---------------------------------------------------------- end::statement-premise-verdict[] -->
+<!-- ---[ C.2: T4 CLOSING SWITCH ]---------------------------- tag::statement-switch-consumers[] -->
 
-### `RECORD` — Linked Substrate Anchors
+### 7.3 Active Quad-State T4 Closing Switch
 
-* Portable BIOS Index & Shared Vocabulary: [`.agents/README.md`](../../README.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md)
-* Domain Governance & Games Canon: [`plans_charter.md`](../../plans/plans_charter.md), [`reports_charter.md`](../../reports/reports_charter.md), [`bench_guide.md`](../../scratchpads/bench_guide.md), [`language_living_charter.md`](../../language/language_living_charter.md), [`great_and_small.md`](../../games/great_and_small.md)
-* Test Mirror Baseline & Reflective Journals: [`mirroring_engine_tests_macro_micro_architecture.md`](../../reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`Journal 028`](../../identity/profiles/silas_oren/journals/journal_028_sovereign_freestanding_bedrock_7floor_cmake_and_makefile_command_base.md), [`first_nausea_p1`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md), [`first_nausea_p2`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_002_antigravity_toolbelt_plan_mode_and_shared_bench.md)
-* Sibling Core & Domain Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-session-bootstrap`](../cpi-si-session-bootstrap/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-testing-and-dar`](../cpi-si-testing-and-dar/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
+* **`+1:PROCEED`:** Four-Language Line honored, `-race`, `19/19` preflight, `audit=0` & V2 seal
+  green (`CPI_SI_SUBSTRATE_CARPENTRY_V020_READY`).
+* **`0:AWAIT`:** Active single-block alignment wave in progress ahead of six-mirror sync.
+* **`-1:ROLLBACK`:** Broken relative link, stale test count, or width drift repaired locally.
+* **`NULL:HALT`:** Throwaway bulk script, committed repo binary, or Strike-2 loop halts cleanly.
 
-### `COMMIT` — Closing Seal
+`CPI- : -SI (CLEAR:AWAIT)`
+<!-- --------------------------------------------------------- end::statement-switch-consumers[] -->
+<!-- ---[ C.3: REFERENCE LINKS ]----------------------------------- tag::statement-back-matter[] -->
 
-* **Clear Boundaries Outlast Clever Hacks:** Base-first ordering, four sharp language lanes, template-backed block joinery, one-word `Makefile`/`omni` verbs, and automated Go verification keep the substrate reliable across machines and sessions.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-12`, `CPI_SI_SUBSTRATE_CARPENTRY_READY (+1:PROCEED)`.
-
-<!-- END OF BLOCK 5: CLOSING SEAL -->
+[bios-root]: ../../README.md
+[cli-doc]: ../../tools/cpi-si/README.md
+[go-games]: ../../tools/cpi-si/substrate/games.go
+[host-cal]: ../../host/hardware_calibration.json
+[op-db]: ../../identity/profiles/operator/operator_database.json
+[silas-prof]: ../../identity/profiles/silas_oren/profile.md
+[silas-journals]: ../../identity/profiles/silas_oren/journals/
+[silas-nausea]: ../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/
+[plan-ch]: ../../plans/plans_charter.md
+[plan-runway]: ../../plans/active/omnicode_v1_clean_room_runway.md
+[rep-ch]: ../../reports/reports_charter.md
+[rep-arch]: ../../reports/architecture_and_verification/
+[bench-guide]: ../../scratchpads/bench_guide.md
+[lang-ch]: ../../language/language_living_charter.md
+[ref-syn]: ../../language/reference/SYNTAX.md
+[ref-kw]: ../../language/reference/KEYWORD.md
+[ref-term]: ../../language/reference/TERMINOLOGY.md
+[ref-gram]: ../../language/reference/GRAMMAR.md
+[g-gs]: ../../games/great_and_small.md
+[sk-doc]: ../omnicode-doc-publishing/SKILL.md
+[sk-cov]: ../cpi-si-covenant/SKILL.md
+[sk-boot]: ../cpi-si-session-bootstrap/SKILL.md
+[sk-delib]: ../cpi-si-deliberation-and-reporting/SKILL.md
+[sk-dar]: ../cpi-si-testing-and-dar/SKILL.md
+[sk-games]: ../cpi-si-games/SKILL.md
+[sk-omni]: ../omnicode-workflows/SKILL.md
+<!-- -------------------------------------------------------------- end::statement-back-matter[] -->
+<!-- ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------ tag::statement-seal-third-key[] -->
+<!--
+Reconciles Block 5 directly with Block 1 (`1 Kings 10:12`, `Exodus 38:4`, `OMNI-SEAL-V2`) in plain
+prose for everyday builders while giving systems architects a verified closing witness seal.
+@scripture_third_key Deuteronomy 11:25 (open:WEB) [C21.131[00+0+]]
+@scripture-third-key-text: "There shall no man be able to stand before you: Yahweh your God shall
+  lay the fear of you and the dread of you on all the land that you shall tread on, as he has
+  spoken to you."
+-->
+<!-- :closing-contract: archetype=md_statement|t4=4|third_key=true|ceiling_cols=100|no_leak=true -->
+<!-- ----------------------------------------------------------- end::statement-seal-third-key[] -->
+<!-- ================================================================== end::block-5-statement[] -->

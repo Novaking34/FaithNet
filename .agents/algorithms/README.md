@@ -10,10 +10,10 @@ BLOCK 1: METADATA BLOCK
 @title         CPI-SI Living Algorithms & Empirical Search Registry
 @subtitle      Tunable Analytical Procedures for Provenance Excavation & Code Shaping
 @document_id   OMNI-ALGO-000
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-11-21
-@updated       2026-11-22
+@updated       2026-12-22
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise) & Silas Oren
 @status        CANONICAL | Tunable CPI-SI Living Algorithm Index (Rev 5)
 @audience      Dual Audience — Operator Research Log & Reproducible Procedure Registry
@@ -73,7 +73,7 @@ BLOCK 3: ACTIVE ALGORITHM REGISTRY
 | ID | File | Domain | Current Calibration Baseline | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | `ALGO-01` | [`01_nth_depth_quarry_survey_algorithm.md`](01_nth_depth_quarry_survey_algorithm.md) | Pruned `N`-depth archive census & weighted provenance ranking | `D_max = 22`, `39,567` dirs, `708,576` files (`Project` drive `2026-11-21`) | `TUNING_BASELINE_V1` |
-| `ALGO-02` | [`02_scripture_dual_witness_hash_ledger_algorithm.md`](02_scripture_dual_witness_hash_ledger_algorithm.md) | Dual-witness KJV/WEB hash-cipher, growing ledger & group learning | SHA-256 + `OMNI-SEAL-V1` CTR/MAC + 243-cube chord space (`infinity`) | `CANONICAL_IMPLEMENTATION` |
+| `ALGO-02` | [`02_scripture_dual_witness_hash_ledger_algorithm.md`](02_scripture_dual_witness_hash_ledger_algorithm.md) | 3-regime KJV/WEB combinator, V2.1 HKDF-Tuple cipher, formal proofs & grounding | `15.04T` Depth-1 + `13` `243..255` cross-locks, Theorems 1..6, `BM25`+`PMI` | `V2.1_HKDF_COMBINATOR` |
 
 <!--
 ================================================================================

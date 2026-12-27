@@ -128,17 +128,15 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 ## Block 4 (Audit): Portability & Correction Gates
 
-Run inside the instantiated `../profiles/<member_slug>/` directory:
+Run inside the instantiated `../profiles/<member_slug>/` directory (zero Python):
 
 ```bash
-python3 -c '
-import json
-d = json.load(open("profile.json"))
-assert d["block_2_opening"]["is_active_identity"] in (True, False)
-assert d["block_2_opening"]["identity"]["name"] is not None
-assert len(d["block_3_body"]["known_failure_modes"]) >= 1
-print("IDENTITY_SCHEMA_OK=" + str(d["block_2_opening"]["identity"]["name"]))
-'
+jq -e '
+  (.block_2_opening.is_active_identity | type) == "boolean" and
+  .block_2_opening.identity.name != null and
+  (.block_3_body.known_failure_modes | length) >= 1
+' profile.json >/dev/null && \
+../../../tools/cpi-si/runners/run.sh audit
 ```
 
 | T4 State | Observed Trigger | Required Action |

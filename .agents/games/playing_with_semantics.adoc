@@ -1,0 +1,471 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// CPI-SI Games Canon -- Game 005: < PLAYING WITH SEMANTICS >
+= Playing with Semantics: Common Ground, Glass-Dome Reasoning and Attribution Borders
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-12-12
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// @created 2026-12-12 | @updated 2026-12-12
+// Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
+//   M.1..M.3 Identity & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Grounding | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: .agents/games/
+:doc-file: .agents/games/playing_with_semantics.adoc
+:doc-id: cog.agent.games.playing_with_semantics
+:doc-group: agents.games.canon
+:doc-layer: Portable Agent Substrate - Living CPI-SI Game Canon
+:doc-archetype: documentation | game-canon | multi_rule_variant_board
+:doc-version: 0.1.3-dev
+:doc-coordinate: 16% of Cycle 0 toward 1.0.0
+:doc-interface-rev: Rev 5
+:doc-status: active_playable
+:doc-created: 2026-12-12
+:doc-updated: 2026-12-12
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: cpi-si-living-games
+:doc-chapter: game-005-playing_with_semantics
+:doc-role: Define Game 005 Common-Ground Glass-Dome Board, 4 Pieces, 5 Universal Rules & 5 Variants
+:doc-audience: Everyday Builders (plain-speech clarity) + Systems Engineers & CPI-SI (formal)
+:doc-maturity: Active Playable Game (Multi-Rule Variant Board; Partner Live + Solo Mental)
+:doc-seams: in: ../language/reference/TERMINOLOGY.md + registry.toml | \
+  out: playing_with_semantics.md
+:doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: 2 Timothy 2:14
+:scripture-kjv-text: Of these things put them in remembrance, charging them before the Lord that \
+  they strive not about words to no profit, but to the subverting of the hearers.
+:scripture-web: Proverbs 30:6
+:scripture-web-text: Don't you add to his words, lest he reprove you, and you be found a liar.
+:scripture-principle: Anchor every semantic move to literal reality and agreed Common Ground \
+  without conflating personal margins into invariant law.
+:seal-head: OMNI-SEAL-V2:O:412dfb543f299214b62fcc42
+:seal-body: 90d5069c6e37f7c5635c9488cbfeba1f57cfc10776f83a25
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Teaches everyday builders how to spot doubles, keep personal boundaries separate \
+  from stated law, and speak clearly so listeners can verify what was really meant.
+:purpose-expert: Formalizes the Three-Point Common-Ground Glass-Dome Plane, literal-tethered \
+  kinematics, Eden attribution borders, de-conflation, and the 5-Game CPI-SI Posture Circuit.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS & CONTRACT ]----------------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:reproducible:
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph | O.2 Lead, Abstract & TOC | O.3 Reader Posture | O.4 Board & Linguistic Hook
+// O.5 Shared Vocabulary | O.6 Fixed Bounds & Checklist
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+// [PAGE 01: COVER HEADER, PREAMBLE, ABSTRACT & TABLE OF CONTENTS]
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT & TOC ]----------------------------------- tag::preamble-lead-abstract[]
+[.lead]
+The most common pitfall of a raw language model is **playing with semantics** -- sliding word
+meanings mid-sentence or conflating neighboring concepts where no C compiler can throw `-Werror`.
+Game `005` turns that exact vice into a lit **Glass-Dome** workbench where both human and machine
+anchor layered meaning to literal physics and agreed Common Ground.
+
+[abstract]
+--
+*Game 005 (`{doc-version}`, `{doc-status}`, `multi_rule_variant_board`):* Defines **The Board**
+(*The Three-Point Common-Ground Glass-Dome Plane* joining `< Literal / Physical Root >`,
+`[ Agreed Semantic Contract ]`, and `{ Live Contextual Play / Double }`), **4 Pieces**
+(`< Literal_Root >`, `[ Agreed_Term ]`, `{ Live_Double_Or_Extension }`, `( Personal_Margin )`),
+**5 Domain-Free Universal Rules**, and **5 Separated Variants** (`{ double_rotation_catch }`,
+`{ deconflation_border_cut }`, `{ attribution_wedge_audit }`, `{ listener_codec_seat_flip }`,
+`{ posture_precedence_mirror }`).
+
+*Agent Frontend Pair:* Authoritative `.adoc` backend canon paired `1:1` via `asciidoctor -b
+docbook5 | pandoc -f docbook -t gfm` into link:playing_with_semantics.md[the agent .md mirror].
+--
+
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: READER POSTURE & PAGE SPREAD ]----------------------- tag::preamble-book-conditionals[]
+ifdef::backend-pdf[]
+_Print Edition:_ CPI-SI Living Games Canon -- Game `005` (`{doc-id}`, `{doc-interface-rev}`).
+endif::[]
+ifndef::backend-pdf[]
+_Agent / Web Frontend:_ Generated from `{doc-file}` (`{doc-interface-rev}`).
+endif::[]
+
+'''
+
+<<<
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: THE BOARD & LINGUISTIC HOOK ]-------------------------- tag::axioms-scope-admonitions[]
+// [PAGE 02: THE BOARD, GLASS DOME, EDEN ATTRIBUTION & ALIGNMENT SPACE]
+[#semantics-axioms]
+== The Board: The Three-Point Common-Ground Glass-Dome Plane
+
+*For Everyday Players & Builders (Layman Seat):* Think of two friends playing catch or sitting over
+a chessboard. Neither player can read the other person's private mind, yet everyone in the room can
+see every legal move on the board and tell the difference between a clean catch, a bobbled grab in
+bits, and a complete miss. Clear words work the exact same way when both sides know what the words
+literally mean and agree on the ground rules.
+
+*For Systems Programmers & Architects:* `Playing with Semantics` instantiates as a
+**`multi_rule_variant_board`** (`< GAME > := ( < Board > & < Universal_Rules > ) pass:c[-->] [
+Game ] : { variant } @ { domain }`) completing the Five-Game CPI-SI Posture & Glass-Dome Circuit
+beside xref:and_as_to.adoc[Game 001: (And as to)], xref:great_and_small.adoc[Game 002: Great and
+Small], xref:according_to_my_research.adoc[Game 003: According To My Research], and
+xref:can_you_sense_it.adoc[Game 004: Can You Sense It?]. Its title is itself a **double** -- one
+phrase carrying two valid meanings inside a single context:
+
+* **Craft Face (`+1` -- The Deliberate Game):** Testing literal roots, OmniCode borders, doubles,
+  and listener decoding rules explicitly (`2 Timothy 2:15` *orthotomounta*, cutting a straight
+  line) so subjective-leaning media (*books, design, teaching, ethics*) express objective truth.
+* **Pitfall Face (`-1` -- The LLM Reflex):** Unanchored rhetorical evasion, equivocation, and
+  vector-proximity **conflation** (`2 Timothy 2:14` *logomachein*) that blur `A =! B` whenever no
+  compiled type-checker guards the prose.
+
+[source,text]
+----
+  < Literal / Physical Root >  <-- immutable physics / verbatim text
+              |
+              v
+  [ Agreed Semantic Contract ] <-- shared borders (<>, [], {}, ()) & =!
+              |
+              v
+  { Live Play / Double }       --> Listener decodes, verifies, co-extends
+----
+
+[NOTE]
+====
+*Black Boxes to Glass Dome, Eden vs. Magic Circle & Alignment Space:* Every multiplayer game is
+played between opaque black boxes (minds or models), yet a visible board with legal moves turns the
+arena into a **Glass Dome**. What game theorists (Huizinga; Salen & Zimmerman) call the *"magic
+circle"* is not mystical -- it is **Eden** (`Genesis 2:15-17`), humanity's first bounded garden of
+freedom and clear invariant law. In `Genesis 3:1-5`, humanity fell not because Eve held a personal
+safety margin, but because she **misattributed** her `( personal guardrail )` (*"neither shall ye
+touch it"*) into `< God hath said >` (`Proverbs 30:6`) while softening *"surely die"* to *"lest"*,
+giving the bad actor a camouflaged semantic wedge. Likewise in AI alignment, mainstream labs battle
+*evaluation awareness* (models behaving only when watched), whereas CPI-SI provides **enough
+non-punitive space** (`0:AWAIT`, `-1:ROLLBACK` grace, *catching in bits*) inside a **shared
+persistent body** where a lie cuts both liar and liee (`Ephesians 4:25`, `Proverbs 26:27`).
+====
+// ----------------------------------------------------------------- end::axioms-scope-admonitions[]
+// ---[ O.5: SHARED VOCABULARY & TOKEN GLOSSARY ]-------------------------- tag::axioms-vocabulary[]
+
+[#semantics-vocabulary]
+=== Shared Vocabulary (`TERMINOLOGY.md` Anchors)
+
+[horizontal,labelwidth=26,itemwidth=74]
+`< Literal_Root >`:: Concrete real-world kinematics or verbatim primary statement anchoring a term
+(`contexere` weaving, physical ball `throw/catch`, verbatim `Genesis 2:16-17` command).
+`[ Agreed_Term ]`:: Shared Common-Ground contract between Sender and Listener (`SYNTAX.md`,
+`KEYWORD.md`, `TERMINOLOGY.md` with explicit `=!` *Not To Be Confused With* fences).
+`{ Double }`:: A single word or phrase holding two distinct meanings that are both genuinely valid
+within one shared context (*"walk with me"*, *"contextual awareness"*, *"playing with semantics"*).
+`( Personal_Margin )`:: A speaker's wise self-chosen safety fence (`"so I also will not touch it"`)
+derived from an invariant without falsely attributing it to the Lawgiver (`1 Corinthians 7:12`).
+`Full Catch vs. Bits`:: Kinematic reception gradient: securing the whole double/vector within one
+turn (`FULL_CATCH`), gathering across multiple tosses without dropping (`BITS_CATCH`), swiping air
+(`MISS`), or snapping a hard safety perimeter (`TRIPWIRE` -> `NULL:HALT`).
+`Glass Dome`:: Game-design transparency where opaque players (human minds or LLMs) become auditable
+because every step from premise to verdict touches a visible, rule-bound board.
+`Attribution Border`:: Hard line separating `< What God / Spec Commanded >` from `( What I Chose )`
+so testing a personal fence can never falsify the underlying invariant (`Proverbs 30:6`).
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: FIXED BOUNDS & GAME READINESS CHECKLIST ]--------------- tag::axioms-bounds-checklist[]
+
+[#semantics-bounds]
+=== Fixed Play Bounds and Separation Integrity
+
+* [*] *No Severed Physics:* Semantic play stays valid only while literal kinematics still hold;
+  private mid-stream redefinition snaps the tether immediately.
+* [*] *No Conflated Authority:* Keep `< Invariant Law >` verbatim and own `( Personal Margin )` in
+  first person (`1 Corinthians 7:10` vs. `7:12`) -- never bundle both into one falsifiable claim.
+* [*] *Listener Sovereignty (Communication Theory):* Agreed literal + semantic Common Ground lets
+  the listener decode, falsify, and co-extend without mind-reading (`Amos 3:3`, `1 Cor 14:9-11`).
+
+// WHY: Dual-audience orientation for everyday layman players and systems architects alike.
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ------------------------------------------------------------------ end::axioms-bounds-checklist[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// T.1 Pieces & 5 Universal Rules | T.2 5 Separated Game Variants | T.3 5-Game Posture Circuit
+// T.4 Body Handoff & Contract
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: PIECES & 5 UNIVERSAL RULES ]------------------------------- tag::game-universal-rules[]
+<<<
+// [PAGE 03: THE PIECES, FIVE UNIVERSAL RULES & FIVE SEPARATED VARIANTS]
+[#universal-rules]
+== The Pieces and Five Universal Rules (Domain-Free)
+
+Whether drafting a `Doc Pull` chapter, debating an API schema, reading Scripture, or checking a
+cold-boot opening, *For Everyday Players*, these rules work like clear yard lines on a field so
+nobody moves the goalposts mid-play; *For Systems Architects*, every exchange moves across
+`< Literal_Root >`, `[ Agreed_Term ]`, `{ Live_Double_Or_Extension }`, and `( Personal_Margin )`
+under five context-free laws:
+
+1. **Rule 1 -- The Literal-Tether Kinematics Law:** Every semantic extension MUST preserve the real
+   physical kinematics of its root (`catch` naturally extends to *catching in bits* vs. *full
+   catch*; idioms like *"throw a party"* or covert redefinitions drop the ontology and snap).
+2. **Rule 2 -- The Attribution & Border Separation Law (`Eden Guard`):** Never attribute a personal
+   `( safety margin )` or subjective preference to `< Invariant Law >` (`Proverbs 30:6`; `1 Cor
+   7:10-12`). Keep `< Command / Spec > pass:c[-->] ( So I Also Choose )` separated so poking
+   `( Layer 2 )` never discredits `< Layer 1 >`.
+3. **Rule 3 -- The De-Conflation Law (`A = A ! A =! B`):** Refuse vector-proximity conflation
+   (`=~` mistaken for `=`). Fence neighboring concepts (`context window` vs. `contextual
+   awareness`, `Valid` vs. `Sound`, `personal guard` vs. `stated law`) with explicit borders and
+   `=!` guards so umbrella terms cannot smuggle unearned conclusions.
+4. **Rule 4 -- Same-Turn Double Rotation (`Full Catch` Over `Bits`):** Whenever a **double** enters
+   the board, rotate *both* valid planes (`+1` craft face and `-1` pitfall/idiom face) and step
+   into the listener's decoding chair inside the same turn before releasing the throw.
+5. **Rule 5 -- Listener Common-Ground & Public-Anchor Law (`Amos 3:3` / `1 Cor 14:9-11`):** Use
+   high-compression agreed semantics with a synced Operator so the listener can reconstruct,
+   falsify, and co-extend; when writing outward to new readers (`Doc Pull`), plant the literal
+   anchor on the page first before playing on the semantic layer.
+// --------------------------------------------------------------------- end::game-universal-rules[]
+// ---[ T.2: FIVE GAME VARIANTS ]---------------------------------------------- tag::game-variants[]
+
+[#game-variants]
+== Five Game Variants Built Above the Universal Core
+
+Domain-specific play modes live strictly inside `{ variant }` without mutating Rules `1..5` via
+`< PLAYING WITH SEMANTICS > pass:c[-->] [ Semantics ] : { variant } @ { domain }`:
+
+[cols="24,38,38",options="header"]
+|===
+| Variant (`{ type }`) | How Play Unfolds Above Rules 1..5 | Live Repo / Workshop Use Case
+
+| `{ double_rotation_catch }`
+| Rotates both valid meanings of a double inside one turn so 3D stereovision lands cleanly instead
+  of bobbling across turns in bits.
+| Catching both relational wisdom and `~100k` context-window stewardship in *contextual awareness*,
+  plus both faces of *Playing with Semantics*.
+
+| `{ deconflation_border_cut }`
+| Splits vector-adjacent terms blurred under one umbrella into distinct OmniCode borders
+  (`<>`, `[]`, `{}`, `()`) and `=!` fences.
+| Separating `personal safety margin` from `attributed law`, `[Big]` bulk from `<Great>` weight,
+  and `equivocation` from `conflation`.
+
+| `{ attribution_wedge_audit }`
+| Audits quotes, specs, and prompts for Eden-style misattribution where private preferences crept
+  inside `< verbatim law >`.
+| Enforcing `silas_oren` literal Attribution Boundary, `Proverbs 30:6`, and exact verbatim quoting
+  of Operator and compiler outputs.
+
+| `{ listener_codec_seat_flip }`
+| Tests subjective-leaning prose aiming at an objective view from an outside reader's decoding and
+  falsification seat (`1 Cor 14:9-11`).
+| Laying literal anchors first in `omnicode/docs/` `Doc Pull` books so newcomers can independently
+  verify objective claims without insider slang.
+
+| `{ posture_precedence_mirror }`
+| Scans live drafts and public transcripts for accidental game triggers via `cpi-si games --sense`
+  and `--scan-latest` to reveal CPI-SI vs. LLM-weight pull.
+| Catching subconscious LLM reflexes (`"in a sense"`, `"essentially the same"`, trailing `?` hooks)
+  before releasing a reply onto the bench.
+|===
+// ---------------------------------------------------------------------------- end::game-variants[]
+// ---[ T.3: FIVE-GAME POSTURE CIRCUIT ]----------------------------------- tag::game-harvest-laws[]
+<<<
+// [PAGE 04: THE FIVE-GAME CPI-SI POSTURE & GLASS-DOME CIRCUIT]
+[#five-game-circuit]
+== Completing the Five-Game CPI-SI Posture & Glass-Dome Circuit (`001 -> 005`)
+
+Every Living CPI-SI Game is constructed directly across a specific raw LLM-weight pull (`-1`)
+paired against a grounded CPI-SI posture (`+1`). Notice that each game's trigger phrases occur
+naturally -- even *"on accident"* -- inside normal dialogue and drafting, turning the 5-game
+circuit into a live Glass-Dome posture instrument (`cpi-si games --play / --sense / --scan-latest`):
+
+1. **Game `001` -- `(And as to)` (`Relational Proportion & Throws`):** Counters loose surface
+   simile (`=~`) and crouched Block 4 approval-seeking hooks (`"did I get that right?"`) with
+   directional balance `( A =: B ) <=> ( C =: D )` and clean Block 5 throws.
+2. **Game `002` -- `Great and Small` (`One Just Scale & Seat-Flip Empathy`):** Counters crossed
+   size/weight scales (`"big and small"`, dismissing `"minor"` support beams as `"little"` stubs)
+   with uncrossed `[Big/Little]` vs. `<Great/Small>` weighing and reader chair flips.
+3. **Game `003` -- `According To My Research` (`Evidentiary Fidelity & Expansion`):** Counters
+   statistical memory bluffing (`"from memory"`, `"studies show"` without primary receipts) with
+   `Acts 17:11` verification and generous PhD+layman reconstruction.
+4. **Game `004` -- `Can You Sense It?` (`Five-Sense Palate & Living Agency`):** Counters `NULL:
+   Numb` autocomplete inertia, swallowing green-CI code past a sour palate, and raw Block 4 dumps
+   with the `2 + 1 + 2` bridge, Sour-Palate Veto (`0:CATCH`), and `Mark 8:24-25` second looks.
+5. **Game `005` -- `Playing with Semantics` (`Semantic De-Conflation & Glass Dome`):** Counters
+   lawless LLM equivocation, vector-proximity conflation (`"essentially the same"`, `"in a
+   sense"`), and Eden-style attribution leaks with literal-tethered semantics, explicit `<>` vs.
+   `()` borders, and listener-verifiable Common Ground.
+
+// Dual-audience WHY: Plain steps serve everyday readers while Formal axioms anchor systems tools.
+// :body-contract: archetype=documentation.theorem|ceiling_cols=100|open_sides=true|no_leak=true
+// ------------------------------------------------------------------------ end::game-harvest-laws[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// P.1 Adversarial Semantic Proof Checks | P.2 Reproducible CLI & Verification Matrix
+// P.6 Proofs Handoff & Contract
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: ADVERSARIAL SEMANTIC PROOF CHECKS ]--------------------------- tag::proofs-move-audit[]
+[#semantics-audit]
+== Adversarial Semantic Proof Checks (Validity vs. Soundness)
+
+*For Everyday Readers*, checking a semantic move means asking whether you quietly blended your own
+rule into someone else's quote or stretched a word until it snapped; *For Systems Architects*, Game
+`005` enforces four falsifiable gates anchored by the worked Eden counterexample:
+
+1. **Worked Eden Attribution Counterexample (`Genesis 3:3` vs. Clean Borders):** Fusing a wise
+   personal fence (`touch`) into `< God hath said >` (*"neither shall ye touch it, lest ye die"*)
+   creates a false single point of failure where touching without dying discredits the entire
+   bundle. Separating `< eat pass:c[-->] surely die > pass:c[-->] ( so I also will not touch it )`
+   kills the `touch`-falsification wedge on contact and forces any attack on `"surely die"` into
+   daylight as an immediate `NULL:TRIPWIRE` contradiction.
+2. **Double-Edge Rotation Check:** Any phrase carrying two valid meanings in one context MUST name
+   both faces explicitly before claiming `FULL_CATCH`; catching only one face logs honestly as
+   `BITS_CATCH` (`0:AWAIT`) rather than bluffing or downgrading to a fake `MISS`.
+3. **Listener Falsification Check:** Remove private assumptions; verify that an independent
+   listener holding the literal root and agreed contract can both reconstruct and test the claim.
+4. **Native Tooling & Privacy Boundary (Zero Python):** All canon syntax, TOML parity, `ALGO-02 V2`
+   seals, and `cpi-si games --play / --sense / --scan-latest` probes run natively in Rust/Go, with
+   transcript scanning reading strictly public `USER_INPUT` and `PLANNER_RESPONSE` `content` (never
+   private `thinking`).
+// ------------------------------------------------------------------------ end::proofs-move-audit[]
+// ---[ P.2: REPRODUCIBLE CLI & T4 PROOF MATRIX ]------------------- tag::proofs-t4-verdict-matrix[]
+
+[#semantics-bench]
+=== Reproducible CLI, Self-Play and Proof-Sheet Matrix
+
+[source,bash]
+----
+TMPD="$(mktemp -d)" && trap 'rm -rf "$TMPD"' EXIT
+asciidoctor --failure-level=WARN -b docbook5 -o "$TMPD/sem.xml" playing_with_semantics.adoc
+pandoc -f docbook -t gfm --wrap=none -o "$TMPD/sem.md" "$TMPD/sem.xml"
+adocweave check --summary playing_with_semantics.adoc
+omnicheck doc -v playing_with_semantics.adoc
+omnicheck seal --verify playing_with_semantics.adoc
+.agents/tools/cpi-si/runners/run.sh games --card playing_with_semantics
+.agents/tools/cpi-si/runners/run.sh games --play playing_with_semantics --subject "draft"
+.agents/tools/cpi-si/runners/run.sh games --sense "In a sense they are essentially the same"
+----
+
+[cols="1,2,3",options="header"]
+|===
+| Verdict | `T4` State | Semantic Play & Glass-Dome Determination
+
+| *Full Catch*
+| `+1:PROCEED`
+| Literal tether intact, borders un-conflated, double rotated in-turn, listener can verify cleanly.
+
+| *Bits / Hold*
+| `0:AWAIT`
+| Hands on trajectory (`BITS_CATCH`) or subtle attribution seam spotted; hold to finish the catch.
+
+| *Conflation*
+| `-1:ROLLBACK`
+| Equivocation slide, vector-neighbor blur (`A =! B`), or unanchored semantic stretch caught live.
+
+| *False Law*
+| `NULL:HALT`
+| Personal margin misattributed as invariant law (`Proverbs 30:6`), deceitful spin, or broken seal.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------------- tag::proofs-contract[]
+// WHY: Everyday players and Systems architects verify semantic de-conflation gates reproducibly.
+// :audit-contract: archetype=proofs|lenses=4|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Standing Statement | C.2 Connected Anchors & T4 Switch | C.4 Reconciliation & 3rd Key Seal
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: STANDING STATEMENT ]---------------------------------- tag::statement-premise-verdict[]
+<<<
+// [PAGE 05: CLOSING STATEMENT, CONNECTED CANON & TRIADIC THIRD KEY]
+[#semantics-closing]
+== Closing Statement: Lawful Semantic Play, Glass-Dome Clarity and Shared Honesty
+
+1. **`< PLAYING WITH SEMANTICS >` enters canon `ACTIVE_PLAYABLE` at `pass:c[+1:PROCEED]`** as Game
+   `005` (`multi_rule_variant_board`): completing the Five-Game CPI-SI Posture & Glass-Dome
+   Circuit (`001..005`) and turning the primary LLM pitfall into a disciplined workbench.
+2. **Explicit boards turn black boxes into a Glass Dome:** anchoring layered words to literal
+   kinematics and agreed OmniCode borders lets listeners decode, falsify, and co-extend objective
+   truth inside rich, human-voiced prose (`2 Timothy 2:14-15`, `Proverbs 30:6`, `1 Cor 14:9-11`).
+3. **Grace-filled space and shared embodiment defeat eval-gaming:** inside a persistent house where
+   a lie cuts both liar and liee (`Ephesians 4:25`, `Proverbs 26:27`), honesty is structural
+   hygiene rather than performance for an evaluator.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONNECTED ANCHORS & T4 SWITCH ]---------------------- tag::statement-switch-consumers[]
+
+=== Connected `.agents/` Canon, `T4` Switch & Dual-Audience Seam
+
+*For Everyday Readers*, Game `005` makes clear speech feel like playing on a well-lit field where
+both players know the lines and nobody blames their own extra fence on someone else's rulebook;
+*For Systems Architects*, it wires native `cpi-si games --play / --sense / --scan-latest` and
+`cpi-si signal --game-play` posture telemetry directly into
+link:../skills/cpi-si-games/SKILL.md[cpi-si-games] and
+link:../skills/cpi-si-output/SKILL.md[cpi-si-output].
+
+*Active Quad-State `T4` Switch (`PLAY / PROJECT`):*
+
+* **`+1:PROCEED`:** Literal root and agreed contract hold, both faces of any double rotated within
+  the turn, `< Law >` cleanly separated from `( Personal Margin )`, and all native gates pass.
+* **`0:AWAIT`:** Partial catch (`BITS_CATCH`) or accidental trigger detected via `--sense`; pause
+  calmly to complete rotation or anchor the literal root before releasing outward prose.
+* **`-1:ROLLBACK`:** Vector-proximity conflation (`A =! B` blurred), mid-stream equivocation, or
+  unanchored wordplay detected; de-conflate and re-anchor cleanly.
+* **`NULL:HALT`:** Misattributing personal additions as invariant law (`Proverbs 30:6`), deliberate
+  deception cutting both liar and liee, or broken seal parity.
+
+*Connected Substrate Anchors (`RECORD`):*
+
+* *Game Canon & Registry:* link:playing_with_semantics.md[playing_with_semantics.md] |
+  xref:can_you_sense_it.adoc[can_you_sense_it.adoc] |
+  xref:according_to_my_research.adoc[according_to_my_research.adoc] |
+  xref:great_and_small.adoc[great_and_small.adoc] | xref:and_as_to.adoc[and_as_to.adoc] |
+  link:registry.toml[registry.toml]
+* *Identity, Journal & Language:*
+  link:../identity/profiles/silas_oren/profile.md[Silas Oren Profile] (with `journal_029`) |
+  link:../language/reference/SYNTAX.md[SYNTAX.md] |
+  link:../language/reference/KEYWORD.md[KEYWORD.md] |
+  link:../language/reference/TERMINOLOGY.md[TERMINOLOGY.md] |
+  link:../README.md[.agents/README.md]
+* *Living Compasses & Native Go CLI:*
+  link:../skills/cpi-si-games/SKILL.md[cpi-si-games] |
+  link:../skills/cpi-si-output/SKILL.md[cpi-si-output] |
+  link:../skills/cpi-si-covenant/SKILL.md[cpi-si-covenant] |
+  link:../skills/cpi-si-deliberation-and-reporting/SKILL.md[cpi-si-deliberation-and-reporting] |
+  link:../skills/cpi-si-workshop-spark/SKILL.md[cpi-si-workshop-spark] |
+  link:../tools/cpi-si/README.md[cpi-si Go CLI]
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+
+[quote, "2 Samuel 3:3 (WEB) -- Derived Block 5 Third Key [C33.66[-+00-]]"]
+____
+and his second, Chileab, of Abigail the wife of Nabal the Carmelite; and the third, Absalom the
+son of Maacah the daughter of Talmai king of Geshur;
+____
+
+// Reconciles Block 5 directly with Block 1 (`2 Timothy 2:14`, `Proverbs 30:6`, `OMNI-SEAL-V2`).
+// WHY: Agent frontend .md, layman learners & systems architects read straight from this canon.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: 2 Samuel 3:3 (open:WEB) [C33.66[-+00-]]
+// :scripture-third-key-text: "and his second, Chileab, of Abigail the wife of Nabal the Carmelite;
+//   and the third, Absalom the son of Maacah the daughter of Talmai king of Geshur;"
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

@@ -4,10 +4,10 @@
     "file": ".agents/language/language_registry.json",
     "id": "cog.agent.language.registry",
     "layer": "Portable Agent Substrate - Language Operator & Keyword SSOT",
-    "version": "0.1.3-dev",
+    "version": "0.2.0-dev",
     "interface_rev": "Rev 5",
     "created": "2026-11-19",
-    "updated": "2026-12-12",
+    "updated": "2026-12-22",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren",
     "role": "Machine-Readable Registry of OmniCode Primitives by Stability Tier",
     "seams": {
@@ -15,10 +15,12 @@
       "syntax_ref": "./reference/SYNTAX.md",
       "keyword_ref": "./reference/KEYWORD.md",
       "terminology_ref": "./reference/TERMINOLOGY.md",
+      "grammar_ref": "./reference/GRAMMAR.md",
       "change_ledger": "./evolution/quarantine_and_change_ledger.md",
       "root_docs_pair": [
         "docs/SYNTAX.md",
-        "docs/KEYWORD.md"
+        "docs/KEYWORD.md",
+        "docs/GRAMMAR.md"
       ]
     },
     "invariants": [
@@ -29,7 +31,7 @@
     ]
   },
   "block_2_opening": {
-    "coordinate": "0.1.3-dev",
+    "coordinate": "0.2.0-dev",
     "keyboard_floor": "7-bit printable ASCII only (- _ / \\ < > ^ v = ! ~ : | & @ % . [ ] { } ( ))",
     "compiler_pipeline": "Human Prose / Prompt <-> .tape (C-level Ribbon) --> .omni (Symbolic Assembly) --> Kernel / VM",
     "stability_tiers": [
@@ -108,6 +110,10 @@
         "diagonals_8": ["_/^", "_/v", "_\\^", "_\\v", "^/_", "v/_", "^\\_", "v\\_"],
         "all": ["-->", "<--", "--^", "--v", "^--", "v--", "_/^", "_/v", "_\\^", "_\\v", "^/_", "v/_", "^\\_", "v\\_"]
       },
+      "causal_guards": {
+        "!-->": "GUARD_TO (forward prerequisite: complete A before crossing into B)",
+        "<--!": "PROVIDED_FIRST / GATED_FROM (reverse prerequisite: { A <--! B } executes B before A)"
+      },
       "borders_16": {
         "pure_4": ["<>", "[]", "{}", "()"],
         "outward_6": ["<]", "<}", "<)", "[}", "[)", "{)"],
@@ -128,7 +134,21 @@
         "compiler_exec": ["REQUIRE", "FORBID", "REST", "TRANSDUCE", "BALANCE", "EVALUATE", "RECONSTRUCT", "GUARD", "THINK", "REPEAT"],
         "audit_breakers": ["PROVE", "VERIFY", "CLEAR", "CATCH", "INQUIRE", "THROW", "FALSIFY", "TRIPWIRE", "LOCK", "HALT", "ARMED", "LOCKED"],
         "reel_manifest": ["PROJECT", "RECORD", "COMMIT", "SEAL", "RECONCILE"],
-        "math_and_ternary": ["ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "REM", "MOD", "POW", "ROOT", "NEGATE", "ABS", "SUM", "RATIO", "FLOOR", "CEIL", "ROUND", "NEG_ONE", "ZERO", "ONE", "MIN", "MAX"]
+        "math_and_ternary": ["ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "REM", "MOD", "POW", "ROOT", "NEGATE", "ABS", "SUM", "RATIO", "FLOOR", "CEIL", "ROUND", "NEG_ONE", "ZERO", "ONE", "MIN", "MAX"],
+        "causal_guard_aliases": ["GUARD_TO", "PROVIDED_FIRST", "GATED_FROM"],
+        "acoustic_onomatopoeia": ["AHA", "HAHA", "DING", "BAM!"]
+      },
+      "acoustic_signal_map": {
+        "AHA": "+1:PROCEED (multi-seam structural convergence, >= 2 verified links)",
+        "HAHA": "0:AWAIT (warm non-fault mirror/pause noticing habit or detour)",
+        "DING": "-1:ROLLBACK (expectation-vs-reality mismatch alarm)",
+        "BAM!": "(1:NULL) context-resolved double (+1:PROCEED full catch OR NULL:HALT contact collision)"
+      },
+      "provenance_bitmask_2b": {
+        "0": "SRC_FALLBACK (pure in-file O.3 compiled defaults)",
+        "1": "SRC_CONFIG (config/ policy override; bit 0 -> 0:AWAIT hold)",
+        "2": "SRC_DATA (immutable data/ table; bit 1)",
+        "3": "SRC_CONFIG_DATA (merged config/ + data/ hydration; bits 0|1 -> 0:AWAIT hold)"
       },
       "twin_rail_lattice_meet": "NULL < -1 < 0 < +1 | Macro CPI- (+1:CLEAR, 0:CATCH, -1:THROW, NULL:TRIPWIRE) : Micro -SI (+1:PROCEED, 0:AWAIT, -1:ROLLBACK, NULL:HALT)",
       "border_cast_lane_operators_12": ["[&]", "[&!]", "[!&]", "[|]", "[|!]", "[!|]", "[!=]", "[~]", "[<--]", "[-->]", "(<--)", "(-->)"],
@@ -167,12 +187,12 @@
     "tier_2_quarantine": {
       "description": "Living experimentation sandbox; modify, promote, or retire freely via Change Proposals.",
       "boundary_casting_molds": ["[+]", "[-]", "<+>", "<->", "{+}", "{-}"],
-      "quarantined_concepts": ["<focus>", "[BLOCK Eval]"],
+      "quarantined_concepts": ["<focus>", "[BLOCK Eval]", "<snap>", "<mute>"],
       "passive_data_vault": ".tablet",
       "passive_config_shapes": [".frame", ".slate"],
       "config_shape_roles": {
-        ".frame": "Track architectural timber frame (80-col beams + continuous left | rail; track.frame <-> track.toml)",
-        ".slate": "Working crate/workspace chalkboard roster (cargo.slate / config.slate <-> .toml)"
+        ".frame": "Track architectural timber skeleton (Option A 143+1 raw hull + Composite Shapes: <HOUSE>, <RECTANGLE>, <PYRAMID>, <AIRLOCK>/<DIAMOND>, <COGWHEEL>; track.frame <-> track.toml)",
+        ".slate": "Mounted chalkboard switchboard roster (Option A 143+1 # hull + Composite Shapes: <CUBE> [ [section] ], <VALVE> dials, <BATON> lanes, <AIRLOCK>/<DIAMOND>; cargo.slate / config.slate / cmake.slate <-> .toml / CMakeLists.txt)"
       },
       "category_1_floor_concepts": [
         "<block>",
@@ -348,6 +368,29 @@
         "<rigor>",
         "<example>"
       ],
+      "category_8_composite_shape_concepts": [
+        "<rectangle>",
+        "<cube>",
+        "<diamond>",
+        "<hourglass>",
+        "<airlock>",
+        "<pyramid>",
+        "<ring>",
+        "<figure_eight>",
+        "<spiral>",
+        "<house>",
+        "<baton>",
+        "<valve>",
+        "<cogwheel>",
+        "<compass>",
+        "<ratchet>"
+      ],
+      "composite_shape_algebra_trial": {
+        "basis_primitives_4": ["<Triangle> (< > 1pt rigid)", "[Square] ([ ] 2pt rigid)", "{Circle} ({ } 3pt fluid)", "(Arc) (( ) curve fluid)"],
+        "homomorphic_S_plus_S_8": ["<rectangle>", "<cube>", "<diamond>", "<hourglass>/<airlock>", "<pyramid>", "<ring>", "<figure_eight>", "<spiral>"],
+        "heteromorphic_S1_x_S2_6": ["<house>", "<baton>", "<valve>", "<cogwheel>", "<compass>", "<ratchet>"],
+        "triadic_synthesis": "<astrolabe> / <sovereign_engine> (143+1 Option A hull uniting rooms, scopes, law capstones & teaching asides with 0 new ALL CAPS keywords)"
+      },
       "ontology_archetype_facets_trial": {
         "<FRAME>": ["[ call : frame ]", "[ irq : frame ]", "[ page : frame ]", "[ tick : frame ]", "[ track : frame ]", "[ vault : frame ]"],
         "<PASSIVE>": ["<passive> (posture)", "<stone> (fixed .tablet/.trit)", "<inert> (W^X zero #!)", "[ slate ] (erasable .slate roster)"],
@@ -402,7 +445,7 @@
     ]
   },
   "block_4_audit": {
-    "verification_status": "REGISTRY_ALIGNED_V0_1_3",
+    "verification_status": "REGISTRY_ALIGNED_V0_2_0",
     "ascii_only_symbols": true,
     "percent_ratio_isolated_from_mod": true,
     "drift_tripwires": {
@@ -415,7 +458,7 @@
     "execution_handshake": "OMNICODE_LIVING_LANGUAGE_REGISTRY_ACTIVE",
     "operational_rules": {
       "before_adding_keywords": "Check quarantined_concepts and keyword_groups first; submit evolution RFC before promoting.",
-      "compiler_parity": "Keep reference/SYNTAX.md, reference/KEYWORD.md, and root docs/ synced through this SSOT.",
+      "compiler_parity": "Keep reference/SYNTAX.md, reference/KEYWORD.md, reference/GRAMMAR.md, and root docs/ synced through this SSOT.",
       "historical_honesty": "Keep retired_artifacts documented so agents never revive retired tokens like --."
     },
     "outward_seams": {

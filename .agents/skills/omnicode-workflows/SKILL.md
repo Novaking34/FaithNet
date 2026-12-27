@@ -8,197 +8,393 @@ description: >-
   AsciiDoc documentation, and ALGO-02 triadic Scripture sealing.
 ---
 
+<!-- ===[ BLOCK 1: METADATA ]=========================================== tag::block-1-metadata[] -->
 <!--
-================================================================================
-BLOCK 1: METADATA BLOCK
-( Opt-In Domain Compass for OmniCode Tracks 0..7 Craft, Houses & Verification )
-================================================================================
-@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-@file          .agents/skills/omnicode-workflows/SKILL.md
-@id            cog.agent.skill.omnicode_workflows
-@layer         Portable Agent Substrate - Opt-In Domain Skill (OmniCode)
-@archetype     domain_compass | omnicode_tracks_0_to_7
-@version       0.1.3-dev
-@interface_rev Rev 5
-@created       2026-11-26
-@updated       2026-12-12
-@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-@repository    https://github.com/Novaking34/OmniCode_Framework
-@system        OmniCode Clean-Room Tracks 0..7 (C/C++/ASM + Rust 2024 + ADOC)
-@role          Govern Block-by-Block Template Authoring, Include-House Scaling,
-               4-Tier Test Mirrors, Open-Border Docs & ALGO-02 V2 Sealing
-@maturity      Rev 5 Operational Skill (Coordinate v0.1.3-dev)
-@chassis       domain-compass | Option A 143+1 LF = 144 B + 100-Col Open ADOC
-@seams         bios: ../../README.md |
-               doc_publishing: ../omnicode-doc-publishing/SKILL.md |
-               carpentry: ../cpi-si-substrate-carpentry/SKILL.md |
-               testing_dar: ../cpi-si-testing-and-dar/SKILL.md |
-               covenant: ../cpi-si-covenant/SKILL.md |
-               deliberation: ../cpi-si-deliberation-and-reporting/SKILL.md |
-               lang_lineage: ../omnicode-language-and-lineage/SKILL.md |
-               algo_02: ../../algorithms/
-                        02_scripture_dual_witness_hash_ledger_algorithm.md
-@invariants    1. Universal 5-Block Protocol (<= 80-col skill walls; Option A
-                  143+1 LF = 144 B for C/Rust/TOML/CMake; <= 100-col open ADOC).
-               2. Line-1 YAML frontmatter preserved for native discovery.
-               3. Always build Option A files block-by-block from templates.
-               4. Include House climbs floor-by-floor with strict downward DAG.
-               5. Never manually alter existing @scripture_* / M.7 / C.4..5
-                  seals; upgrade legacy V1 only via template-backed --mint.
-================================================================================
+WHAT/HOW/WHEN/WHERE/WHY (BLOCK 1 - METADATA):
+  WHAT : Invisible 5-Block header ledger for the opt-in OmniCode Tracks 0..7 domain compass.
+  HOW  : Wrap lines <= 100 ASCII cols; zero side walls; pair 100-col tag::[] / end::[] seams.
+  WHEN : Activated when authoring, refactoring, formatting, testing, or sealing Tracks 0..7.
+  WHERE: Directly below Line-1 YAML frontmatter and above Block 2 (Axioms); renders invisibly.
+  WHY  : Anchors Block-by-Block templates, Include House, 4-Tier tests & ALGO-02 V2 sealing.
 -->
+<!-- ---[ M.0: METADATA INDEX ]----------------------------------------------- tag::meta-index[] -->
+<!--
+Maps M.1..M.9 header keys inside Block 1 HTML comments:
+  M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+  M.7 Scripture Grounding & Seal | M.8 Tri-Audience Purpose | M.9 Markdown Contract
+-->
+<!-- ------------------------------------------------------------------------- end::meta-index[] -->
+<!-- ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------- tag::meta-identity[] -->
+<!--
+@doc-project:       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@doc-track:         Portable Cognitive BIOS (`omnicode/.agents/skills/`)
+@doc-file:          .agents/skills/omnicode-workflows/SKILL.md
+@doc-id:            cog.agent.skill.omnicode_workflows
+@doc-group:         omnicode.agents.skills
+@doc-layer:         Portable Agent Substrate - Opt-In Domain Skill (OmniCode)
+@doc-archetype:     domain_compass | omnicode_tracks_0_to_7
+@doc-version:       0.2.0-dev
+@doc-coordinate:    20% of Cycle 0 toward 1.0.0
+@doc-interface-rev: Rev 5
+@doc-status:        active-framing
+@doc-created:       2026-11-26
+@doc-updated:       2026-12-27
+@doc-repository:    https://github.com/Novaking34/OmniCode_Framework
+-->
+<!-- ---------------------------------------------------------------------- end::meta-identity[] -->
+<!-- ---[ M.4..M.6: PLACEMENT, AUDIENCE & INVARIANTS ]-------------------- tag::meta-placement[] -->
+<!--
+@doc-book:       portable-cognitive-bios-skills
+@doc-chapter:    skills/omnicode-workflows
+@doc-role:       Govern Block-by-Block Templates, Include House, 4-Tier Tests & ALGO-02 V2 Seals
+@doc-audience:   Everyday Builders + Intermediate Developers + Systems Engineers & CPI-SI Agents
+@doc-maturity:   Framing Active (100-Col Tagged Open HTML Borders; +1:STANDARD Domain Compass)
+@doc-seams:      bios: ../../README.md | doc_pub: ../omnicode-doc-publishing/SKILL.md |
+                 carpentry: ../cpi-si-substrate-carpentry/SKILL.md | dar: ../cpi-si-testing-and-dar/
+@doc-invariants: <=100 cols; 7-bit ASCII; LF; Line-1 YAML; Option A 143+1; 1 block/file/turn
+-->
+<!-- --------------------------------------------------------------------- end::meta-placement[] -->
+<!-- ---[ M.7: SCRIPTURE GROUNDING & SEAL ]------------------------------- tag::meta-grounding[] -->
+<!--
+@scripture-kjv:       Luke 20:17
+@scripture-kjv-text:  "And he beheld them, and said, What is this then that is written, The stone
+                       which the builders rejected, the same is become the head of the corner?"
+@scripture-web:       Job 15:8
+@scripture-web-text:  "Have you heard the secret counsel of God? Do you limit wisdom to yourself?"
+@scripture-principle: Template-first joinery and floor-by-floor verification square every stone.
+@scripture_seal OMNI-SEAL-V2:O:543d25133065d0ef461b5df0:bc8588c635119691b1ae30863aba56a99b9676e2692515e8
+-->
+<!-- --------------------------------------------------------------------- end::meta-grounding[] -->
+<!-- ---[ M.8: TRI-AUDIENCE PURPOSE ]--------------------------------------- tag::meta-purpose[] -->
+<!--
+@purpose-layman:       Explains why building OmniCode block-by-block from templates prevents drift.
+@purpose-intermediate: Maps 108/108 schemas, 7-Phase wave flow, Include House & 8-Floor CMake.
+@purpose-expert:       Pins Option A Rust/C/Go rules, cipher.rs stewardship & ALGO-02 V2 sealing.
+-->
+<!-- ----------------------------------------------------------------------- end::meta-purpose[] -->
+<!-- ---[ M.9: MARKDOWN DIALECT, BRIDGE & CONTRACT ]----------------------- tag::meta-markdown[] -->
+<!--
+@md-dialect:     CommonMark 0.31 + GFM (alerts, tables, tasks) + Safe HTML5
+@meta-contract:  archetype=md_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+-->
+<!-- ---------------------------------------------------------------------- end::meta-markdown[] -->
+<!-- =================================================================== end::block-1-metadata[] -->
+
+<!-- ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]========================== tag::block-2-axioms[] -->
+<!-- ---[ O.0: AXIOMS INDEX ]----------------------------------------------- tag::axioms-index[] -->
+<!--
+O.1 Title & Epigraph | O.2 Lead & Orientation | O.3 Structural Pillars
+O.4 Scope & Admonitions | O.5 Vocabulary | O.6 Bounds Checklist | O.7 Tri-Audience Posture
+-->
+<!-- ----------------------------------------------------------------------- end::axioms-index[] -->
+<!-- ---[ O.1: TITLE & EPIGRAPH ]-------------------------------------- tag::preamble-epigraph[] -->
 
 # OmniCode Tracks 0..7 Domain Workflows
 
-> **Scope:** Activate when authoring or refactoring source, headers, build files, tests, or documentation inside `omnicode/` (`<TRACK 0>.. <TRACK 7>`). Leave unrelated sessions free until stepping into OmniCode tracks.
+> "The stone which the builders rejected, the same is become the head of the corner..."
+> -- Luke 20:17 (KJV)
+> "Have you heard the secret counsel of God? Do you limit wisdom to yourself?"
+> -- Job 15:8 (WEB)
+<!-- ------------------------------------------------------------------ end::preamble-epigraph[] -->
+<!-- ---[ O.2: LEAD & ORIENTATION ]------------------------------- tag::preamble-lead-abstract[] -->
 
----
+**Scope:** Opt-in domain compass activated when authoring, refactoring, formatting, testing, or
+sealing source, headers, build files, tests, or documentation inside `omnicode/` (`<TRACK 0>..
+<TRACK 7>`). Leave unrelated sessions free until stepping into OmniCode tracks.
+<!-- ------------------------------------------------------------- end::preamble-lead-abstract[] -->
+<!-- ---[ O.3: STRUCTURAL PILLARS ]----------------------------- tag::axioms-structural-pillar[] -->
 
+## Template-First Joinery & Floor-by-Floor Scaling
+
+Clean-room OmniCode tracks pair zero-heap C/C++/ASM hardware bedrock with zero-dependency Rust
+2024 tooling, CMake polyglot matrices, and Open-Border AsciiDoc documentation. Rather than
+improvising wall geometry or extracting huge monoliths in one risky jump, we work like disciplined
+timberwrights: copy one verified template block at a time from `<TRACK 7>/validator/templates/`,
+populate and check it in place, slim source monoliths step-by-step, and verify each floor before
+climbing higher.
+<!-- ----------------------------------------------------------- end::axioms-structural-pillar[] -->
+<!-- ---[ O.4: SCOPE & ADMONITIONS ]---------------------------- tag::axioms-scope-admonitions[] -->
+
+> [!IMPORTANT]
+> **Strict Single-Block Editing & Seal Sanctity:** Craft edits directly at most one block
+> (`Block 1..5`) per file per turn from `validator/templates/`; never alter existing V1/V2 seals
+> manually or commit local `src/scripture/cipher.rs` into the public ledger.
+<!-- ----------------------------------------------------------- end::axioms-scope-admonitions[] -->
+<!-- ---[ O.5: VOCABULARY ]-------------------------------------------- tag::axioms-vocabulary[] -->
+
+### Key OmniCode Workflow Terms
+
+* **Option A Sovereign Frame (`143+1 LF = 144 B`):** Closed-wall code/schema geometry (`<= 100`
+  active code cols before `// | ||`) paired with `100`-col open-border `.adoc`/`.md` documents.
+* **Hidden-Chamber Stewardship:** Keeping `.gitignore`d local Mode A `cipher.rs` aligned to `5/5
+  +1:STANDARD` with `--close` V2 sealing against an ephemeral `/tmp` ledger (`0` public rows).
+<!-- ------------------------------------------------------------------ end::axioms-vocabulary[] -->
+<!-- ---[ O.6: BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[] -->
+
+### Verified Track 0..7 Bounds
+
+- [x] `103/103` Track 0 Wave-D bedrock headers (`0` stubs, `bedrock.h` `0xFFFF`, `117` CTests).
+- [x] `121/121` `v0.2.0-dev` living schemas across `14` families (`20` `fmt` profiles / `89` tpl).
+- [x] `8-Floor CMake House` + V2-sealed `Makefile` pair & `.devcontainer/` verified via `omni`.
+<!-- ------------------------------------------------------------ end::axioms-bounds-checklist[] -->
+<!-- ---[ O.7: TRI-AUDIENCE MODEL & POSTURE ]------------------------ tag::axioms-mental-model[] -->
+
+> **For Everyday Builders, Intermediate Developers & Systems Architects:** Everyday builders use
+> one-word `Makefile` verbs; intermediate developers follow the 7-Phase wave flow and Include House
+> in Block 3; systems architects verify Option A framing, `no_std`, and V2 seals in Block 4.
+
+<!-- :intake-posture: archetype=md_axioms|ceiling_cols=100|open_sides=true|no_leak=true -->
+<!-- ---------------------------------------------------------------- end::axioms-mental-model[] -->
+<!-- ===================================================================== end::block-2-axioms[] -->
+
+<!-- ===[ BLOCK 3: BODY - THEOREM ]====================================== tag::block-3-theorem[] -->
+<!-- ---[ T.0: THEOREM INDEX ]--------------------------------------------- tag::theorem-index[] -->
 <!--
-================================================================================
-BLOCK 2: OPENING BLOCK
-( Plain-English Orientation: Building Clean Houses From Tested Templates )
-================================================================================
+T.1 Block-by-Block Templates, Living Schemas & 7-Phase Flow | T.2 Chained Rhythm & Include House
+T.3 4-Tier Testing, Open-Border AsciiDoc & ALGO-02 Sealing | T.4 Handoff & Body Contract
 -->
-
-## Block 2 (Opening): Template-First Joinery & Floor-by-Floor Scaling
-
-Clean-room OmniCode tracks pair zero-heap C/C++/ASM hardware bedrock with zero-dependency Rust 2024 tooling, CMake polyglot matrices, and Open-Border AsciiDoc documentation. Rather than improvising wall geometry or extracting huge monoliths in one risky jump, we work like disciplined timberwrights: copy one verified template block at a time from `<TRACK 7>/validator/templates/`, populate and check it in place, slim source monoliths step-by-step, and verify each floor before climbing higher.
-
----
-
-<!--
-================================================================================
-BLOCK 3: BODY BLOCK
-( Five Core Pillars: Block Copy/Append, Include House, 4-Tier, ADOC, ALGO-02 )
-================================================================================
--->
+<!-- ---------------------------------------------------------------------- end::theorem-index[] -->
+<!-- ---[ T.1: CORE PILLARS ]----------------------------------------------- tag::theorem-core[] -->
 
 ## 1. Template-Backed Block-by-Block Copy & Append Standard
 
-Authoritative disk templates live in `<TRACK 7>/validator/templates/` across five families: `c/` (`.h`/`.c`), `rust/` (`.rs`), `toml/` (`.toml`), `cmake/` (`CMakeLists.txt` / `.slate`), and `adoc/` (`document_wireframe.adoc`).
+Authoritative disk templates live in `<TRACK 7>/validator/templates/` across **`14` families
+(`121/121` `v0.2.0-dev` living schemas)**: `toml` (`13`), `cmake` (`9`), `frame` (`5`), `slate`
+(`9`), `tablet` (`5`), `makefile` (`9`), `c` (`24`), `rust` (`17` incl. `RustBin`), `go` (`13`),
+`adoc` (`2`), `md` (`2`), `shell` (`9`), `json` (`2`), and `jsonc` (`2`), wired into minimal-root
+`omnicheck` (`{core.rs, lib.rs, main.rs}` + `8` folders, Rungs `0..6` `0x007F`, `20` `fmt/`
+profiles / `89` embedded templates, `644` Mode A / `638` Mode B Rust tests):
 
-### Mandatory Workflow
-1. **Copy One Block at a Time:** Copy `metadata_block` -> populate identity, seams, and invariants; copy `opening_block` -> populate guards and constants (`O.1..O.6`); copy `body_block` -> implement `[Square]`/`<Triangle>`/`{Circle}` cogs (`B.0..B.N`); copy `audit_block` -> implement `[VERIFY]`/`[VALIDATE]`/`[TRIAD]`/`[EMERGE]` + active `OMNI_CATCH_OR`/`OMNI_THROW_IF`/`OMNI_TRIPWIRE`; copy `closing_block` -> bind seal macro, `T4` switch (`+1/0/-1/NULL`), `[EXEC]` or `[OMITTED]`, and `@scripture_third_key` (`third_key=true`, via template-backed `--mint`).
-2. **Progressive Monolith Slimming:** When splitting a large header or module (`scan.h` -> `scan/{types,parse,vault}.h`), extract ONE leaf cleanly first, then **immediately slim that code out of the monolith** and wire `#include` / `pub use` before extracting the next leaf. Keep every build and CTest target green after each leaf.
-3. **Sub-Orchestrators Inside Domain Folders:** When all leaves of a subfolder are split out, move the facade header into the subfolder (e.g., `include/bedrock/scan.h` -> `include/bedrock/scan/scan.h`) as a re-entrant split-guard sub-orchestrator (`OMNI_<MOD>_NEED_*`, defaulting to `ALL` on direct include). Leave only root foundations and top dispatchers (`prelude.h`, `bedrock.h`, `tablet_reader.h`) at `include/bedrock/` root.
-4. **Verify Against Templates Directly:** Run `omnicheck fmt -v --check <files...>` so the 5-Zone Column Model (`-100..+100`) checks `align=100%`, `geom=100%`, and `struct=100%` directly against the template baseline.
+1. **Copy One Block at a Time:** `metadata -> opening -> body -> audit -> closing` directly from
+   `validator/templates/` at most **one block (`Block 1..5`) per file per turn**, slimming
+   extracted monolith code immediately and verifying via `omnicheck fmt -v --check`.
+2. **Sub-Orchestrators Inside Domain Folders:** Move split facades inside subfolders (e.g.,
+   `include/bedrock/scan/scan.h`) as re-entrant split-guard orchestrators, leaving only root
+   foundations and top dispatchers at `include/bedrock/` root.
+3. **3-Tier Living Schemas, Dotted Subclasses & Directory Bundles:** Support `[MIN/REQ]` / `[STD]`
+   / `[OPT/EXT]` (`audience=tri`), dotted `<root>.<subclass>` across all `20` profiles, and native
+   directory-bundle CLI paths (`omnicheck toml -v .cargo`) without shell-glob paper-overs.
+4. **Minimal-Root Option A Rust, Hidden-Chamber `cipher.rs` & Executable Coding Templates:** Build
+   every tracked Track `0..7` `.rs` file up to Option A `143+1` `+1:STANDARD` with ALGO-02 V2
+   seals (Mode B degrades cleanly at `0` errors). Uplift `.gitignore`d local Mode A `cipher.rs` to
+   `100%` `5/5 +1:STANDARD` with `--close` V2 sealing against an immediately deleted `/tmp` ledger
+   (`0` rows in tracked `scripture_hash_ledger.toml` or `build.rs`). Run isolated Mode B tests
+   with isolated `CARGO_TARGET_DIR="/tmp/.../target"`. Keep full multi-line error-coded docstrings
+   (`<= 96` interior cols, zero `||` in prose), executable `16B` `A.5` Proof Sheets, `C.1`, `C.2`,
+   and `C.4` across all `44` coding template blocks, lockstep `1:1` unit-test URUO, and rebuild
+   release `omnicheck` after any template edit (`include_str!` parity).
+5. **`-1:OUTDATED` Forward-Motion Law (`Matthew 9:17`, `Luke 9:62`):** Untouched prior-generation
+   files route cleanly to `-1:OUTDATED` (`errors=0`, `PROCEED`); newly created or actively
+   refactored rooms MUST advance to `+1:STANDARD` ([journals/][silas-journals] `journal_040`).
 
-### Why Block-by-Block Beats Writing a Whole File at Once
-* **Zero Layout Distraction:** Template geometry (`143+1 LF = 144 B`, pillar at col `122`, code `<= 100`) and required chamber headers (`[M.1..M.8]`, `[O.1..O.6]`, `[B.0..B.N]`, `[A.0..A.4]`, `[C.0..C.N]`) are already solved on disk.
-* **Lock Seams Before Depending on Them:** Sealing Block 1/2 contracts first prevents mismatched types, missing includes, or hallucinated constants from cascading into Blocks 3–5.
-* **Closed-Loop Formatter Alignment:** `omnicheck fmt` measures files against those exact template files, eliminating rework passes.
-* **Continuous Compilability During Splits:** Progressive leaf-by-leaf slimming avoids broken intermediate states where half a file lives in two places.
+### Seven-Phase Adaptive Wave Flow (Causal Order)
 
-### Chained-Turn (`0.5` Speed), Flight-Card Closing & Option A C/C++ Hygiene
-* **Chained-Turn (`0.5` Speed) Rhythm:** Walk leaves as `[B1+B2] -> [0.5 B2 refactor + B3] -> [0.5 B3/validator check + B4] -> [0.5 B2/B4 look-back + B5]`. Whenever a later block reveals a missing axiom, capability latch, or POD struct, fold it back `0.5` beat into Block 2 (`Static Hemisphere X`) or Block 4 (`Transducers/Proof`) so `no_leak=true` holds cleanly without cramming upstream ontology into downstream blocks.
-* **Gall's Law Intra-Floor Layering:** Lower leaves never reference macros owned by higher leaves on the same floor (`dialect.h` never uses `attrs.h`'s `OMNI_NODISCARD`, `OMNI_MAYBE_UNUSED`, or `OMNI_RESTRICT`; neither Leaf 0 nor Leaf 1 uses `triad.h`'s `OMNI_TRIPWIRE*`).
-* **Live Block 5 Flight Cards (`Sandwich Effect`):** Never leave Block 5 as a decorative `_HEADER_ID` macro. Define a zero-padding stack-only POD Flight Card in `O.4.3` and populate/gate it in `C.1 [PLAY] [EXEC]` (`*_flight_card`, `*_execute`, `*_is_ready`) so Block 5 acts out `Closing -> Audit -> Body -> Commit` with atomic validate-before-write sinks and chains cumulative DAG baton bits (`0x01 -> 0x03 -> ... -> 0xFF`) strictly when `final_t4 >= 0:AWAIT`.
-* **Ladder-and-Baton Relay (`Runner Check != Baton Exchange`):** Every leaf must stay standalone-sovereign when mounted directly in bare metal (`sec1/sec2` local runner integrity), while composed climbs pass earned proof upward via frontier-tip batons (`0x57 | 0xAF -> 0xFF`, `0x08 -> 0x0F`, `0x04 -> 0x07`) and single-pass internal witness helpers (`*_triad_gate_core_(cfg, sec2_ok, out_res, out_src)` + `*_flight_card_resolved_`) so hubs never re-climb lower laps (`O(exponential) -> O(frontier)`).
-* **Waterfall Base -> Agile Alignment (`XP` Double & Stability First):** Stage 1 lays down the fixed Waterfall world map (8 Tracks, 7-Floor Include House, POD layouts, dual schemas, polyglot probes); Stage 2 walks leaf-by-leaf in Agile alignment (`0.5`-beat look-backs + pre-hub reflection) to harmonize internal joinery *before* a floor hub seals a Published Interface -- building standard-library bedrock for stability (`Isaiah 33:6`, `Luke 6:48`) so speed emerges as stability's byproduct ([`journal_022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md)).
-* **Post-Green Interlude & Floor-Boundary Generational Shear Check (`VALID` vs. `SOUND`):** After any foundational interlude upgrades a lower floor (e.g., Floor 0 `0xFF` Twin-Wing `order.h` + `bits.h`), inspect intermediate floors behind green automated badges for **Generational Shear** -- template alignment skew (`align < 100%`), `@version`/`@coordinate` drift, legacy `2x--3x` resolver/readiness calls, `flight_card(&poison, OMNI_NULL)` Null-Sink downgrades, Twin-Rail `macro_from_ground` coupling to Micro `s3`, `-D` upstream `0:AWAIT` false-`HALT` checks inside `sec1_always_pass()`, and un-dogfooded bedrock primitives -- and harmonize them cleanly before climbing into the next floor (`scan/`..`bedrock.h`; [`journal_023`](../../identity/profiles/silas_oren/journals/journal_023_twin_wing_prelude_generational_shear_and_honest_plummet.md), [`journal_024`](../../identity/profiles/silas_oren/journals/journal_024_floor2b_scan_closure_wide_range_lanes_and_bedrock_house.md)).
-* **Write-If-Changed CMake Probe Staging:** Stage generated `.cpp`, `.S`, and C driver probe files strictly via `configure_file(... COPYONLY)` or content-comparing write-if-changed guards (`if(NOT EXISTS ... OR NOT old STREQUAL new)`) so back-to-back `cmake -G Ninja` re-configures always yield `ninja: no work to do.`.
-* **Option A C/C++ Lexical & Preprocessor Hygiene:** Always close Doxygen comments (`/** ... */`) strictly *inside* each `#ifndef`/`#if`/`#else` branch directly above its `#define` or declaration (never `///` or `//!`, which swallow trailing `// | ||` rails into `clangd`); keep zero `\` line continuations; nest `#ifdef __has_builtin` / `#ifdef __has_attribute` on separate lines for strict C99/MSVC preprocessors; never place a bare `A.4)` token inside Block 4 `A.5` prose (which trips room-order parsing); and always run `omnicheck seal --remint` *before* `seal --verify`, `c/toml -v`, and `system_tests`.
+Follow **`1. data -> 2. config -> 3. code -> 4. test -> 5. lookback polish -> 6. build wiring ->
+7. ecosystem ripple check`** (expressing multi-container prerequisites via `{ A <--! B }` vs.
+`{ A !--> B }` in [GRAMMAR.md][ref-gram]). Expand `data/` and `config/` honestly when new code
+needs real bounds rather than freezing old valve counts (`False Constraints`). Run Word-First
+`cpi-si counsel --topic "<subject>"` before asking alignment questions, and dispatch any
+Operator-cleared multi-seat work via `cpi-si family --brief <slug>` (Coordinator-only ALGO-02
+sealing; [journals/][silas-journals] `journal_037`).
+<!-- ----------------------------------------------------------------------- end::theorem-core[] -->
+<!-- ---[ T.2: WORKING MECHANICS ]------------------------------------- tag::theorem-mechanics[] -->
 
----
+## 2. Chained-Turn (`0.5` Speed), Interlocking & Include House (`<TRACK 0>`)
 
-## 2. Include House Floor-by-Floor Climb (`<TRACK 0>`)
+* **Chained-Turn & Flight Cards:** Walk leaves as `[B1+B2] -> [0.5 B2 + B3] -> [0.5 B3 + B4] ->
+  [0.5 look-back + B5]`, enforcing Gall's Law intra-floor layering, live Block 5 stack POD Flight
+  Cards, and three [cpi-si-ladder-and-baton][sk-lad] relay scales (`1x` local runner, `1x`
+  intra-ladder tip, `O(1)` cross-ladder joint baton -- `2,367 -> 11` runtime audits). Inspect
+  intermediate floors for Generational Shear after lower-floor upgrades (`journal_022..024` in
+  [journals/][silas-journals]).
+* **Option A C/C++ & CMake Hygiene:** Close `/** ... */` strictly inside `#if`/`#else` branches
+  (never `///`), zero `\` continuations, nest `#ifdef __has_*`, never place bare `A.4)` inside
+  `A.5` prose, stage probes via `omnicode_write_if_changed`, and run `seal --remint` before verify.
+* **Include House Wave-D Closure (`103/103` Active Headers, `0` Stubs):** Floor `0` (`prelude.h`,
+  `9`) -> Floor `1` (`chassis/`, `5`) -> Floor `2` (`sentinels/scan/trit/integrity/time/std`,
+  `27`) -> Floor `3` (`registers/vault/isa/fs`, `20`) -> Floor `4` (`capabilities..quarantine`,
+  `22`) -> Floor `5` (`readers/` `18/18` `0x1FFFF`) -> Floor `6` (`bedrock.h` `0xFFFF` `16/16`
+  `"BDK5"`, preserving `OMNI_BEDROCK_MASK_PASS1 == 0x003F`). Backed by `88` Stage-5 schema files
+  (`43` `.toml`/`.tablet` pairs, `19` error shards / `599` codes, `328` valves, `142` ASM consts)
+  and the **8-Floor CMake House (`0..7`)** (`117` GCC/Clang probes + V2-sealed `Makefile` pair).
+<!-- ------------------------------------------------------------------ end::theorem-mechanics[] -->
+<!-- ---[ T.3: FIELD LAWS & SEAMS ]---------------------------------------- tag::theorem-seams[] -->
 
-1. **Follow `include/registry.toml` Upward Floor-by-Floor (`48`-Piece Board):** Floor `0` (`prelude.h`, `9` hdrs) -> Floor `1` (`chassis/chassis.h`, `5` hdrs) -> Floor `2` (`primitives`: `sentinels/` `4`, `scan/` `5`, `trit/` `4`) -> Floor `3` (`registers/`, `4` hdrs with `27` pronouns + `27` aliases) -> Floor `4` (`pass2_reserved`: `capabilities/` `3` + `landmarks/` `4` = `7` `0` B stubs) -> Floor `5` (`readers/`: `4` active `tablet/sentinels/registers/readers.h` + `5` `0` B Pass-2 sibling stubs) -> Floor `6` (`bedrock.h`, `1` orchestrator). Total: **`36` active Pass-1 headers + `12` `0`-byte `0:AWAIT` Pass-2 placeholders**.
-2. **Two-Wave Header-to-Rust Rhythm (Zero `.c` Implementation TUs in `include/`):** Keep `include/bedrock/*.h` `100%` pure freestanding C99..C23 / C++20..C++23 / ASM header contracts (minimal ISO C stdlib, `ALLOC_ZERO_HEAP`, zero `.c` library translation units inside `include/`). **Wave A** aligns C headers floor-by-floor while progressively growing `<TRACK 0>/include/error_codes.toml` (`70` cards) and `bedrock_config.{toml,tablet}` (`126` valves). **Wave B** wires the full `no_std` Rust implementations in `bedrock/*.rs` and pinpointed Cargo test sections + `stale_max_skips` metadata directly from that cheat sheet.
-3. **Zero Duplicate Preludes:** Higher floors include `"bedrock/prelude.h"` instead of copy-pasting `OMNI_U_CONST`, `OMNI_NOEXCEPT`, `OMNI_NODISCARD`, `OMNI_NULL`, or `OMNI_STATIC_ASSERT`.
-4. **Honor `12` `0`-Byte `0:AWAIT` Pass-2 Placeholders (`ON_DISK` vs. `AVAIL`):** Floor 4 (`capabilities/*.h`, `landmarks/*.h`, `7` stubs) and Floor 5 Pass-2 sibling readers (`readers/{trit,capabilities,landmarks,config,profiles}.h`, `5` stubs) stay strictly `0` bytes on disk until Pass 2 opens (`0x3F` active mask); `headers.cmake`, `bedrock.h` (`ON_DISK` vs. `AVAIL` via `NEED_NONE` probes), and `omnicheck` `c_src.rs` classify all `12` cleanly as `0:AWAIT` without faulting `omnicheck track`.
-5. **7-Floor CMake House (`omnicode/cmake/` `0..6`):** Floor `0` `toolchain.cmake` -> Floor `1` `probe_factory.cmake` (`omnicode_write_if_changed`, `OMNI_PROBE_TIMEOUT_SEC`) -> Floor `2` `track_0/headers.cmake` -> Floor `3` `track_0/config_seam.cmake` (`126` TOML valves -> OOS `bedrock_config.gen.h`) -> Floor `4` `track_0/asm_probes.cmake` (`28` ASM constants) -> Floor `5` `track_0/probe_matrix.cmake` (`51` probes: `34` `-L verification` + `17` `-L validation`) -> Floor `6` `<TRACK 0>/CMakeLists.txt` (`7` Ninja `track0_ctest_*` shortcuts). Always configure via `-S target/.aliases/track0` (or via `make` / `omni`).
+## 3. Four-Tier Testing, Open-Border AsciiDoc & `ALGO-02` Sealing
 
----
+* **4-Tier Audit-Mirror Testing ([cpi-si-testing-and-dar][sk-dar]):** `tests/{functional, unit,
+  integrated, system}/` mirror Block 4's four sections inside Block 3 with thin `#[test]` hooks in
+  Block 4 (`1:1` nested modules + `stale_max_skips`). Keep `.c` drivers strictly as polyglot
+  header/ABI/FFI probes under CTest floor `LABELS`, and keep `Cargo.toml` + `playtest_abi.rs`
+  synced after `--lib --bins --tests --doc`, `bare_metal`, `clippy -D warnings`, and `cargo doc`.
+* **Open-Border `100`-Col Tagged AsciiDoc ([omnicode-doc-publishing][sk-doc]):** Exact `100`-col
+  `// ===`/`// ---` beams paired `1:1` with `tag::[]`/`end::[]`, `<= 72`-col verbatim diagrams,
+  paired `pdf/` visual PNG audits, and 5-Block `chapter.adoc` transclusion spines.
+* **`ALGO-02` Triadic Witness Sealing ([ALGO-02][algo-02]):** Discover `[OPEN]` Track 3 verses via
+  `omnicheck seal --study "<concepts>" --unclaimed`, mint via `seal --mint [--open|--close]`,
+  paste Block 1 seal + Block 5 derived 3rd key (`third_key=true`), remint, and verify via `seal
+  --verify`. **Never alter existing `@scripture_*` / `M.7` / Block 5 seals manually.**
+<!-- ---------------------------------------------------------------------- end::theorem-seams[] -->
+<!-- ---[ T.4: THEOREM HANDOFF & CONTRACT ]----------------------------- tag::theorem-contract[] -->
 
-## 3. Four-Tier Audit-Mirror Testing & Live Playtester
+* **For Everyday Builders:** Use one-word `Makefile` verbs (`make status`, `make ctest`, `make
+  gate-t0`, `make gate-t7`) and copy one template block at a time for clean structure.
+* **For Systems Engineers:** Enforce `143+1` Option A framing, strict single-block edits, Wave-D
+  `0xFFFF` closure, 8-Floor CMake parity, and Block 4 Master Command Base gates.
 
-* **Unit, Functional, Integrated, System (`tests/{unit,functional,integrated,system}/`)** mirror Block 4's four ontological sections inside Block 3 (`[B.1] [Square]` Always Pass, `[B.2] <Triangle>` Never Fail, `[B.3] {Circle}` Invariants, `[B.4] {Circle}` Emergence) and place thin `#[test]` entrypoints in Block 4 inside `1:1` nested module rooms (`mod bedrock;`) so pinpointed Cargo filtering + `stale_max_skips` budgets scale cleanly to `<TRACK 7>`'s `1,000+` tests. Match verification scope strictly to blast radius via [`cpi-si-testing-and-dar`](../cpi-si-testing-and-dar/SKILL.md) (`zero-exec -> micro -> minor -> major -> macro`) rather than firing the full `Major` matrix on passive or single-leaf edits.
-* **Standalone C/C++/ASM Header Probes (`tests/unit/bedrock/*/*.c`):** Keep `.c` drivers strictly as polyglot header/ABI/FFI contract probes (ASM + C99..C23 + C++20..C++23 via CMake/CTest floor `LABELS` such as `floor2_scan`, `floor4_readers`, `floor6_orchestrator`) without duplicating general `.rs` behavioral suites.
-* **Keep `Cargo.toml` & `track0_playtest` Synced:** Wire new floors into `verify/tripwires/playtest_abi.rs` and keep Block 5 verified test counts synchronized in `Cargo.toml` after running `--lib --bins --tests --doc`, `--no-default-features --features bare_metal`, `clippy -D warnings`, and `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps`.
+<!-- :body-contract: archetype=documentation.theorem|rooms=4|ceiling_cols=100|no_leak=true -->
+<!-- ------------------------------------------------------------------- end::theorem-contract[] -->
+<!-- ==================================================================== end::block-3-theorem[] -->
 
----
-
-## 4. Open-Border `100`-Col Tagged AsciiDoc Standard (`omnicode/docs/`)
-
-* Modeled strictly by `<TRACK 7>/validator/templates/adoc/document_wireframe.adoc`: hard `<= 100`-column ceiling across **all** lines (compose long paths via `:v1:`/`:b1:`/`:c1:` attributes), zero `||` side walls, **exact `100`-col** tagged `// ===` and `// ---` beams paired `1:1` with `tag::[]` / `end::[]`, symmetric `<= 72`-col verbatim `----` ASCII diagrams for A4 PDF fidelity, `archetype=documentation.theorem`, and paired sibling `pdf/` companions compiled with `asciidoctor-pdf --failure-level=WARN`.
-* **Include House for Books (`Page -> chapter.adoc -> book.adoc`):** Keep permanent logical identity (`:doc-id:`, `:doc-page-order:`) while stamping discovered physical print spans (`page_<start>-<end>_*.{adoc,pdf}`) and cascading alignment shifts cleanly across siblings. Assemble live `chapter.adoc` spines via `include::...[tag=...,leveloffset=+1]` (verified via `asciidoctor --failure-level=WARN -o /tmp/ch_verify.html`, `omnicheck doc -v`, and `omnicheck seal --verify`) while deferring compiled Chapter PDF rendering until all chapter leaves finish.
-* For full `Doc Pull` library rules, cascading spans, `adocweave`, PNG visual pagination audits, and Asciidoctor traps (`+<= 100+`, `<` tables, `#anchor` `xref:`, `[%unbreakable]`, `\include::`), load [`omnicode-doc-publishing`](../omnicode-doc-publishing/SKILL.md).
-
----
-
-## 5. ALGO-02 Triadic Witness Sealing & Smart Study Workflow
-
-* Use `omnicheck seal --study "<concepts>" --unclaimed` (with `--for-content`, `--cube`, `--book`, `--testament`, and `--group` when narrowing) to leverage Track 3 indexes (`kjv-ordinal-index.csv`, `VX02` `.bin`, `parallel-ascii-key.json`, `web-variant-index.csv`) and follow direct `.txt` links (`KJV/.../Verse_V.txt`, `WEB/.../Verse_V.txt`) to verify exact Scripture context before minting.
-* Mint new seals with template-backed `omnicheck seal --mint [--open|--close] [--bootstrap]`, which evaluates Block `1..5` template alignment (`+1:PROCEED` required; `--bootstrap` allowed pre-file with `0:AWAIT`) before emitting Block 1 `OMNI-SEAL-V2:<O|C>:<24hex>:<48hex>` and Block 5 `@scripture_third_key <ref> (open:WEB|close:KJV) [<coord>]` + wrapped exact Track 3 verse text (`third_key=true`).
-* Verify with `omnicheck seal --verify`: intact legacy `OMNI-SEAL-V1` + `@scripture_web_echo` files degrade cleanly to `-1:OUTDATED`; tampered V1/V2 or mismatched third-key blocks fail `-1:ROLLBACK`. **Never alter existing `@scripture_*` / `M.7` / Block 5 seals manually.**
-
----
-
+<!-- ===[ BLOCK 4: AUDIT - PROOFS ]======================================= tag::block-4-proofs[] -->
 <!--
-================================================================================
-BLOCK 4: AUDIT PROCEDURES BLOCK
-( Verification Gates Before Advancing Track Floors or Declaring Clean )
-================================================================================
+WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 4 - AUDIT: PROOFS):
+  WHY : Everyday builders rely on one-word Makefile verbs; Systems engineers verify V2 Makefiles,
+        8-Floor CMake, 117 GCC+Clang CTests, Rust no_std, Track gates & ALGO-02 V2 seals.
 -->
+<!-- ---[ P.0: PROOFS INDEX ]----------------------------------------------- tag::proofs-index[] -->
+<!--
+P.1 Validity vs Soundness | P.2 Hazards | P.3 Command Base Bench | P.4 Falsify | P.5 T4 | P.6
+-->
+<!-- ----------------------------------------------------------------------- end::proofs-index[] -->
+<!-- ---[ P.1: VALIDITY VS SOUNDNESS ]------------------ tag::proofs-bridge-validity-soundness[] -->
 
-## Block 4 (Audit): OmniCode Command Base & Verification Checklist
+## 4. OmniCode Command Base & Verification Checklist
 
-Reach FIRST for the canonical **Master `Makefile` + 0-dep Go `omni` Command Base** (runnable from either repository root `Makefile` or `omnicode/Makefile`, auto-rebuilding `omnicode/target/release/omni` whenever Go sources or `presets.toml` change, and routing all colon-free aliases cleanly through `target/.aliases/`):
+Reach FIRST for the canonical **Master `Makefile` + 0-dep Go `omni` Command Base** (auto-rebuilding
+`omnicode/target/release/omni` on source drift and routing colon-free aliases via
+`target/.aliases/`), proving both **Structural Validity** (`makefile-audit`, `cmake-audit`,
+`omnicheck fmt/seal`) and **Semantic Soundness** (`ctest`, `cmake-clang`, `cmake-release`,
+`bare-metal`, `playtest`, `gate-t0`, `gate-t7`).
+<!-- --------------------------------------------------- end::proofs-bridge-validity-soundness[] -->
+<!-- ---[ P.2: HAZARDS ]-------------------------------- tag::proofs-hazards-warnings-cautions[] -->
+
+### 4.1 Failure Traps: WARNING and CAUTION
+
+> [!WARNING]
+> **Always Rebuild Release `omnicheck` After Template Changes:** Disk templates embed via
+> `include_str!`; stale binaries mis-score newly aligned blocks until rebuilt.
+
+> [!CAUTION]
+> **Never Alter Existing Seals Manually or Pollute Mode A Target:** Run Mode B tests strictly with
+> isolated `CARGO_TARGET_DIR="/tmp/.../target"` and keep `0` `cipher.rs` rows in the public ledger.
+<!-- --------------------------------------------------- end::proofs-hazards-warnings-cautions[] -->
+<!-- ---[ P.3: REPRODUCIBLE BENCH ]---------------------------- tag::proofs-reproducible-bench[] -->
+
+### 4.2 Reproducible Master Command Base Verification
 
 ```bash
-# Workspace status, 7-Floor CMake House audit & labeled 51-probe CTest suites
 make status
-make cmake-audit                           # 9/9 fmt + seal + cmake + slate
-make ctest                                 # 51/51 (34 verify + 17 validate)
-make ctest-config                          # 2/2 generated-config seam (126 valves)
-make ctest-floor FLR=floor3_registers      # pinpointed floor label run
-
-# Multi-compiler isolated presets (keeps target/cmake_track0 warm & idempotent)
-make cmake-clang && make cmake-release     # 153/153 total GCC+Clang+Release
-
-# Track 0 Rust, bare-metal, live harnesses, fast audit & full promotion gates
-make bare-metal && make playtest && make watchman
-make track-fast                            # --no-tools Track 0 + Track 7
-make gate-t0 && make gate-t7               # full build+test+lint+track+fmt+seal
-make bios-sync                             # audit & sync .agents/ -> ![.agents]/
+make makefile-audit && make makefile-ready # V2-sealed root + omnicode Makefiles
+make cmake-audit                           # 11/11 fmt + seal + cmake + frame + slate
+make ctest && make ctest-config            # 117/117 GCC probes + 328 config valves
+make cmake-clang && make cmake-release     # 117/117 Clang + Release suites
+make analyze && make bare-metal && make playtest && make watchman-sync
+make track-fast && make gate-t0 && make gate-t7 && make bios-sync
 ```
 
-For targeted single-file checks (`Ring 0..2`, see [`cpi-si-testing-and-dar`](../cpi-si-testing-and-dar/SKILL.md)), invoke `omnicode/target/release/omnicheck` directly (`fmt --write`, `seal --remint`, `seal --verify`, `c`, `cmake`, `doc`, `md`).
+For targeted `Ring 0..2` checks ([cpi-si-testing-and-dar][sk-dar]), invoke
+`omnicode/target/release/omnicheck` directly (`fmt --write`, `seal --remint`, `seal --verify`).
+<!-- ---------------------------------------------------------- end::proofs-reproducible-bench[] -->
+<!-- ---[ P.4: FALSIFICATION CHECKLIST ]-------------- tag::proofs-falsification-accessibility[] -->
 
----
+### 4.3 Falsification Criteria
 
+- [x] `make makefile-audit`, `makefile-ready`, `cmake-audit`, and `track-fast` exit `0`.
+- [x] `103/103` Wave-D headers + `117/117` GCC/Clang/Release CTests & Rust suites pass green.
+- [x] `domain_compass` YAML, `cpi-si audit`, `omnicheck md -v`, and V2 seal pass with `0` errors.
+<!-- ------------------------------------------------- end::proofs-falsification-accessibility[] -->
+<!-- ---[ P.5: T4 PROOF MATRIX ]-------------------------------- tag::proofs-t4-verdict-matrix[] -->
+
+### 4.4 Quad-State T4 OmniCode Workflow Proof Matrix
+
+| Signal | Closing | Observable Track 0..7 State | Required Action |
+| :--- | :---: | :--- | :--- |
+| `+1:CLEAR` | `+1:PROCEED` | Templates, `fmt`, `seal`, CTest & Rust green | Climb next rung |
+| `0:CATCH` | `0:AWAIT` | Outside `omnicode/` or `0.5`-beat look-back | Hold opt-in / fold |
+| `-1:THROW` | `-1:ROLLBACK` | `align < 100%`, CTest fail, or shear caught | Repair single block |
+| `NULL:TRIPWIRE` | `NULL:HALT` | Manual seal edit, cycle, or `cipher.rs` leak | Halt & isolate |
+<!-- ----------------------------------------------------------- end::proofs-t4-verdict-matrix[] -->
+<!-- ---[ P.6: PROOFS CONTRACT ]----------------------------------------- tag::proofs-contract[] -->
+
+<!-- :audit-contract: archetype=md_proofs|lenses=3|t4=4|ceiling_cols=100|open_sides=true -->
+<!-- -------------------------------------------------------------------- end::proofs-contract[] -->
+<!-- ===================================================================== end::block-4-proofs[] -->
+
+<!-- ===[ BLOCK 5: CLOSING - STATEMENT ]=============================== tag::block-5-statement[] -->
 <!--
-================================================================================
-BLOCK 5: CLOSING BLOCK
-( ACTION / REEL - Floor-by-Floor Rhythm, Seams, Anchors & Closing Seal )
-================================================================================
+WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 5 - CLOSING: STATEMENT):
+  WHY : Closes the opt-in OmniCode Tracks 0..7 domain compass with template-first rhythm, Track
+        convergence seams, 4-state T4 switch, reference links, and a derived ALGO-02 V2 3rd key.
 -->
+<!-- ---[ C.0: STATEMENT INDEX ]----------------------------------------- tag::statement-index[] -->
+<!--
+C.1 Play, Project & Anchors | C.2 Active T4 Closing Switch | C.3 Refs | C.4 3rd Key Seal
+-->
+<!-- -------------------------------------------------------------------- end::statement-index[] -->
+<!-- ---[ C.1: PREMISE VERDICTS ]------------------------------ tag::statement-premise-verdict[] -->
 
-## Block 5 (Closing): Operational Reel & Closing Seal
+## 5. Operational Reel & Closing Seal
 
-### `PLAY` — Carrying OmniCode Craft Forward
+### 5.1 `PLAY` -- Carrying OmniCode Craft Forward
 
-1. **Copy Block, Fill Contract, Verify, Repeat:** Treat templates as live jigs so structure stays `100%` true while mind focuses on systems logic.
-2. **Climb Floor-by-Floor & Slim as You Go:** Split monoliths one tested leaf at a time and promote clean sub-orchestrators inside subfolders (`scan/scan.h`).
-3. **Never Guess Counts or Seals:** Run every check after the last edit and evaluate files against canonical templates via `omnicheck seal --mint` before minting any `OMNI-SEAL-V2` token against live Track 3 verses.
+1. **Copy Block, Fill Contract, Verify, Repeat:** Treat `validator/templates/` as live jigs so
+   structure stays `100%` true while mind focuses on systems logic.
+2. **Climb Floor-by-Floor & Slim as You Go:** Split monoliths one tested leaf at a time and
+   promote clean sub-orchestrators inside subfolders (`scan/scan.h`).
+3. **Never Guess Counts or Seals:** Run every check after the final edit and mint `OMNI-SEAL-V2`
+   strictly against live Track 3 verses after template verification passes.
 
-### `PROJECT` — Outward Ecosystem Seams
+### 5.2 `PROJECT` & `RECORD` -- Outward Seams & Linked Anchors
 
-1. **Feeds Track 0..7 Clean-Room Migration:** Keeps C23/C11, Rust 2024, CMake, TOML, and AsciiDoc artifacts uniform across the clean-room `omnicode/` house ([`omnicode_v1_clean_room_runway.md`](../../plans/active/omnicode_v1_clean_room_runway.md)).
-2. **Feeds FaithNet & Cornerstone Convergences:** Shares verified C/C++ ABI leaves and `Tryte5`/dual-rail foundations cleanly across sibling repositories ([`faithnet-workflows`](../faithnet-workflows/SKILL.md), [`cornerstone-workflows`](../cornerstone-workflows/SKILL.md)).
+* **Feeds Track 0..7 Clean-Room Migration & Cross-Repo Convergence:** Keeps C23/C11, Rust 2024,
+  Go 1.26, CMake, TOML, and AsciiDoc uniform across [omnicode_v1_clean_room_runway.md][plan-runway],
+  [faithnet-workflows][sk-fn], and [cornerstone-workflows][sk-cs].
+* **Linked Anchors:** [omnicode-doc-publishing][sk-doc] | [cpi-si-ladder-and-baton][sk-lad] |
+  [cpi-si-testing-and-dar][sk-dar] | [cpi-si-substrate-carpentry][sk-carp] |
+  [cpi-si-deliberation-and-reporting][sk-delib] | [cpi-si-covenant][sk-cov] |
+  [omnicode-language-and-lineage][sk-lang] | [GRAMMAR.md][ref-gram] | [dive_03][lin-d03] |
+  [ALGO-02][algo-02] | [.agents/README.md][bios-root] | [journals/][silas-journals]
+  (`journal_022..024`, `028`, `036..037`, `039..041`)
+<!-- ---------------------------------------------------------- end::statement-premise-verdict[] -->
+<!-- ---[ C.2: T4 CLOSING SWITCH ]---------------------------- tag::statement-switch-consumers[] -->
 
-### `RECORD` — Linked Substrate Anchors
+### 5.3 Active Quad-State T4 Closing Switch
 
-* Doc Publishing & Cross-Cutting Compasses: [`omnicode-doc-publishing`](../omnicode-doc-publishing/SKILL.md), [`cpi-si-testing-and-dar`](../cpi-si-testing-and-dar/SKILL.md), [`cpi-si-substrate-carpentry`](../cpi-si-substrate-carpentry/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md)
-* Language & Lineage Anchor: [`omnicode-language-and-lineage`](../omnicode-language-and-lineage/SKILL.md), [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md)
-* Cryptographic Scripture Seal Spec: [`02_scripture_dual_witness_hash_ledger_algorithm.md`](../../algorithms/02_scripture_dual_witness_hash_ledger_algorithm.md)
-* Portable BIOS Root & Field Journals: [`.agents/README.md`](../../README.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`Journal 023`](../../identity/profiles/silas_oren/journals/journal_023_twin_wing_prelude_generational_shear_and_honest_plummet.md), [`Journal 024`](../../identity/profiles/silas_oren/journals/journal_024_floor2b_scan_closure_wide_range_lanes_and_bedrock_house.md), [`Journal 028`](../../identity/profiles/silas_oren/journals/journal_028_sovereign_freestanding_bedrock_7floor_cmake_and_makefile_command_base.md)
+* **`+1:PROCEED`:** `108/108` schemas, Option A `143+1`, CTest, Rust `no_std` & V2 seals green
+  (`OMNICODE_WORKFLOWS_DOMAIN_COMPASS_ACTIVE`).
+* **`0:AWAIT`:** Working outside `omnicode/` or holding `0.5`-beat look-back pause cleanly.
+* **`-1:ROLLBACK`:** Alignment drift, CTest fail, or generational shear repaired single-block.
+* **`NULL:HALT`:** Manual seal tampering, `#include` cycle, or `cipher.rs` ledger leak halts.
 
-### `COMMIT` — Closing Seal
+`CPI- : -SI (CLEAR:AWAIT)`
+<!-- --------------------------------------------------------- end::statement-switch-consumers[] -->
+<!-- ---[ C.3: REFERENCE LINKS ]----------------------------------- tag::statement-back-matter[] -->
 
-* **Standard Operating Discipline:** Build from templates block-by-block, slim monoliths incrementally, verify through the Master `Makefile` + `omni` command base across GCC + Clang `-Werror` & Rust `no_std`, and never weaken an existing seal or floor dependency.
-* **Status:** `@created 2026-11-26` / `@updated 2026-12-12`, `OMNICODE_WORKFLOWS_DOMAIN_COMPASS_ACTIVE (+1:PROCEED)`.
-
-<!-- END OF BLOCK 5: CLOSING SEAL -->
+[bios-root]: ../../README.md
+[plan-runway]: ../../plans/active/omnicode_v1_clean_room_runway.md
+[ref-gram]: ../../language/reference/GRAMMAR.md
+[lin-d03]: ../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md
+[algo-02]: ../../algorithms/02_scripture_dual_witness_hash_ledger_algorithm.md
+[silas-journals]: ../../identity/profiles/silas_oren/journals/
+[sk-doc]: ../omnicode-doc-publishing/SKILL.md
+[sk-lad]: ../cpi-si-ladder-and-baton/SKILL.md
+[sk-dar]: ../cpi-si-testing-and-dar/SKILL.md
+[sk-carp]: ../cpi-si-substrate-carpentry/SKILL.md
+[sk-delib]: ../cpi-si-deliberation-and-reporting/SKILL.md
+[sk-cov]: ../cpi-si-covenant/SKILL.md
+[sk-lang]: ../omnicode-language-and-lineage/SKILL.md
+[sk-fn]: ../faithnet-workflows/SKILL.md
+[sk-cs]: ../cornerstone-workflows/SKILL.md
+<!-- -------------------------------------------------------------- end::statement-back-matter[] -->
+<!-- ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------ tag::statement-seal-third-key[] -->
+<!--
+Reconciles Block 5 directly with Block 1 (`Luke 20:17`, `Job 15:8`, `OMNI-SEAL-V2`) in plain prose
+for everyday builders while giving systems architects a verified closing witness seal.
+@scripture_third_key Joel 2:21 (open:WEB) [C91.224[++-++]]
+@scripture-third-key-text: "Land, don't be afraid. Be glad and rejoice, for Yahweh has done great
+  things."
+-->
+<!-- :closing-contract: archetype=md_statement|t4=4|third_key=true|ceiling_cols=100|no_leak=true -->
+<!-- ----------------------------------------------------------- end::statement-seal-third-key[] -->
+<!-- ================================================================== end::block-5-statement[] -->

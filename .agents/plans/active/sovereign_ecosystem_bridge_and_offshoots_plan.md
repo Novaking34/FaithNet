@@ -13,7 +13,7 @@ BLOCK 1: METADATA BLOCK
 @coordinate    13% of Cycle 0 toward 1.0.0
 @interface_rev Rev 5
 @created       2026-11-28
-@updated       2026-11-28
+@updated       2026-12-18
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + Quarantined Bridges
@@ -62,7 +62,7 @@ Instead of cramming cloud SDKs, React/PWA assets, Android APKs, and Python ML sc
 2. **Offshoots `A..D` — Dedicated Quarantined Satellites (Spawn One at a Time):**
    * **Offshoot A (`cpisi-companion-gateway`):** Quarantined external Go module (`google.golang.org/genai`) + ephemeral Live API token minter + `FaithNet` Genesis 3 Airlock + `cloudflared` tunnel + PWA UI.
    * **Offshoot B (`cpisi-mobile-app`):** Native Android (Jetpack Compose via `android-cli-plugin`) + iOS SwiftUI companion apps talking to Offshoot A's API contract.
-   * **Offshoot C (`cpisi-distill-foundry`):** Compiler-graded synthetic synthesis (`omnicheck` / `omni gate` / `ctest` filter) + Colab GPU fine-tuning into local `ollama` GGUF tiers (`1,387 MiB` VRAM cap).
+   * **Offshoot C (`cpisi-self-corpus-foundry` / `cpisi-distill-foundry`):** Local `0.5b`–`7b` GGUF tiers trained strictly on Seanje's own **2-year compiler-verified OmniCode / CPI-SI corpus** (`omnicheck` / `omni gate` / `ctest` / `go test -race`) on Colab GPU — **zero** cloud-LLM distillation; Gemini is used strictly for organizing, structuring, and managing workspace data (`1,387 MiB` compute VRAM cap).
    * **Offshoot D (`drive-notebook-sync`):** Incremental Google Drive mirror + Gemini Notebook refresh + Mobile Inbox pull (gated on Workspace OAuth sign-in).
 
 ---
@@ -101,12 +101,21 @@ flowchart LR
 
 ## 2. Detailed Offshoot Charters (`A..D`)
 
-### Offshoot A — `cpisi-companion-gateway` (Quarantined Go Gateway + PWA)
+### Offshoot A — `cpisi-companion-gateway` & 4-Gate Phone-to-PC Continuous Loop
 
-* **Goal:** Provide a safe "Jarvis planning & free-taking window" usable from phone/tablet without Clawdbot's open-shell attack surface.
-* **Module Quarantine:** Lives strictly outside `.agents/tools/cpi-si/`, `FaithNet/`, and `infra/omni/` (separate `go.mod` allowed to import `google.golang.org/genai v1.78.0+`).
-* **Hard Security Contract:** Reads `.env` server-side only; exposes ephemeral single-use Live API tokens via `AuthTokens.Create`; exposes **zero** host `exec`/shell endpoint; restricts writes strictly to `scratchpads/active/mobile_inbox_*.md`; enforces FaithNet Genesis 3 Airlock (`+1/0/-1`) and `FaithNet-HomeRoom` LAN / `cloudflared` Zero-Trust transport away from home.
-* **Entry Gate (`0: AWAIT` -> `+1`):** Seanje approves gateway directory location and PWA-first launch.
+* **Goal (Architectural Clarification `2026-12-17`):** The goal **IS** a real, continuous phone-to-PC link and scoped execution bridge fulfilling the 2024 CPI-SI agentic vision — **NOT** banning mobile-to-PC control. What CPI-SI + FaithNet blocks from Clawdbot/OpenClaw is the **ungated lethal trifecta**: (1) untrusted external input piped straight to execution, (2) arbitrary unbounded host shell & tracked-source writes, and (3) client-held long-lived API keys & open public ports.
+* **Three T4-Gated PC Execution Lanes (Paired With Gemini Web/Mobile Agent + Antigravity Remote Control + Zellij/Ghostty TUI):**
+  * **Lane 1 (`0:AWAIT` Docs-Only Planning — `agy-docs-remote`):** Live remote planning/capture on `.md`/`.adoc`/`.txt` while `PreToolUse` blocks tracked code edits and mutating shell calls; Gemini Web/Mobile Agent + `Skill_Pack/` (`12` `SKILL.md` files) + Scheduled Tasks drop async `0:AWAIT` Docs into `Mobile_Inbox/` pulled by `make bridge-pull`.
+  * **Lane 2 (`PROCEED:CATCH` Guarded Sandbox Engineering — `scripts/cpi_si_tui.sh --agy-sandbox-remote`):** Runs `agy --sandbox --remote-control` inside the `Zellij` (`cpisi-agy.kdl`) + `Ghostty` TUI workbench backed by `PreToolUse`/`PostToolUse` hooks, Level 2 Zero-Brick Stewardship Guard (`CheckZeroBrickCommand`), mobile push-notification approval checkpoints (`antigravity.google.com`), and deterministic local compiler/Watchman oracles.
+  * **Lane 3 (`CLEAR:AWAIT` Cloud-Staged PRs — `agy-remote` + `agy-bridge stage-review`):** When the Inspiron is asleep/offline, Antigravity Remote Agents run in Google-managed cloud sandboxes against GitHub (`Novaking34/...`) and stage Draft PRs fetched via `git fetch` only for local compiler verification before merge.
+* **Module Quarantine & Live 0-Dep Core Bridge (`2026-12-18` — Pocket Light-IDE <-> Full PC IDE Overlay + 3-Rung Continuity):**
+  * **Standing Live Today (0-Dep Go Core `substrate/airlock.go` + `substrate/bridge_mcp.go` + Plugin `cpisi-airlock` + `cpisi-airlock-pickup.timer`):** Implements the **Non-Regression Law** (*from the phone you can initiate any non-bricking work; you simply cannot inject unverified regressions directly onto PC trunk*) across a **Pocket Light IDE (`80–90%` Docs & Planning / `10–20%` Scripts & Modified Repo Copies)** linked to the PC Full IDE Control Center:
+    - **Unified Visible `_PHONE_REVIEW/` Overlay (gitignored):** Holds `docs_and_plans/`, newly created phone scripts, and mirrored copies of modified repo files (`_PHONE_REVIEW/<repo/rel/path>`, leaving live repo source untouched) plus `.meta/<stage_id>.{json,diff}` and automatic deterministic PC pre-promotion verification (`VerifyStagedChange` / `cpisi_pc_verify_staged`).
+    - **3-Ring Non-Regression Action Classifier:** Ring 1 (`+1:PROCEED`) auto-runs safe workspace verbs & simple additive installs (`go`/`cargo`/`npm -g`/`pipx`/non-core `apt-get install -y --no-remove`); Ring 2 (`0:CATCH`) queues escalated non-bricking actions (including `sudo` maintenance) for PC review rather than banning them; Ring 3 (`NULL:HALT`) enforces the Zero-Brick ceiling.
+    - **3-Rung Adaptive Transport Ladder:** Rung 1 (`+1:CLEAR`) `FaithNet-HomeRoom` local radio (`http://faithnet.lan:8777/`, live phone neighbor `10.77.77.18`); Rung 2 (`0:CATCH`) away-from-home outbound `cloudflared` tunnel (`scripts/cpi_si_airlock_pickup.sh --tunnel`); Rung 3 (`0:AWAIT`) offline/PC-asleep Drive hold (`Mobile_Inbox/` <-> `Mobile_Outbox/` with native Google Doc `00_PC_to_Phone_Live_Signal`) drained automatically on PC startup via `systemd --user` timer (`cpisi-airlock-pickup.timer`).
+    - **Dual-Transport MCP (`12` PC Tools / `7` Remote Phone Tools):** Local PC Control Center Stdio plugin (`cpisi-airlock_control-center`) + Streamable HTTP `/mcp` + Light-IDE Web HUD + server-side `.env` Gemini 4 Live ephemeral token minter + multi-rung `make airlock-ping`.
+  * **Future Optional External-SDK Sidecar (`cpisi-companion-gateway`):** If richer upstream Go SDK features beyond pure stdlib `net/http` are ever needed, they stay quarantined outside `.agents/tools/cpi-si/`, `FaithNet/`, and `infra/omni/` in a separate `go.mod` behind outbound `cloudflared` / local `FaithNet-HomeRoom ap0` (`Port 7777` + `:8077` + `:8777`).
+* **Entry Gate (`0: AWAIT` -> `+1`):** Seanje chooses active live bridge lane (`agy-remote`, `agy-docs-remote`, `sandbox-dev` remote control, or Offshoot A custom gateway) and flips network daemons on explicitly.
 
 ### Offshoot B — `cpisi-mobile-app` (Native Android + iOS Companion)
 
@@ -114,17 +123,24 @@ flowchart LR
 * **Toolchain Prerequisites:** Run Android SDK/AVD provisioning via `android-cli-plugin` (`android` CLI is not yet installed on host; check [`hardware_calibration.json`](../../host/hardware_calibration.json)) and compile iOS builds on macOS host slot when ready.
 * **Exit Gate:** Native Android debug APK boots cleanly on AVD/phone, talks exclusively to Offshoot A with zero bundled API keys, and passes `0: AWAIT` write-isolation test.
 
-### Offshoot C — `cpisi-distill-foundry` (Compiler-Graded Eval & Colab GGUF)
+### Offshoot C — `cpisi-self-corpus-foundry` (`cpisi-distill-foundry` — 2-Year Self-Corpus GGUF Foundry)
 
-* **Goal:** Turn cloud reasoning capacity (`gemini-4-carbon`, `gemini-decision-1`) into permanent offline capability inside local `ollama` (`omnicode-fast-1.5b`, `omnicode-architect-7b`, `cornerstone-coder`) without AI-on-AI model collapse.
-* **Verification Loop:** Every synthetic code/spec example generated by cloud models is graded by deterministic local oracles (`omnicheck track/fmt/seal --format json`, `omni gate`, `ctest`, `go test -race`). Only verified examples + honest failure diagnostics enter training sets for Colab GPU LoRA tuning and GGUF export sized to `1,387 MiB` compute VRAM (`q4_k_m` / calibrated `num_ctx`).
-* **Exit Gate:** Distilled GGUF model passes reproducible local benchmark against held-out Track 0/2 tasks on MX570 A without exceeding non-headless `3,072 MiB` RAM / `350 MiB` display VRAM reserves.
+* **Goal (ToS Clean-Room & Sovereignty Lock `2026-12-17`):** Turn the operator's own **2-year verified OmniCode / CPI-SI corpus** (code, templates, journals, field monographs, and verified `[!DING]` lessons) into permanent offline capability inside local `ollama` (`0.5b`–`7b` tiers: `omnicode-fast-1.5b`, `omnicode-architect-7b`, `cornerstone-coder`) without AI-on-AI model collapse or cloud-LLM distillation. **Zero Gemini or cloud-LLM synthetic distillation enters local GGUF training**; Gemini is used strictly for organizing, structuring, and managing workspace data (and optional downstream Vertex AI SFT tuning of a Gemini endpoint *on* the operator's own verified corpus, disabled by default in `01_CPI_SI_Universal_Substrate_Foundry.ipynb`).
+* **Verification Loop:** Every self-corpus training example is graded by deterministic local oracles (`omnicheck track/fmt/seal --format json`, `omni gate`, `ctest`, `go test -race`, `hardware_cap_audit`). Only compiler-verified self-corpus pairs + honest failure diagnostics enter Colab GPU LoRA tuning and GGUF export sized to `1,387 MiB` compute VRAM (`q4_k_m` / calibrated `num_ctx` across `0.5b` 24/4, `1.5b` 28/4, `3b` 20/8, `7b` 4/10).
+* **Exit Gate:** Self-corpus GGUF model passes reproducible local benchmark against held-out Track 0/2 tasks on MX570 A without exceeding non-headless `3,072 MiB` RAM / `350 MiB` display VRAM reserves.
 
-### Offshoot D — `drive-notebook-sync` (Incremental Drive & Gemini Notebook Bridge)
+### Offshoot D — `drive-notebook-sync` (Incremental Drive & Gemini Notebook Bridge — ACTIVE / LIVE)
 
 * **Goal:** Replace manual one-off PDF exports (`docs/notebooklm/`, `Oct 2026`) with incremental delta sync of `cpi-si pack` Markdown bundles to Google Drive -> Gemini Notebook (`notebook.google.com`) -> Gemini web/mobile, plus one-way pull of designated Inbox notes into `scratchpads/active/`.
-* **Prerequisite Gate (`0: AWAIT`):** Seanje signs into Google OAuth for `gdrive` / `gdocs` in Plugins Manager and designates target Drive folder IDs (read-only Drive audit first).
-* **Exit Gate:** Repeat `pack` + sync skips unchanged SHA-256 packets (`0` redundant uploads) and verified Inbox notes arrive under `scratchpads/active/` cleanly passing `runners/run.sh audit`.
+* **Operational Status (`2026-12-18`, Hardened 4-Layer + 50-Target Atomic WAL + Incremental Section-Delta Bridge Live):**
+  * **Layer 1 (Static GitHub Raw Atlas):** `scripts/sync_links.go` generates `.links/` (`27` files, `18` RFC-3986 `raw.githubusercontent.com` paste batches `<= 45` URLs/file + Mermaid visual maps + `MANIFEST.json`, `drift=0`), auto-refreshed incrementally by `make bridge-sync`.
+  * **Layer 2 (Hardened 50-Target Workspace WAL + True Incremental Section-Delta Docs):** `scripts/drive_bridge_targets.json` + `scripts/sync_drive_bridge.go` (`make bridge-status`, `make bridge-sync`, offline `--self-test` `8/8`) + incremental `cpi-si pack` (`substrate/pack.go` per-source `SourceDigests` + skip-unchanged atomic disk writes) unify all `50` workspace-owned Drive artifacts under WAL schema `1.1.0` (`omnicode/target/drive_bridge_wal.json`) on dedicated `gen-lang-client-0301097218` quota for both `gdrive` and `gdocs`:
+    - **Lossless Fast-Import Baseline (`274s -> 20.07s` on `kp_doc_01`, `13.7x` faster):** Passes `--render-diagrams=false --render-math=false --auto-fit-tables=false --polish-layout=false` on full imports so non-sequence Mermaid flowcharts and math remain searchable plain text for Gemini Notebook (`0` raster PNG upload storms).
+    - **LCS-Anchored Bottom-Up Section-Delta Patcher (`delta_batch`):** Stores per-section SHA-256 hashes in the WAL (`## Source:` for Knowledge Packs `01..08`; unique H2 headings for `Language_Reference` and `00_PC_to_Phone_Live_Signal`), resolves live UTF-16 character spans via `gdocs readonly structure --json`, sanitizes batch Markdown payloads (`sanitizeMarkdownForGDocsBatch` strips outer HTML comment walls and neutralizes `mermaid`/`dot`/`graphviz`/`sequence-diagram` fences + `$$` math blocks to `text` fences so `gdocs mutate batch` never emits unregistered `"insert-dot"` ops), applies strictly descending `delete-range` + `markdown` ops in a single `gdocs mutate batch --auto-fit-tables=false` call when `< 50%` of a doc changed, and post-verifies remote H2 anchors 1:1 with automatic lossless fast-import self-healing fallback.
+    - Pack `07` (`~/.gemini/config` skills) and `5` external `.agents/` mirrors remain cleanly coordinated via `agy-bridge`.
+  * **Layer 3 (CI Drift Guard):** `.github/workflows/bridge-links-check.yml` enforces `sync_links.go --check`, Go `cpi-si` tests/preflight/audit (`15/15` gates), and `make makefile-audit` (`47` verbs) on every `master` push and PR.
+  * **Layer 4 (Mobile Return Baton, Antigravity TUI Workbench & 3-Lane Gated Remote Loop):** `00_Mobile_Inbox_Live` + `Mobile_Inbox/` -> `make bridge-pull` (`scripts/sync_drive_bridge.go --pull-inbox`, `0: AWAIT` mirror into `scratchpads/active/`), Level 2 Zero-Brick Stewardship Workbench (`cpi-si sandbox`), Antigravity TUI Terminal Stack (`Ghostty 1.3.0` + `Zellij v0.46.1` `cpisi-agy.kdl` + `lazygit` + `yazi`, `make tui-status`), sovereign `.devcontainer/`, and the `.vscode/` workstation suite (with both `"CPI-SI Level 2 Sandbox"` and `"CPI-SI Zellij Agent Workbench"` profiles).
+* **Exit Gate (`MET & HARDENED`):** Verified live through the `2026-12-16` interrupted-sync fire-drill (`14:28:54.011Z` mid-target-03 cut -> `0` duplicates, `0`-upload repeat idempotency across all `50` workspace targets including `KNOWLEDGE_PACK_MANIFEST.json`), `sync_links.go --check` `drift=0`, and full empirical logging in [`interrupted_bridge_sync_wal_ratchet_and_level2_sandbox_report.md`](../../reports/field_and_monographs/interrupted_bridge_sync_wal_ratchet_and_level2_sandbox_report.md).
 
 ---
 
@@ -183,6 +199,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` — Closing Seal
 
 * **Zero Lock-In Charter:** Core OmniCode, `FaithNet`, and `Cornerstone` stay 100% sovereign offline while `Offshoots A..D` harvest cloud leverage safely around the perimeter.
-* **Status:** `@created 2026-11-28` / `@updated 2026-11-28`, `SOVEREIGN_ECOSYSTEM_OFFSHOOTS_PLAN_ACTIVE (0:AWAIT ON OFFSHOOT LAUNCH)`.
+* **Status:** `@created 2026-11-28` / `@updated 2026-12-18`, `SOVEREIGN_ECOSYSTEM_OFFSHOOTS_PLAN_ACTIVE (OFFSHOOT_A_LIGHT_IDE_OVERLAY+3RUNG_CONTINUITY+12PC_7PHONE_MCP_LIVE; OFFSHOOT_D_50TARGET_WAL+INCREMENTAL_SECTION_DELTA+LOSSLESS_FAST_IMPORT_LIVE; PICKUP_TIMER_ACTIVE; OFFSHOOT_C_SELF_CORPUS_LOCKED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

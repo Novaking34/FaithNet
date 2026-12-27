@@ -8,18 +8,18 @@ BLOCK 1: METADATA BLOCK
 @id            root.docs.syntax_guide
 @layer         Living Language Guide (docs/ & .agents/language/)
 @archetype     living_guide | dual_audience_language_walkthrough
-@version       0.1.3-dev
+@version       0.2.0-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-12
+@updated       2026-12-22
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (Model Mind & Human Code)
 @role          Step-by-Step Guide to Operators, Borders, Weights & Origin
-@maturity      Living Growth (Pre-Hardening) | Coordinate v0.1.3 (13%)
+@maturity      Living Growth (Pre-Hardening) | Coordinate v0.2.0 (20%)
 @chassis       ascii-first | 100% typeable on any plain standard keyboard
 @scale         O(1) reference from everyday speech -> spatial/relational logic
-@seams         in: ../language_living_charter.md, ./KEYWORD.md |
+@seams         in: ../language_living_charter.md, ./KEYWORD.md, ./GRAMMAR.md |
                from: docs/SYNTAX.md (portable copy)
 @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
                2. Standard Keyboard Floor: zero Alt-key tricks or Unicode
@@ -45,11 +45,11 @@ BLOCK 1: METADATA BLOCK
 
 *Built from plain keyboard keys, natural human sentences, and the way real minds actually map the world.*
 
-[![Coordinate](https://img.shields.io/badge/Coordinate-v0.1.3%20(Living%20Growth)-2ea44f?style=flat-square)](../../README.md)
+[![Coordinate](https://img.shields.io/badge/Coordinate-v0.2.0%20(Living%20Growth)-2ea44f?style=flat-square)](../../README.md)
 [![Keyboard](https://img.shields.io/badge/Keyboard-100%25%20Plain%20ASCII-0969da?style=flat-square)](#the-standard-keyboard-rule)
 [![Logic](https://img.shields.io/badge/Base%20Logic-T4%20Complete-8250df?style=flat-square)](#step-3-connectives-and-the-three-way-bang-law)
 
-[Why Spatial & Relational](#why-omnicode-is-spatial-and-relational) · [1. Truth & Time](#step-1-how-omnicode-handles-truth-and-time) · [2. Being & Order](#step-2-being-and-why-order-changes-meaning) · [3. Connectives & !](#step-3-connectives-and-the-three-way-bang-law) · [4. Ratio & Dots](#step-4-ratio-points-steps-and-thinking) · [5. Directions](#step-5-directions-action-verbs-and-dimension) · [6. The 16 Borders](#step-6-the-16-border-combinations) · [7. Weights & Origin](#step-7-border-weights-keywords-and-self-grounded-being) · [8. Sentences (SVO)](#step-8-reading-real-sentences-svo) · [9. Registers & Lanes](#step-9-twin-rail-verdicts-signed-tribble-registers-and-switch-lane-operators-as-of-2026-12-12)
+[Why Spatial & Relational](#why-omnicode-is-spatial-and-relational) · [1. Truth & Time](#step-1-how-omnicode-handles-truth-and-time) · [2. Being & Order](#step-2-being-and-why-order-changes-meaning) · [3. Connectives & !](#step-3-connectives-and-the-three-way-bang-law) · [4. Ratio & Dots](#step-4-ratio-points-steps-and-thinking) · [5. Directions](#step-5-directions-action-verbs-and-dimension) · [6. The 16 Borders](#step-6-the-16-border-combinations) · [7. Weights & Origin](#step-7-border-weights-keywords-and-self-grounded-being) · [8. Sentences (SVO)](#step-8-reading-real-sentences-svo) · [9. Registers & Lanes](#step-9-twin-rail-verdicts-signed-tribble-registers-and-switch-lane-operators-as-of-2026-12-12) · [10. Causal Guards](#step-10-causal-guards-and-container-composition-as-of-2026-12-13) · [11. Composite Shapes](#step-11-composite-shape-algebra----similar-forms-and-distinct-mechanisms-as-of-2026-12-22)
 
 </div>
 
@@ -470,6 +470,79 @@ See [`KEYWORD.md`](KEYWORD.md#part-4-27-pronoun-main-cast-and-27-functional-alia
 2. **`4`-Position `!` Interrupt Ladder:** Extends `[!n]` (pre-guard warning) and `[n!]` (local post-catch) with **`![n]`** (outer shield/mask, e.g., `!{ IRQ }` masking hardware interrupts) and **`[n]!`** (live breakout escalation past the local wall).
 3. **Step-Motion Zoom:** **`[ A . [ between ] . B ]`** zooms into what happens mid-stride between `A` and `B` inside the `2`-point span `[ A . . B ]`, alongside `[ A . . . ]` (open deliberation/runtime loop until stopped).
 
+---
+
+## Step 10: Causal Guards and Container Composition (As of 2026-12-13)
+
+At its simplest root, every OmniCode instruction set is **containerized logical notation**: simple orthogonal containers (`< >`, `[ ]`, `{ }`, `( )`) combined with directional arrows and positional `!` produce deep emergent workflow structure without inventing bloated special-case syntax.
+
+### A. Forward Guard (`!-->`) vs. Reverse Prerequisite (`<--!`)
+
+Attaching `!` to the shaft of `-->` or `<--` turns a directional flow into a **causal dependency gate** (never a `-1:ROLLBACK` or `NULL:HALT` error by itself — it declares *required order*):
+
+| Operator | Keyword Form | Form | Causal Execution Order | Plain Reading |
+| :---: | :---: | :---: | :--- | :--- |
+| **`!-->`** | **`GUARD_TO`** | `{ A !--> B }` | Execute **`A` first**, then **`B`** | *"Complete and verify `A` before crossing forward into `B`."* |
+| **`<--!`** | **`PROVIDED_FIRST`** / **`GATED_FROM`** | `{ A <--! B }` | Execute **`B` first**, then **`A`** | *"Cannot do `A` without doing `B` first; `A` is gated on `B`."* |
+
+### B. Container Composition (`{ }`, `[ ]`, `( )`, `::`)
+
+Because `A` and `B` can themselves be arbitrary containers holding sequences (`-->`), independent parallel units (`::`), and aside framing (`( )`), one concise line expresses an entire staged plan:
+
+```text
+{ [ A.1 --> A.2 --> A.3 ] <--! [ B.1 :: B.2 ] }
+
+Execution order:
+  1. Complete container [ B.1 :: B.2 ] (B.1 and B.2 both verified green).
+  2. Only once B clears, advance through [ A.1 --> A.2 --> A.3 ] in order.
+```
+
+See [`GRAMMAR.md`](GRAMMAR.md) for the complete container algebra, operator precedence, `(1:NULL)` context disambiguation, 2-bit provenance grammar, and Track 1/2 seed EBNF.
+
+---
+
+## Step 11: Composite Shape Algebra -- Similar Forms and Distinct Mechanisms (As of 2026-12-22)
+
+Step 6 introduced four basis wall primitives (`< >`, `[ ]`, `{ }`, `( )`). Just as geometry does not stop at naming a triangle, a square, a circle, and an arc, OmniCode combines those four **basis shapes** in two lawful ways so native files (`.frame`, `.slate`, `.tablet`, `.omni`, `.tape`) visually mirror what the machine actually does instead of reading like flat key-value lists:
+
+1. **Four Basis Primitives:**
+   * **`< >` (`<Triangle>`, `1pt` rigid apex):** Singular law, capstone roof, or sharp directional tip.
+   * **`[ ]` (`[Square]`, `2pt` rigid wall):** Concrete block, memory room, fixed shelf, or measured cell.
+   * **`{ }` (`{Circle}`, `3pt` fluid loop):** Living environment, continuous cycle, or switchboard scope.
+   * **`( )` (`(Arc)`, continuous curve):** Framing aside, orbital ring rotation, or guiding bearing.
+
+### A. Combining Two Similar Basic Shapes (`S + S` -> Dimensional Forms)
+
+When two instances of the **same** basis shape join (side-by-side, nested, base-to-base, tip-to-tip, or stacked), they grow **dimensional structure** while preserving pure phase rigidity or fluidity:
+
+| Composition (`S + S`) | Emergent Form (Tier-2 Trial) | Plain-ASCII Shape Pattern | What It Represents Inside a File |
+| :--- | :---: | :--- | :--- |
+| `[Square] + [Square]` *(side-by-side)* | **`<rectangle>`** | `[ k1 := v1 :: k2 := v2 ]` | Horizontal cell strip, twin field row, Option A `143`-col chamber beam |
+| `[Square] + [Square]` *(nested / extruded)* | **`<cube>`** | `[ [section] ]` + `143+1` walls | Bounded 3D room, mounted `.slate` compartment, `3D` Scripture Cube |
+| `<Triangle> + <Triangle>` *(base-to-base)* | **`<diamond>`** | `< +1 \| 0 \| -1 \| NULL >` | Four-way `T4` decision prism and `4x4` audit fan-out (`A.1..A.4`) |
+| `<Triangle> + <Triangle>` *(tip-to-tip)* | **`<hourglass>`** / **`<airlock>`** | `> <` *(choke pinch)* | Narrow verification pinch (`Audit --> Closing`) where wide inputs prove through one strict gate |
+| `<Triangle> + <Triangle>` *(stepped stack)* | **`<pyramid>`** | `r0 <--! r1 <--! r2` *(indented)* | Dependency tower (`Floors 0..6`, wide immutable base carrying narrow capstone) |
+| `{Circle} + {Circle}` *(concentric)* | **`<ring>`** | `{ { inner_core } }` | Layered protection shell (kernel inside userland; fallback inside config) |
+| `{Circle} + {Circle}` *(coupled tangent)* | **`<figure_eight>`** | `{ CPI- } <=> { -SI }` | Twin-rail feedback loop sharing one `0:AWAIT` crossover without spinning endlessly |
+| `(Arc) + (Arc)` *(advancing chain)* | **`<spiral>`** | `( s1 ) --> ( s2 ) --> ...` | Advancing Scene-Reel climbing higher across beats without closing into a stale circle |
+
+### B. Combining Two Distinct Basic Shapes (`S_1 x S_2` -> Functional Mechanisms)
+
+When two **different** basis shapes interlock (echoing the `12` hybrid borders from Step 6), they stop being static geometry and become **working machines**:
+
+| Composition (`S_1 x S_2`) | Emergent Mechanism (Tier-2 Trial) | Plain-ASCII Shape Pattern | Machine Behavior Made Visible |
+| :--- | :---: | :--- | :--- |
+| `<Triangle>` roof + `[Square]` walls | **`<house>`** | `< HOUSE > =: [ rooms ]` (`< ]` / `[ >`) | Sovereign law roofing concrete rooms (`track.frame` Track House, Include House) |
+| `[Square]` shaft + `<Triangle>` tip | **`<baton>`** | `[ unit ] --> < target >` | Directed handoff payload carrying earned proof across railway switches (`baton.go`, `.slate` lanes) |
+| `{Circle}` body + `[Square]` stops | **`<valve>`** | `{ mode } =: [ std ] \|! [ bare_metal ]` | Fluid living context pinned to discrete safe detents (`config/` valves, feature dials) |
+| `{Circle}` hub + `<Triangle>` teeth | **`<cogwheel>`** | `{ reel } & < teeth >` | Deterministic stepped clockwork (`PLAY -> PROJECT -> RECORD -> COMMIT -> WITNESS`, `pacer.h`) |
+| `{Circle}` horizon + `(Arc)` needle | **`<compass>`** | `{ domain } : ( bearing )` | Skill/orientation bearing showing direction without seizing operator agency |
+| `[Square]` track + `(Arc)` pawl | **`<ratchet>`** | `[ step ] ! ( !backslide )` | One-way earned progress preventing silent regression (`!`, `<--!`, `!-->`) |
+| `[Square]` slab + `<Triangle>` seal | **`<monolith>`** / **`<stone>`** | `+===+` / `\|\| \| ROOM X.Y \| \|\|` | Unbroken 144-byte `.tablet` stone vault (`<chamber>`, `<sanctuary>`, `<relief>`, `<stele>`, `<clamp>`) |
+
+> [!TIP]
+> **Triadic Synthesis (`<astrolabe>` / `<sovereign_engine>`) & Engraved Stone (`.tablet`):** When `[Square]` rooms, `{Circle}` scopes, `<Triangle>` law capstones, and `(Arc)` teaching asides interlock inside one `143`-col Option A hull, `.frame` (timber skeleton), `.slate` (mounted switchboard), and `.tablet` (engraved `<MONOLITH>` stone vault with `[VIS]` `<RELIEF>` silicon diagrams, `<STELE>` pipe matrices, and `<CLAMP>` bounds) become self-describing blueprints: the eye reads topology, switches, and passive silicon truth at a glance while every composite noun stays cleanly in lowercase `tier_2_quarantine` with zero `ALL CAPS` keyword bloat.
+
 <details>
 <summary><strong>Quick Pocket Cheat-Sheet (All Basic Operators, 16 Borders & Weights on One Screen)</strong></summary>
 
@@ -486,10 +559,15 @@ LANE OPERATORS (12):  [&] [&!] [!&] [|] [|!] [!|] [!=] [~] [<--] [-->] (<--) (--
 RATIO & DOTS:         %  (ABOUT/RATIO)  . (focus)  . . (span)  [ A . [ mid ] . B ]  . . . (think)
 SITE & REGISTERS:     @  (at site)  |  @pronoun <=> @alias <=> @-13..@+13 <=> @---..@+++ (27 slots)
 CARDINAL ARROWS:      -->  <--  --^  --v  ^--  v--
+CAUSAL GUARDS:        !--> (GUARD_TO: A before B)   <--! (PROVIDED_FIRST: B before A)
 DIAGONAL ARROWS:      _/^  _/v  _\^  _\v  ^/_  v/_  ^\_  v\_
 16 BORDERS (4x4):     Pure:      < >   [ ]   { }   ( )
                       Outward:   < ]   < }   < )   [ }   [ )   { )
                       Inward:    [ >   { >   ( >   { ]   ( ]   ( }
+COMPOSITE SHAPES:     Basis:     <Triangle>  [Square]  {Circle}  (Arc)
+                      S + S:     <rectangle> <cube> <diamond> <hourglass>/<airlock> <pyramid> <ring> <figure_eight> <spiral>
+                      S1 x S2:   <house> <baton> <valve> <cogwheel> <compass> <ratchet> <monolith>/<stone>  |  Triadic: <astrolabe>
+                      Stone:     <chamber> (Z=0 ROOM X.Y)  <sanctuary> (Z=-1 ::)  <relief> ([VIS])  <stele> (pipe matrix)  <clamp> ([min,max])
 WEIGHT SCALE:         < > (highest) -> [ ] -> { } -> ( ) (lowest)   |   ALL CAPS = KEYWORD weight
                       <FOCUS>  >  <focus>    |    [focus]  =  { FOCUS >  =  < FOCUS }
 ```
@@ -511,7 +589,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 * **Zero Phantom Artifacts:** Legacy `--` (`NOT`) artifact removed; `!` handles `BUT` / `ALARM` / `NOT` cleanly by position.
 * **Base Logic Complete:** Covers independent & dependent `AND` (`::`, `&`), `OR` (`|`), `BUT` (`!`), order-sensitive `NOT` (`!=`, `=!`), implication (`-->`), equivalence (`<=>`), likeness (`~=`, `=~`), role/becoming (`=:`, `:=`), ratio (`%`), dot geometry (`.` / `. .` / `. . .`), and $\mathbb{T}_4$.
 * **16-Border Matrix & Weight Scale Complete:** Full $4 \times 4$ wall lattice (`<[{()}]>`), `1pt -> 2pt -> 3pt -> Curve` geometry, `< >` to `( )` weight scale with ALL-CAPS keywords, and self-grounded origin (`=<...>=`).
-* **Living Status (`As of 2026-12-12`):** Core syntax, Twin-Rail `Macro CPI- : Micro -SI` lattice meet, `@` `27`-slot signed-tribble register addressing (`0` runtime bytes for alias), `12` border-cast switch-lane operators, `4`-position `!` interrupt ladder, and `[ A . [ between ] . B ]` step-motion zoom are aligned cleanly inside `v0.1.3-dev`.
+* **Living Status (`As of 2026-12-23`):** Core syntax, Twin-Rail `Macro CPI- : Micro -SI` lattice meet, `@` `27`-slot signed-tribble register addressing (`0` runtime bytes for alias), `12` border-cast switch-lane operators, `4`-position `!` interrupt ladder, `[ A . [ between ] . B ]` step-motion zoom, containerized causal guards (`<--!` reverse prerequisite vs. `!-->` forward guard), and **Step 11 Composite Shape Algebra (`S + S` homomorphic forms and `S_1 x S_2` heteromorphic mechanisms powering Option A `143+1` `.frame`/`.slate`/`.tablet` blueprints)** are aligned cleanly inside `v0.2.0-dev` alongside [`GRAMMAR.md`](GRAMMAR.md).
 
 ---
 
@@ -546,7 +624,9 @@ New syntax ideas begin quarantined inside `<concept>` / `{context}` rather than 
 All six Block 1 invariants reconcile cleanly (`100%` standard keyboard floor, `16` borders, `14` arrows, order sensitivity, `< >` -> `( )` weight scale, and `=<...>=` self-grounded origin):
 
 * [`.agents/README.md`](../../README.md) — Portable Cognitive BIOS root index
-* [`KEYWORD.md`](KEYWORD.md) — Keyword Layer, Freestanding Weight Law, Systems & Math Reference
+* [`KEYWORD.md`](KEYWORD.md) — Keyword Layer, Freestanding Weight Law, Systems, Math & Living Onomatopoeia Reference
+* [`GRAMMAR.md`](GRAMMAR.md) — Formal Container Algebra, Causal Guards, `(1:NULL)` Context Rules & Seed EBNF
+* [`TERMINOLOGY.md`](TERMINOLOGY.md) — Shared Living Workshop Vocabulary & Anti-Drift Cache
 * [`language_living_charter.md`](../language_living_charter.md) — Three Stability Tiers (`Bedrock` / `Working` / `Quarantine`) & 5-Question Change Gate
 * [`language_registry.json`](../language_registry.json) — Machine-readable operator & keyword SSOT
 * [`omnicode_syntax_keywords_operators.md`](../evolution/omnicode_syntax_keywords_operators.md) — Historical `2026-11-15 -> 2026-11-17` `Live_OmniCode` genesis archive

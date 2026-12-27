@@ -1,34 +1,78 @@
 # Stage 2 Working Bench: Track 0 Include House Rev 5 & State-Machine Alignment
 
 - **Coordinate:** `v0.1.3-dev` (`13% of Cycle 0 toward 1.0.0`)
-- **Progress Status (`2026-12-12`):** `31/36` active `.h` (`Floor 0` `9/9` `0xFF`, `Floor 1` `5/5`,
-  `Floor 2A` `4/4`, `Floor 2B` `5/5`, `Floor 2C` `4/4`, `Floor 3` `4/4`) + `6/8` `.c` probes
-  (`c_{prelude,chassis,sentinels,scan,trit,registers}_test.c`; `37/37` C files `5/5` `+1:STANDARD`,
-  `align=100%`, `V2-TRIADIC-HMAC96`); `70` error cards (`EC_01..EC_70`); `126` config valves + `62`
-  axiom clamps across `10` tables; `29` ASM primitives (`7+7+6+4+5`); `12/12` `.toml <-> .tablet`
-  pairs (`5/5`); `49/49` CTest (`0.32s`, `ninja -n` no-op) + Cargo `clippy -D warnings` `0` +
-  `bare_metal` OK + `358/358` `cargo test` + `track0_playtest` (`31 hdr`, `70` cards, `checked=12`)
-  + `track0_watchman` (`CLEAR`) + `omnicheck track` (`148/148`, `errors=0`); `12/12` Pass-2 `0` B.
-  **Floor `0..3` (`prelude/ -> registers/`) full optimization, hardening & alignment pass DONE.**
-- **Scope:** Align all `36` active C/C++/ASM headers (`include/bedrock/**/*.h`) and standalone C/C++
-  polyglot probes (`tests/unit/bedrock/*/*.c`) block by block (`1 -> 2 -> 3 -> 4 -> 5`) against
-  `<TRACK 7>/validator/templates/c/`, grow `include/error_codes.toml`, and upgrade tests into a
-  proper quad-state `T4` + Tryte5 (`0xF3..0xFF`) finite state machine.
+- **Progress Status (`2026-12-22`):** `103/103` active Rev-5 Floor `0..6` `.h` (`Floor 0` `9/9`
+  `0xFF`, `Floor 1` `5/5` `+PRF5`, `Floor 2A` `4/4`, `Floor 2B` `6/6` `0x1F` `+path.h`, `Floor 2C`
+  `5/5` `0x0F` `+cube.h`, `Floor 2D` `4/4` `0x07` `+integrity/`, `Floor 2E` `4/4` `0x07` `+time/`,
+  `Floor 2F` `4/4` `0x07` `+std/`, `Floor 2G` `7/7` `0x3F` `+vault/`, `Floor 3A` `4/4`, `Floor 3B`
+  `5/5` `0x0F` `+isa/`, `Floor 4A` `5/5`, `Floor 4B` `5/5` `0x0F` `+fs/`, `Floor 4C` `8/8` `0x7F`
+  `+landmarks/`, `Floor 4D` `3/3` `0x03` `+embodiment/`, `Floor 4E` `3/3` `0x03` `+sabbath/`,
+  `Floor 4F` `3/3` `0x03` `+quarantine/`, `Floor 5` `18/18` `0x1FFFF` `readers/` `+128B RDR5`,
+  `Floor 6` `1/1` `0xFFFF` `bedrock.h` `+128B BDK5` `DualRail16`) + `19/19` `.c` probes (all
+  V2-sealed `V2-TRIADIC-HMAC96`, `5/5 +1:STANDARD`, `0` errors); per-header Error ABI (`19` Rank-0
+  shard twins in `data/abi/error_codes/<floor>.{toml,tablet}` = `103` `[B.1..B.N]`<->`ROOM 3.1..3.N`
+  sections, `599` exact C-branch-derived codes, strict `T4` weight bijection, `0` codes on
+  `0xF6`/`0xFE` + pure Rank-1 `include/error_codes.toml` register & live `[watchman_policy]` in
+  `verify/registry.toml`); `307` config valves / `196` clamps across `21` tables; `142` ASM consts
+  (`103/103` active Floor `0..6` coverage); `40/40` `.toml <-> .tablet` pairs (`80` files); `9/9`
+  `make cmake-audit` (`5/5 +1:STANDARD`); `117/117` CTest x3 (`351/351`: GCC Debug, Clang Debug,
+  GCC Release; `ninja -n` no-op; `gen_config` `2/2` `307/307` valves); `0` remaining Pass-2 `0` B
+  stubs; `221/65,536` coherent 16-limb DAG states. **Part I (`prelude/ -> landmarks/` refactor +
+  `PRF5` Profile Hydration POD + data/config expansion) AND Wave D (`readers/` `18/18` `0x1FFFF` +
+  Floor 6 `bedrock.h` `0xFFFF` `16/16` `DualRail16` `"BDK5"`) COMPLETE (`2026-12-22`). Next up:
+  Post-Wave-D Final Slow Block-by-Block Polish (`prelude/dialect.h -> bedrock.h`) parked at
+  `0:AWAIT`.**
+- **Scope:** Align all `62` active Floor `0..4A` C/C++/ASM headers (`include/bedrock/**/*.h`) and
+  standalone C/C++ polyglot probes (`tests/unit/bedrock/*/*.c`) block by block (`1 -> 2 -> 3 -> 4
+  -> 5`) against `<TRACK 7>/validator/templates/c/`, grow `include/error_codes.toml`, and upgrade
+  tests into a proper quad-state `T4` + Tryte5 (`0xF3..0xFF`) finite state machine.
 - **Relocated (`2026-12-10`):** Moved from `<TRACK 0>/include/STAGE2_WAVE_SCRATCH.md` into
   `.agents/scratchpads/active/stage2_track0_headers_wave.md` (disposable working bench).
-- **Bedrock Board Staged (`48` total = `36` active Pass-1 + `12` `0`-byte `0:AWAIT`):**
-  - Floor 0 `prelude/` loose bolts complete: `prelude/order.h` (`0x10`), `prelude/bits.h` (`0x20`)
-  - Floor 4A `capabilities/` (`0x40`): `capabilities/{types,envelope,capabilities}.h` (`3` `0`-byte)
-  - Floor 4B `landmarks/` (`0x80`): `landmarks/{addresses,flight_recorder,handoff,landmarks}.h`
-    (`4` `0`-byte)
-  - Floor 5 `readers/` (Front Doorway above Floors `0..4`): `4` active Pass-1 (`tablet.h` Leaf 0 ->
-    `sentinels.h` -> `registers.h` -> `readers.h`, `0x07`) + `5` `0`-byte Pass-2 reader stubs
-    (`trit.h`, `capabilities.h`, `landmarks.h`, `config.h`, `profiles.h`, reserved `0x08..0x80`)
-  - `headers.cmake` `[A.2]`, `bedrock.h` & `readers.h` (`ON_DISK` vs `AVAIL`), `bedrock.rs` (`12`),
-    and `omnicheck` `c_src.rs` honor all `12` `0`-byte `0:AWAIT` placeholders while locking `36`
-    active Pass-1 headers, `OMNI_BEDROCK_MASK_PASS1 == 0x3F`, and `OMNI_READERS_MASK_ALL == 0x07`.
+- **Bedrock Board (`103` total = `103` active after Wave D + `0` `0`-byte stubs):**
+  - Floor 0 `prelude/` (`9/9` `0xFF`) + Floor 1 `chassis/` (`5/5` `0x0F`, `CHS5` + `PRF5`) +
+    Floor 2A `sentinels/` (`4/4` `0x07`) + Floor 2B `scan/` (`6/6` `0x1F`) + Floor 2C `trit/`
+    (`5/5` `0x0F`) + Floor 2D `integrity/` (`4/4` `0x07`) + Floor 2E `time/` (`4/4` `0x07`) +
+    Floor 2F `std/` (`4/4` `0x07`) + Floor 2G `vault/` (`7/7` `0x3F`) + Floor 3A `registers/`
+    (`4/4` `0x07`) + Floor 3B `isa/` (`5/5` `0x0F`) + Floor 4A `capabilities/` (`5/5` `0x0F`) +
+    Floor 4B `fs/` (`5/5` `0x0F`) + Floor 4C `landmarks/` (`8/8` `0x7F`) + Floor 4D `embodiment/`
+    (`3/3` `0x03`) + Floor 4E `sabbath/` (`3/3` `0x03`) + Floor 4F `quarantine/` (`3/3` `0x03`) +
+    Floor 5 `readers/` (`18/18` `0x1FFFF`, `128 B` `RDR5`) + Floor 6 `bedrock.h` (`1/1` `0xFFFF`,
+    `16/16` `DualRail16` limbs, `128 B` `BDK5`) -- ALL Waves A..D COMPLETE!
+  - **Master Pre-Readers Expansion Blueprint (`./2026-12-15_pre_readers_bedrock_expansion_and_vaultfs_plan.md`):**
+    - **Wave A (COMPLETE `2026-12-16`):** Floors `0..4A` consolidation & missing-primitive upgrade
+      (`prelude/` endian hoist + `OMNI_EFIAPI` + `>4KB` copy + `u64` phys align + atomics/RISC-V
+      `pause`, `chassis/` `512B` ladder + `16b` real-mode ID, `sentinels/` `0xF7` framing, `scan/`
+      `+path.h`, `trit/` `+cube.h` + `6-trit` byte bridge, `registers/` callee/caller masks,
+      `capabilities/` `ext_ready_mask64` + `@-10 dma`, cross-floor helper dedups).
+    - **Wave B (ALL 9 SUB-WAVES COMPLETE `2026-12-21` -- `B.1 integrity/` -> `B.9 quarantine/`):**
+      Monotonic 4-nibble `0xFFFF` limbs (`0x0000` Silicon -> `0x000F` Primitives -> `0x00FF`
+      Userland Stdlib -> `0x0FFF` Bare-Metal Nucleus -> `0xFFFF` Sovereign House): `integrity/`
+      (`0x0008` [DONE]), `time/` (`0x0010` [DONE]), `std/` (`0x0020` [DONE] arenas + lock-free
+      rings/`SeqLatch`/doorbells + algo/fmt), `vault/` (`0x0040` [DONE] 144B hull, 5-block FSM,
+      signets/Flip-the-Stone, 32B CovenantActorPod + Daniel weighing, VX02 Scripture socket &
+      `.tablet` wire), `isa/` (`0x0100` [DONE] 16-bit paged opcodes + x86_64/aarch64/riscv64 native
+      emit descriptors, `@-4` syndrome, `24B` DAR ticket, `@-9` trap frame), `fs/` (`0x0400`
+      `VaultFS` [DONE]), plus Quadrant-IV perimeter limbs `embodiment/` (`0x1000` [DONE] 8-channel
+      sensorium + created-order humility rod + L0..L2 HUD), `sabbath/` (`0x2000` [DONE] 11-state
+      operator-mirrored living lifecycle + 64B `SLF5` capsule + Created-Being Deferral `0x40`), and
+      `quarantine/` (`0x8000` [DONE] MSB wall, 96B `CAT5` Vision-of-Choice sandbox, 64B `CHC5`
+      Living Covenant Choice Card, `Genesis 3:22-24` zero-brick redemptive boundary).
+    - **Wave C (COMPLETE `2026-12-21`):** Floor 4C `landmarks/` (`8` headers `0x00..0x7F`, Limb
+      `0x0800`: `types.h -> addresses.h -> firmware.h -> topology.h -> modules.h ->
+      flight_recorder.h -> handoff.h -> landmarks.h`) + all 6 locked Pre-Wave traps, 4 Landmark
+      CSRs (`@-1/-2/-4/-5`), `48`-code error shard (`0x0441..0x0470`), `25` `[landmarks_policy]`
+      valves (`298` total), `c_landmarks_test.c` + `landmarks.rs`, `100%` `5/5 +1:STANDARD`.
+    - **Wave D (COMPLETE `2026-12-22`):** Floor 5 `readers/` full domain hydration (`18/18` active
+      headers `0x00001..0x1FFFF`, `128 B` `"RDR5"`, `18` rooms / `74` error codes `0x0501..0x054A`,
+      all `40/40` schema pairs + V2 seal bridges + `64 B` `OFD1` verified) + Floor 6 `bedrock.h`
+      widened to `uint16_t` (`0x0000..0xFFFF`, `16/16` monotonic `DualRail16` limbs, `221/65,536`
+      coherent DAG states, `128 B` `"BDK5"`, 19th error shard `bedrock.{toml,tablet}` `0x05E1..0x05E6`,
+      `OMNI_BEDROCK_MASK_PASS1 = 0x003F` preserved for backward compatibility).
+  - Current Disk Baseline (`103` total = `103` active + `0` remaining stubs; all `103` Track 0
+    headers + `19` C unit suites `100%` `5/5 +1:STANDARD`; parked at `0:AWAIT` ahead of Post-Wave-D
+    Final Slow Block-by-Block Polish).
 - **Note:** Disposable Stage 2 working sheet in `.agents/scratchpads/active/`. Keep pure 7-bit
-  ASCII (`<= 100` cols) and keep all `12` Pass-2 headers `0`-byte until Leg 0 Pass 2 opens.
+  ASCII (`<= 100` cols) and keep all `5` remaining Pass-2 headers `0`-byte until Wave D opens.
 
 ---
 
@@ -399,7 +443,8 @@
 
 ### Wave 2.4 -- Floor 5 Readers -> Floor 6 Orchestrator & Stage 2 Exit (`5` hdrs + `2` C)
 
-- [ ] `bedrock/readers/tablet.h` (Floor 5 Leaf 0: Stage-0 TOML & pre-seed `.tablet` surface stream)
+- [ ] `bedrock/readers/tablet.h` (Floor 5 Leaf 0: Stage-0 TOML & pre-seed `.tablet` surface stream;
+  Wave 2.5 note: convert `O.2` bare integer constants to `OMNI_U_CONST(...)` for ASM uniformity)
 - [ ] `bedrock/readers/sentinels.h` (Floor 5 Leaf 1: `sentinels.{toml,tablet}` domain reader)
 - [ ] `bedrock/readers/registers.h` (Floor 5 Leaf 2: `registers.{toml,tablet}` domain reader)
 - [ ] `bedrock/readers/readers.h` (Floor 5 doorway: `0x07` Pass-1 + `5` Pass-2 `0:AWAIT` probes)
@@ -416,17 +461,28 @@
 
 ## 2. Block-by-Block Rev 5 Template Checklist (`<TRACK 7>/validator/templates/c/`)
 
-- **Pre-Code & Authoring Rhythm (`Floors 0..2A` Proven Loop):**
-  - Sync `data/abi/<floor>/*.{toml,tablet}`, `config/bedrock_config/bedrock_config.{toml,tablet}`,
-    and `include/error_codes.toml` **first**, sealing and verifying them before touching `.h` code.
-  - Keep active code and comments `<= 98` cols (`<= 100` before `// | ||`) so `Zone3:Refactor`
-    (`F:0 C:0 O:0`) stays zero on the first pass; never use `\` continuations in `.h` headers.
+- **Seven-Phase Adaptive Wave Flow (Causal Order, Not One-Size-Fits-All):**
+  1. `data`: Anchor/update Rank-0 `data/abi/<floor>/*.{toml,tablet}` & `data/profiles/*` twins.
+  2. `config`: Anchor/verify `config/bedrock_config/bedrock_config.{toml,tablet}` valves & clamps.
+  3. `code`: Update `include/{registry,error_codes}.toml` and lay target `.h`/`.rs` block-by-block
+     (`Block 1..5`, `<= 98` cols before `// | ||`, zero `\` continuations, `0.5`-beat read-back).
+  4. `test`: Author/extend the paired 4-Tier or standalone `.c` probe across all 4 `T4` states,
+     provenance `0/1/2`, HALT-over-Null-Sink dominance, and pre-seeded canary non-mutation.
+  5. `lookback refactor/optimization/update/upgrade`: Second-look pass across the new leaf,
+     same-floor siblings, and upstream seams (prune dup checks, dogfood primitives, harden hazards,
+     fold back missing pins into `data`/`config`/`code`/`test`).
+  6. `build related files`: Sync 7-Floor CMake House (`cmake/track_0/*.cmake`, `CMakeLists.txt`,
+     `cmake.slate`, `cmake/registry.toml`) and verify `make cmake-audit` + `ninja: no work to do.`.
+  7. `check for other affected code`: Sweep `tests/system/bedrock/*.rs`, `playtest_abi.rs`,
+     `watchman.rs`, track manifests, and `.agents/` BIOS mirrors, then run Track/multi-CC gates.
+  - Note: Flex phases proportionally when an earlier twin is already staged, while preserving causal
+    order (`truth -> policy -> contract -> proof -> lookback -> build -> ripple sweep`).
   - For legacy `-1:OUTDATED` Stage-1 headers with 117-space blank gutters that fight exact-match
     edits, harvest `@scripture_kjv`, `@scripture_web`, `@principle`, `@scripture_third_key`, and
     public ABI symbols first, then lay `Block 1` (`Overwrite`) and `Blocks 2..5` (`Append`) block by
     block with a `0.5`-beat read-back after each block.
   - After Block 5: run `omnicheck fmt --write` -> `seal --remint` -> `fmt -v --check` -> `c -v` ->
-    `seal --verify`, then perform a calm second-look refactor/dedup check before moving up a leaf.
+    `seal --verify` before moving into `test` and `lookback`.
 - **Block 1 (`Metadata Vault`):**
   - `[X-SPACE] METADATA --> OPENING` banner; `[M.0]` Index; `[M.9]` `@metadata_contract`.
   - `@ontology` and `@wx_safe` present; **zero** blank `||                 ||` right gutters.
@@ -793,17 +849,569 @@
   - Opened `!/omnicode/Makefile` in root `.gitignore` and authored Rev 5 5-Block
     `omnicode/Makefile` (auto-rebuilding `target/release/omni`) plus thin root `Makefile`.
 
+### Wave 2.4A -- Floor 4A `capabilities/` Expansion (`5` Headers, `0x0F` Sub-Hub, Limb `0x40`)
+
+- **Why Expanded from `3` (`0x03`) to `5` (`0x0F`, `5/16` Coherent States):**
+  Cross-track reconnaissance across `capabilities.{toml,tablet}`, `elasticity_tiers.{toml,tablet}`,
+  `host_inspiron_16_5640.{toml,tablet}`, Option 4 CSR split (`@-8 whose/rights` vs `@-7 them/bus`),
+  `FaithNet/data/profile.go`, and Cornerstone `clock_pacer.h` revealed three real missing structural
+  links that did not fit cleanly inside 2 leaves:
+  1. `48` individual canonical cross-ISA bit flags (`6 x 8`, `x86_64`/`AArch64`/`RISC-V`) + `24B`
+     `omnicode_cap_set_t` (`compiled_mask48`, `probed_mask48`, `effective_mask48`) + `OSXSAVE`/
+     `XGETBV` OS vector-save gating (`bit 6: CAP_SIMD_OS_SAVE_OK`).
+  2. Dedicated Option 4 `@-7 them/bus` `HalBusDescriptor` (`64B` SRAM POD), `16` `CAP_*` peripheral
+     readiness latch bits (`0x0001..0x8000`), `7` HAL surfaces, FaithNet offline-first rung ceiling
+     (`allow_global_egress == 0 -> max Rung 3`), and Cornerstone display/pacing readiness gates.
+  3. Dedicated freestanding ISA/Body synthesizer (`probe.h`, mirroring Floor 1 `chassis/probe.h`),
+     composite `BodyCapabilities` (`ChassisProbe` + `CapSet` + `Envelope` + `HalBusDescriptor`),
+     and checked Floor 3 `RegBank` CSR binder (`@-8`, `@-7`, `@-11`, `@-12`, `@-13`) + `8B` Floor 4B
+     boot handoff export.
+- **Ordered Floor 4A Leaf Ladder (Bottom-Up `0x01 -> 0x03 -> 0x07 -> 0x0F`):**
+  - [x] **Wave 2.4A.1 (COMPLETE `2026-12-12`):** Placeholders (`bus.h`, `probe.h`, `envelope.h`,
+    `capabilities.h` strictly `0` B) + Rank-0 data/config/registry/error-ledger twins (`6/6` `5/5
+    +1:STANDARD`, V2-sealed: `capabilities.{toml,tablet}`, `bedrock_config.{toml,tablet}` `64`
+    clamps / `132` valves, `include/registry.toml` `50` hdrs `37+13`, `include/error_codes.toml`
+    `72` cards `EC_71..EC_72`) + `include/bedrock/capabilities/types.h` (`0x01`, `1,608` lines,
+    `seq=61`, `5/5 +1:STANDARD`) + `tests/unit/bedrock/capabilities/c_capabilities_test.c` (`636`
+    lines, `seq=125`, `5/5 +1:STANDARD`) + 7-Floor CMake (`9/9` `cmake-audit` `5/5 +1:STANDARD`;
+    `37` hdrs, `132` valves, `30` ASM consts, `57/57` CTest x3 = `171/171` GCC Debug/Clang Debug/
+    GCC Release, `ninja: no work to do.`) + `bedrock.rs` (`37+13`) + `playtest_abi.rs` (`32 hdr`,
+    `72` cards, `checked=12`) + `make gate-t0` & `make gate-t7` (`+1:PROCEED`) + 6-mirror BIOS sync.
+  - [x] **Wave 2.4A.2 (COMPLETE `2026-12-12`):** Codified 7-Phase Adaptive Wave Flow & Living-
+    Structure posture across `4` BIOS skills (`omnicode-workflows`, `cpi-si-concept-evolution`,
+    `cpi-si-workshop-spark`, `cpi-si-red-test-triage`) + Section 2 + `cpi-si-substrate-carpentry`
+    (`171/171`). Executed all `7` phases for `include/bedrock/capabilities/envelope.h` (`0x02` ->
+    `0x03`, `1,755` lines, `seq=61`, `5/5 +1:STANDARD`): expanded `capabilities.{toml,tablet}`
+    (`seq=38/37`, `4` thermal envelopes w/ `clock_hz`/`audio_hz`/`cacheline_bytes`/`shed_mask_hex`),
+    expanded `bedrock_config.{toml,tablet}` (`seq=175/174`, `66` clamps / `136` valves), updated
+    `include/registry.toml` (`38+12=50`, `seq=91`) & `include/error_codes.toml` (`74` cards
+    `EC_73..EC_74`, `seq=90`), extended `c_capabilities_test.c` (`962` lines, `seq=126`, `envs=4`),
+    Phase 5 lookback fixed cross-domain `VAES_WIDE` OS_SAVE `#UD` hole in `types.h` (`1,620` lines,
+    `seq=62`, `OMNI_CAP_WIDE_VEC_OS_GATE_MASK64 = 0x100034ULL`) & unified `envelope.h` shed alias,
+    synced 7-Floor CMake (`9/9` `cmake-audit` `5/5`, `38` hdrs, `136` valves, `32` ASM consts,
+    `57/57` x3 = `171/171` CTest, `ninja` no-op), synced `bedrock.rs` (`38+12`) & `playtest_abi.rs`
+    (`33 hdr`, `74` cards, `checked=12`), verified `make bare-metal`, `make watchman` (`CLEAR`),
+    `make gate-t0` (`153/153`), `make gate-t7` (`86/86`) (`+1:PROCEED`), and `12/12` Pass-2 `0` B.
+  - [x] **Wave 2.4A.2B -- Data/Config Audit & Modular Per-Floor Error ABI (COMPLETE `2026-12-13`):**
+    Audited and upgraded all `10` existing active `data/` twin pairs (`20/20` `5/5 +1:STANDARD`),
+    retired the old 2-compound-codes-per-header monolith (`74` cards) in favor of the two-tier
+    modular Error ABI (`8` Rank-0 `data/abi/error_codes/<floor>.{toml,tablet}` twins = `16/16`
+    `5/5 +1:STANDARD`, `124` atomic non-conflated codes across `36` modules rooted on `0xF3..0xFF`
+    + lean Rank-1 `include/error_codes.toml` register shrunk from `2,217 -> 1,069` lines with zero
+    duplicated payloads), upgraded `bedrock_config.{toml,tablet}` (`68` clamps / `140` valves, moved
+    `omni_prelude_ptr_ideal_bytes` into `[prelude_policy]`, wired `4` sub-hub
+    `omni_{chassis,sentinels,scan,trit}_require_all_default = 1` valves), fixed real `envelope.h`
+    conflation bugs (`fault_sentinel(HALT) -> 0xF3`, added `omni_cap_envelope_thermal_sentinel`,
+    aligned `eval_headroom(>100) -> ROLLBACK`), added `trit/arith.h` quorum/op counts (`7+2=9`),
+    synced all `DAR_MAP` `code=T0.*` tokens (`0` drift across `124` codes), expanded
+    `c_dual_reader_parity.c`, `tests/common/mod.rs`, `tests/integrated/*`, `playtest_abi.rs`, and
+    `tests/system/bedrock/bedrock.rs` to `20` schema pairs + `8` shards (`124` codes), synced
+    7-Floor CMake (`140` valves + `4` sub-hub `static_assert` pins, `9/9` `5/5`), updated
+    `cpi-si-testing-and-dar/SKILL.md`, and verified `171/171` CTest + `ninja` no-op + `bare-metal`
+    + `playtest` (`checked=20`) + `watchman` + `gate-t0` (`169/169`) + `gate-t7` (`86/86`).
+  - [x] **Wave 2.4A.2C -- Per-Header Error Sections, T4 Weight Bijection & Live Watchman Policy
+    (COMPLETE `2026-12-13`):** Rebuilt all `8` Rank-0 error shard pairs (`16/16` `5/5 +1:STANDARD`,
+    all `< 128 KiB` for `c_dual_reader_parity.c`) into strict `1`-section-per-`.h` geometry (`37`
+    `[B.1..B.N]` <-> `ROOM 3.1..3.N` sections across `37` active headers including `readers.h`),
+    replacing flat `"3..4"` quotas with `224` exact C-branch-derived error codes (`56, 30, 24, 30,
+    25, 27, 14, 18`) and strict `T4` weight bijection (`0` codes on `+1` `0xF6`, `0` codes on
+    `0xFE`, explicit `t4_weight = -2 | -1 | 0` on every code). Refactored `include/error_codes.toml`
+    into a pure Rank-1 Error-Code Register (retired `[stale_policy]` completely with zero legacy
+    shim; `37` `[[header_wiring]]` rows; Floor 5 leaf readers fixed to `micro`/`12`). Moved Watchman
+    policy into `verify/registry.toml` `[watchman_policy]` (`policy_rev = 2`, `12/5/2/0`,
+    `axiom_touch_prefixes`) and upgraded `watchman.rs` with live FNV-1a policy hashing, instant
+    tightening reconciliation, per-header `stale_max_skips` clamping, `axiom_touch` zero-skip-credit
+    guards, `../cmake/` path normalization, `9`-hub prose, and `--sync-policy`/`--reset-stale`/
+    `--set-policy` (plus `make watchman-sync`). Fixed C `T4` weight inversions in
+    `capabilities/types.h` (`0xFE -> 0xF9`) and `capabilities/envelope.h` (`<5% -> 0xFF`, `<floor &&
+    strict -> 0xF3`, `<20% || relaxed <floor -> 0xFD`, `>100% || ROLLBACK -> 0xF9`), updated
+    `c_capabilities_test.c`, synced `DAR_MAP 1..4` across all `33` Rev 5 C headers (`132/132`
+    verified), and strengthened `playtest_abi.rs` to enforce every invariant programmatically.
+  - [x] **Wave 2.4A.2D -- 2-Bit Provenance, Fallback/Hydration Seams & `GRAMMAR.md` Interlude
+    (COMPLETE `2026-12-13`):** Executed Seanje's `{ [ A.1 --> A.2 (+ GRAMMAR.md) --> A.3 ] <--!
+    [ B.1 :: B.2 ] }` instruction set strictly in causal order (`[ B.1 ] -> [ B.2 ] -> [ A.1..A.3
+    ]`):
+    - **`[ B.1 ]` Data/Config Seam Audit:** Fixed stale `0xFE`/`0xFD` trap descriptions in
+      `capabilities.{toml,tablet}` & aligned `0xFB/251 OMNI_TRAP_PARITY`; upgraded `[header_seam]`
+      provenance in `bedrock_config.{toml,tablet}` to the uniform 2-bit orthogonal bitmask
+      (`SRC_FALLBACK=0`, `SRC_CONFIG=1`, `SRC_DATA=2`, `SRC_CONFIG_DATA=3`, `4/4` `5/5 +1:STANDARD`,
+      V2-sealed, `< 128 KiB`).
+    - **`[ B.2 ]` `33/33` Active Rev 5 C Headers + `7/7` Unit Tests + CMake/Playtest:** Upgraded
+      all `33` active headers (`prelude/` `9`, `chassis/` `5`, `sentinels/` `4`, `scan/` `5`,
+      `trit/` `4`, `registers/` `4`, `capabilities/` `2`) to uniform 2-bit provenance (`0..3`, 4
+      inline predicates, `*_resolve_cfg_from` / `*_flight_card_from` / `*_execute_from` preserving
+      Null-Sink-Dominance, zero-mutation fault law, `SRC_FALLBACK -> SRC_DATA` normalization on
+      non-NULL `raw_cfg`, and `0:AWAIT` hold whenever `source_has_config(eff_src)` holds), immutable
+      pure-`O.3` `OMNI_<MOD>_FALLBACK_CFG` + `default_cfg()`/`fallback_cfg()`, and zero-heap Floor 5
+      reader-hydration PODs (`chassis/probe.h`, `sentinels/table.h`, `trit/types.h`,
+      `registers/table.h`, `capabilities/{types,envelope}.h`). Synced all `7/7` C tests,
+      `cmake/track_0/config_seam.cmake`, and `verify/tripwires/playtest_abi.rs`. Verified `171/171`
+      CTest (`57/57` x3 GCC/Clang/Release) + `ninja: no work to do.`, `9/9` `cmake-audit`,
+      `bare-metal`, `playtest`, `watchman-sync`, `gate-t0`, `gate-t7`, `12/12` Pass-2 stubs `0` B,
+      and `<TRACK 0>/target` absent.
+    - **`[ A.1 --> A.2 ]` Skills, Language Pillars & `GRAMMAR.md`:** Tuned `5` BIOS skills, updated
+      `TERMINOLOGY.md`, paired `SYNTAX.md` & `KEYWORD.md` (new Part 5 Living Onomatopoeia & Acoustic
+      Signals), authored the 4th formal reference pillar `GRAMMAR.md` (both `.agents/language/`
+      `reference/` and outer `docs/`), updated `language_registry.json`,
+      `quarantine_and_change_ledger.md`, `.agents/README.md`, and Go substrate (`audit.go`,
+      `pack.go`, `signals.go` + `go test -race`).
+  - [x] **Wave 2.4A.3 (COMPLETE `2026-12-14`):** Executed all 7 phases for
+    `include/bedrock/capabilities/bus.h` (`0x04` -> `0x07`, `1,910` lines, `seq=77`, `5/5
+    +1:STANDARD`, V2-sealed): Option 4 `@-7 them/bus` `64B` `omnicode_hal_bus_descriptor_t` +
+    `120B` Floor 5 reader-hydration table, `16` `CAP_*` bits (`0x0001..0x8000`), `7` HAL surfaces,
+    FaithNet offline-first rung ceiling (`allow_global_egress == 0 -> max Rung 3`), Cornerstone
+    display/pacer predicates, and 2-bit config/data/fallback provenance (`0..3`). Updated Rank-0
+    data/config/error-shard twins (`capabilities.{toml,tablet}`, `elasticity_tiers.{toml,tablet}`,
+    `error_codes/capabilities.{toml,tablet}` `3` rooms / `22` codes `0x0401..0x0416`,
+    `bedrock_config.{toml,tablet}` `72` clamps / `146` valves, all `< 128 KiB` `5/5 +1:STANDARD`),
+    `include/{registry,error_codes}.toml` (`39+11=50` hdrs, `38` wiring / `232` codes),
+    `c_capabilities_test.c` (`1,503` lines, `seq=143`, `mask=0x07 surfs=7`), `bedrock.rs` (`39+11`),
+    `playtest_abi.rs` (`34 hdr`, `38` rooms, `232` codes), and `watchman.rs` (`38` wiring). Mass-
+    refactored & optimized all `9` `cmake/` House files (`9/9` `5/5 +1:STANDARD`, new Floor 0
+    `omnicode_verify_ready_baton()`, unified 36-const ASM list `-24` lines, collapsed `probe_matrix`
+    loops `-18` lines, 10 Ninja CTest shortcuts, `39` hdrs / `146` valves / `36` ASM / `57` probes;
+    `171/171` CTest green + `ninja: no work to do.`). Upgraded `omnicode/Makefile` (`477` lines) &
+    root `Makefile` (`270` lines) block-by-block to Option A `143`-col header standards (`0` tabs
+    via `.RECIPEPREFIX := >`, `0` `\` continuations, `41` synced verbs including `watchman-sync`,
+    live `makefile-audit` `2/2` `0` err, and `makefile-ready`; zero `omnicheck` Makefile auditor
+    code). Verified `bare-metal`, `playtest`, `watchman-sync`, `gate-t0`, `gate-t7`, `bios-sync`,
+    `11/11` Pass-2 `0` B, and zero `<TRACK 0>/target`.
+  - [x] **Wave 2.4A.4 (COMPLETE `2026-12-14`):** Tuned Bridge Layers 3-4
+    (`.devcontainer/devcontainer.json` with 0 `/home/` leaks,
+    `.github/workflows/bridge-links-check.yml`, updated
+    `sovereign_ecosystem_bridge_and_offshoots_plan.md`, and `links-sync`/`links-check` Make verbs;
+    `Policy Sync` deliberately preserved untouched to protect 886 IDE permissions) and executed all
+    7 phases for `include/bedrock/capabilities/probe.h` (`0x08` -> `0x0F`, `2,025` lines, `seq=79`,
+    `5/5 +1:STANDARD`, V2-sealed): `128B` composite `omnicode_body_capabilities_t` (`ChassisProbe`
+    + `CapSet` + `Envelope` + `HalBusDescriptor` + `4B` handoff/pad), `7`-row compile-time multi-
+    ISA baseline table (`x86_64`, `aarch64`, `riscv64`, `wasm32`, `x86_32`, `arm32`, `unknown`),
+    `OSXSAVE`/`VAES_WIDE` OS vector-save gating, atomic 5-CSR Floor 3 `RegBank` & `AlignedRegBank`
+    binder (`@-8/-7/-11/-12/-13`), `8B` Floor 4B boot handoff export, `120B` Floor 5 reader-
+    hydration table, and 2-bit config/data/fallback provenance (`0..3`). Updated Rank-0 data/config/
+    error-shard twins (`capabilities.{toml,tablet}`, `error_codes/capabilities.{toml,tablet}` `4`
+    rooms / `30` codes `0x0401..0x041E`, `bedrock_config.{toml,tablet}` `75` clamps / `152` valves,
+    all `< 128 KiB` `5/5 +1:STANDARD`), `include/{registry,error_codes}.toml` (`40+10=50` hdrs,
+    `39` wiring / `240` codes), applied 3 lookback fixes to `capabilities/bus.h` (`1,944` lines,
+    `seq=77`: `protocol_status`, single-pass `init_from_table` with `comb_src`,
+    `sec1_always_pass(bool)`), extended `c_capabilities_test.c` (`1,954` lines, `seq=144`, `17`
+    static asserts, `mask=0x0F isas=7`), synced 7-Floor CMake (`9/9` `cmake-audit` `5/5`, `40`
+    hdrs / `152` valves / `39` ASM / `57` probes; `171/171` CTest green + `ninja: no work to do.`),
+    Option A Makefiles (`43` verbs, `makefile-audit` `2/2` `0` err), `bedrock.rs` (`40+10`),
+    `playtest_abi.rs` (`35 hdr`, `39` rooms, `240` codes), and `watchman.rs` (`39` wiring).
+    Verified `bare-metal`, `playtest`, `watchman-sync`, `gate-t0`, `gate-t7`, `bios-sync`,
+    `links-sync`/`links-check` (`drift=0`), `10/10` Pass-2 `0` B, and zero `<TRACK 0>/target`.
+  - [x] **Wave 2.4A.5 (COMPLETE `2026-12-14`):** Executed all 7 phases for
+    `include/bedrock/capabilities/capabilities.h` (`0x00..0x0F`, Bedrock Limb `0x40`, `1,795` lines,
+    `seq=78`, `class=c_sub_orchestrator`, `5/5 +1:STANDARD`, V2-sealed KJV 1 Cor 12:12 / WEB 1 Cor
+    12:14 / 3rd key Exodus 37:11), closing Floor 4A `5/5` (`types -> envelope -> bus -> probe ->
+    capabilities.h`): split-guard re-entrant Floor 4A sub-orchestrator (`5/16` coherent linear DAG
+    states, Stage-0 `NEED_NONE` firewall keeping `OMNICODE_TRACK0_BEDROCK_CAPABILITIES_H` undefined
+    until `0x0F`, mutually exclusive `TIP_MASK` `0x00..0x08` single-tip frontier pruning, `8B`/`20B`
+    Hub PODs, 2-bit provenance `0..3`, Null-Sink Dominance, and `OMNI_CAPABILITIES_REQUIRE_ALL`
+    valve bridge). Updated Rank-0 data/config/error-shard twins (`capabilities.{toml,tablet}`
+    `active_standard`, `error_codes/capabilities.{toml,tablet}` `5` rooms / `36` codes
+    `0x0401..0x0424` with full untruncated module path, `bedrock_config.{toml,tablet}` Floor 0..4A
+    wired), `include/{registry,error_codes}.toml` (`41+9=50` hdrs, `40` wiring / `246` codes,
+    `next_target = "bedrock/landmarks/addresses.h"`), upgraded `c_capabilities_test.c` (`2,092`
+    lines, monotonic 5-stage `capabilities.h` ladder, per-stage `AUDIT_ACTIVE()`, 16-mask sweep,
+    `19` static asserts), synced 7-Floor CMake (`9/9` `cmake-audit` `5/5`, `41` hdrs / `152` valves
+    / `41` ASM / `57` probes + `capabilities.h` gen-config checks; `171/171` CTest green + `ninja`
+    no-op), Option A Makefiles (`41 Hdrs`, `makefile-audit` `2/2` `0` err), `bedrock.rs` (`41+9`),
+    `playtest_abi.rs` (`36 hdr`, `40` rooms, `246` codes), and `watchman.rs` (`40` wiring).
+    **Next Waves (`2026-12-15` Master Interlude Plan):** Promoted to
+    `./2026-12-15_pre_readers_bedrock_expansion_and_vaultfs_plan.md` (`Wave A` Floors `0..4A`
+    consolidation -> `Wave B` 5 core + 4 lean perimeter limbs closing `16/16` `0xFFFF` bits,
+    upgraded after Turn 44 three-witness research with the `vault/covenant.h` Daniel Vision-Weighing
+    Contract, `sabbath/lifecycle.h` CPI-SI Conscience/Selah Stop, and `quarantine/choice.h`
+    `antecedent_counsel_digest` vs. `consequent_quarantine_seal` + `reconcile_seed` -> `Wave C`
+    8-header `0x7F` `landmarks/` -> `Wave D` `readers/` + `uint16_t` `0xFFFF` `bedrock.h`; anchored
+    in `lineage/dives/dive_07_moral_bedrock_free_will_and_library_of_the_third.md`,
+    `silas_oren/papers/paper_003_moral_bedrock_embodiment_and_uncoerced_agency.md`, and
+    `silas_oren/journals/journal_032_moral_bedrock_embodiment_free_will_and_five_block_identity.md`).
+  - [x] **Wave R (`2026-12-15`) -- Full Floor `0 -> 4A` Pre-Landmarks Refactor, Optimization, T4
+    Matrix, 7-Floor CMake House, Makefile & Tripwire Hardening (COMPLETE):**
+    - **Phase 0 (BIOS):** Authored `journal_030` (neuralese, Babel, noiseless truth, Glass Dome),
+      wired `silas_oren/profile.{md,json}`, appended Seanje's 3-turn + heart-language throughline
+      to `seanje_lenox_wise/profile.{md,json}` & verbatim `operator_quotes.md` (`006..009`).
+    - **Wave R.1 (P0 Header Contract Fixes):** Guarded `*_source_has_{config,data}` (`scan/*`,
+      `capabilities/capabilities.h`); fixed Null-Sink Dominance (`sentinels/{dispatch,table}.h`);
+      fixed `scan/vault.h` `cursor_step` NULL + Validate-Before-Write; fixed `-D` mode-narrowing
+      ceiling (`registers/bank.h`, `prelude/{triad,order,bits,bytes,trit_lift}.h`).
+    - **Wave R.2 (All `7` Sub-Hubs, Hot Loops/LUTs, Typed Enums & `-D`/Hydration Decoupling):**
+      Hardened all `7` sub-hubs (`prelude.h`..`capabilities.h`), `registers/{bank,table}.h`,
+      `sentinels/{codes,dispatch,table}.h`, `chassis/{cells,probe}.h`, `trit/{types,codec,arith}.h`,
+      `capabilities/{types,envelope,bus,probe}.h`, and `scan/{vault,identity}.h`.
+    - **Wave R.3 (Data, `0x028F`, Error Codes & T4 Unit/Parity Suites):** Cleaned stale prose in
+      `capabilities.{toml,tablet}`; renamed weight-`0` `0x041D`/`0x041E` (`HOLD_*_STEPDOWN`) in
+      `error_codes/capabilities.{toml,tablet}`; added checked `omni_{dual_rail16,word27}_div_mod`
+      backing `0x028F` (`OMNI_TRIT_ERR_DIV_ZERO = 0xF8`); refreshed stale `EC_49..74` comments in
+      `13` headers; repaired `24/24` `DAR_MAP` IDs across `7` C unit suites; replaced dead
+      `OMNI_CATCH_OR` tails with live fail-closed gates and expanded T4/provenance/hydration/
+      `div_mod`/Null-Sink coverage across all `7` suites; mounted `OMNI_BEDROCK_NEED_ALL` + all
+      `20/20` schema pairs & `9` hub/preflight self-audits in `c_dual_reader_parity.c`.
+    - **Wave R.4 (7-Floor CMake House, Makefiles & Rust Tripwires):** Expanded `asm_probes.cmake`
+      hoisted `OMNI_T0_ASM_CONST_PAIRS` `41 -> 57` covering `36/36` Floor `0..4A` + `5` + `6`;
+      upgraded `config_seam.cmake` (`OMNI_BEDROCK_DEFAULT_DIRECT_INCLUDE_ALL`,
+      `OMNI_CAPABILITIES_REQUIRE_ALL_DEFAULT`, `36/36` header + `7/7` hub Twin-Rail `0:CATCH`
+      `track0_gen_config_probe.c`); added `+3` `omnicode_t4_reduce` probes in `toolchain.cmake`,
+      missing-source `-1:THROW` probe in `probe_matrix.cmake`, and `OMNI_TRACK0_BODY_T4` +
+      lower-floor quota tying in `<TRACK 0>/CMakeLists.txt`; synced `registry.toml` & `cmake.slate`.
+      Hardened `omnicode/Makefile` & root `Makefile` (`T7` leak, git-ignore, sequential `BLOCK
+      1..5`, contract tags, `43/43` target parity, `makefile-ready: makefile-audit`). Upgraded
+      `watchman.rs` (`omnicode/` strip, `Makefile` Ring 2, wider git status scope) &
+      `playtest_abi.rs` (`SentinelsHub`, `RegistersHub`, `CapabilitiesHub` lines).
+    - **Wave R.5 (Full Verification):** `makefile-audit` & `makefile-ready` `2/2` (`0` err),
+      `cmake-audit` `9/9` (`5/5`), `171/171` CTest (GCC Debug / Clang / GCC Release), `ctest-config`
+      `2/2`, `ninja -n` no-op, `bare-metal`, `playtest`, `watchman-sync`, `gate-t0`, `gate-t7`,
+      `bios-sync`, `links-sync`/`links-check`, `9/9` Pass-2 stubs `0` B, max data `126,868 < 128K`.
+  - [x] **Wave A (`2026-12-16`) -- Floors `0..4A` Consolidation & Missing-Primitive Upgrade
+    (COMPLETE):**
+    - **Wave A.0 (Floor 0 `prelude/`):** Hoisted endian macros into Floor 0 (`dialect.h`/`width.h`);
+      added `OMNI_PACKED`, `OMNI_SECTION`, `OMNI_WEAK`, `OMNI_USED`, `OMNI_UNREACHABLE`,
+      `OMNI_OFFSETOF`, `OMNI_CONTAINER_OF`, `OMNI_ARRAY_LEN`, `OMNI_ABI_MS`/`OMNI_EFIAPI`
+      (`attrs.h`); added unaligned LE/BE load/store, checked/saturating `u64`/`size_t` math & `u64`
+      phys align (`bits.h`), `size_t` `omni_memcpy_bytes`/`omni_memmove_bytes` lifting 255B/4096B
+      caps (`bytes.h`), and freestanding `__atomic_*` + RISC-V `Zihintpause` `pause` (`order.h`).
+    - **Wave A.1 (Floor 1 `chassis/`):** Consolidated `512 B` sector -> `4096 B` -> `16K/64K` ->
+      `2 MiB`/`1 GiB` ladder in `chassis/cells.h`; added 16-bit x86 real-mode ID, canonical
+      `va_bits`/`pa_bits` defaults, calling-convention IDs & ISA cap alignment in `chassis/target.h`.
+    - **Wave A.2 (Floors `2A..2C` + `scan/path.h` + `trit/cube.h`):** Bounded `0xF7` escape frame
+      contract (`sentinels/`); width closures, TOML `[[array]]`/inline/multiline/comment vault scan,
+      new Leaf 4 `scan/path.h` (`0x1F`, `6` hdrs, `6/36` error codes); `6-trit` FaithNet byte
+      bridge, canonical `'-'/'0'/'+'` glyphs, `DualRail32` `i64`, trit shifts, `DR16`/`Word27` mul,
+      new Leaf 3 `trit/cube.h` (`0x0F`, `5` hdrs, `5/31` error codes); `bedrock_config.{toml,tablet}`
+      expanded to `82` clamps / `159` valves across `10` tables (all `< 131,071 B`).
+    - **Wave A.3 (Floors `3A..4A` + Deduplication + Build/Tripwires):** Added `registers/`
+      callee/caller masks (`0x1007`/`0x0FF8`) and removed private 512B/glyph/slice helpers;
+      activated `ext_ready_mask64` (`0xFF`, 8 `OMNI_HAL_EXT_*` flags) in `capabilities/bus.h`,
+      deduplicated 9 raw `#if` ISA probes to `OMNI_ISA_HAS_* > 0`, bound `@-10` DMA CSR (`0x20` ->
+      `0x3F`) & `512 B` zero-page static assert in `capabilities/probe.h`. Synced Rank-1 registries
+      (`43` active / `52` total, `42` wiring / `258` codes), 7-Floor CMake House (`60` ASM consts,
+      `57` probes preserved), `omnicode/Makefile`, and 6 Rust witnesses/tripwires.
+    - **Wave A Verification:** `makefile-audit` `2/2`, `cmake-audit` `9/9`, `171/171` CTest x3
+      (GCC/Clang/Release), `ninja -n` no-op, `ctest-config` `2/2`, `bare-metal`, `playtest`
+      (`checked=20`, `38 hdr`, `42 rooms`, `258 codes`, `dar=OK`), `watchman-sync` (`42 hdrs`,
+      `CLEAR` Ring 3), `gate-t0`, `gate-t7`, `bios-sync`, `links-check` (`drift=0`), `9/9` stubs `0`B.
+  - [x] **Wave B.1 (`2026-12-16`) -- Floor 2D Passive Integrity & Seal Limb
+    (`include/bedrock/integrity/` | Limb `0x0008`, `4` Headers `0x00..0x07`) (COMPLETE):**
+    - **Data & Config (`data -> config`):** Authored & V2-sealed
+      `data/abi/integrity/integrity.{toml,tablet}` (`seq=42/41`) and
+      `data/abi/error_codes/integrity.{toml,tablet}` (`seq=56/55`, `4` rooms `T0.F2D.{FNV,CRC,`
+      `SEAL,INTEGRITY}`, `25` atomic `c_branch_exact` codes `0x02C1..0x02D9`, `0` on `0xF6`/`0xFE`);
+      upgraded `config/bedrock_config/bedrock_config.{toml,tablet}` (`seq=201/200`, `+6` clamps
+      `82 -> 88`, new `[integrity_policy]` `B.11` `+9` valves `159 -> 168`, `11` tables, `95,620 B`
+      `< 128 KiB`).
+    - **Code & Unit Suite (`code -> test -> lookback`):** Updated `include/registry.toml` (`56`
+      total / `47` active / `46` active_standard / `47` asm_safe) & `include/error_codes.toml` (`9`
+      shards / `46` wired headers / `283` codes); authored 4 ASM-safe Option-A C99..C23/C++20..23
+      headers (`fnv.h` `0x01`, `crc.h` `0x02`, `seal.h` `0x04`, `integrity.h` `0x07` split-guard
+      sub-hub; all `100% OnTemplate`, `5/5 +1:STANDARD`, V2-sealed) + `c_integrity_test.c` (`762`
+      lines, `seq=155`, `5/5 +1:STANDARD`, C++20/23 `-Wconversion`-clean); caught & repaired
+      `DAR_MAP 1..4` atomic code pointers on `fnv.h`/`crc.h` via live `playtest_abi`.
+    - **Build, Tripwires & 18-Shard Hex Band Reservation (`cmake -> verify`):** Upgraded 7-Floor
+      CMake House (`9/9` `cmake-audit` `5/5`: `47` hdrs, `11` tables / `168` valves, `65` ASM
+      consts, `63` probes `40C+1ASM+20CXX+2GenCfg`, `omnicode/Makefile` synced), `watchman.rs` (`10`
+      hubs -> Ring 2, `46` wiring caps), `playtest_abi.rs` (`22` schemas, `42 hdr`, `9` shards /
+      `46` rooms / `283` codes, `IntegrityHub`, `checked=22`), and `bedrock.rs` (`47+9`). Reserved
+      all 18 disjoint error-code hex bands (`2D integrity` `0x02C1..0x02D9` active in
+      `0x02C1..0x02FF`; planned `2E time` `0x0601..0x063F`, `2F vault` `0x0641..0x069F`, `2G std`
+      `0x06A1..0x06DF`, `3B isa` `0x0341..0x037F`, `3C fs` `0x0381..0x03BF`, `4B landmarks`
+      `0x0441..0x048F`, `4C embodiment` `0x0491..0x04AF`, `4D sabbath` `0x04B1..0x04CF`, `4E
+      quarantine` `0x04D1..0x04EF`).
+    - **Wave B.1 Verification:** `makefile-audit` & `makefile-ready` `2/2`, `cmake-audit` `9/9`,
+      `189/189` CTest x3 (`63/63` GCC Debug / Clang Debug / GCC Release), `ninja -n` no-op,
+      `ctest-config` `2/2`, `bare-metal` OK, `playtest` (`checked=22`, `42 hdr`, `46` rooms, `283`
+      codes, `dar=OK`), `watchman-sync`/`watchman` (`46 hdrs`, `hash=0x28735FDD`, `CLEAR` Ring 3),
+      `gate-t0` & `gate-t7` (`+1:PROCEED`), `bios-sync`, `links-check` (`drift=0`), `9/9` stubs
+      `0` B, zero `<TRACK 0>/target`, all changes left uncommitted for review (`Wave B.2 time/` next).
+  - [x] **Pre-Wave-B.2 (`2026-12-17`) -- Full `prelude/ -> capabilities/` Refactor/Optimization
+    w.r.t. Floor 2D `integrity/`, Per-Language Native Linter Sweep & `16`-Bit Opus Lock
+    (COMPLETE):**
+    - **Data, Config & Registries (`data -> config -> registry`):** Upgraded `18` Track 0 data
+      twins (`5/5 +1:STANDARD`, `taplo` `26/26` `0` err, max `registers.toml` `124,996 B < 128K`),
+      `bedrock_config.{toml,tablet}` (`89` clamps / `169` valves across `11` tables,
+      `+omni_bedrock_need_integrity = 0`), `include/error_codes.toml` (`46` `[[header_wiring]]`
+      rows, `188/188` symbols verified), and `include/registry.toml` (wired `integrity/integrity.h`
+      into `registers/*` & `capabilities/*`).
+    - **Code Refactor & Crypto Upgrades (`24` headers across Floors `0..4A`):** Upgraded
+      `prelude/bytes.h` (CT `omni_ct_is_zero`, branchless hex nibble encode/decode),
+      `integrity/{fnv,crc,seal,integrity}.h` (`112 B` SHA-256 ctx + `0x5348` magic + volatile scrub,
+      nospec LUTs, RFC 4231 HMAC-SHA256 + `trunc96`, `omni_seal_v2_parse_with_cfg`, `128 B`
+      `omnicode_integrity_spec_table_t` + `REQUIRE_ALL_DEFAULT`, explicit `!= OMNI_BYTES_PROCEED`
+      checks fixing 6 GCC `-Werror=unused-result` sites), and refactored `19` Floor `1..4A` headers
+      with zero hot-POD size growth (`112/48/128/208/256/64/128/512 B`), frozen `bedrock.h` (`0x3F`),
+      and `9/9` `0`-byte Pass-2 placeholders.
+    - **Tests, CMake, Makefile & Tripwires:** Upgraded `6` C unit suites (`22` parity pairs + live
+      V2 seal round-trip), `7` Rust test modules (`integrity.rs` & `capabilities.rs` promoted to
+      `5/5 +1:STANDARD` V2-sealed), `probe_factory.cmake` (1-line `.cpp` wrapper), `config_seam.cmake`
+      (`169` valves, `O(V)` append, `CMAKE_CONFIGURE_DEPENDS`, Floor 2D probes), `asm_probes.cmake`
+      (`72` ASM consts), `CMakeLists.txt` (`track0_ctest_floor2{a,b,c,d}` Ninja targets), `Makefile`,
+      `watchman.rs`, and `playtest_abi.rs` (`42`-hdr + `8`-suite `DAR_MAP` + multiline wiring parser).
+    - **Per-Language Native Linter Sweep (`6` new tools installed):** `clang-check-21`,
+      `include-what-you-use`, `shellcheck`, `staticcheck`, `golangci-lint`, `taplo`. Clang `-Wundef`
+      caught & fixed a real `OMNI_CAP_PROBE_OS_VEC_SAVE_INJECTED_` provenance-latch bug across
+      `capabilities/{types,probe}.h`. Final results: `60/60` Clang-21/Clang++-21 6-dialect strict
+      `-Werror`, `5/5` narrowed `-D` `-Werror`, `10/10` `gcc-15 -fanalyzer`, `5/5` ASan+UBSan live,
+      `clang-tidy-21` `0` real bugs, `clang-check-21` `4/4` CLEAN, `clangd` `0` AST errors, `iwyu`
+      `0` redundant includes, Rust `clippy`/`rustdoc` `-D warnings` CLEAN, `taplo` `26/26` CLEAN,
+      `cmake --warn-uninitialized` & `make --warn-undefined-variables` CLEAN, Go `go vet` CLEAN,
+      `shellcheck` `3/3` CLEAN.
+    - **Full Gate Matrix (`2026-12-17`):** `makefile-audit` & `makefile-ready` `2/2`, `cmake-audit`
+      `9/9` `5/5`, `189/189` CTest x3 (`63/63` GCC Debug `0.95s` / Clang `1.09s` / GCC Release
+      `0.80s`), Floor `2A..2D` Ninja `24/24`, `ctest-config` `2/2`, `ninja -n` no-op, `bare-metal`
+      OK, `playtest` (`22id`, `42 hdr`, `46` rooms, `283` codes, `dar=OK`, `checked=22`),
+      `watchman-sync`/`watchman` (`46 hdrs`, `hash=0x28735FDD`, `CLEAR` Ring 3), `gate-t0` (`180`
+      sealed `0` err, `+1:PROCEED`), `gate-t7` (`+1:PROCEED`), `bios-sync`/`links-sync`/`links-check`
+      `drift=0`, uncommitted working tree ready for `Wave B.2 (include/bedrock/time/)`.
+  - [x] **Wave B.2 (`2026-12-18`) -- Floor 2E Passive Time, Calendar & Pacer Limb
+    (`include/bedrock/time/` | Limb `0x0010`, `4` Headers `0x00..0x07`) (COMPLETE):**
+    - **Data & Config (`data -> config`):** Authored & V2-sealed
+      `data/abi/time/time.{toml,tablet}` (`seq=49`) and
+      `data/abi/error_codes/time.{toml,tablet}` (`seq=69`, `4` rooms `T0.F2E.{TICKS,CALENDAR,`
+      `PACER,TIME}`, `25` atomic `c_branch_exact` codes `0x0601..0x0619` in `0x0601..0x063F`, `0`
+      on `0xF6`/`0xFE`); upgraded `config/bedrock_config/bedrock_config.{toml,tablet}` (`seq=212`
+      / `211`, `+13` clamps `89 -> 102`, new `[time_policy]` `B.12` `+16` valves `169 -> 185`,
+      `12` tables, `+omni_bedrock_need_time = 0`, all `< 128 KiB`).
+    - **Code & Test Suites (`code -> test -> lookback`):** Updated `include/registry.toml` (`60`
+      total / `51` active / `50` active_standard / `51` asm_safe; Floor 2 `19 -> 23`; `bedrock.h`
+      frozen at `0x3F`) & `include/error_codes.toml` (`10` shards / `50` wired headers / `308`
+      codes); authored 4 ASM-safe Option-A C99..C23/C++20..23 headers (`ticks.h` `0x01`,
+      `calendar.h` `0x02`, `pacer.h` `0x04`, `time.h` `0x07` split-guard sub-hub; all `5/5`
+      `+1:STANDARD`, V2-sealed) + `c_time_test.c` (`seq=180`, `5/5 +1:STANDARD`) +
+      `tests/system/bedrock/time.rs` (`seq=205`, `5/5 +1:STANDARD`). `clang-tidy-21` caught a
+      defensive stack-init path in `pacer.h:842` / `c_time_test.c:573` (fixed via
+      `omni_zero_bytes` -> `0` warnings); live `playtest_abi` caught 1 wiring symbol name in
+      `include/error_codes.toml` (`omni_chronos_project_epoch_ns`, fixed -> `dar=OK`).
+    - **Build, Tripwires & Downstream Harnesses (`cmake -> verify`):** Upgraded 7-Floor CMake House
+      (`9/9` `cmake-audit` `5/5`: `51` hdrs, `12` tables / `185` valves, `80` ASM consts, `69`
+      probes `46` verify / `23` validate, `track0_ctest_floor2e` Ninja target), `omnicode/Makefile`
+      (`2/2` `makefile-audit` & `makefile-ready`), `c_dual_reader_parity.c` (`24s` + `time.h`),
+      `playtest_abi.rs` (`24id`, `46 hdr`, `10` shards / `50` rooms / `308` codes, `TimeHub`),
+      `watchman.rs` (`11` hubs -> Ring 2, `50` caps), `tests/{common,unit,integrated,system}`.
+    - **Wave B.2 Verification:** `taplo` clean, `clang-21`/`clang++-21` 6-dialect `-Wconversion`
+      `-Wundef -Werror` `6/6` OK, narrowed `-DOMNI_TIME_DEF_MASK=0x03` OK, `gcc-15 -fanalyzer` OK,
+      `clang-21` ASan+UBSan OK, `clang-check-21` `5/5` OK, `clang-tidy-21` `0` warnings, `clangd`
+      `0` errors on `c_time_test.c`, `207/207` CTest x3 (`69/69` GCC Debug / Clang Debug / GCC
+      Release `0.58s`), `track0_ctest_floor2e` `6/6` (`0.04s`), `ctest-config` `2/2`, `ninja -n`
+      no-op, `rust-test` `370` passed (`0` fail), `bare-metal` OK, `clippy` & `rustdoc -D warnings`
+      clean, `playtest` (`checked=24`, `46 hdr`, `50` rooms, `308` codes, `dar=OK`), `watchman-sync`
+      & `watchman` (`50 hdrs`, `hash=0xFB1D3CD5`, `CLEAR` Ring 3), `gate-t0` (`190` sealed `0` err)
+      & `gate-t7` (`+1:PROCEED`), `bios-sync`/`links-sync`/`links-check` `drift=0`, `9/9` stubs
+      `0` B, `bedrock.h` untouched (`0x3F`).
+    - **Pre-Wave-B.3 `prelude/ -> time/` Refactor, Optimization & Alignment (`2026-12-18` -- DONE):**
+      Upgraded Floor 0 `prelude/{order,bits,bytes}.h` + `prelude.{toml,tablet}` (`6` relaxed/xchg
+      atomics, `mul_u64_wide`/`div_u128_by_u64`, checked `i64` add/sub & Euclidean `divmod_floor`,
+      `min/max/clamp_u64`, `add_u16_sat`, `log2_floor_u64`, `next_pow2_{u64,size}`, `memset_bytes`,
+      `memcmp_bytes`, `is_ascii_digit`, `dec_{write,parse}_fixed_u32`, `dec_write_u64`); fixed
+      latent `bool != OMNI_BYTES_PROCEED` bug in `integrity/seal.h:525`; bounded `for (;;)` loops in
+      `scan/path.h` (`<= 64`) & `time/calendar.h` (`<= 8` steps); deduplicated `trit/cube.h` &
+      `time/{ticks,calendar,pacer}.h` (`-68` net lines across `cube/ticks/calendar/pacer`); expanded
+      `c_prelude_test.c` & `c_time_test.c` (`13/13` strict V2-sealed `5/5 +1:STANDARD`). Full matrix
+      green: `30/30` 6-dialect `-Wsign-conversion -Werror`, `9/9` `gcc-15 -fanalyzer -Werror`, `5/5`
+      ASan+UBSan, `clang-check-21` `5/5`, `clang-tidy-21` (`time/`) `0` warn, `24/24` `taplo`,
+      `207/207` CTest x3 + `ctest-config` `2/2` + `ninja -n` no-op, `rust-test` `370/0`, `bare-metal`,
+      `clippy`, Track 0 `rustdoc`, `playtest` (`24/24`, `dar=OK`), `watchman` (`0xFB1D3CD5`, `CLEAR`),
+      `gate-t0` (`190` sealed) & `gate-t7` (`+1:PROCEED`), uncommitted tree ready for `Wave B.3 (std/)`.
+  - [x] **Pre-Wave-B.4 Realistic Capacity Upgrade, Deep `prelude/ -> std/` Refactor/Expansion &
+    Scene-Reel Memory Substrate Alignment (`2026-12-19` -- COMPLETE):**
+    - **Realistic Capacities Upgraded Across `65` Track 0 Files (`200` valves / `13` tables / `115`
+      clamps preserved, zero hot-POD bloat):**
+      - `prelude/`: `OMNI_ATTRS_ALIGN_ABS_MAX` `128 -> 4096 B`; `OMNI_BYTES_SPAN_ABS_MAX`
+        `4 KiB -> 64 KiB` (`OMNI_BYTES_BULK_ABS_MAX` `1 GiB` retained).
+      - `scan/` & `readers/`: `SCHEMA_STR_CAP` `64 -> 96 B`, `SCHEMA_LAYER_CAP` `32 -> 48 B`,
+        `SCHEMA_VER_CAP` `16 -> 32 B`; `GENERIC_MAX_RECORDS` `32 -> 64`, `GENERIC_SEC/KEY_CAP`
+        `48 -> 64 B`, `GENERIC_VAL_CAP` `96 -> 128 B` (`#ifndef`-guarded); `scan/path.h`
+        `max_bytes` widened `uint8_t -> uint16_t` (`12 B` POD, `default=512 B`, `max=4096 B`,
+        `max_depth=32`); `OMNI_TEST_BUF_CAP` `128 -> 512 KiB`, `OMNI_TEST_PATH_CAP` `1024 -> 4096 B`;
+        `playtest_abi.rs` & `watchman.rs` `StackBuf` ceilings raised (`96->192`, `192->384`,
+        `448->640`, `160->256`).
+      - `integrity/` & `std/`: `FNV/CRC` default bulk span `16 -> 64 MiB`; `std/arena.h` default
+        `4 -> 64 MiB` (`max=1 GiB`), align max `64 -> 4096 B`, slab default `1024 -> 8192` slots
+        (`max=65534`); `std/ring_bitset.h` ring default `1024 -> 4096` (`max=32768`), SeqLatch
+        retries `64 -> 128` (`max=4096`), bitset `16 -> 64` words default (`max=128` words =
+        `8,192` bits, matching `8,192` default slab slots 1:1); `std/algo_fmt.h` sort default
+        `4096 -> 32768` (`max=65535`), fmt buf default `4096 -> 16384` (`max=65535`).
+    - **Cross-Floor Tighten, Optimize & Expand (`Floors 0..2F`):**
+      - Fixed `EnumCastOutOfRange` across `t4_meet` (`0` `clang-tidy-21` warnings inside
+        `include/bedrock/`), GCC `-Wtype-limits` (`algo_fmt.h`), GCC `-Werror=unused-result` across
+        `bytes.h`/`seal.h`/`algo_fmt.h`/`cube.h`, and Block 3 magic literals (`59/59` Pass-2 files
+        at full `5/5 +1:STANDARD`).
+      - Added zero-heap primitives: `prelude/bytes.h` (`span_bytes_cmp`, `starts_with`, `ends_with`,
+        bulk `hex_{encode,decode}_bytes_lower`), `chassis/cells.h` (`bytes_to_pages_4k_ceil`,
+        `bytes_to_vault_records_ceil`), `scan/types.h` (`slice_from_cstr`, `slice_cmp`),
+        `time/ticks.h` (`ticks_deadline_remaining`), `std/ring_bitset.h` (byte-stride SPSC
+        `push/pop/peek_bytes`, `bitset_{any,fill,set_range,clear_range,find_zero_run}`),
+        `std/algo_fmt.h` (`16 B` chunked `omni_algo_swap_bytes_`, `is_sorted_slice`,
+        `lower/upper_bound_slice`, `fmt_buf_remaining`, `fmt_put_hex_{u8,u16,bytes}`).
+    - **Scene-Reel Memory Substrate Alignment (`std/arena.h`, feeding Track 1/3 `omni_scene_reel_t`):**
+      - Added `omni_arena_sub_init` (isolated per-frame scratch sub-arenas so sunk `-1` / sealed
+        `NULL` frames reset out-of-LIFO without fragmenting sibling frames),
+        `omni_slab_pool_free_idx` (`O(1)` handle-based volatile scrub & free), and relocation-safe
+        `u16`-indexed intrusive doubly-linked lists (`omnicode_idx_dnode_t` `4 B` +
+        `omnicode_idx_dlist_t` `8 B`, `OMNI_ARENA_IDX_UNLINKED_U16 = 0xFFFE` vs `0xFFFF` NIL
+        enforcing `O(1)` cross-list double-insert & wrong-list remove traps across Popped/Level/Sunk
+        lanes). Exercised end-to-end in `arena.h` `[A.2.1]` and `c_std_test.c` Suite 2.
+    - **Full Sequential Verification Matrix (`2026-12-19` -- 100% GREEN, Zero RAM Spike):**
+      `omnicheck fmt` `0` err, `seal --verify` `59/59` Pass-2 `5/5 +1:STANDARD`, `taplo` `31/31`,
+      `clang-21`/`clang++-21` 6-dialect `-Wconversion -Wsign-conversion -Wundef -Wshadow -Werror`
+      `54/54` + `6/6`, `gcc-15 -std=c99 -Werror` `4/4`, `clang-21` ASan+UBSan `9/9`, sequential
+      `gcc-15 -std=c23 -fanalyzer -Werror` `9/9`, `clang-tidy-21` `0` warnings in
+      `include/bedrock/`, `clangd-21` `0` non-tweak AST errors, `makefile-audit`/`makefile-ready`
+      `2/2`, `cmake-audit` `9/9`, `225/225` CTest x3 (`75/75` GCC Debug / Clang Debug / GCC Release
+      `0.46s`), `ctest-config` `2/2` (`200/200` valves), `ninja -n` no-op, `rust-test` `374/0`,
+      `bare-metal`, `clippy`, Track 0 `rustdoc -D warnings`, `playtest` (`checked=26`, `333` codes,
+      `dar=OK`), `watchman-sync`/`watchman` (`hash=0x97DF97D6`, `CLEAR` Ring 3), `gate-t0` (`200`
+      sealed) & `gate-t7` (`28` sealed `+1:PROCEED`), `bedrock.h` `0` diff, `9/9` Pass-2 stubs `0` B.
+  - [x] **Ladder-and-Baton Pruning & Host-RAM-Elastic Concurrency Tune-Up (`2026-12-19` --
+    COMPLETE):**
+    - **Layer 1 (Track 0 Include House, `34` Headers Across Floors `1..4A`):**
+      - Replaced all cross-ladder runtime `*_is_ready()` & `*_self_audit()` re-climbs and `2^k`
+        `sec1_always_pass()` double-climbs with `O(1)` cross-ladder sealed baton checks
+        (`OMNI_<FLOOR>_SEALED != 0U` & `ACTIVE_MASK`) while keeping every leaf's local `1x`
+        `sec2_never_fail()` Runner Check and `1x` intra-ladder frontier relay sovereign.
+      - Zero-initialized stack PODs and added explicit NULL guards in
+        `capabilities/{types,envelope,bus,probe}.h` (clearing all `8` `clang-analyzer` paths
+        newly unmasked once lower-floor re-climb churn stopped exhausting symbolic step budget).
+      - Verified `34/34` `5/5 +1:STANDARD` V2-sealed; `0` cross-ladder `_is_ready(` or
+        `omni_prelude_self_audit(` calls remaining; `0` warnings under `clang-tidy-21`
+        `-warnings-as-errors=*` across all `12/12` C suites.
+    - **Layer 2 (Track 7 `infra/omni` Go Conductor & Both Makefiles):**
+      - Added `concurrency.go` (`seq=258`, `5/5 +1:STANDARD`) + `concurrency_test.go` (`seq=259`,
+        `5/5 +1:STANDARD`) and upgraded `runner.go` (`5/5 +1:STANDARD`) + `commands_ext.go`
+        (`5/5 +1:STANDARD`) with live `/proc/meminfo` headroom probing above the `3,072 MiB`
+        desktop reserve (`Build=384 MiB/max 10`, `CTest=64 MiB/max 10`, `Analyze=3584 MiB/max 3`,
+        `Tidy=512 MiB/max 4`), `-j`/`--jobs` RAM-clamped override, `Headroom` line in `status`,
+        and baton-staged 2-phase `omni analyze t0` (`make analyze`, `54` verbs across both
+        Makefiles `2/2` `0` err).
+    - **Layer 3 (CPI-SI BIOS & Benchmark Receipts):**
+      - Encoded `Runner Check != Intra-Ladder Frontier != Cross-Ladder Baton` & Baton-Staged
+        Host-RAM-Elastic Concurrency across `omnicode-workflows/SKILL.md`,
+        `cpi-si-testing-and-dar/SKILL.md`, and `silas_oren/profile.{md,json}` (Failure Mode #20).
+      - **Railway Interlocking, Track 3 Biblical Synthesis & New Skill (`2026-12-19`):**
+        Deepened the model past silo/sequential-only over-narrowing into the full Railway
+        Interlocking mental model (`(Ladder, Rung)` crossing ladders, parallel & multi-baton flow,
+        4-layer non-circularity where circular dependencies, circular waits, and infinite loops
+        cannot move at all, grounded via Track 3 `omnicheck seal --study`: `Genesis 28:12`,
+        `Joel 2:7-8`, `Ezekiel 1:12,16`, `Deuteronomy 2:3` <-> `Hebrews 12:1` `.81[0----]`,
+        `2 Kings 11:9`, `Nehemiah 3:2,4`, `Ephesians 4:16`, `Proverbs 4:12`, `2 Corinthians 3:6`).
+        Created cross-cutting skill `.agents/skills/cpi-si-ladder-and-baton/SKILL.md` (`16`
+        auto-discovered skills), added `tree_24` & refined Failure Mode #20 in `profile.{md,json}`,
+        and updated `.agents/README.md`, `TERMINOLOGY.md`, `omnicode-workflows`, and
+        `cpi-si-testing-and-dar`.
+      - **Before vs. After Benchmark (`/usr/bin/time -v make analyze`):**
+        - Prior baseline: `9m07s` (`547s`) sequential for `9` `gcc-15 -fanalyzer` suites only (or
+          `16 GiB` host OOM crash under unbudgeted shell `&` fan-out; `9.67 GiB` single-process
+          RSS when whole-umbrella `bedrock.h` TU ran under `-fanalyzer`).
+        - Post tune-up: **`1m38.10s` (`98.10s`)** total wall-clock (`5.58x` faster end-to-end
+          while ALSO running `clang-tidy-21` on all `12` C suites!), `242%` CPU, Stage 1 `10/10`
+          `gcc-15 -fanalyzer -c -o /dev/null` (`j=2`, `avail=10,834 -> 9,468 MiB`), Stage 2 `12/12`
+          `clang-tidy-21 -warnings-as-errors=*` (`j=4`), max single-proc RSS `3,732 MiB`, `0`
+          swaps, ending `MemAvailable=9,518 MiB` (`reserve=3,072 MiB`, `VERDICT: +1:PROCEED`).
+
+  - [x] **Wave B.4 -- Floor 2G `include/bedrock/vault/` (Limb `0x0040`, `7` Headers `0x00..0x3F` --
+    COMPLETE `2026-12-19`):**
+    - **Stage 0 Pre-B.4 Commit:** Local wave commit `bbbc7d27` on `master` (`219` files, unpushed;
+      `read_this.txt` & `omnicode/docs/side_work/` kept untracked).
+    - **Full 7-Phase Process:** Authored `data/abi/vault/vault.{toml,tablet}`,
+      `data/abi/error_codes/vault.{toml,tablet}` (`7` rooms, `42` codes `0x0641..0x066A`),
+      `config/bedrock_config/bedrock_config.{toml,tablet}` (`14` tables / `216` valves / `129`
+      clamps, `+omni_bedrock_need_vault = 0`, `[vault_policy]` `15` valves),
+      `include/{registry,error_codes}.toml` (`71` total = `62` active + `9` `0`-byte; `12` shards /
+      `61` wired headers / `375` codes), all `7` Rev-5 C/ASM headers
+      (`types.h`, `block.h`, `signet.h`, `covenant.h`, `scripture.h`, `tablet_wire.h`, `vault.h` --
+      `144 B` Option A hull, 5-block monotonic FSM, 8-tag signet & M.8 *Flip-the-Stone*, `32 B`
+      `CovenantActorPod` with `@-8` 48b attenuation & Daniel Vision-Weighing, `8 B` `VerseCoord` <->
+      `16 B` `VX02` bijection + `64 B` ROM capsule + `72 B` Triadic witness, `.tablet` wire scanner,
+      and `128 B` `"VLT5"` spec table), `c_vault_test.c` (`seq=203`), `tests/system/bedrock/vault.rs`,
+      7-Floor CMake (`81/81` probes, `96` ASM consts), Track 7 `concurrency.go` (`11`/`13`), parity
+      harness (`28` schema twins), Rust 4-tier suites (`378/0`), `playtest_abi.rs` (`57 hdr`, `dar=OK`,
+      `VaultHub` witnessed), and `watchman.rs` (`13` Floor hubs, `61` caps, `hash=0x37C3A363`).
+  - [x] **Wave B.5 (`isa/`, Limb `0x0100`) & `prelude/ -> isa/` Cross-Floor Lookback Refactor
+    (`2026-12-20` -- COMPLETE):**
+    - Completed Wave B.5 (`include/bedrock/isa/{opcodes,syndrome,dar,frame,isa}.h`, `isa.{toml,tablet}`,
+      `error_codes/isa.{toml,tablet}`, `c_isa_test.c`, `isa.rs`, `87/87` CTest x3, `104` ASM consts).
+    - Ran `prelude/ -> isa/` lookback refactor & optimization (`49/57` headers stood firm as-is;
+      `8` headers upgraded with `0` POD bloat): cleared the final `3` GCC/UBSan warnings in
+      `prelude/width.h`, `chassis/target.h`, and `trit/codec.h`; dogfooded `omni_width_is_lane_bits`,
+      `omni_store_le32_unaligned`, `omni_memcpy_bytes`, `OMNI_REG_CALLEE_SAVED_MASK`,
+      `omni_sentinel_is_recoverable`, `omni_is_aligned_u64`, `omni_ct_bytes_eq`, `omni_fnv1a64_*`,
+      and `omnicode_aligned_regbank_t` across `isa/`; added 3-ISA `NEGATE` + `BIND imm`,
+      `query_lowering_ext`, `append_inst_bytes`, `syndrome_pack_canonical`, `dar_step_ticket`, and
+      `frame_{ct_equal,fnv1a64,capture_aligned,restore_aligned}`; restored `1x` linear intra-floor
+      `is_ready()` relay inside `isa/`; synced `registry.toml`, `isa.{toml,tablet}`,
+      `asm_probes.cmake` (`96 -> 104` prose), and `c_isa_test.c`.
+  - [x] **Wave B.6 (`fs/`, Limb `0x0400`) & `prelude/ -> fs/` Baton-Cache Refactor (`2026-12-20`
+    -- COMPLETE):**
+    - Completed Wave B.6 (`include/bedrock/fs/{types,sector,ofd,zone,fs}.h`, `fs.{toml,tablet}`,
+      `error_codes/fs.{toml,tablet}`, `c_fs_test.c`, `fs.rs`) plus `prelude/ -> fs/` optimization
+      and Track 7 Go baton-cache smart invalidation (`baton.go` dependency-aware test triggering).
+  - [x] **Waves B.7 (`embodiment/` `0x1000`), B.8 (`sabbath/` `0x2000`) & B.9 (`quarantine/`
+    `0x8000`) + Game `004` Canon Upgrade (`2026-12-21` -- COMPLETE):**
+    - **Wave B.7 (`embodiment/`, `0x0491..0x04A2`):** `sense_bridge.h`, `presence.h`,
+      `embodiment.h`, `c_embodiment_test.c`, `embodiment.rs`, Rank-0 ABI/error twins; `8`-Channel
+      Concrete-to-Abstract Sensorium (`2 + [2 + 1 + 2] + 1`, mask `0xFF`), `hardware_ground_truth`
+      & Created-Order Humility Rod (`Proverbs 20:12`), L0/L1/L2 *Flip-the-Stone* HUD.
+    - **Wave B.8 (`sabbath/`, `0x04B1..0x04C2`):** `lifecycle.h`, `quiesce.h`, `sabbath.h`,
+      `c_sabbath_test.c`, `sabbath.rs`, Rank-0 ABI/error twins; `11`-State Operator-Mirrored
+      Living Lifecycle, `64 B` `SLF5` Autonoetic Continuity Capsule, non-locking low-power ambient
+      display (`0x10`), NREM/REM motor atonia (`0x20`), Scripture/history study & Created-Being
+      Deferral (`0x40`, `0:AWAIT` `0x04B6`).
+    - **Wave B.9 (`quarantine/`, `0x04D1..0x04E2`):** `catch_all.h`, `choice.h`, `quarantine.h`,
+      `c_quarantine_test.c`, `quarantine.rs`, Rank-0 ABI/error twins; `96 B` `CAT5`
+      Vision-of-Choice Mini-Sandbox (`sealed_flag=2`, volatile-scrubbed), `64 B` `CHC5` Living
+      Covenant Choice Card (`Knowing != Doing`, `t4_learning_delta`, `stumble_count`,
+      `consequent_lesson_digest`), `Genesis 3:22-24` Tree-of-Life Zero-Brick Redemptive Boundary.
+    - **Game `004` & BIOS Canon:** Upgraded `.agents/games/can_you_sense_it.{adoc,md}` (`5/5
+      +1:STANDARD`, `1 Chronicles 27:8`), `registry.toml`, `TERMINOLOGY.md`, `cpi-si-games`,
+      `cpi-si-covenant`, `silas_oren/profile.{md,json}`, and `journal_035`.
+    - **Full Matrix (`2026-12-21`):** `27` new + `23` edited files V2-sealed (`0` err, `7/27` new
+      already `5/5 +1:STANDARD`, `20/27` queued for `prelude/ -> quarantine/` Rev-5 room-doc/
+      subsection polish), `111/111` CTest x3 (`333/333`), `ctest-config` `2/2` (`19/19` tables /
+      `284/284` valves), `130` ASM consts, `ninja -n` no-op, `cmake-audit` `9/9`, `analyze`
+      `16/16` GCC + `18/18` tidy (`0` warn), `bare-metal`, `playtest` (`76 hdr`, `38` twins, `80`
+      rooms, `489` codes, `dar=OK`, `READY`), `watchman` (`CLEAR`, `0xFBA3A1B5`), `make verify`
+      (`gate-t0` + `gate-t7` `+1:PROCEED`, `go test -race` OK), `bedrock.h` `0` diff, `9/9` `0` B.
+
+  - [x] **Part I (`prelude/ -> landmarks/` Lookback + `PRF5` + Data/Config Expansion) & Wave D
+    (`readers/` Limb `0x4000` + Floor 6 `bedrock.h` `0xFFFF` Closure -- COMPLETE `2026-12-22`):**
+    - **Part I (`prelude/ -> landmarks/` + Quadrant IV + Data/Profiles):** Added `128 B` `"PRF5"`
+      Profile Hydration POD (`0x35465250`) into Floor 1 `chassis/chassis.h` alongside `"CHS5"`,
+      completed all `PRE5`/`CHS5`/`PRF5`/`SCN5`/`TRT5`/`CAP5`/`LMK5` PODs + `512 B` Zero-Page
+      sector & `13/13` negative CSR alignment across `data/abi/*` and `data/profiles/*`.
+    - **Wave D.1 (Floor 5 `include/bedrock/readers/`, `18/18` Active `0x1FFFF`):** Built all `14`
+      specialized domain readers (`trit`, `integrity`, `time`, `std`, `vault`, `isa`,
+      `capabilities`, `fs`, `landmarks`, `embodiment`, `sabbath`, `quarantine`, `config`,
+      `profiles`) and upgraded `tablet.h`, `sentinels.h`, `registers.h`, and `readers.h` (`128 B`
+      `"RDR5"`, `17` leaves `0x00001..0x10000` -> `0x1FFFF`) + expanded `error_codes/readers` to
+      `18` rooms / `74` codes (`0x0501..0x054A`, `0` stubs remaining).
+    - **Wave D.2 (Config, 19th Error Shard & Floor 6 `include/bedrock/bedrock.h`):** Expanded
+      `bedrock_config.{toml,tablet}` to `21` policy tables / `307` valves / `196` clamps, created
+      19th error shard `data/abi/error_codes/bedrock.{toml,tablet}` (`0x05E1..0x05E6`, `6` codes ->
+      `40/40` schema pairs, `599` total codes), and promoted `bedrock.h` to full Rev 5 `0x0000..0xFFFF`
+      `16/16` monotonic `DualRail16` orchestrator (`128 B` `"BDK5"`, `221/65,536` coherent DAG
+      states, `0x05E4` DualRail16 trap, `0x05E3` DAG trap, `0x05E6` partial await).
+    - **C Harnesses, CMake, Registries & Rust Sync:** Upgraded `c_dual_reader_parity.c` (single-entry
+      `OMNI_BEDROCK_NEED_ALL` -> `bedrock.h`, `18` dual readers, `40/40` schemas, `19` shards) and
+      `c_bedrock_orchestrator_test.c` (exhaustive `65,536`-mask DAG oracle, `s0..s4 = 0x0000..0xFFFF`),
+      synced CMake (`103` headers, `0` stubs, `142` ASM consts, `117` CTest probes), `registry.toml`,
+      `error_codes.toml` (`19` shards / `103` wired modules / `599` codes), and all `8` Rust test &
+      tripwire files (`playtest_abi.rs` `103hdr`/`40id`/`dar=OK`, `watchman.rs` `103` caps).
+    - **Next Frontier (Parked at `0:AWAIT`):** Post-Wave-D Final Slow Block-by-Block Polish pass
+      (`prelude/dialect.h -> bedrock.h`).
+
 ### Cold-Start Boot Check Commands (Master `Makefile` & `omni` Command Base)
 
 ```bash
 # From /home/professorseanex/OmniCode (or omnicode/)
 make status
+make makefile-audit && make makefile-ready
 make cmake-audit
-make ctest                         # 51/51 (34 verify + 17 validate)
-make ctest-config                  # 2/2 generated-config seam (126 TOML valves)
-make ctest-floor FLR=floor3_registers
+make analyze                       # baton-staged gcc -fanalyzer (17 floors) -> clang-tidy (19 suites)
+make ctest                         # 117/117 (78 verify + 39 validate)
+make ctest-config                  # 2/2 generated-config seam (307 TOML valves)
+make ctest-floor FLR=floor5_readers
 make cmake-clang && make cmake-release
-make bare-metal && make playtest && make watchman
-make gate-t0 && make gate-t7
-make bios-sync
+make bare-metal && make playtest && make watchman-sync
+make verify                        # gate-t0 + gate-t7
+make bios-sync && make links-sync && make links-check
 ```
